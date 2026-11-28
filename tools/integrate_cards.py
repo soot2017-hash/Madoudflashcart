@@ -36,7 +36,13 @@ def main() -> int:
     args = ap.parse_args()
 
     replaced, unmatched = [], []
-    pack_updates = {}
+    pack_cache = {}
+    for pack_file in sorted(PACKS_DIR.glob('*.json')):
+        if pack_file.name == 'index.json':
+            continue
+        cards = json.load(open(pack_file, encoding='utf-8'))
+        if isinstance(cards, list):
+            pack_cache[pack_file] = cards
     for rich_path in sorted(Path(args.cards).glob('*.json')):
         rich = json.load(open(rich_path, encoding='utf-8'))
         word = rich.get('word', rich_path.stem)
@@ -44,30 +50,24 @@ def main() -> int:
         if not app['senses']:
             unmatched.append((word, 'no senses'))
             continue
-        hit = None
-        for pack_file in sorted(PACKS_DIR.glob('*.json')):
-            cards = json.load(open(pack_file, encoding='utf-8'))
-            if not isinstance(cards, list):
-                continue
+        hits = []
+        for pack_file, cards in pack_cache.items():
             for i, c in enumerate(cards):
                 if norm(c.get('w', '')) == norm(word):
-                    hit = (pack_file, cards, i)
-                    break
-            if hit:
-                break
-        if not hit:
+                    hits.append((pack_file, cards, i))
+        if not hits:
             unmatched.append((word, 'not in any pack'))
             continue
-        pack_file, cards, i = hit
-        old = cards[i]
-        new = dict(old)
-        new['ipa'] = app['ipa'] or old.get('ipa', '')
-        new['senses'] = app['senses']
-        cards[i] = new
-        pack_updates[str(pack_file)] = cards
-        replaced.append((word, pack_file.name, len(old.get('senses', [])),
-                         len(app['senses']), len(old.get('senses', [{}])[0].get('syn', [])),
-                         sum(len(s.get('syn', [])) for s in app['senses'])))
+        for pack_file, cards, i in hits:
+            old = cards[i]
+            new = dict(old)
+            new['ipa'] = app['ipa'] or old.get('ipa', '')
+            new['senses'] = app['senses']
+            cards[i] = new
+            replaced.append((word, pack_file.name, len(old.get('senses', [])),
+                             len(app['senses']),
+                             sum(len(s.get('syn', [])) for s in old.get('senses', [])),
+                             sum(len(s.get('syn', [])) for s in app['senses'])))
 
     for word, pack, o_s, n_s, o_syn, n_syn in replaced:
         print(f'REPLACED {word:20s} {pack:28s} senses {o_s}->{n_s}, syn {o_syn}->{n_syn}')
@@ -76,21 +76,21 @@ def main() -> int:
 
     if args.dry_run:
         return 0
-    for pack_file_str, cards in pack_updates.items():
-        with open(pack_file_str, 'w', encoding='utf-8') as f:
+    for pack_file, cards in pack_cache.items():
+        with open(pack_file, 'w', encoding='utf-8') as f:
             json.dump(cards, f, ensure_ascii=False, indent=1)
             f.write('\n')
-        print('wrote', pack_file_str)
+        print('wrote', pack_file)
 
-    if pack_updates:
+    if pack_cache:
         html = INDEX_HTML.read_text(encoding='utf-8')
         i = html.find('window.__PACKS')
         j = html.find('=', i)
         k = html.find('};\n', j)
         packs = json.loads(html[j + 1:k + 1])
         data = packs.get('data', {})
-        for pack_file_str, cards in pack_updates.items():
-            key = 'packs/' + Path(pack_file_str).name
+        for pack_file, cards in pack_cache.items():
+            key = 'packs/' + pack_file.name
             if key in data:
                 data[key] = cards
         html = html[:j + 1] + json.dumps(packs, ensure_ascii=False,

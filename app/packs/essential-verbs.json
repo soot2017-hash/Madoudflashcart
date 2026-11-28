@@ -5,21 +5,36 @@
   "senses": [
    {
     "pos": "verb",
-    "d": "to successfully reach a goal, especially after effort",
-    "e": "She achieved her goal of becoming a doctor.",
-    "p": "به دست آوردن، محقق کردن",
+    "d": "to successfully complete something or get a good result, especially by working hard",
+    "e": "She eventually achieved her goal of becoming a professor.",
+    "ep": "او در نهایت به هدف خود رسید که استاد شود.",
+    "p": "به موفقیت رسیدن به انجام کاری یا کسب نتیجه خوب، به ویژه با تلاش سخت",
     "syn": [
      "accomplish",
      "attain",
+     "succeed",
      "reach"
     ],
     "ant": [
      "fail"
     ],
-    "prep": [
-     "achieve sth by/through sth"
+    "gram": "[transitive]"
+   },
+   {
+    "pos": "verb",
+    "d": "to be successful in a particular kind of job or activity",
+    "e": "We want all our students to achieve within their chosen profession.",
+    "ep": "می‌خواهیم همه دانشجویان ما در حرفه انتخاب شده خود موفق شوند.",
+    "p": "موفقیت در یک شغل یا فعالیت خاص",
+    "syn": [
+     "succeed",
+     "excel",
+     "prosper"
     ],
-    "ep": "او به هدفش برای پزشک شدن رسید."
+    "ant": [
+     "fail"
+    ],
+    "gram": "[intransitive]"
    }
   ],
   "fam": [
@@ -39,23 +54,59 @@
   "senses": [
    {
     "pos": "verb",
-    "d": "to stay away from someone or something, or not do something",
-    "e": "Try to avoid eating late at night.",
-    "p": "اجتناب کردن، دوری کردن",
+    "d": "To prevent something bad from happening.",
+    "e": "The refugees left to avoid getting bombed.",
+    "ep": "پناهندگان برای جلوگیری از بمباران شدن آنجا را ترک کردند.",
+    "p": "مانع رخ دادن اتفاقی بد شدن",
     "syn": [
-     "evade",
+     "prevent",
+     "avert",
+     "escape"
+    ],
+    "ant": [],
+    "gram": "transitive"
+   },
+   {
+    "pos": "verb",
+    "d": "To stay away from someone or something, or not use something.",
+    "e": "Everyone seemed to be avoiding Nick.",
+    "ep": "به نظر می‌رسید همه از نیک دوری می‌کردند.",
+    "p": "از کسی یا چیزی دوری کردن، یا از چیزی استفاده نکردن",
+    "syn": [
+     "stay away from",
      "shun",
-     "void",
-     "obviate"
+     "steer clear of",
+     "refrain from"
     ],
-    "ant": [
-     "face",
-     "confront"
+    "ant": [],
+    "gram": "transitive"
+   },
+   {
+    "pos": "verb",
+    "d": "To deliberately not do something, especially something wrong, dangerous, or harmful.",
+    "e": "You should avoid over-spending in the first half of the year.",
+    "ep": "باید در نیمهٔ اول سال از بیش‌ازحد خرج کردن خودداری کنید.",
+    "p": "عمداً از انجام کاری، به‌ویژه کاری نادرست، خطرناک یا زیان‌بار، خودداری کردن",
+    "syn": [
+     "refrain from",
+     "desist from",
+     "forgo"
     ],
-    "prep": [
-     "avoid doing sth"
+    "ant": [],
+    "gram": "transitive"
+   },
+   {
+    "pos": "verb",
+    "d": "If you avoid tax, you manage not to pay it legally, for example by the way you enter profits or losses into your accounts.",
+    "e": "Investing in this way allows savers to avoid tax upon withdrawal.",
+    "ep": "سرمایه‌گذاری به این شیوه به پس‌اندازکنندگان امکان می‌دهد هنگام برداشت، از پرداخت مالیات خودداری کنند.",
+    "p": "با استفاده از روش‌های قانونی، مثلاً نحوهٔ ثبت سود و زیان در حساب‌ها، از پرداخت مالیات خودداری کردن",
+    "syn": [
+     "be exempt from",
+     "minimize"
     ],
-    "ep": "سعی کن غذای دیرهنگام نخوری."
+    "ant": [],
+    "gram": "transitive"
    }
   ],
   "fam": [
@@ -75,20 +126,48 @@
   "senses": [
    {
     "pos": "verb",
-    "d": "to examine two or more things to see how they are similar or different",
-    "e": "Compare the two answers carefully.",
-    "p": "مقایسه کردن",
+    "d": "to consider two or more things or people to show how they are similar or different",
+    "e": "The police compared the suspect’s fingerprints with those found at the crime scene.",
+    "ep": "پلیس اثر انگشت متهم را با آن‌هایی که در محل جرم یافت شده بود مقایسه کرد.",
+    "p": "دو چیز یا دو نفر را بررسی کرد تا تفاوت یا شباهت آن‌ها را نشان دهد",
     "syn": [
      "contrast",
-     "liken",
-     "equivalence",
-     "equate"
+     "analyze",
+     "examine",
+     "evaluate"
+    ],
+    "ant": [
+     "ignore"
+    ],
+    "gram": "[transitive]"
+   },
+   {
+    "pos": "verb",
+    "d": "to be better or worse than something else",
+    "e": "The quality of English wines can now compare with wines from Germany.",
+    "ep": "کیفیت شراب‌های انگلیسی اکنون می‌تواند با شراب‌های آلمان مقایسه شود.",
+    "p": "بهتر یا بدتر از چیزی دیگر باشد",
+    "syn": [
+     "measure up",
+     "match",
+     "stand up to",
+     "rival"
     ],
     "ant": [],
-    "prep": [
-     "compare sth to/with sth"
+    "gram": "[intransitive]"
+   },
+   {
+    "pos": "noun",
+    "d": "an examination of two or more things to see how they are similar or different",
+    "e": "The report makes a detailed compare of the different types of home computer available.",
+    "ep": "گزارش یک مقایسه مفصل از انواع مختلف رایانه خانگی موجود ارائه می‌دهد.",
+    "p": "مقایسه دو چیز یا بیشتر برای دیدن تفاوت و شباهت",
+    "syn": [
+     "comparison",
+     "analysis",
+     "evaluation"
     ],
-    "ep": "دو جواب را با دقت مقایسه کن."
+    "ant": []
    }
   ],
   "fam": [
@@ -108,21 +187,60 @@
   "senses": [
    {
     "pos": "verb",
-    "d": "to make a choice or judgment about something",
-    "e": "We decided to stay at home.",
-    "p": "تصمیم گرفتن",
+    "d": "To make a choice or judgment about something, especially after considering all the possibilities or arguments.",
+    "e": "Tina’s decided to go to Rome for her holidays.",
+    "ep": "تینا تصمیم گرفته برای تعطیلاتش به رم برود.",
+    "p": "پس از سنجیدن گزینه‌ها یا استدلال‌ها، دربارهٔ چیزی تصمیم گرفتن یا انتخاب کردن",
     "syn": [
-     "determine",
      "choose",
-     "resolve",
-     "settle"
+     "determine",
+     "settle on",
+     "make up one's mind"
     ],
     "ant": [],
-    "prep": [
-     "decide on/against sth",
-     "decide to do sth"
+    "gram": "intransitive, transitive"
+   },
+   {
+    "pos": "verb",
+    "d": "To influence a situation or event so that a particular result is produced.",
+    "e": "It was the penalty kick that decided the match.",
+    "ep": "این ضربهٔ پنالتی بود که نتیجهٔ مسابقه را رقم زد.",
+    "p": "باعث رقم خوردن نتیجه‌ای مشخص شدن",
+    "syn": [
+     "determine",
+     "settle",
+     "swing"
     ],
-    "ep": "تصمیم گرفتیم در خانه بمانیم."
+    "ant": [],
+    "gram": "transitive"
+   },
+   {
+    "pos": "verb",
+    "d": "To be the reason for someone making a particular choice.",
+    "e": "The look he gave her decided her not to ask.",
+    "ep": "نگاهی که به او انداخت باعث شد تصمیم بگیرد سؤال نکند.",
+    "p": "دلیل تصمیم‌گیری یا انتخاب شخصی بودن",
+    "syn": [
+     "persuade",
+     "prompt",
+     "lead"
+    ],
+    "ant": [],
+    "gram": "transitive"
+   },
+   {
+    "pos": "verb",
+    "d": "To make an official or legal judgment.",
+    "e": "If the Parole Board decides in his favour, the prisoner will be released.",
+    "ep": "اگر هیئت آزادی مشروط به نفع او تصمیم بگیرد، زندانی آزاد خواهد شد.",
+    "p": "به‌طور رسمی‌یا قانونی حکم صادر کردن یا تصمیم گرفتن",
+    "syn": [
+     "rule",
+     "adjudicate",
+     "judge"
+    ],
+    "ant": [],
+    "gram": "intransitive, transitive"
    }
   ],
   "fam": [
@@ -142,20 +260,36 @@
   "senses": [
    {
     "pos": "verb",
-    "d": "to tell someone about something in a way that is clear or easy to understand",
-    "e": "Can you explain how this machine works?",
-    "p": "توضیح دادن",
+    "d": "To tell someone about something in a clear or easy-to-understand way.",
+    "e": "The librarian will explain how to use the catalogue system.",
+    "ep": "کتابدار نحوهٔ استفاده از سامانهٔ فهرست کتابخانه را توضیح خواهد داد.",
+    "p": "چیزی را به‌روشنی برای کسی توضیح دادن",
     "syn": [
      "clarify",
+     "elucidate",
      "describe",
-     "illustrate",
-     "explicate"
+     "illustrate"
     ],
     "ant": [],
+    "gram": "intransitive, transitive",
     "prep": [
-     "explain sth to sb"
+     "to"
+    ]
+   },
+   {
+    "pos": "verb",
+    "d": "To give a reason for something, or to be a reason for something.",
+    "e": "She explained that she had been ill.",
+    "ep": "او توضیح داد که بیمار بوده است.",
+    "p": "دلیلی برای چیزی آوردن یا علت چیزی بودن",
+    "syn": [
+     "justify",
+     "account for",
+     "rationalize",
+     "clarify"
     ],
-    "ep": "می‌توانی توضیح بدهی این دستگاه چطور کار می‌کند؟"
+    "ant": [],
+    "gram": "intransitive, transitive"
    }
   ],
   "fam": [
@@ -176,22 +310,75 @@
    {
     "pos": "verb",
     "d": "to make something better, or to become better",
-    "e": "Her English improved a lot last year.",
-    "p": "بهبود بخشیدن، بهتر شدن",
+    "e": "a course for students wishing to improve their English",
+    "ep": "دوره‌ای برای دانشجویان که می‌خواهند انگلیسی خود را بهبود دهند",
+    "p": "بهتر کردن یا بهتر شدن",
     "syn": [
      "enhance",
-     "upgrade",
-     "advance",
-     "ameliorate"
+     "better",
+     "boost",
+     "upgrade"
     ],
     "ant": [
      "worsen",
+     "deteriorate"
+    ],
+    "gram": [
+     "intransitive",
+     "transitive"
+    ]
+   },
+   {
+    "pos": "verb",
+    "d": "if shares, prices etc improve by a particular amount, they rise by that amount",
+    "e": "Hungary’s dollar current account improved by a remarkable 5% of GDP",
+    "ep": "حساب جاری دلار مجارستان به طور قابل توجهی 5 درصد از تولید ناخالص داخلی بهبود یافت",
+    "p": "اگر سهام، قیمت‌ها و غیره به مقدار خاصی بهبود یابند، به همان اندازه افزایش می‌یابند",
+    "syn": [],
+    "ant": [
      "decline"
     ],
-    "prep": [
-     "improve on/upon sth"
+    "gram": [
+     "intransitive",
+     "transitive"
     ],
-    "ep": "انگلیسی او سال گذشته خیلی بهتر شد."
+    "prep": [
+     "by"
+    ]
+   },
+   {
+    "pos": "verb",
+    "d": "to make something better",
+    "e": "The marketing team will need to improve communication with the suppliers",
+    "ep": "تیم بازاریابی باید ارتباط با تامین کنندگان را بهبود دهد",
+    "p": "بهتر کردن چیزی",
+    "syn": [
+     "enhance",
+     "upgrade"
+    ],
+    "ant": [
+     "worsen"
+    ],
+    "gram": [
+     "transitive"
+    ]
+   },
+   {
+    "pos": "verb",
+    "d": "to become better",
+    "e": "Business started to improve again in January",
+    "ep": "کار و تجارت در ژانویه دوباره بهبود یافت",
+    "p": "بهتر شدن",
+    "syn": [
+     "get better",
+     "recover"
+    ],
+    "ant": [
+     "worsen"
+    ],
+    "gram": [
+     "intransitive"
+    ]
    }
   ],
   "fam": [
@@ -211,23 +398,66 @@
   "senses": [
    {
     "pos": "verb",
-    "d": "to become larger in amount or number, or to make something do this",
-    "e": "Prices increased by 10% this year.",
-    "p": "افزایش دادن، زیاد شدن",
+    "d": "to become larger in amount, number, or degree",
+    "e": "The yen is forecast to increase in value over the next year.",
+    "ep": "پیش‌بینی می‌شود در سال آینده ین در ارزش افزایش یابد.",
+    "p": "بیشتر شدن در مقدار، تعداد یا درجه",
     "syn": [
      "rise",
      "grow",
      "expand",
-     "increment"
+     "escalate"
+    ],
+    "ant": [
+     "decrease"
+    ],
+    "gram": "[intransitive]"
+   },
+   {
+    "pos": "verb",
+    "d": "to make something larger in amount, number, or degree",
+    "e": "The rail company increased the number of passengers it carried last year by 14%.",
+    "ep": "شرکت راه‌آهن در سال گذشته تعداد مسافران را که حمل کرد 14% افزایش داد.",
+    "p": "چیز را در مقدار، تعداد یا درجه بزرگتر کرد",
+    "syn": [
+     "raise",
+     "boost",
+     "augment"
+    ],
+    "ant": [
+     "decrease"
+    ],
+    "gram": "[transitive]"
+   },
+   {
+    "pos": "noun",
+    "d": "a rise in amount, number, or degree",
+    "e": "an increase in the crime rate",
+    "ep": "افزایش در میزان جرم",
+    "p": "افزایش در مقدار، تعداد یا درجه",
+    "syn": [
+     "rise",
+     "growth",
+     "uptrend",
+     "escalation"
     ],
     "ant": [
      "decrease",
-     "reduce"
-    ],
-    "prep": [
-     "increase by/from/to sth"
-    ],
-    "ep": "قیمت‌ها ۱۰٪ افزایش یافت."
+     "decline",
+     "drop"
+    ]
+   },
+   {
+    "pos": "noun",
+    "d": "when an amount is increased by a company or government",
+    "e": "Tobacco use in the state fell mostly because of the rise in the cost of cigarettes as a result of the tax increase.",
+    "ep": "استفاده از تنباکو در ایالت بیشتر به دلیل افزایش قیمت سیگار به دلیل افزایش مالیات کاهش یافت.",
+    "p": "وقتی یک مبلغ توسط یک شرکت یا دولت افزایش می‌یابد",
+    "syn": [],
+    "ant": [
+     "decrease",
+     "reduction"
+    ]
    }
   ],
   "fam": [
@@ -247,22 +477,21 @@
   "senses": [
    {
     "pos": "verb",
-    "d": "to like one thing more than another",
-    "e": "I prefer tea to coffee.",
-    "p": "ترجیح دادن",
+    "d": "to like someone or something more than someone or something else, so that you would choose it if you could",
+    "e": "a child that prefers his imaginary world to reality",
+    "ep": "یک کودک که دنیای تخیلی خود را به واقعیت ترجیح می‌دهد",
+    "p": "از کسی یا چیزی بیشتر دوست داشتن",
     "syn": [
+     "favor",
      "choose",
      "opt for",
-     "favor"
+     "lean towards"
     ],
     "ant": [
-     "disprefer"
+     "dislike",
+     "avoid"
     ],
-    "prep": [
-     "prefer sth to sth",
-     "prefer to do sth"
-    ],
-    "ep": "چای را به قهوه ترجیح می‌دهم."
+    "gram": "[transitive]"
    }
   ],
   "fam": [
@@ -282,22 +511,54 @@
   "senses": [
    {
     "pos": "verb",
-    "d": "to start using something instead of another thing, or to take someone's place",
-    "e": "Computers have replaced typewriters.",
-    "p": "جایگزین کردن",
+    "d": "to start doing something instead of another person, or start being used instead of another thing",
+    "e": "I’m replacing Sue on the team.",
+    "ep": "من سویی را در تیم جایگزین می‌کنم.",
+    "p": "به جای شخص یا چیز دیگر کار یا استفاده را شروع کرد",
     "syn": [
      "substitute",
      "swap",
-     "supersede",
-     "supplant"
+     "take over for",
+     "stand in for"
     ],
-    "ant": [
-     "keep"
+    "ant": []
+   },
+   {
+    "pos": "verb",
+    "d": "to remove someone from their job or something from its place, and put a new person or thing there",
+    "e": "They replaced the permanent staff with part-timers.",
+    "ep": "آنها کارمندان دائمی‌را با کارمندان نیمه وقت جایگزین کردند.",
+    "p": "شخصی را از کارش برکنار کرد و فرد یا چیز جدیدی را جایگزین کرد",
+    "syn": [
+     "substitute",
+     "swap out",
+     "swap in"
     ],
-    "prep": [
-     "replace sth with sth"
+    "ant": []
+   },
+   {
+    "pos": "verb",
+    "d": "if you replace something that has been broken, stolen etc, you get a new one",
+    "e": "I’ll replace the vase I broke as soon as possible.",
+    "ep": "من ظرف شکسته شده را به زودی جایگزین می‌کنم.",
+    "p": "اگر چیزی شکسته یا دزدیده شده باشد، چیز جدیدی می‌گیرید",
+    "syn": [
+     "replenish",
+     "restore"
     ],
-    "ep": "رایانه‌ها جای ماشین‌نویس‌ها را گرفتند."
+    "ant": []
+   },
+   {
+    "pos": "verb",
+    "d": "to put something back where it was before",
+    "e": "He replaced the book on the shelf.",
+    "ep": "او کتاب را بر روی قفسه بازگرداند.",
+    "p": "چیزی را به جای قبلی خود بازگرداند",
+    "syn": [
+     "return",
+     "restore"
+    ],
+    "ant": []
    }
   ],
   "fam": [
@@ -317,23 +578,69 @@
   "senses": [
    {
     "pos": "verb",
-    "d": "to tell someone your ideas about what they should do",
-    "e": "He suggested going for a walk.",
-    "p": "پیشنهاد کردن",
+    "d": "to tell someone your ideas about what they should do, where they should go, etc.",
+    "e": "Her mother suggested that she should go and see the doctor.",
+    "ep": "مادرش پیشنهاد داد که به پزشک برود.",
+    "p": "به کسی پیشنهاد می‌دهد که چه کاری انجام دهد یا به کجا برود.",
     "syn": [
      "propose",
-     "recommend",
      "advise",
-     "intimate"
+     "recommend",
+     "propose"
     ],
-    "ant": [
-     "contraindicate"
+    "ant": [],
+    "gram": "[transitive]"
+   },
+   {
+    "pos": "verb",
+    "d": "to make someone think that a particular thing is true",
+    "e": "Opinion polls suggest that only 10% of the population trust the government.",
+    "ep": "آمار نظرسنجی نشان می‌دهد که فقط 10% از جمعیت به دولت اعتماد دارند.",
+    "p": "به کسی این فکر را می‌دهد که یک چیز خاص درست است.",
+    "syn": [
+     "indicate",
+     "imply",
+     "point to"
     ],
-    "prep": [
-     "suggest doing sth",
-     "suggest sth to sb"
+    "ant": [],
+    "gram": "[transitive]"
+   },
+   {
+    "pos": "verb",
+    "d": "to tell someone about someone or something that is suitable for a particular job or activity",
+    "e": "John Roberts has been suggested for the post of manager.",
+    "ep": "جان رابرتز برای سمت مدیر پیشنهاد شده است.",
+    "p": "به کسی درباره کسی یا چیزی که برای یک شغل یا فعالیت مناسب است، می‌گوید.",
+    "syn": [
+     "recommend"
     ],
-    "ep": "او پیشنهاد کرد پیاده‌روی برویم."
+    "ant": [],
+    "gram": "[transitive]"
+   },
+   {
+    "pos": "verb",
+    "d": "to state something in an indirect way",
+    "e": "Are you suggesting my husband’s been drinking?",
+    "ep": "آیا می‌گویید که شوهرم می‌خورد؟",
+    "p": "یک چیز را به طور غیرمستقیم بیان می‌کند.",
+    "syn": [
+     "imply"
+    ],
+    "ant": [],
+    "gram": "[transitive]"
+   },
+   {
+    "pos": "verb",
+    "d": "to remind someone of something or help them to imagine it",
+    "e": "The stage was bare, with only the lighting to suggest a prison.",
+    "ep": "صحنه خالی بود، فقط روشنایی به زندان اشاره می‌کرد.",
+    "p": "به کسی یادآوری می‌کند یا به آنها کمک می‌کند تا آن را تصور کنند.",
+    "syn": [
+     "evoke",
+     "conjure up"
+    ],
+    "ant": [],
+    "gram": "[transitive]"
    }
   ],
   "fam": [
