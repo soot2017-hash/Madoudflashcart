@@ -1,0 +1,319 @@
+{
+ "word": "dangerous",
+ "ipa_uk": "/ˈdeɪndʒ ə rəs/",
+ "ipa_us": null,
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "adjective",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "Able or likely to harm or kill someone.",
+     "definition_fa": "خطرناک؛ قادر به آسیب‌زدن یا کشتن، یا احتمالاً موجب آن",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "reading",
+      "listening",
+      "speaking",
+      "writing"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The crumbling sidewalks are dangerous for old people.",
+       "fa": "پیاده‌روهای در حال فروریختن برای سالمندان خطرناک‌اند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The virus is probably not dangerous to humans.",
+       "fa": "این ویروس احتمالاً برای انسان‌ها خطرناک نیست.",
+       "source": "dictionary"
+      },
+      {
+       "en": "It’s dangerous for a woman to walk alone at night.",
+       "fa": "برای یک زن خطرناک است که شب‌ها تنها پیاده‌روی کند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "laws about dangerous dogs",
+       "fa": "قوانین مربوط به سگ‌های خطرناک",
+       "source": "dictionary"
+      },
+      {
+       "en": "Some of these prisoners are extremely dangerous.",
+       "fa": "بعضی از این زندانیان بسیار خطرناک‌اند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "It was a highly dangerous situation.",
+       "fa": "این موقعیتی بسیار خطرناک بود.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The powdered milk was not as good as breast milk, and was downright dangerous (= actually dangerous ) when it was mixed with unclean water.",
+       "fa": "شیرخشک به‌اندازهٔ شیر مادر خوب نبود و وقتی با آب ناپاک مخلوط می‌شد، واقعاً خطرناک بود.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "Involving a lot of risk or likely to cause problems.",
+     "definition_fa": "پرخطر یا احتمالاً مشکل‌ساز",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "reading",
+      "writing",
+      "speaking"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The business is in a dangerous financial position.",
+       "fa": "این کسب‌وکار در وضعیت مالی پرخطری قرار دارد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "a politically dangerous strategy",
+       "fa": "راهبردی که از نظر سیاسی پرخطر است",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "hazardous",
+     "nuance": "Formal; often used for physical conditions, substances, or activities that may cause harm."
+    },
+    {
+     "word": "unsafe",
+     "nuance": "Emphasizes that someone or something is not protected from harm; natural with people, places, and conditions."
+    },
+    {
+     "word": "life-threatening",
+     "nuance": "Stronger than dangerous; implies a risk of death."
+    }
+   ],
+   "antonyms": [
+    "safe",
+    "harmless"
+   ],
+   "note": "Use dangerous for a broad risk of physical harm. Hazardous is more formal, while life-threatening is appropriate only when the risk is potentially fatal."
+  },
+  {
+   "sense_id": 2,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "risky",
+     "nuance": "Direct, common alternative that emphasizes the chance of an undesirable outcome."
+    },
+    {
+     "word": "precarious",
+     "nuance": "More formal; suggests an unstable position that could deteriorate."
+    },
+    {
+     "word": "high-stakes",
+     "nuance": "Emphasizes that serious consequences depend on the outcome, rather than implying harm by itself."
+    }
+   ],
+   "antonyms": [
+    "safe",
+    "low-risk"
+   ],
+   "note": "In financial or political contexts, risky is usually the closest natural substitute. Precarious highlights instability; high-stakes is not always interchangeable because it refers to the importance of the consequences, not necessarily the likelihood of problems."
+  }
+ ],
+ "patterns_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "adjective",
+   "pattern": "dangerous for somebody; dangerous to somebody; it is dangerous for somebody to do something",
+   "preposition": "for; to",
+   "example_with_pattern": "The crumbling sidewalks are dangerous for old people."
+  },
+  {
+   "sense_id": 2,
+   "pos": "adjective",
+   "pattern": null,
+   "preposition": null,
+   "example_with_pattern": null
+  }
+ ],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "قادر به آسیب‌رساندن یا کشتن، یا دارای احتمال چنین کاری",
+   "examples": [
+    {
+     "en": "The crumbling sidewalks are dangerous for old people.",
+     "fa": "پیاده‌روهای فرسوده برای سالمندان خطرناک‌اند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The virus is probably not dangerous to humans.",
+     "fa": "این ویروس احتمالاً برای انسان‌ها خطرناک نیست.",
+     "source": "dictionary"
+    },
+    {
+     "en": "It’s dangerous for a woman to walk alone at night.",
+     "fa": "برای یک زن خطرناک است که شب‌ها تنها پیاده‌روی کند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "laws about dangerous dogs",
+     "fa": "قوانین مربوط به سگ‌های خطرناک",
+     "source": "dictionary"
+    },
+    {
+     "en": "Some of these prisoners are extremely dangerous.",
+     "fa": "بعضی از این زندانیان بسیار خطرناک‌اند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "It was a highly dangerous situation.",
+     "fa": "موقعیت بسیار خطرناکی بود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The powdered milk was not as good as breast milk, and was downright dangerous (= actually dangerous ) when it was mixed with unclean water.",
+     "fa": "شیرخشک به‌اندازهٔ شیر مادر خوب نبود و وقتی با آب آلوده مخلوط می‌شد، واقعاً خطرناک بود.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "دارای ریسک زیاد یا احتمالاً مشکل‌آفرین",
+   "examples": [
+    {
+     "en": "The business is in a dangerous financial position.",
+     "fa": "وضعیت مالی این کسب‌وکار خطرناک است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "a politically dangerous strategy",
+     "fa": "راهبردی که از نظر سیاسی خطرآفرین است",
+     "source": "dictionary"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "dangerous",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "معنای رایجِ «خطرناک و آسیب‌رسان» در موضوعاتی مانند سلامت و ایمنی کاربرد زیادی دارد."
+   },
+   {
+    "sense_id": 2,
+    "reason_fa": "برای توصیف موقعیت‌ها و تصمیم‌های پرریسک، به‌ویژه در بحث‌های مالی و سیاسی، مفید است."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "highly dangerous",
+    "fa": "بسیار خطرناک",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "dangerous financial position",
+    "fa": "وضعیت مالی پرخطر",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "politically dangerous strategy",
+    "fa": "راهبردی خطرناک از نظر سیاسی",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "danger",
+   "pos": "noun",
+   "fa": "خطر"
+  },
+  {
+   "word": "dangerous",
+   "pos": "adjective",
+   "fa": "خطرناک"
+  },
+  {
+   "word": "dangerously",
+   "pos": "adverb",
+   "fa": "به‌طور خطرناک"
+  },
+  {
+   "word": "endanger",
+   "pos": "verb",
+   "fa": "به خطر انداختن"
+  },
+  {
+   "word": "endangered",
+   "pos": "adjective",
+   "fa": "در معرض خطر"
+  },
+  {
+   "word": "endangerment",
+   "pos": "noun",
+   "fa": "به خطر انداختن"
+  },
+  {
+   "word": "harmless",
+   "pos": "adjective",
+   "fa": "بی‌ضرر"
+  },
+  {
+   "word": "harmlessly",
+   "pos": "adverb",
+   "fa": "بی‌ضرر"
+  },
+  {
+   "word": "harmlessness",
+   "pos": "noun",
+   "fa": "بی‌ضرری"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "senses[0].definition_fa",
+   "problem": "«قادر به آسیب‌زدن یا کشتن، یا احتمالاً موجب آن» awkwardly repeats the definition.",
+   "fix": "Use «قادر به آسیب‌رساندن یا کشتن، یا احتمال آسیب‌رساندن یا کشتن»."
+  },
+  {
+   "path": "senses[0].examples[5].fa",
+   "problem": "The Persian says «این موقعیتی ... بود», which is grammatically awkward.",
+   "fix": "Change to «این یک موقعیت بسیار خطرناک بود.»"
+  },
+  {
+   "path": "senses[0].examples[6].en",
+   "problem": "The example includes a parenthetical gloss and spacing artifact not present in the source wording; the source says “downright dangerous (= actually dangerous)”.",
+   "fix": "Use the source wording with corrected spacing: “The powdered milk was not as good as breast milk, and was downright dangerous (= actually dangerous) when it was mixed with unclean water.”"
+  }
+ ]
+}

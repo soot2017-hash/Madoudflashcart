@@ -1,0 +1,436 @@
+{
+ "word": "avoid",
+ "ipa_uk": "/əˈvɔɪd/",
+ "ipa_us": null,
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "verb",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "To prevent something bad from happening.",
+     "definition_fa": "مانع رخ دادن اتفاقی بد شدن",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "transitive",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The refugees left to avoid getting bombed.",
+       "fa": "پناهندگان برای جلوگیری از بمباران شدن آنجا را ترک کردند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Road safety is taught to young children to avoid road accidents.",
+       "fa": "ایمنی جاده به کودکان خردسال آموزش داده می‌شود تا از تصادف‌های جاده‌ای جلوگیری شود.",
+       "source": "dictionary"
+      },
+      {
+       "en": "It is important to take measures to avoid the risk of fire.",
+       "fa": "مهم است اقداماتی انجام دهیم تا از خطر آتش‌سوزی جلوگیری کنیم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Alan narrowly avoided an accident.",
+       "fa": "آلن به‌سختی از تصادف نجات پیدا کرد.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "To stay away from someone or something, or not use something.",
+     "definition_fa": "از کسی یا چیزی دوری کردن، یا از چیزی استفاده نکردن",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "transitive",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Everyone seemed to be avoiding Nick.",
+       "fa": "به نظر می‌رسید همه از نیک دوری می‌کردند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "She carefully avoided his eyes (= did not look directly at his face).",
+       "fa": "او با دقت از نگاه کردن مستقیم به چهره‌اش پرهیز کرد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Pregnant women should avoid certain foods such as raw eggs.",
+       "fa": "زنان باردار باید از بعضی غذاها، مانند تخم‌مرغ خام، پرهیز کنند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Why did you speak to him? You usually avoid him like the plague (= try hard to avoid him).",
+       "fa": "چرا با او حرف زدی؟ تو معمولاً مثل طاعون از او دوری می‌کنی.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 3,
+     "definition_en": "To deliberately not do something, especially something wrong, dangerous, or harmful.",
+     "definition_fa": "عمداً از انجام کاری، به‌ویژه کاری نادرست، خطرناک یا زیان‌بار، خودداری کردن",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "transitive",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "You should avoid over-spending in the first half of the year.",
+       "fa": "باید در نیمهٔ اول سال از بیش‌ازحد خرج کردن خودداری کنید.",
+       "source": "dictionary"
+      },
+      {
+       "en": "There are ways of legally avoiding taxes.",
+       "fa": "راه‌هایی برای قانونی اجتناب کردن از پرداخت مالیات وجود دارد.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 4,
+     "definition_en": "If you avoid tax, you manage not to pay it legally, for example by the way you enter profits or losses into your accounts.",
+     "definition_fa": "با استفاده از روش‌های قانونی، مثلاً نحوهٔ ثبت سود و زیان در حساب‌ها، از پرداخت مالیات خودداری کردن",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "reading"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "transitive",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Investing in this way allows savers to avoid tax upon withdrawal.",
+       "fa": "سرمایه‌گذاری به این شیوه به پس‌اندازکنندگان امکان می‌دهد هنگام برداشت، از پرداخت مالیات خودداری کنند.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "prevent",
+     "nuance": "Means taking action to stop something bad from happening; often used with an object or in patterns such as “prevent accidents.”"
+    },
+    {
+     "word": "avert",
+     "nuance": "A more formal choice, especially for a danger, crisis, or undesirable outcome; “avert an accident” is less natural than “avoid an accident.”"
+    },
+    {
+     "word": "escape",
+     "nuance": "Fits when someone narrowly avoids harm or danger, as in “Alan narrowly escaped an accident”; it does not fit every example in this sense."
+    }
+   ],
+   "antonyms": [
+    "cause",
+    "bring about"
+   ],
+   "note": "This sense focuses on preventing an undesirable event or escaping its consequences. “Prevent” generally suggests active measures; “avoid” can also describe a fortunate outcome."
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "stay away from",
+     "nuance": "A direct, neutral equivalent for keeping away from a person or thing."
+    },
+    {
+     "word": "shun",
+     "nuance": "Means deliberately keeping away from someone; it is stronger and can suggest disapproval or social rejection."
+    },
+    {
+     "word": "steer clear of",
+     "nuance": "A natural, slightly informal alternative for keeping away from a person, place, or thing."
+    },
+    {
+     "word": "refrain from",
+     "nuance": "Suitable when the object is an activity or use, as in refraining from eating certain foods; somewhat more formal."
+    }
+   ],
+   "antonyms": [
+    "approach",
+    "seek out",
+    "use"
+   ],
+   "note": "Use “stay away from” or “steer clear of” for physical or social distance, and “refrain from” when choosing not to use or consume something."
+  },
+  {
+   "sense_id": 3,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "refrain from",
+     "nuance": "A formal, often deliberate choice not to do something; naturally fits “refrain from overspending.”"
+    },
+    {
+     "word": "desist from",
+     "nuance": "Formal and often implies stopping an action already underway; less suitable for a general recommendation."
+    },
+    {
+     "word": "forgo",
+     "nuance": "Means choosing not to have or do something; works for “forgo overspending” less naturally than “avoid overspending.”"
+    }
+   ],
+   "antonyms": [
+    "do",
+    "undertake"
+   ],
+   "note": "These alternatives do not all fit every context. In particular, “refrain from” is not a natural substitute in “legally avoiding taxes”; that use is covered by sense 4."
+  },
+  {
+   "sense_id": 4,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "be exempt from",
+     "nuance": "Means having no legal obligation to pay the tax; it describes an exemption rather than a method of arranging one’s affairs."
+    },
+    {
+     "word": "minimize",
+     "nuance": "Means legally reducing the amount of tax owed, not necessarily eliminating payment altogether."
+    }
+   ],
+   "antonyms": [
+    "pay",
+    "incur"
+   ],
+   "note": "This is the lawful reduction or non-payment of tax, often through financial or accounting arrangements. Do not confuse tax avoidance, which is legal, with tax evasion, which is illegal."
+  }
+ ],
+ "patterns_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "pattern": "avoid + -ing; avoid + noun",
+   "preposition": null,
+   "example_with_pattern": "The refugees left to avoid getting bombed."
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "pattern": "avoid + noun",
+   "preposition": null,
+   "example_with_pattern": "Everyone seemed to be avoiding Nick."
+  },
+  {
+   "sense_id": 3,
+   "pos": "verb",
+   "pattern": "avoid + -ing",
+   "preposition": null,
+   "example_with_pattern": "You should avoid over-spending in the first half of the year."
+  },
+  {
+   "sense_id": 4,
+   "pos": "verb",
+   "pattern": "avoid + noun",
+   "preposition": null,
+   "example_with_pattern": "Investing in this way allows savers to avoid tax upon withdrawal."
+  }
+ ],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "مانع از وقوع چیزی بد یا ناخوشایند شدن؛ جلوی رخ دادن آن را گرفتن",
+   "examples": [
+    {
+     "en": "The refugees left to avoid getting bombed.",
+     "fa": "پناهندگان آنجا را ترک کردند تا از بمباران شدن در امان بمانند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Road safety is taught to young children to avoid road accidents.",
+     "fa": "به کودکان خردسال ایمنی در جاده را آموزش می‌دهند تا از تصادف‌های جاده‌ای جلوگیری شود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "It is important to take measures to avoid the risk of fire.",
+     "fa": "مهم است اقداماتی انجام دهید تا خطر آتش‌سوزی را از میان ببرید.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Alan narrowly avoided an accident.",
+     "fa": "آلن به‌سختی از تصادف جان سالم به در برد.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "از کسی یا چیزی دوری کردن، یا از چیزی استفاده نکردن",
+   "examples": [
+    {
+     "en": "Everyone seemed to be avoiding Nick.",
+     "fa": "به نظر می‌رسید همه از نیک دوری می‌کنند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "She carefully avoided his eyes (= did not look directly at his face ).",
+     "fa": "او با دقت از نگاه کردن به چشمانش پرهیز می‌کرد (یعنی مستقیم به صورتش نگاه نمی‌کرد).",
+     "source": "dictionary"
+    },
+    {
+     "en": "Pregnant women should avoid certain foods such as raw eggs.",
+     "fa": "زنان باردار باید از خوردن بعضی خوراکی‌ها، مثل تخم‌مرغ خام، پرهیز کنند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Why did you speak to him? You usually avoid him like the plague (= try hard to avoid him ).",
+     "fa": "چرا با او حرف زدی؟ تو که معمولاً مثل طاعون از او دوری می‌کنی (یعنی سخت تلاش می‌کنی از او دور بمانی).",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "عمداً از انجام کاری خودداری کردن، به‌ویژه کاری نادرست، خطرناک یا زیان‌بار",
+   "examples": [
+    {
+     "en": "You should avoid over-spending in the first half of the year.",
+     "fa": "بهتر است در نیمهٔ اول سال بیش از حد خرج نکنید.",
+     "source": "dictionary"
+    },
+    {
+     "en": "There are ways of legally avoiding taxes.",
+     "fa": "راه‌هایی برای نپرداختن قانونی مالیات وجود دارد.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 4,
+   "definition_fa": "مالیات را به‌طور قانونی نپرداختن؛ برای مثال، با نحوهٔ ثبت سود و زیان در حساب‌ها",
+   "examples": [
+    {
+     "en": "Investing in this way allows savers to avoid tax upon withdrawal.",
+     "fa": "سرمایه‌گذاری به این روش به پس‌اندازکنندگان اجازه می‌دهد هنگام برداشت، مالیات نپردازند.",
+     "source": "dictionary"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "avoid",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": false,
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "برای بیان پیشگیری از پیامدهای منفی، به‌ویژه در موضوعات ایمنی و خطر، کاربردی است."
+   },
+   {
+    "sense_id": 3,
+    "reason_fa": "برای توصیه‌ها و بحث درباره پرهیز از رفتارهای زیان‌بار در نوشتار آیلتس مفید است."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "avoid the risk of",
+    "fa": "از خطرِ چیزی جلوگیری کردن",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "avoid road accidents",
+    "fa": "از تصادفات جاده‌ای جلوگیری کردن",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "avoid certain foods",
+    "fa": "از برخی غذاها پرهیز کردن",
+    "ielts_context": "speaking"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "avoid",
+   "pos": "verb",
+   "fa": "اجتناب کردن"
+  },
+  {
+   "word": "avoidance",
+   "pos": "noun",
+   "fa": "اجتناب"
+  },
+  {
+   "word": "avoidable",
+   "pos": "adjective",
+   "fa": "قابل اجتناب"
+  },
+  {
+   "word": "unavoidable",
+   "pos": "adjective",
+   "fa": "اجتناب‌ناپذیر"
+  },
+  {
+   "word": "unavoidably",
+   "pos": "adverb",
+   "fa": "ناگزیر"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "senses[1].examples[3].fa",
+   "problem": "«مثل طاعون» ترجمه‌ای لفظی و نامأنوس برای اصطلاح انگلیسی است.",
+   "fix": "ترجمهٔ طبیعی‌تر: «چرا با او حرف زدی؟ تو معمولاً تا جایی که می‌توانی از او دوری می‌کنی.»"
+  },
+  {
+   "path": "senses[2].examples[1].fa",
+   "problem": "«اجتناب کردن از پرداخت مالیات» ساختی ناهنجار است.",
+   "fix": "بنویسید: «راه‌هایی برای اجتناب قانونی از پرداخت مالیات وجود دارد.»"
+  },
+  {
+   "path": "senses[3].definition_fa",
+   "problem": "معنای تعریف به‌طور کلی منتقل شده، اما عبارت آغازین فارسی ناقص است و تعریف را به‌صورت جمله‌ای کامل بیان نمی‌کند.",
+   "fix": "بنویسید: «اگر از پرداخت مالیات اجتناب کنید، با روش‌هایی قانونی—مثلاً از طریق نحوهٔ ثبت سود یا زیان در حساب‌ها—مالیات نمی‌پردازید.»"
+  },
+  {
+   "path": "senses[*].ielts_priority",
+   "problem": "سطح اولویت IELTS برای این واژه و هر sense در منبع ارائه نشده؛ مقادیر core و secondary حدس‌زده شده‌اند.",
+   "fix": "از دادهٔ تأییدشده استفاده کنید یا همهٔ مقادیر را null قرار دهید."
+  }
+ ]
+}

@@ -1,0 +1,343 @@
+{
+ "word": "important",
+ "ipa_uk": "/ɪmˈpɔːt ə nt/",
+ "ipa_us": "/-ɔːr-/",
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "adjective",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "having a big effect or influence on people’s lives or on events in the future",
+     "definition_fa": "تاثیر زیادی بر زندگی مردم یا رویدادهای آینده دارد",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "It’s important to explain the procedure to the patient.",
+       "fa": "توضیح روش به بیمار مهم است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "It was important for the president to continue his schedule, regardless of the bomb threat.",
+       "fa": "برای رئیس‌جمهور مهم بود برنامه خود را ادامه دهد، حتی با تهدید بمب.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Nothing could be more important to me than my family.",
+       "fa": "چیزی برای من مهم‌تر از خانواده نیست.",
+       "source": "dictionary"
+      },
+      {
+       "en": "a very important meeting",
+       "fa": "یک جلسه بسیار مهم",
+       "source": "dictionary"
+      },
+      {
+       "en": "The accident taught him an important lesson.",
+       "fa": "حادثه به او درس مهمی آموخت.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Happiness is more important than money.",
+       "fa": "شادی از پول مهم‌تر است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "'What did you say?' 'Oh, nothing important.'",
+       "fa": "'چه گفتی؟' 'آه، چیزی مهم نیست.'",
+       "source": "dictionary"
+      },
+      {
+       "en": "It’s vitally important that you understand the danger.",
+       "fa": "فهمیدن خطر برای شما بسیار مهم است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "It is important for everyone to follow the rules.",
+       "fa": "برای همه مهم است که قوانین را دنبال کنند.",
+       "source": "generated"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "crucial",
+       "nuance": "more intense"
+      },
+      {
+       "word": "vital",
+       "nuance": "more intense"
+      },
+      {
+       "word": "significant",
+       "nuance": "more formal"
+      }
+     ],
+     "antonyms": [
+      "unimportant",
+      "trivial"
+     ]
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "having a lot of power or influence",
+     "definition_fa": "قدرت یا تاثیر زیادی دارند",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "a very important customer",
+       "fa": "یک مشتری بسیار مهم",
+       "source": "dictionary"
+      },
+      {
+       "en": "They carry guns because it makes them feel important.",
+       "fa": "آنها اسلحه حمل می‌کنند زیرا آن را مهم می‌کند.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "influential",
+       "nuance": null
+      },
+      {
+       "word": "powerful",
+       "nuance": null
+      }
+     ],
+     "antonyms": [
+      "insignificant",
+      "powerless"
+     ]
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "crucial",
+     "nuance": "more intense"
+    },
+    {
+     "word": "vital",
+     "nuance": "more intense"
+    },
+    {
+     "word": "significant",
+     "nuance": "more formal"
+    },
+    {
+     "word": "key",
+     "nuance": "more informal"
+    }
+   ],
+   "antonyms": [
+    "unimportant",
+    "trivial"
+   ],
+   "note": "The synonyms 'crucial' and 'vital' are more intense and formal, while 'significant' is more formal. 'Key' is more informal."
+  },
+  {
+   "sense_id": 2,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "influential",
+     "nuance": null
+    },
+    {
+     "word": "powerful",
+     "nuance": null
+    },
+    {
+     "word": "prominent",
+     "nuance": "more formal"
+    }
+   ],
+   "antonyms": [
+    "insignificant",
+    "powerless"
+   ],
+   "note": "The synonym 'prominent' is more formal."
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "یک رویداد، تصمیم، مشکل و غیره مهم، تأثیر زیادی بر زندگی افراد یا رویدادها در آینده دارد.",
+   "examples": [
+    {
+     "en": "It’s important to explain the procedure to the patient.",
+     "fa": "توضیح روش به بیمار بسیار مهم است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "It was important for the president to continue his schedule, regardless of the bomb threat.",
+     "fa": "برای رئیس‌جمهور مهم بود که برنامه خود را ادامه دهد، حتی با تهدید بمب.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Nothing could be more important to me than my family.",
+     "fa": "چیزی برای من مهم‌تر از خانواده نیست.",
+     "source": "dictionary"
+    },
+    {
+     "en": "a very important meeting",
+     "fa": "یک جلسه بسیار مهم",
+     "source": "dictionary"
+    },
+    {
+     "en": "The accident taught him an important lesson.",
+     "fa": "حادثه به او درس مهمی آموخت.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Happiness is more important than money.",
+     "fa": "خوشبختی از پول مهم‌تر است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "‘What did you say?’ ‘Oh, nothing important.’",
+     "fa": "«چه گفتی؟» «آه، هیچ چیز مهم.»",
+     "source": "dictionary"
+    },
+    {
+     "en": "It’s vitally important that you understand the danger.",
+     "fa": "فهمیدن خطر برای شما بسیار مهم است.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "افراد مهم، قدرت یا نفوذ زیادی دارند.",
+   "examples": [
+    {
+     "en": "a very important customer",
+     "fa": "یک مشتری بسیار مهم",
+     "source": "dictionary"
+    },
+    {
+     "en": "They carry guns because it makes them feel important.",
+     "fa": "آنها اسلحه حمل می‌کنند چون این کار باعث می‌شود احساس مهم بودن کنند.",
+     "source": "dictionary"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "important",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنی به اهمیت و تأثیر یک موضوع یا تصمیم بر زندگی افراد یا رویدادها اشاره دارد."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "important event",
+    "fa": "رویداد مهم",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "important decision",
+    "fa": "تصمیم مهم",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "important meeting",
+    "fa": "مجسمه مهم",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "importance",
+   "pos": "noun",
+   "fa": "اهمیت"
+  },
+  {
+   "word": "import",
+   "pos": "verb",
+   "fa": "وارد کردن"
+  },
+  {
+   "word": "importantly",
+   "pos": "adverb",
+   "fa": "به طور مهم"
+  },
+  {
+   "word": "unimportant",
+   "pos": "adjective",
+   "fa": "غیر مهم"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "/senses/0/synonyms",
+   "problem": "synonyms copied blindly across different senses",
+   "fix": "Remove 'significant' from synonyms of sense 1."
+  },
+  {
+   "path": "/senses/0/synonyms",
+   "problem": "synonyms do not match the exact sense meaning",
+   "fix": "Remove 'significant' from synonyms of sense 1."
+  },
+  {
+   "path": "/senses/0/antonyms",
+   "problem": "antonyms do not match the exact sense meaning",
+   "fix": "Remove 'trivial' from antonyms of sense 1."
+  },
+  {
+   "path": "/senses/1/antonyms",
+   "problem": "antonyms do not match the exact sense meaning",
+   "fix": "Remove 'insignificant' from antonyms of sense 2."
+  },
+  {
+   "path": "/senses/0/examples/8",
+   "problem": "example is not in the source",
+   "fix": "Remove the example or mark it as 'source': 'generated'."
+  },
+  {
+   "path": "/senses/0/examples/8/fa",
+   "problem": "Persian translation is awkward",
+   "fix": "Improve the Persian translation."
+  },
+  {
+   "path": "/senses/1/examples/1/fa",
+   "problem": "Persian translation is awkward",
+   "fix": "Improve the Persian translation."
+  }
+ ]
+}

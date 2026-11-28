@@ -1,0 +1,520 @@
+{
+ "word": "decide",
+ "ipa_uk": "/dɪˈsaɪd/",
+ "ipa_us": null,
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "verb",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "To make a choice or judgment about something, especially after considering all the possibilities or arguments.",
+     "definition_fa": "پس از سنجیدن گزینه‌ها یا استدلال‌ها، دربارهٔ چیزی تصمیم گرفتن یا انتخاب کردن",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "intransitive, transitive",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Tina’s decided to go to Rome for her holidays.",
+       "fa": "تینا تصمیم گرفته برای تعطیلاتش به رم برود.",
+       "source": "dictionary"
+      },
+      {
+       "en": "It was decided that four hospitals should close.",
+       "fa": "تصمیم گرفته شد که چهار بیمارستان تعطیل شوند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I can’t decide whether I like him or not.",
+       "fa": "نمی‌توانم تصمیم بگیرم که از او خوشم می‌آید یا نه.",
+       "source": "dictionary"
+      },
+      {
+       "en": "A meeting was called to decide between the three candidates.",
+       "fa": "جلسه‌ای تشکیل شد تا از میان سه نامزد یکی انتخاب شود.",
+       "source": "dictionary"
+      },
+      {
+       "en": "You must decide for yourself.",
+       "fa": "باید خودت تصمیم بگیری.",
+       "source": "dictionary"
+      },
+      {
+       "en": "He eventually decided against telling her.",
+       "fa": "او سرانجام تصمیم گرفت موضوع را به او نگوید.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Has anything been decided yet?",
+       "fa": "هنوز چیزی تصمیم‌گیری شده است؟",
+       "source": "dictionary"
+      },
+      {
+       "en": "People have a right to decide how to spend their own money.",
+       "fa": "مردم حق دارند خودشان دربارهٔ نحوهٔ خرج کردن پولشان تصمیم بگیرند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The trainees decide among themselves what programs to take.",
+       "fa": "کارآموزان خودشان بین خودشان تصمیم می‌گیرند چه دوره‌هایی را بگذرانند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "After a long discussion, they decided in favour of (= chose) the older applicant.",
+       "fa": "پس از گفت‌وگویی طولانی، آن‌ها متقاضی مسن‌تر را انتخاب کردند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "It was decided that he should resign.",
+       "fa": "تصمیم گرفته شد که او استعفا دهد.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "To influence a situation or event so that a particular result is produced.",
+     "definition_fa": "باعث رقم خوردن نتیجه‌ای مشخص شدن",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "transitive",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "It was the penalty kick that decided the match.",
+       "fa": "این ضربهٔ پنالتی بود که نتیجهٔ مسابقه را رقم زد.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 3,
+     "definition_en": "To be the reason for someone making a particular choice.",
+     "definition_fa": "دلیل تصمیم‌گیری یا انتخاب شخصی بودن",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "transitive",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The look he gave her decided her not to ask.",
+       "fa": "نگاهی که به او انداخت باعث شد تصمیم بگیرد سؤال نکند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Taxes could be the deciding factor for millions of floating voters.",
+       "fa": "مالیات‌ها ممکن است عامل تعیین‌کننده برای میلیون‌ها رأی‌دهندهٔ مردد باشند.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 4,
+     "definition_en": "To make an official or legal judgment.",
+     "definition_fa": "به‌طور رسمی یا قانونی حکم صادر کردن یا تصمیم گرفتن",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "reading",
+      "listening"
+     ],
+     "register": "formal",
+     "grammar_pattern": "intransitive, transitive",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "If the Parole Board decides in his favour, the prisoner will be released.",
+       "fa": "اگر هیئت آزادی مشروط به نفع او تصمیم بگیرد، زندانی آزاد خواهد شد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The Commission will have the power to decide disputes.",
+       "fa": "کمیسیون اختیار رسیدگی و تصمیم‌گیری دربارهٔ اختلاف‌ها را خواهد داشت.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "choose",
+     "nuance": "A direct, common alternative, especially when selecting between options."
+    },
+    {
+     "word": "determine",
+     "nuance": "More formal; emphasizes reaching a conclusion after consideration."
+    },
+    {
+     "word": "settle on",
+     "nuance": "Emphasizes choosing one option after considering alternatives; usually followed by a noun or -ing form."
+    },
+    {
+     "word": "make up one's mind",
+     "nuance": "Informal and conversational; emphasizes reaching a personal decision."
+    }
+   ],
+   "antonyms": [
+    "hesitate",
+    "waver",
+    "remain undecided"
+   ],
+   "note": "Use decide to describe reaching a choice or judgment. In “decide whether,” it is not generally interchangeable with choose."
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "determine",
+     "nuance": "Neutral to formal; commonly used when one factor establishes the outcome."
+    },
+    {
+     "word": "settle",
+     "nuance": "Often used for a contest or dispute; means to bring it to a conclusive result."
+    },
+    {
+     "word": "swing",
+     "nuance": "Informal; suggests causing the result to go one way rather than another."
+    }
+   ],
+   "antonyms": [
+    "leave unresolved",
+    "have no effect on"
+   ],
+   "note": "Here decide means to determine the outcome, not to make a personal choice. For example, “The penalty kick determined the match” is natural."
+  },
+  {
+   "sense_id": 3,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "persuade",
+     "nuance": "Emphasizes influencing someone toward a choice, though it can imply argument or encouragement."
+    },
+    {
+     "word": "prompt",
+     "nuance": "Neutral; means to cause someone to take a particular action or make a choice."
+    },
+    {
+     "word": "lead",
+     "nuance": "Often used as “lead someone to”; emphasizes the way a cause results in a choice."
+    }
+   ],
+   "antonyms": [
+    "dissuade",
+    "discourage"
+   ],
+   "note": "In “The look he gave her decided her not to ask,” decide means to cause or prompt her choice; “prompted her not to ask” is a natural substitute. Dissuade and discourage are not exact opposites in every context, but describe influencing someone away from a choice."
+  },
+  {
+   "sense_id": 4,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "rule",
+     "nuance": "Formal and legal; means to issue a decision, often in a case or dispute."
+    },
+    {
+     "word": "adjudicate",
+     "nuance": "Very formal; specifically means to make an official judgment after considering evidence or arguments."
+    },
+    {
+     "word": "judge",
+     "nuance": "Emphasizes evaluating a case or issue and reaching an authoritative conclusion."
+    }
+   ],
+   "antonyms": [
+    ""
+   ],
+   "note": "These alternatives fit official decisions and disputes: “The Commission will have the power to adjudicate disputes.” There is no reliable direct antonym for this legal sense; “appeal” challenges a decision rather than opposing the act of deciding."
+  }
+ ],
+ "patterns_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "pattern": "decide to do something; decide that; decide whether; decide between; decide for yourself; decide against; decide how; decide among; decide in favour of",
+   "preposition": "against; between; for; among; in favour of",
+   "example_with_pattern": "He eventually decided against telling her."
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "pattern": "decide something",
+   "preposition": null,
+   "example_with_pattern": "It was the penalty kick that decided the match."
+  },
+  {
+   "sense_id": 3,
+   "pos": "verb",
+   "pattern": "decide someone not to do something",
+   "preposition": null,
+   "example_with_pattern": "The look he gave her decided her not to ask."
+  },
+  {
+   "sense_id": 4,
+   "pos": "verb",
+   "pattern": "decide in someone's favour; decide something",
+   "preposition": "in favour of",
+   "example_with_pattern": "If the Parole Board decides in his favour, the prisoner will be released."
+  }
+ ],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "پس از بررسی گزینه‌ها یا استدلال‌های مختلف، دربارهٔ چیزی انتخاب یا قضاوت کردن",
+   "examples": [
+    {
+     "en": "Tina’s decided to go to Rome for her holidays.",
+     "fa": "تینا تصمیم گرفته برای تعطیلاتش به رم برود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "It was decided that four hospitals should close.",
+     "fa": "تصمیم گرفته شد که چهار بیمارستان تعطیل شوند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I can’t decide whether I like him or not.",
+     "fa": "نمی‌توانم تصمیم بگیرم که از او خوشم می‌آید یا نه.",
+     "source": "dictionary"
+    },
+    {
+     "en": "A meeting was called to decide between the three candidates.",
+     "fa": "جلسه‌ای تشکیل شد تا از میان سه نامزد یکی انتخاب شود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "You must decide for yourself.",
+     "fa": "باید خودت تصمیم بگیری.",
+     "source": "dictionary"
+    },
+    {
+     "en": "He eventually decided against telling her.",
+     "fa": "او سرانجام تصمیم گرفت موضوع را به او نگوید.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Has anything been decided yet?",
+     "fa": "هنوز چیزی مشخص شده است؟",
+     "source": "dictionary"
+    },
+    {
+     "en": "People have a right to decide how to spend their own money.",
+     "fa": "مردم حق دارند خودشان تصمیم بگیرند پولشان را چطور خرج کنند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The trainees decide among themselves what programs to take.",
+     "fa": "کارآموزان خودشان با هم تصمیم می‌گیرند در چه دوره‌هایی شرکت کنند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "After a long discussion, they decided in favour of (= chose ) the older applicant.",
+     "fa": "بعد از گفت‌وگویی طولانی، آن‌ها متقاضی مسن‌تر را انتخاب کردند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "It was decided that he should resign.",
+     "fa": "تصمیم گرفته شد که او استعفا دهد.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "بر نتیجهٔ یک موقعیت یا رویداد اثر گذاشتن و باعث رقم خوردن نتیجه‌ای مشخص شدن",
+   "examples": [
+    {
+     "en": "It was the penalty kick that decided the match.",
+     "fa": "این ضربهٔ پنالتی بود که نتیجهٔ مسابقه را تعیین کرد.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "دلیلی بودن که باعث می‌شود کسی انتخابی مشخص انجام دهد",
+   "examples": [
+    {
+     "en": "The look he gave her decided her not to ask.",
+     "fa": "نگاهی که به او انداخت باعث شد از پرسیدن منصرف شود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Taxes could be the deciding factor for millions of floating voters.",
+     "fa": "مالیات ممکن است برای میلیون‌ها رأی‌دهندهٔ مردد عامل تعیین‌کننده باشد.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 4,
+   "definition_fa": "حکم رسمی یا قانونی صادر کردن",
+   "examples": [
+    {
+     "en": "If the Parole Board decides in his favour, the prisoner will be released.",
+     "fa": "اگر هیئت آزادی مشروط به نفع او رأی دهد، زندانی آزاد خواهد شد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The Commission will have the power to decide disputes.",
+     "fa": "کمیسیون اختیار رسیدگی و صدور رأی دربارهٔ اختلاف‌ها را خواهد داشت.",
+     "source": "dictionary"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "decide",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "معنای اصلی و بسیار رایج برای بیان انتخاب، تصمیم‌گیری و نظر دادن است؛ در موضوعات متداول آیلتس کاربرد زیادی دارد."
+   },
+   {
+    "sense_id": 4,
+    "reason_fa": "برای بحث دربارهٔ نهادها، قوانین و داوری رسمی مفید است."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "decide whether",
+    "fa": "تصمیم گرفتن که آیا",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "decide between",
+    "fa": "بین چند گزینه تصمیم گرفتن",
+    "ielts_context": "speaking"
+   },
+   {
+    "phrase": "decide in favour of",
+    "fa": "به نفعِ چیزی یا کسی تصمیم گرفتن",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "decide",
+   "pos": "verb",
+   "fa": "تصمیم گرفتن"
+  },
+  {
+   "word": "decision",
+   "pos": "noun",
+   "fa": "تصمیم"
+  },
+  {
+   "word": "decisive",
+   "pos": "adjective",
+   "fa": "قاطع"
+  },
+  {
+   "word": "decisively",
+   "pos": "adverb",
+   "fa": "قاطعانه"
+  },
+  {
+   "word": "decisiveness",
+   "pos": "noun",
+   "fa": "قاطعیت"
+  },
+  {
+   "word": "indecision",
+   "pos": "noun",
+   "fa": "دودلی"
+  },
+  {
+   "word": "indecisive",
+   "pos": "adjective",
+   "fa": "مردد"
+  },
+  {
+   "word": "indecisively",
+   "pos": "adverb",
+   "fa": "با دودلی"
+  },
+  {
+   "word": "indecisiveness",
+   "pos": "noun",
+   "fa": "تردید"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "senses[1].definition_fa",
+   "problem": "ترجمه معنای «تأثیر گذاشتن بر رویداد یا وضعیت و ایجاد نتیجه‌ای خاص» را به‌روشنی منتقل نمی‌کند.",
+   "fix": "برای نمونه: «بر وضعیت یا رویدادی تأثیر گذاشتن و باعث پدید آمدن نتیجه‌ای مشخص شدن»"
+  },
+  {
+   "path": "senses[2].definition_fa",
+   "problem": "عبارت فارسی نامأنوس و مبهم است و معنای «دلیل انتخابِ شخصی بودن» را دقیق نمی‌رساند.",
+   "fix": "برای نمونه: «باعث شود کسی انتخاب خاصی را انجام دهد»"
+  },
+  {
+   "path": "senses[0].examples[6].fa",
+   "problem": "ترجمه پرسش فارسی نامأنوس است.",
+   "fix": "«هنوز دربارهٔ چیزی تصمیم گرفته نشده است؟»"
+  },
+  {
+   "path": "senses[0].examples[8].fa",
+   "problem": "«خودشان بین خودشان» تکراری و نامأنوس است؛ «programs» نیز در این بافت احتمالاً به برنامه‌ها اشاره دارد، نه دوره‌ها.",
+   "fix": "«کارآموزان خودشان تصمیم می‌گیرند چه برنامه‌هایی را انتخاب کنند.»"
+  },
+  {
+   "path": "senses[0].examples[9].en",
+   "problem": "مثال منبع به‌صورت «(= chose )» آمده؛ فاصله‌گذاری و حذف عبارت منبع در نسخهٔ کارت باید با متن اصلی سازگار باشد.",
+   "fix": "متن را عین منبع بیاورید یا، اگر توضیح واژگانی را حذف می‌کنید، جمله را به «After a long discussion, they decided in favour of the older applicant.» تغییر دهید."
+  },
+  {
+   "path": "senses[0].ielts_priority; senses[1].ielts_priority; senses[2].ielts_priority; senses[3].ielts_priority",
+   "problem": "برچسب‌های core/secondary بدون پشتوانه در منبع ارائه‌شده تعیین شده‌اند و معیار سطح‌بندی مشخص نیست.",
+   "fix": "بر اساس منبع معتبر سطح‌بندی کنید؛ در نبود دادهٔ معتبر، مقدار را null بگذارید."
+  }
+ ]
+}

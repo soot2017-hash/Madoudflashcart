@@ -1,0 +1,30 @@
+WORD: increase
+SOURCE: Longman Dictionary of Contemporary English (ldoceonline.com)
+
+HEADWORD: increase
+PRONUNCIATION BrE: /ɪnˈkriːs/
+PART OF SPEECH: verb
+
+SENSE if you increase something, or if it increases, it becomes bigger in amount, number, or degree — [grammar: [ intransitive, transitive ]] — example: Food prices increased by 10% in less than a year. — example: The salary is £18,600 a year, increasing to £23,000. — collocation: increase in value/price/importance etc — example: The population increased dramatically in the first half of the century. — example: political tensions that might increase the likelihood of war — example: Visits to the site have increased threefold since May. — example: Investments are certain to increase in value. — example: The population has gone up a lot. — example: Her investments all went up in value.
+
+HEADWORD: increase
+PRONUNCIATION BrE: /ˈɪnkriːs/
+GRAMMAR (headword): [ countable, uncountable ]
+PART OF SPEECH: noun
+
+SENSE a rise in amount, number, or degree — example: an increase in the crime rate — example: Recent tax increases have affected the poor more than the rich. — example: the dramatic increase in the population aged over 65 — example: There has been a marked increase in the use of firearms. — example: Cases of tuberculosis are on the increase.
+
+HEADWORD: increase
+PRONUNCIATION BrE: /ɪnˈkriːs/
+PART OF SPEECH: verb
+
+SENSE 1 — to become larger in amount, number, or degree — [grammar: [ intransitive ]] — example: The yen is forecast to increase in value over the next year. — example: Manufacturing output increased 0.6% in July. — example: Sales increased to 11.5 million tons from 11 million tons. — example: The oil that it uses has increased in price to $13 a barrel.
+SENSE 2 — to make something larger in amount, number, or degree — [grammar: [ transitive ]] — example: The rail company increased the number of passengers it carried last year by 14%. — example: He has increased the number of his licensing agreements.
+
+HEADWORD: increase
+PRONUNCIATION BrE: /ˈɪŋkriːs/
+GRAMMAR (headword): [ countable, uncountable ]
+PART OF SPEECH: noun
+
+SENSE 1 — a rise in amount, number, or degree — example: There was an increase in delays of deliveries of supplies. — example: Demand for low-cost housing is on the increase (= is increasing ).
+SENSE 2 — when an amount is increased by a company or government — example: Tobacco use in the state fell mostly because of the rise in the cost of cigarettes as a result of the tax increase.

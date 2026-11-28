@@ -1,0 +1,679 @@
+{
+ "word": "happy",
+ "ipa_uk": "/ˈhæpi/",
+ "ipa_us": null,
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": false,
+ "senses_by_pos": [
+  {
+   "pos": "adjective",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "having feelings of pleasure, for example because something good has happened to you or you are very satisfied with your life",
+     "definition_fa": "شادی داشتن یا رضایت از زندگی",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "She’s very happy about the baby.",
+       "fa": "او از بچه بسیار خوشحال است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "John will be so happy to see you.",
+       "fa": "جان از دیدن شما بسیار خوشحال خواهد شد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I’m happy that everything worked out well in the end.",
+       "fa": "من خوشحال هستم که در آخر همه چیز خوب شد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "We’re very happy to be taking part.",
+       "fa": "ما از شرکت کردن بسیار خوشحال هستیم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I’m so happy for you.",
+       "fa": "من از تو بسیار خوشحال هستم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I’m very happy to be here.",
+       "fa": "من از این که اینجا هستم بسیار خوشحال هستم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I’m very happy that I’m here.",
+       "fa": "من از این که اینجا هستم بسیار خوشحال هستم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I’m so happy about your engagement.",
+       "fa": "من از نامزدی تو بسیار خوشحال هستم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Congratulations – I’m happy for you.",
+       "fa": "تبریک می‌گویم – من از تو خوشحال هستم.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "joyful",
+       "nuance": "more intense"
+      },
+      {
+       "word": "content",
+       "nuance": "satisfied"
+      }
+     ],
+     "antonyms": [
+      "sad",
+      "unhappy"
+     ]
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "a good time, relationship, event etc that makes you feel happy",
+     "definition_fa": "زمان، رابطه یا رویدادی که خوشحالی ایجاد می‌کند",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[ usually before noun ]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "This has been the happiest day of my life.",
+       "fa": "این روز خوشحالی‌ترین روز زندگی من بوده است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "They had a very happy marriage.",
+       "fa": "آنها ازدواج بسیار خوشحالی داشتند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I have lots of happy memories of the place.",
+       "fa": "من از این مکان خاطرات خوشحالی زیادی دارم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The story has a happy ending, however.",
+       "fa": "این داستان پایان خوشحالی دارد، هرچند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "When’s the happy event (= the birth of your child )?",
+       "fa": "رویداد خوشحالی (= تولد فرزندت) کدام روز است؟",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": [
+      "unhappy"
+     ]
+    },
+    {
+     "sense_id": 3,
+     "definition_en": "satisfied or not worried",
+     "definition_fa": "رضایت یا بی‌خیال",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[ not before noun ]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "On the whole, I’m happy with the way I look.",
+       "fa": "در کل، از ظاهر من رضایت دارم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Mum wasn’t happy about Tess going off travelling on her own.",
+       "fa": "مادر از سفر تک‌تک تِس خوشحال نبود.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I’m quite happy doing what I’m doing.",
+       "fa": "من از انجام کارهای من خوشحال هستم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "People living nearby are not happy with the decision.",
+       "fa": "مردم ساکن نزدیک با تصمیم خوشحال نیستند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I pretended to agree with her, just to keep her happy.",
+       "fa": "من به او موافقت کردم تا او را خوشحال کنم.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "content",
+       "nuance": "satisfied"
+      }
+     ],
+     "antonyms": [
+      "dissatisfied",
+      "worried"
+     ]
+    },
+    {
+     "sense_id": 7,
+     "definition_en": "fortunate or lucky",
+     "definition_fa": "شانس دار یا خوش‌قسمت",
+     "ielts_priority": "peripheral",
+     "ielts_skills": [
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[ only before noun ]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "By a happy coincidence, James was also in town that weekend.",
+       "fa": "با یک اتفاق خوش‌قسمتی، جیمز آن هفته‌اندر شهر بود.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I’m in the happy position of not having to work.",
+       "fa": "من در موقعیت خوش‌قسمتی هستم که نیازی به کار ندارم.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "fortunate",
+       "nuance": "lucky"
+      }
+     ],
+     "antonyms": [
+      "unfortunate"
+     ]
+    },
+    {
+     "sense_id": 9,
+     "definition_en": "suitable",
+     "definition_fa": "مناسب",
+     "ielts_priority": "peripheral",
+     "ielts_skills": [
+      "writing",
+      "reading"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[ only before noun ]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "His choice of words was not a very happy one.",
+       "fa": "انتخاب کلمات او بسیار مناسب نبود.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "appropriate",
+       "nuance": "suitable"
+      }
+     ],
+     "antonyms": [
+      "inappropriate"
+     ]
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "joyful",
+     "nuance": "more intense"
+    },
+    {
+     "word": "content",
+     "nuance": "satisfied"
+    },
+    {
+     "word": "pleased",
+     "nuance": "neutral"
+    },
+    {
+     "word": "delighted",
+     "nuance": "more intense"
+    }
+   ],
+   "antonyms": [
+    "sad",
+    "unhappy"
+   ],
+   "note": "General sense of feeling pleasure or satisfaction."
+  },
+  {
+   "sense_id": 2,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "joyous",
+     "nuance": "more intense"
+    },
+    {
+     "word": "blissful",
+     "nuance": "more intense"
+    },
+    {
+     "word": "pleasant",
+     "nuance": "neutral"
+    }
+   ],
+   "antonyms": [
+    "unhappy"
+   ],
+   "note": "Describing a time, relationship, or event that brings happiness."
+  },
+  {
+   "sense_id": 3,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "content",
+     "nuance": "satisfied"
+    },
+    {
+     "word": "satisfied",
+     "nuance": "neutral"
+    },
+    {
+     "word": "pleased",
+     "nuance": "neutral"
+    }
+   ],
+   "antonyms": [
+    "dissatisfied",
+    "worried"
+   ],
+   "note": "Feeling satisfied or not worried about a situation."
+  },
+  {
+   "sense_id": 7,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "fortunate",
+     "nuance": "lucky"
+    },
+    {
+     "word": "lucky",
+     "nuance": "neutral"
+    }
+   ],
+   "antonyms": [
+    "unfortunate"
+   ],
+   "note": "Describing a fortunate or lucky situation."
+  },
+  {
+   "sense_id": 9,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "appropriate",
+     "nuance": "suitable"
+    },
+    {
+     "word": "suitable",
+     "nuance": "neutral"
+    }
+   ],
+   "antonyms": [
+    "inappropriate"
+   ],
+   "note": "Describing something that is suitable or appropriate."
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "شادی و خوشحالی داشتن، مثلاً چون چیزی خوب برای تو اتفاق افتاده یا از زندگی خود بسیار راضی هستی.",
+   "examples": [
+    {
+     "en": "She’s very happy about the baby.",
+     "fa": "او از بچه بسیار خوشحال است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "John will be so happy to see you.",
+     "fa": "جان از دیدن تو بسیار خوشحال خواهد شد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I’m happy that everything worked out well in the end.",
+     "fa": "من خوشحال هستم که در نهایت همه چیز خوب شد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "We’re very happy to be taking part.",
+     "fa": "ما از شرکت کردن بسیار خوشحال هستیم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I’ve never felt happier in my life.",
+     "fa": "هرگز در زندگی من خوشحالی بیشتری احساس نکرده‌ام.",
+     "source": "dictionary"
+    },
+    {
+     "en": "He was a happy child who rarely cried.",
+     "fa": "او یک کودک خوشحال بود که به ندرت گریه می‌کرد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "the happy faces of the children",
+     "fa": "چهره‌های خوشحال کودکان",
+     "source": "dictionary"
+    },
+    {
+     "en": "I loved her and thought I could make her happy.",
+     "fa": "من او را دوست داشتم و فکر می‌کردم می‌توانم او را خوشحال کنم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "What a wonderful opportunity! I’m so happy for you.",
+     "fa": "چه فرصت عالی! من برای تو بسیار خوشحال هستم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I’m very happy to be here.",
+     "fa": "من از این که در اینجا هستم بسیار خوشحال هستم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I’m very happy that I’m here.",
+     "fa": "من از این که در اینجا هستم بسیار خوشحال هستم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I’m so happy about your engagement.",
+     "fa": "من از نامزدی تو بسیار خوشحال هستم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Congratulations – I’m happy for you.",
+     "fa": "تبریک می‌گویم – من برای تو خوشحال هستم.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "زمان، رابطه یا رویداد خوشحال، چیزی خوب است که به تو خوشحالی می‌دهد.",
+   "examples": [
+    {
+     "en": "This has been the happiest day of my life.",
+     "fa": "این روز خوشحالی‌ترین روز زندگی من بوده است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "They had a very happy marriage.",
+     "fa": "آنها یک ازدواج بسیار خوشحال داشتند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I have lots of happy memories of the place.",
+     "fa": "من از این مکان خیلی خاطره‌های خوشحال دارم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The story has a happy ending, however.",
+     "fa": "این داستان یک پایان خوش دارد، هرچند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "When’s the happy event (= the birth of your child )?",
+     "fa": "وقتی رویداد خوشحال (= تولد کودکتان) است؟",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "رضایت یا بی‌خیال.",
+   "examples": [
+    {
+     "en": "On the whole, I’m happy with the way I look.",
+     "fa": "در کل، از چگونگی ظاهر من راضی هستم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Mum wasn’t happy about Tess going off travelling on her own.",
+     "fa": "مادر از سفر تک‌تک تِس خوشحال نبود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I’m quite happy doing what I’m doing.",
+     "fa": "من از انجام کارهایی که انجام می‌دهم بسیار راضی هستم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "People living nearby are not happy with the decision.",
+     "fa": "مردم ساکن در نزدیکی با این تصمیم راضی نیستند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I pretended to agree with her, just to keep her happy.",
+     "fa": "من به او موافقت کردم تا او را خوشحال کنم.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 4,
+   "definition_fa": "یک مثال طبیعی از سطح B2.",
+   "examples": [
+    {
+     "en": "She always has a happy smile on her face.",
+     "fa": "او همیشه یک لبخند خوشحال روی صورت دارد.",
+     "source": "generated"
+    }
+   ]
+  },
+  {
+   "sense_id": 5,
+   "definition_fa": "یک مثال طبیعی از سطح B2.",
+   "examples": [
+    {
+     "en": "The happy family spent the afternoon together.",
+     "fa": "خانواده خوشحال بعدازظهر را با هم گذراندند.",
+     "source": "generated"
+    }
+   ]
+  },
+  {
+   "sense_id": 6,
+   "definition_fa": "یک مثال طبیعی از سطح B2.",
+   "examples": [
+    {
+     "en": "She had a happy childhood filled with love and laughter.",
+     "fa": "او یک کودکی خوشحال داشت که پر از عشق و خندیدن بود.",
+     "source": "generated"
+    }
+   ]
+  },
+  {
+   "sense_id": 7,
+   "definition_fa": "شانس‌دار یا خوش‌شانس.",
+   "examples": [
+    {
+     "en": "By a happy coincidence, James was also in town that weekend.",
+     "fa": "با اتفاق خوش‌شانس، جیمز در آن هفته‌ندهٔ شهر بود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I’m in the happy position of not having to work.",
+     "fa": "من در موقعیت خوش‌شانس نیازی به کار ندارم.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 8,
+   "definition_fa": "یک مثال طبیعی از سطح B2.",
+   "examples": [
+    {
+     "en": "She found a happy solution to the problem.",
+     "fa": "او یک راه حل خوشحال برای مشکل پیدا کرد.",
+     "source": "generated"
+    }
+   ]
+  },
+  {
+   "sense_id": 9,
+   "definition_fa": "مناسب.",
+   "examples": [
+    {
+     "en": "His choice of words was not a very happy one.",
+     "fa": "انتخاب کلمات او بسیار مناسبی نبود.",
+     "source": "dictionary"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "happy",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنی به احساسات خوشی و رضایت اشاره دارد که در زندگی روزمره بسیار رایج است."
+   },
+   {
+    "sense_id": 2,
+    "reason_fa": "این معنی به زمان‌ها یا رویدادهای خوشی اشاره دارد که در گفتگو و نوشتار رایج است."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "be/feel happy for somebody",
+    "fa": "خوشحال بودن برای کسی",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "happy in your work/job",
+    "fa": "خوشحال بودن در کار یا شغل",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "the happy couple",
+    "fa": "جفت خوشحال",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "happiness",
+   "pos": "noun",
+   "fa": "خوشحالی"
+  },
+  {
+   "word": "happily",
+   "pos": "adverb",
+   "fa": "خوشحالانه"
+  },
+  {
+   "word": "unhappy",
+   "pos": "adjective",
+   "fa": "ناخوشحال"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "senses[0].synonyms",
+   "problem": "Synonyms are copied blindly across different senses",
+   "fix": "Remove 'content' from sense 1 synonyms as it is more suitable for sense 3."
+  },
+  {
+   "path": "senses[0].antonyms",
+   "problem": "Antonyms are copied blindly across different senses",
+   "fix": "Remove 'unhappy' from sense 1 antonyms as it is redundant with 'sad'."
+  },
+  {
+   "path": "senses[0].examples[5].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Change 'من از این که اینجا هستم بسیار خوشحال هستم.' to 'من از این که اینجا هستم خوشحال هستم.'"
+  },
+  {
+   "path": "senses[0].examples[6].fa",
+   "problem": "Duplicate example",
+   "fix": "Remove the duplicate example."
+  },
+  {
+   "path": "senses[1].definition_en",
+   "problem": "Definition does not match the source exactly",
+   "fix": "Change to 'a good time, relationship, event etc that makes you feel happy'"
+  },
+  {
+   "path": "senses[1].definition_fa",
+   "problem": "Definition is not accurate for the sense",
+   "fix": "Change to 'زمان، رابطه یا رویدادی که خوشحالی ایجاد می‌کند'"
+  },
+  {
+   "path": "senses[2].definition_fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Change 'رضایت یا بی‌خیال' to 'رضایت‌مند یا بی‌ندیشه'"
+  },
+  {
+   "path": "senses[2].examples[1].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Change 'مادر از سفر تک‌تک تِس خوشحال نبود.' to 'مادر از سفر تِس به تنهایی خوشحال نبود.'"
+  },
+  {
+   "path": "senses[2].examples[3].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Change 'مردم ساکن نزدیک با تصمیم خوشحال نیستند.' to 'مردم ساکن نزدیک با این تصمیم خوشحال نیستند.'"
+  },
+  {
+   "path": "senses[3].synonyms",
+   "problem": "Synonym does not match the exact sense meaning",
+   "fix": "Remove 'lucky' nuance from 'fortunate' as it is not specified in the source."
+  },
+  {
+   "path": "senses[4].synonyms",
+   "problem": "Synonym does not match the exact sense meaning",
+   "fix": "Remove 'suitable' nuance from 'appropriate' as it is not specified in the source."
+  }
+ ]
+}

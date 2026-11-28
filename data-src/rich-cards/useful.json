@@ -1,0 +1,257 @@
+{
+ "word": "useful",
+ "ipa_uk": "/ˈjuːsf ə l/",
+ "ipa_us": null,
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": false,
+ "senses_by_pos": [
+  {
+   "pos": "adjective",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "helping you to do or get what you want",
+     "definition_fa": "کمک می‌کند به انجام کار یا رسیدن به هدف",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The space under the desk is useful for storing CDs.",
+       "fa": "فضای زیر میز برای ذخیره سی دی‌ها مفید است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "techniques that could be useful to teachers",
+       "fa": "روش‌هایی که برای معلمان مفید می‌شود.",
+       "source": "dictionary"
+      },
+      {
+       "en": "useful information",
+       "fa": "اطلاعات مفید",
+       "source": "dictionary"
+      },
+      {
+       "en": "A little Japanese can be really useful.",
+       "fa": "یک کمی ژاپنی می‌تواند بسیار مفید باشد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Can you come and make yourself useful?",
+       "fa": "می‌توانی بیایی و کمک کنی؟",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "beneficial",
+       "nuance": "more formal"
+      },
+      {
+       "word": "helpful",
+       "nuance": "more about people"
+      }
+     ],
+     "antonyms": [
+      "useless"
+     ]
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "beneficial",
+     "nuance": "more formal"
+    },
+    {
+     "word": "helpful",
+     "nuance": "more about people"
+    },
+    {
+     "word": "advantageous",
+     "nuance": "more formal"
+    },
+    {
+     "word": "handy",
+     "nuance": "informal, more about convenience"
+    }
+   ],
+   "antonyms": [
+    "useless",
+    "harmful",
+    "pointless"
+   ],
+   "note": "Use 'useful' for general purposes, 'helpful' for people, 'beneficial' and 'advantageous' for more formal contexts, and 'handy' for informal convenience."
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "کسی که به شما کمک کند آنچه که می‌خواهید انجام دهید یا بدست آورید.",
+   "examples": [
+    {
+     "en": "The space under the desk is useful for storing CDs.",
+     "fa": "فضای زیر میز برای نگهداری سی دی‌ها مفید است.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "کسی که به شما کمک کند آنچه که می‌خواهید انجام دهید یا بدست آورید.",
+   "examples": [
+    {
+     "en": "techniques that could be useful to teachers",
+     "fa": "روش‌هایی که برای معلمان مفید می‌باشند.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "کسی که به شما کمک کند آنچه که می‌خواهید انجام دهید یا بدست آورید.",
+   "examples": [
+    {
+     "en": "useful information",
+     "fa": "اطلاعات مفید.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 4,
+   "definition_fa": "کسی که به شما کمک کند آنچه که می‌خواهید انجام دهید یا بدست آورید.",
+   "examples": [
+    {
+     "en": "A little Japanese can be really useful.",
+     "fa": "یک کمی ژاپنی می‌تواند بسیار مفید باشد.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 5,
+   "definition_fa": "کسی که به شما کمک کند آنچه که می‌خواهید انجام دهید یا بدست آورید.",
+   "examples": [
+    {
+     "en": "Can you come and make yourself useful (= help people to do something )?",
+     "fa": "می‌توانید بیایید و خود را مفید کنید (= به مردم در انجام کاری کمک کنید)؟",
+     "source": "dictionary"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "useful",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنا به طور گسترده در زبان روزمره و علمی استفاده می‌شود."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "useful information",
+    "fa": "اطلاعات مفید",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "make yourself useful",
+    "fa": "خود را مفید کن",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "useful techniques",
+    "fa": "روش‌های مفید",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "use",
+   "pos": "verb",
+   "fa": "استفاده کردن"
+  },
+  {
+   "word": "useless",
+   "pos": "adjective",
+   "fa": "بی‌فایده"
+  },
+  {
+   "word": "usability",
+   "pos": "noun",
+   "fa": "قابل استفاده بودن"
+  },
+  {
+   "word": "usefully",
+   "pos": "adverb",
+   "fa": "به طور مفید"
+  },
+  {
+   "word": "disuse",
+   "pos": "noun",
+   "fa": "عدم استفاده"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "/senses/0/definition_fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "کمک می‌کند به انجام کار یا رسیدن به هدف را به \"مفید\" تغییر دهید."
+  },
+  {
+   "path": "/senses/0/examples/1/fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "روش‌هایی که برای معلمان مفید می‌شود. را به \"روش‌هایی که برای معلمان مفید هستند.\" تغییر دهید."
+  },
+  {
+   "path": "/senses/0/examples/4/fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "می‌توانی بیایی و کمک کنی؟ را به \"می‌توانی بیایی و مفید شوید؟\" تغییر دهید."
+  },
+  {
+   "path": "/senses/0/grammar_pattern",
+   "problem": "Missing value",
+   "fix": "Set to null"
+  },
+  {
+   "path": "/senses/0/preposition",
+   "problem": "Missing value",
+   "fix": "Set to null"
+  },
+  {
+   "path": "/senses/0/usage_note",
+   "problem": "Missing value",
+   "fix": "Set to null"
+  },
+  {
+   "path": "/senses/0/synonyms",
+   "problem": "Synonyms and antonyms not checked against other senses",
+   "fix": "Verify that synonyms and antonyms are specific to this sense."
+  },
+  {
+   "path": "/senses/0/antonyms",
+   "problem": "Antonyms not checked against other senses",
+   "fix": "Verify that antonyms are specific to this sense."
+  }
+ ]
+}

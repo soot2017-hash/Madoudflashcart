@@ -1,1 +1,552 @@
-[{"w": "important", "ipa": "/ɪmˈpɔːtnt/", "senses": [{"pos": "adjective", "d": "having a big effect or value; something that matters a lot", "e": "It is important to check your work.", "p": "مهم، بااهمیت", "syn": ["significant", "crucial", "vital", "eminent"], "ant": ["unimportant", "trivial"], "prep": ["important to/for sb"]}], "fam": [{"w": "importance", "pos": "noun"}, {"w": "importantly", "pos": "adverb"}]}, {"w": "difficult", "ipa": "/ˈdɪfɪkəlt/", "senses": [{"pos": "adjective", "d": "not easy to do, understand, or answer", "e": "This question is very difficult.", "p": "دشوار، سخت", "syn": ["hard", "tough", "challenging", "arduous"], "ant": ["easy", "simple"], "prep": ["difficult for sb to do sth"]}], "fam": [{"w": "difficulty", "pos": "noun"}]}, {"w": "happy", "ipa": "/ˈhæpi/", "senses": [{"pos": "adjective", "d": "feeling or showing pleasure", "e": "She is happy with her new job.", "p": "خوشحال، راضی", "syn": ["glad", "pleased", "cheerful", "halcyon"], "ant": ["sad", "unhappy", "miserable"], "prep": ["happy about/with sth"]}], "fam": [{"w": "happiness", "pos": "noun"}, {"w": "unhappy", "pos": "adjective"}]}, {"w": "careful", "ipa": "/ˈkeəfl/", "senses": [{"pos": "adjective", "d": "giving a lot of attention to what you do so that you make no mistakes", "e": "Be careful with the glass.", "p": "مواظب، دقیق", "syn": ["cautious", "attentive", "deliberate", "close"], "ant": ["careless"], "prep": ["careful with/about sth"]}], "fam": [{"w": "carefully", "pos": "adverb"}, {"w": "careless", "pos": "adjective"}]}, {"w": "useful", "ipa": "/ˈjuːsfl/", "senses": [{"pos": "adjective", "d": "able to help you do or get what you want", "e": "This book is useful for beginners.", "p": "مفید، سودمند", "syn": ["helpful", "handy", "practical", "important"], "ant": ["useless"], "prep": ["useful for/to sb"]}], "fam": [{"w": "usefully", "pos": "adverb"}, {"w": "useless", "pos": "adjective"}]}, {"w": "famous", "ipa": "/ˈfeɪməs/", "senses": [{"pos": "adjective", "d": "known by very many people", "e": "Paris is famous for its museums.", "p": "مشهور، معروف", "syn": ["well-known", "renowned", "noted", "illustrious"], "ant": ["unknown"], "prep": ["famous for sth"]}], "fam": [{"w": "fame", "pos": "noun"}]}, {"w": "dangerous", "ipa": "/ˈdeɪndʒərəs/", "senses": [{"pos": "adjective", "d": "likely to cause harm or injury", "e": "It is dangerous to swim here.", "p": "خطرناک", "syn": ["risky", "hazardous", "unsafe", "insidious"], "ant": ["safe"], "prep": ["dangerous for/to sb"]}], "fam": [{"w": "danger", "pos": "noun"}, {"w": "endanger", "pos": "verb"}]}, {"w": "similar", "ipa": "/ˈsɪmələ/", "senses": [{"pos": "adjective", "d": "almost the same in some way but not exactly the same", "e": "Our opinions are similar.", "p": "مشابه، شبیه", "syn": ["alike", "comparable", "equivalent", "analogous"], "ant": ["different"], "prep": ["similar to sth/sb"]}], "fam": [{"w": "similarity", "pos": "noun"}, {"w": "similarly", "pos": "adverb"}]}, {"w": "necessary", "ipa": "/ˈnesəsəri/", "senses": [{"pos": "adjective", "d": "needed; something you must do or have", "e": "Water is necessary for life.", "p": "ضروری، لازم", "syn": ["essential", "required", "vital", "indispensable"], "ant": ["unnecessary", "optional"], "prep": ["necessary for sth"]}], "fam": [{"w": "necessity", "pos": "noun"}, {"w": "necessarily", "pos": "adverb"}]}, {"w": "quiet", "ipa": "/ˈkwaɪət/", "senses": [{"pos": "adjective", "d": "making little or no noise", "e": "The library is very quiet.", "p": "آرام، ساکت", "syn": ["silent", "calm", "peaceful", "subdued"], "ant": ["noisy", "loud"], "prep": ["quiet about sth"]}], "fam": [{"w": "quietly", "pos": "adverb"}, {"w": "quietness", "pos": "noun"}]}]
+[
+ {
+  "w": "careful",
+  "ipa": "/ˈkeəf ə l/",
+  "senses": [
+   {
+    "pos": "adjective",
+    "d": "Trying very hard to avoid doing anything wrong or to avoid damaging or losing something.",
+    "e": "Be careful to dispose of your litter properly.",
+    "ep": "مراقب باش زباله‌ات را به‌درستی دور بیندازی.",
+    "p": "مراقب و محتاط، برای جلوگیری از اشتباه یا آسیب و از دست دادن چیزی",
+    "syn": [
+     "cautious",
+     "watchful",
+     "wary"
+    ],
+    "ant": []
+   },
+   {
+    "pos": "adjective",
+    "d": "Paying a lot of attention to details so that something is done correctly and thoroughly.",
+    "e": "Any school trip requires careful planning.",
+    "ep": "هر گردش مدرسه‌ای به برنامه‌ریزی دقیق نیاز دارد.",
+    "p": "دقیق و موشکاف، با توجه فراوان به جزئیات برای انجام درست و کامل کاری",
+    "syn": [
+     "thorough",
+     "meticulous",
+     "detailed"
+    ],
+    "ant": []
+   }
+  ],
+  "fam": [
+   {
+    "w": "carefully",
+    "pos": "adverb"
+   },
+   {
+    "w": "careless",
+    "pos": "adjective"
+   }
+  ]
+ },
+ {
+  "w": "dangerous",
+  "ipa": "/ˈdeɪndʒ ə rəs/",
+  "senses": [
+   {
+    "pos": "adjective",
+    "d": "Able or likely to harm or kill someone.",
+    "e": "The crumbling sidewalks are dangerous for old people.",
+    "ep": "پیاده‌روهای در حال فروریختن برای سالمندان خطرناک‌اند.",
+    "p": "خطرناک؛ قادر به آسیب‌زدن یا کشتن، یا احتمالاً موجب آن",
+    "syn": [
+     "hazardous",
+     "unsafe",
+     "life-threatening"
+    ],
+    "ant": []
+   },
+   {
+    "pos": "adjective",
+    "d": "Involving a lot of risk or likely to cause problems.",
+    "e": "The business is in a dangerous financial position.",
+    "ep": "این کسب‌وکار در وضعیت مالی پرخطری قرار دارد.",
+    "p": "پرخطر یا احتمالاً مشکل‌ساز",
+    "syn": [
+     "risky",
+     "precarious",
+     "high-stakes"
+    ],
+    "ant": []
+   }
+  ],
+  "fam": [
+   {
+    "w": "danger",
+    "pos": "noun"
+   },
+   {
+    "w": "endanger",
+    "pos": "verb"
+   }
+  ]
+ },
+ {
+  "w": "difficult",
+  "ipa": "/ˈdɪfɪk ə lt/",
+  "senses": [
+   {
+    "pos": "adjective",
+    "d": "Hard to do, understand, or deal with.",
+    "e": "a difficult question",
+    "ep": "یک سؤال دشوار",
+    "p": "سخت و دشوار برای انجام دادن، فهمیدن یا کنار آمدن با آن",
+    "syn": [
+     "hard",
+     "challenging",
+     "demanding",
+     "arduous"
+    ],
+    "ant": [],
+    "gram": "difficult (for somebody) to understand/find/obtain etc"
+   },
+   {
+    "pos": "adjective",
+    "d": "Involving many problems and causing a lot of trouble or worry.",
+    "e": "a difficult situation",
+    "ep": "یک موقعیت دشوار",
+    "p": "پر از مشکل و موجب دردسر یا نگرانی",
+    "syn": [
+     "troublesome",
+     "trying",
+     "problematic",
+     "tough"
+    ],
+    "ant": [],
+    "gram": "make life/things difficult for somebody"
+   },
+   {
+    "pos": "adjective",
+    "d": "Describes someone who never seems pleased or satisfied.",
+    "e": "Don’t be so difficult!",
+    "ep": "این‌قدر سخت‌گیر نباش!",
+    "p": "کسی که به نظر می‌رسد هیچ‌وقت راضی یا خشنود نیست",
+    "syn": [
+     "awkward",
+     "unreasonable",
+     "fussy",
+     "demanding"
+    ],
+    "ant": []
+   }
+  ],
+  "fam": [
+   {
+    "w": "difficulty",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "w": "famous",
+  "ipa": "/ˈfeɪməs/",
+  "senses": [
+   {
+    "pos": "adjective",
+    "d": "known about by many people in many places",
+    "e": "France is famous for its wine.",
+    "ep": "فرانسه به خاطر شرابش مشهور است.",
+    "p": "شهرت دارد",
+    "syn": [
+     "renowned",
+     "well-known",
+     "noted",
+     "celebrated"
+    ],
+    "ant": [
+     "unknown",
+     "obscure"
+    ],
+    "gram": "[ plural ]"
+   }
+  ],
+  "fam": [
+   {
+    "w": "fame",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "w": "happy",
+  "ipa": "/ˈhæpi/",
+  "senses": [
+   {
+    "pos": "adjective",
+    "d": "having feelings of pleasure, for example because something good has happened to you or you are very satisfied with your life",
+    "e": "She’s very happy about the baby.",
+    "ep": "او از بچه بسیار خوشحال است.",
+    "p": "شادی داشتن یا رضایت از زندگی",
+    "syn": [
+     "joyful",
+     "content",
+     "pleased",
+     "delighted"
+    ],
+    "ant": [
+     "sad",
+     "unhappy"
+    ]
+   },
+   {
+    "pos": "adjective",
+    "d": "a good time, relationship, event etc that makes you feel happy",
+    "e": "This has been the happiest day of my life.",
+    "ep": "این روز خوشحالی‌ترین روز زندگی من بوده است.",
+    "p": "زمان، رابطه یا رویدادی که خوشحالی ایجاد می‌کند",
+    "syn": [
+     "joyous",
+     "blissful",
+     "pleasant"
+    ],
+    "ant": [
+     "unhappy"
+    ],
+    "gram": "[ usually before noun ]"
+   },
+   {
+    "pos": "adjective",
+    "d": "satisfied or not worried",
+    "e": "On the whole, I’m happy with the way I look.",
+    "ep": "در کل، از ظاهر من رضایت دارم.",
+    "p": "رضایت یا بی‌خیال",
+    "syn": [
+     "content",
+     "satisfied",
+     "pleased"
+    ],
+    "ant": [
+     "dissatisfied",
+     "worried"
+    ],
+    "gram": "[ not before noun ]"
+   },
+   {
+    "pos": "adjective",
+    "d": "fortunate or lucky",
+    "e": "By a happy coincidence, James was also in town that weekend.",
+    "ep": "با یک اتفاق خوش‌قسمتی، جیمز آن هفته‌اندر شهر بود.",
+    "p": "شانس دار یا خوش‌قسمت",
+    "syn": [
+     "fortunate",
+     "lucky"
+    ],
+    "ant": [
+     "unfortunate"
+    ],
+    "gram": "[ only before noun ]"
+   },
+   {
+    "pos": "adjective",
+    "d": "suitable",
+    "e": "His choice of words was not a very happy one.",
+    "ep": "انتخاب کلمات او بسیار مناسب نبود.",
+    "p": "مناسب",
+    "syn": [
+     "appropriate",
+     "suitable"
+    ],
+    "ant": [
+     "inappropriate"
+    ],
+    "gram": "[ only before noun ]"
+   }
+  ],
+  "fam": [
+   {
+    "w": "happiness",
+    "pos": "noun"
+   },
+   {
+    "w": "unhappy",
+    "pos": "adjective"
+   }
+  ]
+ },
+ {
+  "w": "important",
+  "ipa": "/ɪmˈpɔːt ə nt/",
+  "senses": [
+   {
+    "pos": "adjective",
+    "d": "having a big effect or influence on people’s lives or on events in the future",
+    "e": "It’s important to explain the procedure to the patient.",
+    "ep": "توضیح روش به بیمار مهم است.",
+    "p": "تاثیر زیادی بر زندگی مردم یا رویدادهای آینده دارد",
+    "syn": [
+     "crucial",
+     "vital",
+     "significant",
+     "key"
+    ],
+    "ant": [
+     "unimportant",
+     "trivial"
+    ]
+   },
+   {
+    "pos": "adjective",
+    "d": "having a lot of power or influence",
+    "e": "a very important customer",
+    "ep": "یک مشتری بسیار مهم",
+    "p": "قدرت یا تاثیر زیادی دارند",
+    "syn": [
+     "influential",
+     "powerful",
+     "prominent"
+    ],
+    "ant": [
+     "insignificant",
+     "powerless"
+    ]
+   }
+  ],
+  "fam": [
+   {
+    "w": "importance",
+    "pos": "noun"
+   },
+   {
+    "w": "importantly",
+    "pos": "adverb"
+   }
+  ]
+ },
+ {
+  "w": "necessary",
+  "ipa": "/ˈnesəs ə ri/",
+  "senses": [
+   {
+    "pos": "adjective",
+    "d": "required or needed",
+    "e": "It’s not necessary to wear a tie.",
+    "ep": "نیازی نیست که کراوات بپوشید.",
+    "p": "ضروری",
+    "syn": [
+     "required",
+     "essential",
+     "indispensable",
+     "vital"
+    ],
+    "ant": [
+     "unnecessary",
+     "optional"
+    ]
+   },
+   {
+    "pos": "noun",
+    "d": "something that is needed or required",
+    "e": "The booklet provides all the necessary information about the college.",
+    "ep": "کتابچه تمام اطلاعات لازم در مورد کالج را ارائه می‌دهد.",
+    "p": "چیزی که لازم است",
+    "syn": [
+     "requirement"
+    ],
+    "ant": [
+     "luxury",
+     "extra"
+    ]
+   }
+  ],
+  "fam": [
+   {
+    "w": "necessity",
+    "pos": "noun"
+   },
+   {
+    "w": "necessarily",
+    "pos": "adverb"
+   }
+  ]
+ },
+ {
+  "w": "quiet",
+  "ipa": "/ˈkwaɪət/",
+  "senses": [
+   {
+    "pos": "adjective",
+    "d": "Not making much noise, or making no noise at all",
+    "e": "We’ll have to be quiet so as not to wake the baby.",
+    "ep": "باید صدا نزنیم تا نوزاد بیدار نشود.",
+    "p": "صوت کم یا بی صدا",
+    "syn": [
+     "silent",
+     "hushed",
+     "still",
+     "mute"
+    ],
+    "ant": [
+     "noisy"
+    ]
+   },
+   {
+    "pos": "adjective",
+    "d": "Not saying much or not saying anything",
+    "e": "You’re very quiet, Mom – is anything the matter?",
+    "ep": "تو خیلی صامت هستی، مادر – مشکلی وجود دارد؟",
+    "p": "کم صحبت می‌کند یا صحبت نمی‌کند",
+    "syn": [
+     "reserved",
+     "reticent",
+     "taciturn"
+    ],
+    "ant": [
+     "talkative",
+     "chatty"
+    ]
+   },
+   {
+    "pos": "adjective",
+    "d": "A place that has no noise or not much noise",
+    "e": "Our hotel room was comfortable and quiet.",
+    "ep": "اتاق هتل ما آرام و صدا نداشت.",
+    "p": "یک مکان که صدا ندارد یا صدا کم دارد",
+    "syn": [
+     "peaceful",
+     "tranquil",
+     "still"
+    ],
+    "ant": [
+     "noisy"
+    ]
+   },
+   {
+    "pos": "adjective",
+    "d": "Without much activity or without many people",
+    "e": "It was a Sunday, about three o'clock, and the streets were quiet.",
+    "ep": "یک روز یکشنبه بود، حدود ساعت سه، و خیابان‌ها آرام بودند.",
+    "p": "فعالیت کم یا مردم کم",
+    "syn": [
+     "peaceful",
+     "tranquil",
+     "undisturbed",
+     "serene"
+    ],
+    "ant": [
+     "busy"
+    ]
+   },
+   {
+    "pos": "adjective",
+    "d": "If business is quiet, there are not many customers",
+    "e": "August is a quiet time of year for the retail trade.",
+    "ep": "اوت یک زمان آرام از سال برای تجارت خرده فروشی است.",
+    "p": "اگر کسب و کار آرام است، مشتری کم دارد",
+    "syn": [
+     "slow",
+     "sluggish"
+    ],
+    "ant": [
+     "busy"
+    ]
+   },
+   {
+    "pos": "noun",
+    "d": "the state of being quiet, calm, and peaceful",
+    "e": "We were enjoying the quiet of the forest.",
+    "ep": "ما از آرامش جنگل لذت می‌بردیم.",
+    "p": "حالت آرامش و سکوت",
+    "syn": [
+     "tranquility",
+     "calm",
+     "stillness",
+     "serenity"
+    ],
+    "ant": [
+     "noise",
+     "turmoil"
+    ]
+   },
+   {
+    "pos": "noun",
+    "d": "silence",
+    "e": "Can I have some quiet, please?",
+    "ep": "لطفا می‌توانم کمی‌سکوت داشته باشم؟",
+    "p": "سکوت",
+    "syn": [
+     "silence",
+     "stillness"
+    ],
+    "ant": [
+     "noise"
+    ]
+   }
+  ],
+  "fam": [
+   {
+    "w": "quietly",
+    "pos": "adverb"
+   },
+   {
+    "w": "quietness",
+    "pos": "noun"
+   }
+  ]
+ },
+ {
+  "w": "similar",
+  "ipa": "/ˈsɪm ə lə, ˈsɪmɪlə/",
+  "senses": [
+   {
+    "pos": "adjective",
+    "d": "almost the same",
+    "e": "Her ideas are quite similar to mine.",
+    "ep": "آیده‌های او به مراتب شبیه به ایده‌های من است.",
+    "p": "تقریباً یکسان",
+    "syn": [
+     "alike",
+     "comparable",
+     "akin",
+     "resembling"
+    ],
+    "ant": [
+     "different"
+    ]
+   }
+  ],
+  "fam": [
+   {
+    "w": "similarity",
+    "pos": "noun"
+   },
+   {
+    "w": "similarly",
+    "pos": "adverb"
+   }
+  ]
+ },
+ {
+  "w": "useful",
+  "ipa": "/ˈjuːsf ə l/",
+  "senses": [
+   {
+    "pos": "adjective",
+    "d": "helping you to do or get what you want",
+    "e": "The space under the desk is useful for storing CDs.",
+    "ep": "فضای زیر میز برای ذخیره سی دی‌ها مفید است.",
+    "p": "کمک می‌کند به انجام کار یا رسیدن به هدف",
+    "syn": [
+     "beneficial",
+     "helpful",
+     "advantageous",
+     "handy"
+    ],
+    "ant": [
+     "useless"
+    ]
+   }
+  ],
+  "fam": [
+   {
+    "w": "usefully",
+    "pos": "adverb"
+   },
+   {
+    "w": "useless",
+    "pos": "adjective"
+   }
+  ]
+ }
+]

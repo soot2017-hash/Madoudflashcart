@@ -1,0 +1,375 @@
+{
+ "word": "careful",
+ "ipa_uk": "/ˈkeəf ə l/",
+ "ipa_us": "/ˈker-/",
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "adjective",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "Trying very hard to avoid doing anything wrong or to avoid damaging or losing something.",
+     "definition_fa": "مراقب و محتاط، برای جلوگیری از اشتباه یا آسیب و از دست دادن چیزی",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "speaking",
+      "writing",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Be careful to dispose of your litter properly.",
+       "fa": "مراقب باش زباله‌ات را به‌درستی دور بیندازی.",
+       "source": "dictionary"
+      },
+      {
+       "en": "He was being very careful with the coffee so as not to spill it.",
+       "fa": "او با قهوه خیلی احتیاط می‌کرد تا آن را نریزد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I’ll be more careful what I say in the future.",
+       "fa": "در آینده در گفتن حرف‌هایم بیشتر دقت می‌کنم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Mara was careful about what she ate.",
+       "fa": "مارا در خوردن غذا دقت می‌کرد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "We were very careful that he didn’t find out.",
+       "fa": "خیلی مراقب بودیم که او متوجه نشود.",
+       "source": "dictionary"
+      },
+      {
+       "en": "a careful driver",
+       "fa": "راننده‌ای محتاط",
+       "source": "dictionary"
+      },
+      {
+       "en": "You must be careful with the knife.",
+       "fa": "باید با چاقو احتیاط کنی.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I was careful about how I spoke to him.",
+       "fa": "در نحوه صحبت کردن با او دقت کردم.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "Paying a lot of attention to details so that something is done correctly and thoroughly.",
+     "definition_fa": "دقیق و موشکاف، با توجه فراوان به جزئیات برای انجام درست و کامل کاری",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "reading",
+      "speaking"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Any school trip requires careful planning.",
+       "fa": "هر گردش مدرسه‌ای به برنامه‌ریزی دقیق نیاز دارد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Careful consideration has been given to all applications.",
+       "fa": "همه درخواست‌ها با دقت بررسی شده‌اند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "careful analysis of the data",
+       "fa": "تحلیل دقیق داده‌ها",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "cautious",
+     "nuance": "Emphasizes avoiding risk or danger; a natural fit for driving, handling a knife, or choosing what to say."
+    },
+    {
+     "word": "watchful",
+     "nuance": "Emphasizes staying alert to prevent something unwanted, especially in a particular situation."
+    },
+    {
+     "word": "wary",
+     "nuance": "Suggests caution because of possible danger or an untrustworthy person or situation; more guarded in tone."
+    }
+   ],
+   "antonyms": [
+    "careless",
+    "reckless"
+   ],
+   "note": "Use cautious for deliberate risk avoidance. Wary often implies suspicion or concern, while watchful focuses on alertness. Careless means insufficiently attentive; reckless means willing to take risks."
+  },
+  {
+   "sense_id": 2,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "thorough",
+     "nuance": "Emphasizes covering all relevant points; natural with planning, consideration, and analysis."
+    },
+    {
+     "word": "meticulous",
+     "nuance": "Emphasizes great attention to small details; stronger than careful and sometimes suggests painstaking effort."
+    },
+    {
+     "word": "detailed",
+     "nuance": "Emphasizes the amount of detail rather than the care taken; works especially well with analysis."
+    }
+   ],
+   "antonyms": [
+    "cursory",
+    "superficial",
+    "haphazard"
+   ],
+   "note": "Thorough is the closest general substitute when the focus is completeness. Meticulous is more emphatic and formal; cursory and superficial suggest inadequate attention, while haphazard suggests a disorganized approach."
+  }
+ ],
+ "patterns_by_sense": [
+  {
+   "sense_id": 2,
+   "pos": "adjective",
+   "pattern": "careful to do something",
+   "preposition": "to",
+   "example_with_pattern": "Be careful to dispose of your litter properly."
+  },
+  {
+   "sense_id": 2,
+   "pos": "adjective",
+   "pattern": "careful with something",
+   "preposition": "with",
+   "example_with_pattern": "You must be careful with the knife."
+  },
+  {
+   "sense_id": 2,
+   "pos": "adjective",
+   "pattern": "careful what/how ...",
+   "preposition": null,
+   "example_with_pattern": "I’ll be more careful what I say in the future."
+  },
+  {
+   "sense_id": 2,
+   "pos": "adjective",
+   "pattern": "careful about something",
+   "preposition": "about",
+   "example_with_pattern": "Mara was careful about what she ate."
+  },
+  {
+   "sense_id": 2,
+   "pos": "adjective",
+   "pattern": "careful that ...",
+   "preposition": "that",
+   "example_with_pattern": "We were very careful that he didn’t find out."
+  },
+  {
+   "sense_id": 3,
+   "pos": "adjective",
+   "pattern": "careful + noun",
+   "preposition": null,
+   "example_with_pattern": "Any school trip requires careful planning."
+  },
+  {
+   "sense_id": 3,
+   "pos": "adjective",
+   "pattern": "careful of something",
+   "preposition": "of",
+   "example_with_pattern": "careful analysis of the data"
+  }
+ ],
+ "fa_overrides": [
+  {
+   "sense_id": 2,
+   "definition_fa": "بسیار تلاش‌کردن برای اینکه اشتباهی پیش نیاید یا چیزی آسیب نبیند یا از دست نرود",
+   "examples": [
+    {
+     "en": "Be careful to dispose of your litter properly.",
+     "fa": "دقت کن زباله‌ات را به‌درستی دور بیندازی.",
+     "source": "dictionary"
+    },
+    {
+     "en": "He was being very careful with the coffee so as not to spill it.",
+     "fa": "او خیلی مراقب قهوه بود تا آن را نریزد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I’ll be more careful what I say in the future.",
+     "fa": "از این به بعد بیشتر مراقب حرف‌هایی که می‌زنم خواهم بود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Mara was careful about what she ate.",
+     "fa": "مارا در انتخاب چیزهایی که می‌خورد دقت می‌کرد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "We were very careful that he didn’t find out.",
+     "fa": "خیلی مراقب بودیم که او چیزی نفهمد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "a careful driver",
+     "fa": "راننده‌ای محتاط",
+     "source": "dictionary"
+    },
+    {
+     "en": "You must be careful with the knife.",
+     "fa": "باید هنگام کار با چاقو مراقب باشی.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I was careful about how I spoke to him.",
+     "fa": "مراقب بودم با او چطور صحبت کنم.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "با دقت فراوان به جزئیات توجه‌کردن تا کاری درست و کامل انجام شود",
+   "examples": [
+    {
+     "en": "Any school trip requires careful planning.",
+     "fa": "هر اردوی مدرسه‌ای به برنامه‌ریزی دقیقی نیاز دارد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Careful consideration has been given to all applications.",
+     "fa": "همه درخواست‌ها با دقت بررسی شده‌اند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "careful analysis of the data",
+     "fa": "تحلیل دقیق داده‌ها",
+     "source": "dictionary"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "careful",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 3,
+    "reason_fa": "برای توصیف بررسی، تحلیل و برنامه‌ریزی دقیق در موضوعات دانشگاهی و آزمون آیلتس کاربرد دارد."
+   },
+   {
+    "sense_id": 2,
+    "reason_fa": "معنای رایجِ احتیاط‌کردن است و در موقعیت‌های روزمره و توصیه‌ها کاربرد زیادی دارد."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "careful analysis",
+    "fa": "تحلیل دقیق",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "careful consideration",
+    "fa": "بررسی و تأمل دقیق",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "careful planning",
+    "fa": "برنامه‌ریزی دقیق",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "care",
+   "pos": "noun",
+   "fa": "مراقبت؛ دقت"
+  },
+  {
+   "word": "care",
+   "pos": "verb",
+   "fa": "مراقبت کردن؛ اهمیت دادن"
+  },
+  {
+   "word": "careful",
+   "pos": "adjective",
+   "fa": "مراقب؛ دقیق"
+  },
+  {
+   "word": "carefully",
+   "pos": "adverb",
+   "fa": "با دقت؛ بااحتیاط"
+  },
+  {
+   "word": "carefulness",
+   "pos": "noun",
+   "fa": "دقت؛ احتیاط"
+  },
+  {
+   "word": "careless",
+   "pos": "adjective",
+   "fa": "بی‌دقت؛ بی‌احتیاط"
+  },
+  {
+   "word": "carelessly",
+   "pos": "adverb",
+   "fa": "با بی‌دقتی"
+  },
+  {
+   "word": "carelessness",
+   "pos": "noun",
+   "fa": "بی‌دقتی؛ بی‌احتیاطی"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "$.senses[*].sense_id",
+   "problem": "The IDs are reversed relative to the source: sense 1 is source sense 2, and sense 2 is source sense 3.",
+   "fix": "Use sense_id 2 for avoiding mistakes or damage, and sense_id 3 for attention to detail."
+  },
+  {
+   "path": "$.senses[0].ielts_priority, $.senses[0].ielts_skills, $.senses[1].ielts_priority, $.senses[1].ielts_skills",
+   "problem": "IELTS priority and skills are not provided by the source and appear guessed.",
+   "fix": "Set these to null or [] unless supported by an approved IELTS classification."
+  },
+  {
+   "path": "$.senses[0].definition_fa",
+   "problem": "«مراقب» is awkward here and can mean an observer; the Persian phrasing is not natural for this sense.",
+   "fix": "Use natural wording such as «محتاط و مراقبِ اشتباه یا آسیب زدن/از دست دادن چیزی»."
+  },
+  {
+   "path": "$.senses[1].definition_fa",
+   "problem": "«موشکاف» can imply excessively scrutinizing and is not an exact match for the source definition.",
+   "fix": "Use «دقیق و با توجه فراوان به جزئیات، برای انجام درست و کامل کار»."
+  }
+ ]
+}

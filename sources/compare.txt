@@ -1,0 +1,12 @@
+WORD: compare
+SOURCE: Longman Dictionary of Contemporary English (ldoceonline.com)
+
+HEADWORD: compare
+PRONUNCIATION BrE: /kəmˈpeə/  AmE: /-ˈper/
+PART OF SPEECH: verb
+
+SENSE 1 — to consider two or more things or people, in order to show how they are similar or different — [grammar: [ transitive ]] — example: The police compared the suspect’s fingerprints with those found at the crime scene. — example: Davies’ style of writing has been compared to Dickens’. — collocation: compare and contrast — example: The report compares the different types of home computer available. — example: Compare and contrast the main characters of these two novels.
+SENSE 3 — to be better or worse than something else — [grammar: [ intransitive ]] — collocation: compare (favourably/unfavourably) with something — example: The quality of English wines can now compare with wines from Germany. — example: How does life in Britain compare with life in the States? — example: The imported fabric is 30% cheaper and compares favourably (= is as good ) in quality.
+
+HEADWORD: compare
+PART OF SPEECH: noun

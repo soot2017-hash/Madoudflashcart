@@ -1,0 +1,463 @@
+{
+ "word": "replace",
+ "ipa_uk": "/rɪˈpleɪs/",
+ "ipa_us": null,
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "verb",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "to start doing something instead of another person, or start being used instead of another thing",
+     "definition_fa": "به جای شخص یا چیز دیگر کار یا استفاده را شروع کرد",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "I’m replacing Sue on the team.",
+       "fa": "من سویی را در تیم جایگزین می‌کنم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Lectures have replaced the old tutorial system.",
+       "fa": "دروس آموزشی سیستم قدیمی راهنمایی را جایگزین کرده‌اند.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "substitute",
+       "nuance": "more formal"
+      },
+      {
+       "word": "swap",
+       "nuance": "more informal"
+      }
+     ],
+     "antonyms": []
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "to remove someone from their job or something from its place, and put a new person or thing there",
+     "definition_fa": "شخصی را از کارش برکنار کرد و فرد یا چیز جدیدی را جایگزین کرد",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "They replaced the permanent staff with part-timers.",
+       "fa": "آنها کارمندان دائمی را با کارمندان نیمه وقت جایگزین کردند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Two of the tyres had to be replaced.",
+       "fa": "دو تایر باید جایگزین شوند.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "substitute",
+       "nuance": "more formal"
+      }
+     ],
+     "antonyms": []
+    },
+    {
+     "sense_id": 3,
+     "definition_en": "if you replace something that has been broken, stolen etc, you get a new one",
+     "definition_fa": "اگر چیزی شکسته یا دزدیده شده باشد، چیز جدیدی می‌گیرید",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "I’ll replace the vase I broke as soon as possible.",
+       "fa": "من ظرف شکسته شده را به زودی جایگزین می‌کنم.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 4,
+     "definition_en": "to put something back where it was before",
+     "definition_fa": "چیزی را به جای قبلی خود بازگرداند",
+     "ielts_priority": "peripheral",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "He replaced the book on the shelf.",
+       "fa": "او کتاب را بر روی قفسه بازگرداند.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "substitute",
+     "nuance": "more formal"
+    },
+    {
+     "word": "swap",
+     "nuance": "more informal"
+    },
+    {
+     "word": "take over for",
+     "nuance": "more specific to people"
+    },
+    {
+     "word": "stand in for",
+     "nuance": "more specific to people"
+    }
+   ],
+   "antonyms": [],
+   "note": "The synonyms 'take over for' and 'stand in for' are more specific to people and less common in formal writing."
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "substitute",
+     "nuance": "more formal"
+    },
+    {
+     "word": "swap out",
+     "nuance": "more informal"
+    },
+    {
+     "word": "swap in",
+     "nuance": "more informal"
+    }
+   ],
+   "antonyms": [],
+   "note": "The synonyms 'swap out' and 'swap in' are more informal and less common in formal writing."
+  },
+  {
+   "sense_id": 3,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "replenish",
+     "nuance": "more specific to replenishing a supply"
+    },
+    {
+     "word": "restore",
+     "nuance": "more specific to restoring to a previous state"
+    }
+   ],
+   "antonyms": [],
+   "note": "The synonyms 'replenish' and 'restore' are more specific and less common in general usage."
+  },
+  {
+   "sense_id": 4,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "return",
+     "nuance": "more general"
+    },
+    {
+     "word": "restore",
+     "nuance": "more specific to restoring to a previous state"
+    }
+   ],
+   "antonyms": [
+    "remove",
+    "take away"
+   ],
+   "note": "The synonyms 'return' and 'restore' can be used interchangeably in many contexts, but 'restore' is more specific."
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "به جای کسی یا چیزی دیگر شروع به انجام کاری کرد.",
+   "examples": [
+    {
+     "en": "I’m replacing Sue on the team.",
+     "fa": "من سویی را در تیم جایگزین می‌کنم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Lectures have replaced the old tutorial system.",
+     "fa": "دروس آموزشی سیستم قدیمی راهنمایی را جایگزین کرده‌اند.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "کسی یا چیزی را از جایگاهش برداشتن و فرد یا چیز جدیدی را در جای آن قرار دادن.",
+   "examples": [
+    {
+     "en": "They replaced the permanent staff with part-timers.",
+     "fa": "آن‌ها کارمندان دائمی را با کارمندان نیمه‌وقت جایگزین کردند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Two of the tyres had to be replaced.",
+     "fa": "دو تا از لاستیک‌ها باید جایگزین می‌شدند.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "اگر چیزی که شکسته یا دزدیده شده، جایگزین شود، چیزی جدید می‌گیرد.",
+   "examples": [
+    {
+     "en": "I’ll replace the vase I broke as soon as possible.",
+     "fa": "به زودی ظرف شکسته را جایگزین می‌کنم.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 4,
+   "definition_fa": "چیزی را به جای قبلی خود قرار دادن.",
+   "examples": [
+    {
+     "en": "He replaced the book on the shelf.",
+     "fa": "او کتاب را به جای قبلی خود روی قفسه قرار داد.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 5,
+   "definition_fa": "بدون اینکه چیزی یا کسی دیگر باشد، شروع به انجام کاری کرد.",
+   "examples": [
+    {
+     "en": "The tax replaces a levy of 13.5% on manufactured goods.",
+     "fa": "مالیات جایگزین یک مالیات ۱۳٫۵ درصدی بر کالاها است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "He will be replaced as chief executive by the current finance director.",
+     "fa": "او به عنوان مدیر عامل اجرایی توسط مدیر مالی فعلی جایگزین می‌شود.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 6,
+   "definition_fa": "بدون اینکه چیزی دیگر باشد، شروع به استفاده از چیزی کرد.",
+   "examples": [
+    {
+     "en": "Annual wage increases will be replaced with a bonus system.",
+     "fa": "افزایشات سالانه حقوق با یک سیستم پاداش جایگزین می‌شوند.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 7,
+   "definition_fa": "کسی را از شغل یا جایگاهش برداشتن و شغل را به فرد دیگری دادن.",
+   "examples": [
+    {
+     "en": "They replaced the permanent staff with part-timers.",
+     "fa": "آن‌ها کارمندان دائمی را با کارمندان نیمه‌وقت جایگزین کردند.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 8,
+   "definition_fa": "به جای یک محصول که خریداری شده بود اما آسیب دیده یا کامل نبود، به کسی محصولی دادن.",
+   "examples": [
+    {
+     "en": "The shop offered to replace the television for me.",
+     "fa": "فروشگاه پیشنهاد داد تلویزیون من را جایگزین کند.",
+     "source": "dictionary"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "replace",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنای رایج‌ترین کاربرد کلمه است."
+   },
+   {
+    "sense_id": 2,
+    "reason_fa": "این معنای رایج در زمینه‌های کاری و حرفه‌ای است."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "replace with",
+    "fa": "جایگزین کردن با",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "replace as",
+    "fa": "جایگزین کردن به عنوان",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "be replaced by",
+    "fa": "جایگزین شدن توسط",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "replacement",
+   "pos": "noun",
+   "fa": "جایگزینی"
+  },
+  {
+   "word": "replaceable",
+   "pos": "adjective",
+   "fa": "جایگزین‌پذیر"
+  },
+  {
+   "word": "irreplaceable",
+   "pos": "adjective",
+   "fa": "غیرجایگزین‌پذیر"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "senses[0].synonyms[1].word",
+   "problem": "Synonym 'swap' does not match the sense meaning.",
+   "fix": "Remove 'swap' from synonyms."
+  },
+  {
+   "path": "senses[1].synonyms",
+   "problem": "Synonym list copied from sense 1.",
+   "fix": "Remove 'substitute' from synonyms for sense 2."
+  },
+  {
+   "path": "senses[0].grammar_pattern",
+   "problem": "Missing grammar pattern.",
+   "fix": "Set to null."
+  },
+  {
+   "path": "senses[0].preposition",
+   "problem": "Missing preposition.",
+   "fix": "Set to null."
+  },
+  {
+   "path": "senses[0].definition_fa",
+   "problem": "Awkward literal phrasing.",
+   "fix": "Change to 'به جای شخص یا چیز دیگر، کار یا استفاده را شروع کرد'."
+  },
+  {
+   "path": "senses[1].definition_fa",
+   "problem": "Awkward literal phrasing.",
+   "fix": "Change to 'شخصی را از کارش برکنار کرد و فرد یا چیز جدیدی را در جای او قرار داد'."
+  },
+  {
+   "path": "senses[2].definition_fa",
+   "problem": "Awkward literal phrasing.",
+   "fix": "Change to 'اگر چیزی شکسته یا دزدیده شده باشد، چیز جدیدی به جای آن می‌گیرد'."
+  },
+  {
+   "path": "senses[3].definition_fa",
+   "problem": "Awkward literal phrasing.",
+   "fix": "Change to 'چیزی را به جای قبلی خود بازمی‌گرداند'."
+  },
+  {
+   "path": "senses[2].examples[0].fa",
+   "problem": "Awkward literal phrasing.",
+   "fix": "Change to 'من ظرف شکسته شده را به زودی جایگزین می‌کنم'."
+  },
+  {
+   "path": "senses[3].examples[0].fa",
+   "problem": "Awkward literal phrasing.",
+   "fix": "Change to 'او کتاب را بر روی قفسه بازگرداند'."
+  },
+  {
+   "path": "senses[0].ielts_priority",
+   "problem": "Inconsistent IELTS priority.",
+   "fix": "Set to 'core' for all senses."
+  },
+  {
+   "path": "senses[0].ielts_skills",
+   "problem": "Inconsistent IELTS skills.",
+   "fix": "Set to ['writing', 'speaking', 'reading', 'listening'] for all senses."
+  },
+  {
+   "path": "senses[0].register",
+   "problem": "Inconsistent register.",
+   "fix": "Set to 'neutral' for all senses."
+  },
+  {
+   "path": "senses[0].grammar_pattern",
+   "problem": "Missing grammar pattern.",
+   "fix": "Set to null for all senses."
+  },
+  {
+   "path": "senses[0].preposition",
+   "problem": "Missing preposition.",
+   "fix": "Set to null for all senses."
+  },
+  {
+   "path": "senses[0].usage_note",
+   "problem": "Missing usage note.",
+   "fix": "Set to null for all senses."
+  },
+  {
+   "path": "senses[0].antonyms",
+   "problem": "Missing antonyms.",
+   "fix": "Set to [] for all senses."
+  }
+ ]
+}

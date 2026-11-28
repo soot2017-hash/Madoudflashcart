@@ -1,0 +1,10 @@
+WORD: explain
+SOURCE: Longman Dictionary of Contemporary English (ldoceonline.com)
+
+HEADWORD: explain
+PRONUNCIATION BrE: /ɪkˈspleɪn/
+GRAMMAR (headword): [ intransitive, transitive ]
+PART OF SPEECH: verb
+
+SENSE 1 — to tell someone about something in a way that is clear or easy to understand — example: The librarian will explain how to use the catalogue system. — example: He explained that it had been a difficult film to make. — example: I explained the situation to my bank manager. — example: He carefully explained the procedure. — example: Let me explain what I mean.
+SENSE 2 — to give a reason for something or to be a reason for something — example: She explained that she had been ill. — example: I’ll explain why I don’t believe your story. — example: Wait! I can explain everything. — example: How can you explain that sort of behaviour? — example: That still doesn’t explain how he was able to hide the body.
