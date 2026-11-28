@@ -1,0 +1,352 @@
+{
+ "word": "similar",
+ "ipa_uk": "/ˈsɪm ə lə, ˈsɪmɪlə/",
+ "ipa_us": "/-ər/",
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "adjective",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "almost the same",
+     "definition_fa": "تقریباً یکسان",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Her ideas are quite similar to mine.",
+       "fa": "آیده‌های او به مراتب شبیه به ایده‌های من است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The two cars are very similar in size and design.",
+       "fa": "دو ماشین در اندازه و طراحی بسیار شبیه به هم هستند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "We have similar tastes in music.",
+       "fa": "ما در موسیقی ذوق‌های شبیه‌ای داریم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Both approaches seem to achieve similar results.",
+       "fa": "هر دو روش به نتیجه‌های شبیه‌ای می‌رسند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "A number of his friends had been affected in a similar way.",
+       "fa": "چند نفر از دوستان او به شیوه‌ای شبیه به هم تحت تأثیر قرار گرفته بودند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The two products look quite similar.",
+       "fa": "دو محصول به مراتب شبیه به هم هستند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The two groups have broadly similar aims.",
+       "fa": "دو گروه اهداف کلی شبیه‌ای دارند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The speech was strikingly similar to one given by the American president earlier this year.",
+       "fa": "نطق به مراتب شبیه به نطقی بود که رئیس‌جمهور آمریکا در اوایل این سال داده بود.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "alike",
+       "nuance": "more informal"
+      },
+      {
+       "word": "comparable",
+       "nuance": "more formal"
+      }
+     ],
+     "antonyms": [
+      "different"
+     ]
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "alike",
+     "nuance": "more informal"
+    },
+    {
+     "word": "comparable",
+     "nuance": "more formal"
+    },
+    {
+     "word": "akin",
+     "nuance": "more formal"
+    },
+    {
+     "word": "resembling",
+     "nuance": "more formal"
+    }
+   ],
+   "antonyms": [
+    "different",
+    "distinct",
+    "unlike"
+   ],
+   "note": "The synonyms 'akin' and 'resembling' are more formal and might be less common in everyday speech. 'Alike' is more informal and can be used in both written and spoken contexts. 'Comparable' is suitable for academic or formal writing."
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "تقریباً یکسان",
+   "examples": [
+    {
+     "en": "Her ideas are quite similar to mine.",
+     "fa": "افکارش به طور قابل توجهی شبیه به افکار من است.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "تقریباً یکسان",
+   "examples": [
+    {
+     "en": "The two cars are very similar in size and design.",
+     "fa": "دو ماشین در اندازه و طراحی بسیار شبیه به هم هستند.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "تقریباً یکسان",
+   "examples": [
+    {
+     "en": "We have similar tastes in music.",
+     "fa": "ما در موسیقی ذوقی شبیه به هم داریم.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 4,
+   "definition_fa": "تقریباً یکسان",
+   "examples": [
+    {
+     "en": "Both approaches seem to achieve similar results.",
+     "fa": "هر دو روش به نتیجه‌ای شبیه می‌رسند.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 5,
+   "definition_fa": "تقریباً یکسان",
+   "examples": [
+    {
+     "en": "A number of his friends had been affected in a similar way.",
+     "fa": "چند نفر از دوستانش به طور شبیه به هم تحت تأثیر قرار گرفته بودند.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 6,
+   "definition_fa": "تقریباً یکسان",
+   "examples": [
+    {
+     "en": "The two products look quite similar.",
+     "fa": "دو محصول به طور قابل توجهی شبیه به هم هستند.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 7,
+   "definition_fa": "تقریباً یکسان",
+   "examples": [
+    {
+     "en": "The two groups have broadly similar aims.",
+     "fa": "دو گروه اهدافی شبیه به هم دارند.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 8,
+   "definition_fa": "تقریباً یکسان",
+   "examples": [
+    {
+     "en": "The speech was strikingly similar to one given by the American president earlier this year.",
+     "fa": "گفتار به طور قابل توجهی شبیه به سخنرانی رئیس‌جمهور آمریکا در اوایل این سال بود.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 9,
+   "definition_fa": "تقریباً یکسان",
+   "examples": [
+    {
+     "en": "The two paintings are broadly similar.",
+     "fa": "دو نقاشی به طور کلی شبیه به هم هستند.",
+     "source": "generated"
+    }
+   ]
+  },
+  {
+   "sense_id": 10,
+   "definition_fa": "تقریباً یکسان",
+   "examples": [
+    {
+     "en": "The two recipes are remarkably similar.",
+     "fa": "دو دستور پخت به طور قابل توجهی شبیه به هم هستند.",
+     "source": "generated"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "similar",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنا به طور گسترده در زبان روزمره و علمی استفاده می‌شود."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "broadly similar",
+    "fa": "به طور کلی شبیه",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "strikingly similar",
+    "fa": "به طور چشمگیری شبیه",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "similarity",
+   "pos": "noun",
+   "fa": "شبهه"
+  },
+  {
+   "word": "similarly",
+   "pos": "adverb",
+   "fa": "به طور شبیه"
+  },
+  {
+   "word": "dissimilar",
+   "pos": "adjective",
+   "fa": "غیر شبیه"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "/senses/0/synonyms/0",
+   "problem": "Synonym 'alike' does not match the exact sense meaning and part of speech.",
+   "fix": "Remove 'alike' or add a nuance that specifies it is used in a different context."
+  },
+  {
+   "path": "/senses/0/synonyms/1",
+   "problem": "Synonym 'comparable' does not match the exact sense meaning and part of speech.",
+   "fix": "Remove 'comparable' or add a nuance that specifies it is used in a different context."
+  },
+  {
+   "path": "/senses/0/antonyms/0",
+   "problem": "Antonym 'different' does not match the exact sense meaning and part of speech.",
+   "fix": "Remove 'different' or add a nuance that specifies it is used in a different context."
+  },
+  {
+   "path": "/senses/0/examples/0/fa",
+   "problem": "Translation is awkward and not natural.",
+   "fix": "Translate 'Her ideas are quite similar to mine.' more naturally, e.g., 'آیده‌های او به مراتب شبیه به ایده‌های من است.'"
+  },
+  {
+   "path": "/senses/0/examples/1/fa",
+   "problem": "Translation is awkward and not natural.",
+   "fix": "Translate 'The two cars are very similar in size and design.' more naturally, e.g., 'دو ماشین در اندازه و طراحی بسیار شبیه به هم هستند.'"
+  },
+  {
+   "path": "/senses/0/examples/2/fa",
+   "problem": "Translation is awkward and not natural.",
+   "fix": "Translate 'We have similar tastes in music.' more naturally, e.g., 'ما در موسیقی ذوق‌های شبیه‌ای داریم.'"
+  },
+  {
+   "path": "/senses/0/examples/3/fa",
+   "problem": "Translation is awkward and not natural.",
+   "fix": "Translate 'Both approaches seem to achieve similar results.' more naturally, e.g., 'هر دو روش به نتیجه‌های شبیه‌ای می‌رسند.'"
+  },
+  {
+   "path": "/senses/0/examples/4/fa",
+   "problem": "Translation is awkward and not natural.",
+   "fix": "Translate 'A number of his friends had been affected in a similar way.' more naturally, e.g., 'چند نفر از دوستان او به شیوه‌ای شبیه به هم تحت تأثیر قرار گرفته بودند.'"
+  },
+  {
+   "path": "/senses/0/examples/5/fa",
+   "problem": "Translation is awkward and not natural.",
+   "fix": "Translate 'The two products look quite similar.' more naturally, e.g., 'دو محصول به مراتب شبیه به هم هستند.'"
+  },
+  {
+   "path": "/senses/0/examples/6/fa",
+   "problem": "Translation is awkward and not natural.",
+   "fix": "Translate 'The two groups have broadly similar aims.' more naturally, e.g., 'دو گروه اهداف کلی شبیه‌ای دارند.'"
+  },
+  {
+   "path": "/senses/0/examples/7/fa",
+   "problem": "Translation is awkward and not natural.",
+   "fix": "Translate 'The speech was strikingly similar to one given by the American president earlier this year.' more naturally, e.g., 'نطق به مراتب شبیه به نطقی بود که رئیس‌جمهور آمریکا در اوایل این سال داده بود.'"
+  },
+  {
+   "path": "/senses/0/grammar_pattern",
+   "problem": "Grammar pattern is missing.",
+   "fix": "Add grammar pattern if present in the source, otherwise set to null."
+  },
+  {
+   "path": "/senses/0/preposition",
+   "problem": "Preposition is missing.",
+   "fix": "Add preposition if present in the source, otherwise set to null."
+  },
+  {
+   "path": "/senses/0/usage_note",
+   "problem": "Usage note is missing.",
+   "fix": "Add usage note if present in the source, otherwise set to null."
+  },
+  {
+   "path": "/senses/0/cefr_level",
+   "problem": "CEFR level is missing.",
+   "fix": "Add CEFR level if known, otherwise set to null."
+  },
+  {
+   "path": "/senses/0/academic_word_list",
+   "problem": "Academic word list status is missing.",
+   "fix": "Add academic word list status if known, otherwise set to null."
+  }
+ ]
+}

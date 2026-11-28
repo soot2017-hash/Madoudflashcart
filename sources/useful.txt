@@ -1,0 +1,8 @@
+WORD: useful
+SOURCE: Longman Dictionary of Contemporary English (ldoceonline.com)
+
+HEADWORD: useful
+PRONUNCIATION BrE: /ˈjuːsf ə l/
+PART OF SPEECH: adjective
+
+SENSE helping you to do or get what you want — example: The space under the desk is useful for storing CDs. — example: techniques that could be useful to teachers — example: useful information — example: A little Japanese can be really useful. — example: Can you come and make yourself useful (= help people to do something )?

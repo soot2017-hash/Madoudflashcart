@@ -1,0 +1,395 @@
+{
+ "word": "explain",
+ "ipa_uk": "/ɪkˈspleɪn/",
+ "ipa_us": null,
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "verb",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "To tell someone about something in a clear or easy-to-understand way.",
+     "definition_fa": "چیزی را به‌روشنی برای کسی توضیح دادن",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "intransitive, transitive",
+     "preposition": "to",
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The librarian will explain how to use the catalogue system.",
+       "fa": "کتابدار نحوهٔ استفاده از سامانهٔ فهرست کتابخانه را توضیح خواهد داد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "He explained that it had been a difficult film to make.",
+       "fa": "او توضیح داد که ساخت آن فیلم دشوار بوده است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I explained the situation to my bank manager.",
+       "fa": "من وضعیت را برای مدیر بانکم توضیح دادم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "He carefully explained the procedure.",
+       "fa": "او مراحل کار را با دقت توضیح داد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Let me explain what I mean.",
+       "fa": "بگذارید منظورم را توضیح بدهم.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "To give a reason for something, or to be a reason for something.",
+     "definition_fa": "دلیلی برای چیزی آوردن یا علت چیزی بودن",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "intransitive, transitive",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "She explained that she had been ill.",
+       "fa": "او توضیح داد که بیمار بوده است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I’ll explain why I don’t believe your story.",
+       "fa": "توضیح می‌دهم چرا داستانت را باور نمی‌کنم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Wait! I can explain everything.",
+       "fa": "صبر کن! می‌توانم همه‌چیز را توضیح بدهم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "How can you explain that sort of behaviour?",
+       "fa": "چطور می‌توانی چنین رفتاری را توجیه کنی؟",
+       "source": "dictionary"
+      },
+      {
+       "en": "That still doesn’t explain how he was able to hide the body.",
+       "fa": "این هنوز توضیح نمی‌دهد که او چطور توانسته بود جسد را پنهان کند.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "clarify",
+     "nuance": "more formal"
+    },
+    {
+     "word": "elucidate",
+     "nuance": "very formal"
+    },
+    {
+     "word": "describe",
+     "nuance": "less clear in intent"
+    },
+    {
+     "word": "illustrate",
+     "nuance": "more visual"
+    }
+   ],
+   "antonyms": [
+    "confuse",
+    "obscure",
+    "muddle"
+   ],
+   "note": "In some contexts, 'clarify' and 'elucidate' may be more appropriate for academic writing."
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "justify",
+     "nuance": "more formal"
+    },
+    {
+     "word": "account for",
+     "nuance": "more formal"
+    },
+    {
+     "word": "rationalize",
+     "nuance": "more defensive"
+    },
+    {
+     "word": "clarify",
+     "nuance": "more neutral"
+    }
+   ],
+   "antonyms": [
+    "obscure",
+    "conceal",
+    "hide"
+   ],
+   "note": "In some contexts, 'justify' and 'account for' may be more appropriate for academic writing."
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "به کسی درباره چیزی توضیح داد که واضح یا آسان باشد",
+   "examples": [
+    {
+     "en": "The librarian will explain how to use the catalogue system.",
+     "fa": "کتابدار توضیح می‌دهد چگونه از سیستم فهرست استفاده کنیم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "He explained that it had been a difficult film to make.",
+     "fa": "او توضیح داد که ساخت این فیلم دشوار بود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I explained the situation to my bank manager.",
+     "fa": "من وضعیت را به مدیر بانکم توضیح دادم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "He carefully explained the procedure.",
+     "fa": "او روش را با دقت توضیح داد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Let me explain what I mean.",
+     "fa": "به من اجازه بدهم که به شما بگویم چه می‌گویم.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "دلیل چیزی را بیان کرد یا دلیل چیزی باشد",
+   "examples": [
+    {
+     "en": "She explained that she had been ill.",
+     "fa": "او توضیح داد که بیمار بوده است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I’ll explain why I don’t believe your story.",
+     "fa": "من توضیح می‌دهم که چرا داستان شما را باور نمی‌کنم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Wait! I can explain everything.",
+     "fa": "صبر کنید! من می‌توانم همه چیز را توضیح دهم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "How can you explain that sort of behaviour?",
+     "fa": "چگونه این نوع رفتار را توضیح می‌دهید؟",
+     "source": "dictionary"
+    },
+    {
+     "en": "That still doesn’t explain how he was able to hide the body.",
+     "fa": "این هنوز توضیح نمی‌دهد که چگونه او قادر بود جسد را پنهان کند.",
+     "source": "dictionary"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "explain",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنای اصلی و رایج ترین است."
+   },
+   {
+    "sense_id": 2,
+    "reason_fa": "این معنای دوم رایج است و در توضیح دلایل استفاده می شود."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "explain how",
+    "fa": "توضیح دادن چگونگی",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "explain why",
+    "fa": "توضیح دادن چرا",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "explain the situation",
+    "fa": "توضیح دادن وضعیت",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "explanation",
+   "pos": "noun",
+   "fa": "توضیح"
+  },
+  {
+   "word": "explanatory",
+   "pos": "adjective",
+   "fa": "توضیح دهنده"
+  },
+  {
+   "word": "unexplained",
+   "pos": "adjective",
+   "fa": "بدون توضیح"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "/senses/0/definition_fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Use more natural Persian phrasing, e.g., \"به کسی چیز را به طور واضح یا ساده توضیح دادن\""
+  },
+  {
+   "path": "/senses/1/definition_fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Use more natural Persian phrasing, e.g., \"دلیل چیزی را بیان کردن یا علت چیزی بودن\""
+  },
+  {
+   "path": "/senses/0/examples/0/fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Use more natural Persian phrasing, e.g., \"کتابدار نحوه استفاده از سامانه فهرست کتابخانه را توضیح خواهد داد.\""
+  },
+  {
+   "path": "/senses/0/examples/1/fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Use more natural Persian phrasing, e.g., \"او توضیح داد که ساخت این فیلم دشوار بوده است.\""
+  },
+  {
+   "path": "/senses/0/examples/2/fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Use more natural Persian phrasing, e.g., \"من وضعیت را برای مدیر بانک توضیح دادم.\""
+  },
+  {
+   "path": "/senses/0/examples/3/fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Use more natural Persian phrasing, e.g., \"او مراحل کار را به دقت توضیح داد.\""
+  },
+  {
+   "path": "/senses/0/examples/4/fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Use more natural Persian phrasing, e.g., \"بگذارید منظورم را توضیح دهم.\""
+  },
+  {
+   "path": "/senses/1/examples/1/fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Use more natural Persian phrasing, e.g., \"توضیح می‌دهم که چرا داستان شما را باور نمی‌کنم.\""
+  },
+  {
+   "path": "/senses/1/examples/2/fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Use more natural Persian phrasing, e.g., \"صبر کن! می‌توانم همه چیز را توضیح بدم.\""
+  },
+  {
+   "path": "/senses/1/examples/3/fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Use more natural Persian phrasing, e.g., \"چطور می‌توانی چنین رفتاری را توضیح بدی؟\""
+  },
+  {
+   "path": "/senses/1/examples/4/fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Use more natural Persian phrasing, e.g., \"این هنوز توضیح نمی‌دهد که او چطور توانسته بود جسد را پنهان کند.\""
+  },
+  {
+   "path": "/senses/0/preposition",
+   "problem": "Preposition is not always accurate",
+   "fix": "Set to null or specify the correct preposition for each sense if applicable"
+  },
+  {
+   "path": "/senses/1/preposition",
+   "problem": "Preposition is not always accurate",
+   "fix": "Set to null or specify the correct preposition for each sense if applicable"
+  },
+  {
+   "path": "/senses/0/ielts_priority",
+   "problem": "Value is guessed",
+   "fix": "Set to null or verify the correct value"
+  },
+  {
+   "path": "/senses/1/ielts_priority",
+   "problem": "Value is guessed",
+   "fix": "Set to null or verify the correct value"
+  },
+  {
+   "path": "/senses/0/ielts_skills",
+   "problem": "Value is guessed",
+   "fix": "Set to [] or verify the correct value"
+  },
+  {
+   "path": "/senses/1/ielts_skills",
+   "problem": "Value is guessed",
+   "fix": "Set to [] or verify the correct value"
+  },
+  {
+   "path": "/senses/0/register",
+   "problem": "Value is guessed",
+   "fix": "Set to null or verify the correct value"
+  },
+  {
+   "path": "/senses/1/register",
+   "problem": "Value is guessed",
+   "fix": "Set to null or verify the correct value"
+  },
+  {
+   "path": "/senses/0/grammar_pattern",
+   "problem": "Value is guessed",
+   "fix": "Set to null or verify the correct value"
+  },
+  {
+   "path": "/senses/1/grammar_pattern",
+   "problem": "Value is guessed",
+   "fix": "Set to null or verify the correct value"
+  },
+  {
+   "path": "/senses/0/usage_note",
+   "problem": "Value is guessed",
+   "fix": "Set to null or verify the correct value"
+  },
+  {
+   "path": "/senses/1/usage_note",
+   "problem": "Value is guessed",
+   "fix": "Set to null or verify the correct value"
+  }
+ ]
+}

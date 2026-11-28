@@ -1,0 +1,235 @@
+{
+ "word": "achieve",
+ "ipa_uk": "/əˈtʃiːv/",
+ "ipa_us": null,
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "verb",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "To successfully complete something or get a good result, especially by working hard.",
+     "definition_fa": "با تلاش به هدفی رسیدن، کاری را با موفقیت انجام دادن یا نتیجهٔ خوبی گرفتن",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "transitive",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "She eventually achieved her goal of becoming a professor.",
+       "fa": "او سرانجام به هدفش، یعنی استاد شدن، رسید.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Wilson has achieved considerable success as an artist.",
+       "fa": "ویلسون به‌عنوان هنرمند به موفقیت چشمگیری دست یافته است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Frances achieved very good exam results.",
+       "fa": "فرانسس نتایج بسیار خوبی در امتحانات گرفت.",
+       "source": "dictionary"
+      },
+      {
+       "en": "He got good grades in his final exams.",
+       "fa": "او در امتحانات پایان‌ترم نمره‌های خوبی گرفت.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "To be successful in a particular kind of job or activity.",
+     "definition_fa": "در نوع خاصی از شغل یا فعالیت موفق بودن",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "intransitive",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "We want all our students to achieve within their chosen profession.",
+       "fa": "می‌خواهیم همهٔ دانشجویانمان در حرفهٔ انتخابی خود موفق باشند.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "word": "attain",
+   "nuance": "Formal; especially natural with goals, standards, or levels of success."
+  },
+  {
+   "word": "accomplish",
+   "nuance": "Emphasizes successfully completing a task or objective through effort."
+  },
+  {
+   "word": "secure",
+   "nuance": "Natural with a result or position, such as success or a qualification; can suggest obtaining it after effort."
+  },
+  {
+   "word": "earn",
+   "nuance": "Emphasizes that success or a result is deserved through effort; not a general substitute for every object."
+  }
+ ],
+ "patterns_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "pattern": "transitive: achieve + noun",
+   "preposition": null,
+   "example_with_pattern": "She eventually achieved her goal of becoming a professor."
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "pattern": "intransitive: achieve",
+   "preposition": "within",
+   "example_with_pattern": "We want all our students to achieve within their chosen profession."
+  }
+ ],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "با تلاش بسیار کاری را با موفقیت به پایان رساندن یا به نتیجهٔ خوبی دست یافتن، به‌ویژه از راه سخت‌کوشی",
+   "examples": [
+    {
+     "en": "She eventually achieved her goal of becoming a professor.",
+     "fa": "او سرانجام به هدفش که استاد دانشگاه شدن بود رسید.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Wilson has achieved considerable success as an artist.",
+     "fa": "ویلسون به‌عنوان هنرمند به موفقیت چشمگیری دست یافته است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Frances achieved very good exam results.",
+     "fa": "فرانسس در امتحان‌ها نتایج بسیار خوبی گرفت.",
+     "source": "dictionary"
+    },
+    {
+     "en": "He got good grades in his final exams.",
+     "fa": "او در امتحان‌های پایان دوره نمره‌های خوبی گرفت.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "در نوع خاصی از شغل یا فعالیت موفق بودن",
+   "examples": [
+    {
+     "en": "We want all our students to achieve within their chosen profession.",
+     "fa": "می‌خواهیم همهٔ دانشجویانمان در حرفه‌ای که انتخاب کرده‌اند موفق شوند.",
+     "source": "dictionary"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "achieve",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "معنای اصلی و پرکاربرد برای بیان دستیابی به هدف، موفقیت یا نتیجه‌ای از طریق تلاش است؛ در رایتینگ آیلتس کاربرد زیادی دارد."
+   },
+   {
+    "sense_id": 2,
+    "reason_fa": "برای صحبت درباره موفقیت در حرفه یا فعالیت مشخص مفید است، هرچند کاربرد آن محدودتر از معنای اول است."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "achieve a goal",
+    "fa": "به هدفی دست یافتن",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "achieve success",
+    "fa": "موفقیت کسب کردن",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "achieve good results",
+    "fa": "به نتایج خوبی دست یافتن",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "achieve",
+   "pos": "verb",
+   "fa": "به دست آوردن"
+  },
+  {
+   "word": "achievement",
+   "pos": "noun",
+   "fa": "دستاورد"
+  },
+  {
+   "word": "achiever",
+   "pos": "noun",
+   "fa": "فرد موفق"
+  },
+  {
+   "word": "achievable",
+   "pos": "adjective",
+   "fa": "دست‌یافتنی"
+  },
+  {
+   "word": "unachievable",
+   "pos": "adjective",
+   "fa": "دست‌نیافتنی"
+  },
+  {
+   "word": "achievably",
+   "pos": "adverb",
+   "fa": "به‌گونه‌ای دست‌یافتنی"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "senses[0].examples[3]",
+   "problem": "This example is not listed under ACHIEVE in the supplied source, so it should not be labeled as a dictionary example.",
+   "fix": "Remove it or mark it as generated if retained."
+  },
+  {
+   "path": "senses[0].definition_fa",
+   "problem": "The added phrase «با تلاش» may imply effort is required in every use; the source says especially by working hard.",
+   "fix": "Use «چیزی را با موفقیت به پایان رساندن یا به نتیجهٔ خوبی رسیدن، به‌ویژه با تلاش زیاد»."
+  },
+  {
+   "path": "senses[1].definition_fa",
+   "problem": "«دانشجویان» is narrower than the source's «students» and may not fit all contexts.",
+   "fix": "Use «می‌خواهیم همهٔ دانش‌آموزان/دانشجویانمان در حرفهٔ انتخابی خود موفق شوند» or a more context-neutral «همهٔ افرادِ تحت آموزش ما»."
+  }
+ ]
+}

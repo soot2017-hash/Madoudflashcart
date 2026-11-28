@@ -1,0 +1,9 @@
+WORD: dangerous
+SOURCE: Longman Dictionary of Contemporary English (ldoceonline.com)
+
+HEADWORD: dangerous
+PRONUNCIATION BrE: /ˈdeɪndʒ ə rəs/
+PART OF SPEECH: adjective
+
+SENSE 1 — able or likely to harm or kill you — example: The crumbling sidewalks are dangerous for old people. — example: The virus is probably not dangerous to humans. — example: It’s dangerous for a woman to walk alone at night. — collocation: highly/very dangerous — example: laws about dangerous dogs — example: Some of these prisoners are extremely dangerous. — example: It was a highly dangerous situation. — example: The powdered milk was not as good as breast milk, and was downright dangerous (= actually dangerous ) when it was mixed with unclean water.
+SENSE 2 — involving a lot of risk, or likely to cause problems — example: The business is in a dangerous financial position. — example: a politically dangerous strategy

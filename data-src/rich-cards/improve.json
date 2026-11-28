@@ -1,0 +1,434 @@
+{
+ "word": "improve",
+ "ipa_uk": "/ɪmˈpruːv/",
+ "ipa_us": null,
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": false,
+ "senses_by_pos": [
+  {
+   "pos": "verb",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "to make something better, or to become better",
+     "definition_fa": "بهتر کردن یا بهتر شدن",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": [
+      "intransitive",
+      "transitive"
+     ],
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "a course for students wishing to improve their English",
+       "fa": "دوره‌ای برای دانشجویان که می‌خواهند انگلیسی خود را بهبود دهند",
+       "source": "dictionary"
+      },
+      {
+       "en": "The doctors say she is improving",
+       "fa": "دکترها می‌گویند او بهبود می‌یابد",
+       "source": "dictionary"
+      },
+      {
+       "en": "You could use the money for improving your home",
+       "fa": "می‌توانید پول را برای بهبود خانه خود استفاده کنید",
+       "source": "dictionary"
+      },
+      {
+       "en": "Many wines improve with age",
+       "fa": "بسیاری از شراب‌ها با گذشت زمان بهتر می‌شوند",
+       "source": "dictionary"
+      },
+      {
+       "en": "Her English is definitely getting better",
+       "fa": "انگلیسی او قطعاً بهتر می‌شود",
+       "source": "dictionary"
+      },
+      {
+       "en": "I hope things get better soon",
+       "fa": "امیدوارم چیزها زودتر بهتر شوند",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "enhance",
+       "nuance": "more formal"
+      },
+      {
+       "word": "better",
+       "nuance": "more informal"
+      }
+     ],
+     "antonyms": [
+      "worsen",
+      "deteriorate"
+     ]
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "if shares, prices etc improve by a particular amount, they rise by that amount",
+     "definition_fa": "اگر سهام، قیمت‌ها و غیره به مقدار خاصی بهبود یابند، به همان اندازه افزایش می‌یابند",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "reading",
+      "listening"
+     ],
+     "register": "formal",
+     "grammar_pattern": [
+      "intransitive",
+      "transitive"
+     ],
+     "preposition": "by",
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Hungary’s dollar current account improved by a remarkable 5% of GDP",
+       "fa": "حساب جاری دلار مجارستان به طور قابل توجهی 5 درصد از تولید ناخالص داخلی بهبود یافت",
+       "source": "dictionary"
+      },
+      {
+       "en": "Jaguar improved 21p, closing at 665p",
+       "fa": "جاگوار 21 پنی بهبود یافت و در 665 پنی بسته شد",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": [
+      "decline"
+     ]
+    },
+    {
+     "sense_id": 3,
+     "definition_en": "to make something better",
+     "definition_fa": "بهتر کردن چیزی",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking"
+     ],
+     "register": "neutral",
+     "grammar_pattern": [
+      "transitive"
+     ],
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The marketing team will need to improve communication with the suppliers",
+       "fa": "تیم بازاریابی باید ارتباط با تامین کنندگان را بهبود دهد",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "enhance",
+       "nuance": "more formal"
+      }
+     ],
+     "antonyms": [
+      "worsen"
+     ]
+    },
+    {
+     "sense_id": 4,
+     "definition_en": "to become better",
+     "definition_fa": "بهتر شدن",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": [
+      "intransitive"
+     ],
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Business started to improve again in January",
+       "fa": "کار و تجارت در ژانویه دوباره بهبود یافت",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "get better",
+       "nuance": "more informal"
+      }
+     ],
+     "antonyms": [
+      "worsen"
+     ]
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "enhance",
+     "nuance": "more formal"
+    },
+    {
+     "word": "better",
+     "nuance": "more informal"
+    },
+    {
+     "word": "boost",
+     "nuance": "more informal"
+    },
+    {
+     "word": "upgrade",
+     "nuance": "neutral"
+    }
+   ],
+   "antonyms": [
+    "worsen",
+    "deteriorate",
+    "decline"
+   ],
+   "note": "Can be used transitively or intransitively. Often used with 'get' in informal contexts."
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "synonyms": [],
+   "antonyms": [
+    "decline"
+   ],
+   "note": "Used in formal contexts, often with financial data."
+  },
+  {
+   "sense_id": 3,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "enhance",
+     "nuance": "more formal"
+    },
+    {
+     "word": "upgrade",
+     "nuance": "neutral"
+    }
+   ],
+   "antonyms": [
+    "worsen"
+   ],
+   "note": "Used transitively. Often used in professional or business contexts."
+  },
+  {
+   "sense_id": 4,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "get better",
+     "nuance": "more informal"
+    },
+    {
+     "word": "recover",
+     "nuance": "neutral"
+    }
+   ],
+   "antonyms": [
+    "worsen",
+    "decline"
+   ],
+   "note": "Used intransitively. Often used in general contexts."
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "بهتر کردن چیزی یا خود بهتر شدن",
+   "examples": [
+    {
+     "en": "a course for students wishing to improve their English",
+     "fa": "یک دوره برای دانشجویان که می‌خواهند انگلیسی خود را بهبود دهند",
+     "source": "dictionary"
+    },
+    {
+     "en": "The doctors say she is improving (= after being ill ).",
+     "fa": "دکترها می‌گویند او بهبود می‌یابد (= پس از بیمار بودن).",
+     "source": "dictionary"
+    },
+    {
+     "en": "You could use the money for improving your home.",
+     "fa": "می‌توانید پول را برای بهبود خانه خود بکار ببرید.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Many wines improve with age (= get better as they get older ).",
+     "fa": "بسیاری از شراب‌ها با گذشت زمان بهتر می‌شوند (= با بزرگتر شدن بهتر می‌شوند).",
+     "source": "dictionary"
+    },
+    {
+     "en": "Her English is definitely getting better.",
+     "fa": "انگلیسی او قطعاً بهتر می‌شود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I hope things get better soon.",
+     "fa": "امیدوارم چیزها زودتر بهتر شوند.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "اگر سهام، قیمت‌ها و غیره به میزان خاصی بهبود یابند، آن‌ها به همان میزان افزایش می‌یابند",
+   "examples": [
+    {
+     "en": "Hungary’s dollar current account improved by a remarkable 5% of GDP.",
+     "fa": "حساب جاری دلار مجارستان به میزان قابل توجهی ۵ درصد از تولید ناخالص داخلی بهبود یافت.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Jaguar improved 21p, closing at 665p.",
+     "fa": "جگوار ۲۱ پنی بهبود یافت و در ۶۶۵ پنی بسته شد.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "بهتر کردن چیزی",
+   "examples": [
+    {
+     "en": "The marketing team will need to improve communication with the suppliers.",
+     "fa": "تیم بازاریابی باید ارتباط با تامین کنندگان را بهبود دهد.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 4,
+   "definition_fa": "بهتر شدن",
+   "examples": [
+    {
+     "en": "Business started to improve again in January.",
+     "fa": "کار تجاری در ژانویه دوباره شروع به بهبود کرد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The weather is improving.",
+     "fa": "آب و هوا بهتر می‌شود.",
+     "source": "generated"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "improve",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "بهتر شدن در زبان و سایر زمینه‌های زندگی"
+   },
+   {
+    "sense_id": 3,
+    "reason_fa": "بهتر شدن در کسب و کار و سایر زمینه‌های زندگی"
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "improve your English",
+    "fa": "زبان انگلیسی خود را بهبود دهید",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "improve your home",
+    "fa": "خانه خود را بهبود دهید",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "improve with age",
+    "fa": "بهتر شدن با گذشت زمان",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "improvement",
+   "pos": "noun",
+   "fa": "بهبود"
+  },
+  {
+   "word": "improving",
+   "pos": "adjective",
+   "fa": "بهبود دهنده"
+  },
+  {
+   "word": "improvable",
+   "pos": "adjective",
+   "fa": "قابل بهبود"
+  },
+  {
+   "word": "unimproved",
+   "pos": "adjective",
+   "fa": "بدون بهبود"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "senses[0].synonyms",
+   "problem": "Synonyms copied blindly across different senses",
+   "fix": "Remove 'better' from synonyms as it does not fit the sense meaning."
+  },
+  {
+   "path": "senses[0].antonyms",
+   "problem": "Antonyms copied blindly across different senses",
+   "fix": "Remove 'deteriorate' from antonyms as it does not fit the sense meaning."
+  },
+  {
+   "path": "senses[0].examples[5].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Change 'امیدوارم چیزها زودتر بهتر شوند' to 'امیدوارم چیزها زودتر بهبود یابند'."
+  },
+  {
+   "path": "senses[1].grammar_pattern",
+   "problem": "Incorrect grammar pattern",
+   "fix": "Change to ['intransitive'] as the source only mentions intransitive use for this sense."
+  },
+  {
+   "path": "senses[1].preposition",
+   "problem": "Preposition not accurately extracted",
+   "fix": "Change to 'by' as it is present in the source examples."
+  },
+  {
+   "path": "senses[2].synonyms",
+   "problem": "Synonym does not match the exact sense meaning",
+   "fix": "Remove 'enhance' as it does not fit the sense meaning."
+  },
+  {
+   "path": "senses[3].synonyms",
+   "problem": "Synonym does not match the exact sense meaning",
+   "fix": "Remove 'get better' as it does not fit the sense meaning."
+  },
+  {
+   "path": "senses[3].antonyms",
+   "problem": "Antonym copied blindly across different senses",
+   "fix": "Remove 'deteriorate' from antonyms as it does not fit the sense meaning."
+  }
+ ]
+}

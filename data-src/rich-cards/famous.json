@@ -1,0 +1,239 @@
+{
+ "word": "famous",
+ "ipa_uk": "/ˈfeɪməs/",
+ "ipa_us": null,
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": false,
+ "senses_by_pos": [
+  {
+   "pos": "adjective",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "known about by many people in many places",
+     "definition_fa": "شهرت دارد",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[ plural ]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "France is famous for its wine.",
+       "fa": "فرانسه به خاطر شرابش مشهور است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Virginia is famous as the birthplace of several US presidents.",
+       "fa": "ورجینیا به عنوان زادگاه چند رئیس‌جمهور آمریکا شناخته می‌شود.",
+       "source": "dictionary"
+      },
+      {
+       "en": "a famous actor",
+       "fa": "یک بازیگر مشهور",
+       "source": "dictionary"
+      },
+      {
+       "en": "Many famous people have stayed in the hotel.",
+       "fa": "چند نفر از افراد مشهور در این هتل اقامت داشته‌اند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The Eiffel Tower is a famous landmark.",
+       "fa": "برج ایفل یک نقطه عجائب مشهور است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Da Vinci’s world-famous portrait of the Mona Lisa",
+       "fa": "نقاشی جهانی شهرت‌یافته مونالیزا اثر دافینچی",
+       "source": "dictionary"
+      },
+      {
+       "en": "a nightclub used by the rich and famous",
+       "fa": "یک کلوب شبانه‌ای که توسط افراد ثروتمند و مشهور استفاده می‌شود",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "renowned",
+       "nuance": "more formal"
+      },
+      {
+       "word": "well-known",
+       "nuance": "slightly less intense"
+      }
+     ],
+     "antonyms": [
+      "unknown",
+      "obscure"
+     ]
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "renowned",
+     "nuance": "more formal"
+    },
+    {
+     "word": "well-known",
+     "nuance": "slightly less intense"
+    },
+    {
+     "word": "noted",
+     "nuance": "formal"
+    },
+    {
+     "word": "celebrated",
+     "nuance": "formal"
+    }
+   ],
+   "antonyms": [
+    "unknown",
+    "obscure",
+    "little-known"
+   ],
+   "note": "The synonyms 'renowned' and 'celebrated' are more formal and often used in written contexts. 'Well-known' is slightly less intense and can be used in both formal and informal contexts. 'Noted' is formal and often used in academic or professional writing."
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "شهرت بسیاری از مردم در مکان‌های مختلف دارند.",
+   "examples": [
+    {
+     "en": "France is famous for its wine.",
+     "fa": "فرانسه به خاطر شراب خود شهرت دارد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Virginia is famous as the birthplace of several US presidents.",
+     "fa": "ویرجینیا به عنوان زادگاه چندین رئیس‌جمهور آمریکا شهرت دارد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "a famous actor",
+     "fa": "یک بازیگر معروف",
+     "source": "dictionary"
+    },
+    {
+     "en": "Many famous people have stayed in the hotel.",
+     "fa": "چند نفر از افراد مشهور در این هتل اقامت داشته‌اند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The Eiffel Tower is a famous landmark (= a famous place or building that is easy to recognize ).",
+     "fa": "برج ایفل یک مکان معروف است (= یک مکان یا ساختمان معروف که آسان است شناسایی شود).",
+     "source": "dictionary"
+    },
+    {
+     "en": "Da Vinci’s world-famous portrait of the Mona Lisa",
+     "fa": "نقاشی جهانی شهرت‌یافته داوینچی از مونالیزا",
+     "source": "dictionary"
+    },
+    {
+     "en": "a nightclub used by the rich and famous",
+     "fa": "یک کلوب شبانه‌ای که توسط ثروتمندان و افراد مشهور استفاده می‌شود",
+     "source": "dictionary"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "famous",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنای اصلی و رایج‌ترین کاربرد کلمه است."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "famous for",
+    "fa": "مشهور به خاطر",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "famous as",
+    "fa": "مشهور به عنوان",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "world-famous",
+    "fa": "مشهور در سراسر جهان",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "fame",
+   "pos": "noun",
+   "fa": "شهرت"
+  },
+  {
+   "word": "famous",
+   "pos": "adjective",
+   "fa": "مشهور"
+  },
+  {
+   "word": "infamous",
+   "pos": "adjective",
+   "fa": "مشهور به بدی"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "senses[0].definition_fa",
+   "problem": "Translation is too literal and awkward",
+   "fix": "Use more natural Persian phrasing, e.g., \"در بسیاری از جاها شناخته شده است\""
+  },
+  {
+   "path": "senses[0].examples[1].fa",
+   "problem": "Translation is awkward and unnatural",
+   "fix": "Use more natural Persian phrasing, e.g., \"ورجینیا به عنوان زادگاه چند رئیس‌جمهور آمریکا شناخته شده است\""
+  },
+  {
+   "path": "senses[0].examples[4].fa",
+   "problem": "Translation is awkward and unnatural",
+   "fix": "Use more natural Persian phrasing, e.g., \"برج ایفل یک مکان تاریخی معروف است\""
+  },
+  {
+   "path": "senses[0].examples[5].fa",
+   "problem": "Translation is awkward and unnatural",
+   "fix": "Use more natural Persian phrasing, e.g., \"نقاشی جهانی شهرت‌یافته مونالیزا اثر دافینچی\""
+  },
+  {
+   "path": "senses[0].examples[6].fa",
+   "problem": "Translation is awkward and unnatural",
+   "fix": "Use more natural Persian phrasing, e.g., \"یک کلوب شبانه‌ای که توسط افراد ثروتمند و مشهور استفاده می‌شود\""
+  },
+  {
+   "path": "senses[0].synonyms",
+   "problem": "Synonyms are not sense-specific",
+   "fix": "Verify that synonyms match the exact sense meaning"
+  },
+  {
+   "path": "senses[0].antonyms",
+   "problem": "Antonyms are not sense-specific",
+   "fix": "Verify that antonyms match the exact sense meaning"
+  }
+ ]
+}

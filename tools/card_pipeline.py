@@ -82,8 +82,8 @@ RULES:
 - Do not duplicate identical synonym lists across senses unless genuinely accurate for both.
 - Note formality/connotation/context differences in "nuance" and "note".
 
-Return valid JSON only:
-[ {{"sense_id": 1, "pos": "...", "synonyms": [{{"word": "...", "nuance": "..."}}], "antonyms": ["..."], "note": "..."}} ]
+Return valid JSON only (an OBJECT with a "results" array; ONE entry per sense_id, covering ALL senses):
+{{ "results": [ {{"sense_id": 1, "pos": "...", "synonyms": [{{"word": "...", "nuance": "..."}}], "antonyms": ["..."], "note": "..."}} ] }}
 
 SENSES:
 {senses}"""
@@ -96,7 +96,7 @@ RULES:
 - Provide a short example showing the pattern when available in the source; otherwise null.
 
 Return valid JSON only:
-[ {{"sense_id": 1, "pos": "...", "pattern": "... or null", "preposition": "... or null", "example_with_pattern": "... or null"}} ]
+{{ "patterns": [ {{"sense_id": 1, "pos": "...", "pattern": "... or null", "preposition": "... or null", "example_with_pattern": "... or null"}} ] }}
 
 SOURCE:
 {source}"""
@@ -107,7 +107,19 @@ P4 = """For each sense of "{word}" with part of speech "{pos}" in the SOURCE bel
 3. Translate each definition and example into fluent, natural Persian that captures the exact meaning in context—never word-for-word. Avoid mixed RTL/LTR punctuation glitches.
 
 Return valid JSON only:
-[ {{"sense_id": 1, "definition_fa": "...", "examples": [{{"en": "...", "fa": "...", "source": "dictionary"}}]}} ]
+{{ "results": [ {{"sense_id": 1, "definition_fa": "...", "examples": [{{"en": "...", "fa": "...", "source": "dictionary"}}]}} ] }}
+
+SOURCE:
+{source}"""
+
+P4ALL = """For EVERY sense of "{word}" (all parts of speech) in the SOURCE below:
+1. Keep every existing dictionary example unchanged in "en" and set "source": "dictionary".
+2. If a sense has NO example in the source, write ONE natural B2-level example sentence and set "source": "generated".
+3. Translate each definition and example into fluent, natural Persian that captures the exact meaning in context—never word-for-word. Avoid mixed RTL/LTR punctuation glitches.
+4. Number the senses with "sense_id" in source order, continuing across parts of speech.
+
+Return valid JSON only:
+{{ "results": [ {{"sense_id": 1, "definition_fa": "...", "examples": [{{"en": "...", "fa": "...", "source": "dictionary"}}]}} ] }}
 
 SOURCE:
 {source}"""
@@ -135,6 +147,23 @@ RULES:
 
 Return valid JSON only:
 {{ "word_family": [ {{"word": "...", "pos": "...", "fa": "..."}} ] }}"""
+
+P56 = """Given "{word}" and its senses/source below, return BOTH the IELTS metadata and the word family without guessing:
+- "cefr_level": dictionary/CEFR evidence if present, otherwise "unknown".
+- "ielts_useful": true only if common/useful in IELTS; otherwise false.
+- "academic_word_list": true only if confirmed in Coxhead's AWL, false if not, "unsure" if uncertain.
+- "top_senses": the 1 to 2 sense_ids most worth studying first, with a brief reason in Persian.
+- "collocations": up to 3 high-value collocations grounded in the source when available.
+- "word_family": common, real-world family words (noun, verb, adjective, adverb, and common negative/prefixed forms); include only real, usable words—avoid obscure or archaic forms; keep each Persian gloss concise and natural.
+
+Return valid JSON only:
+{{"word": "{word}", "cefr_level": "unknown", "ielts_useful": true, "academic_word_list": "unsure",
+  "top_senses": [{{"sense_id": 1, "reason_fa": "..."}}],
+  "collocations": [{{"phrase": "...", "fa": "...", "ielts_context": "writing"}}],
+  "word_family": [{{"word": "...", "pos": "...", "fa": "..."}}]}}
+
+SOURCE:
+{source}"""
 
 P7 = """"{word}" is a phrase or phrasal verb. Using ONLY the SOURCE below, return its details in a JSON structure compatible with the flashcard schema.
 
@@ -220,6 +249,58 @@ def call_pollinations(prompt: str, retries: int = 4) -> str:
     raise RuntimeError('unreachable')
 
 
+def load_cf_creds():
+    tok = os.environ.get('CF_TOKEN') or (
+        open('/tmp/cf_token.txt').read().strip()
+        if os.path.exists('/tmp/cf_token.txt') else '')
+    acc = os.environ.get('CF_ACCOUNT') or (
+        open('/tmp/cf_account.txt').read().strip()
+        if os.path.exists('/tmp/cf_account.txt') else '')
+    return tok, acc
+
+
+CF_MODEL = os.environ.get('CF_MODEL', '@cf/mistralai/mistral-small-3.1-24b-instruct')
+
+
+def call_cloudflare(prompt: str, retries: int = 4) -> str:
+    tok, acc = load_cf_creds()
+    if not tok or not acc:
+        sys.exit('ERROR: provider=cloudflare but no CF_TOKEN/CF_ACCOUNT')
+    body = json.dumps({'messages': [{'role': 'system',
+                                     'content': 'You are an expert lexicographer. '
+                                                'Return ONLY valid JSON, no commentary.'},
+                                    {'role': 'user', 'content': prompt}],
+                       'temperature': 0.2,
+                       'max_tokens': 6000}).encode()
+    url = (f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{CF_MODEL}')
+    for attempt in range(retries):
+        req = urllib.request.Request(url, data=body, headers={
+            'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json'})
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                d = json.load(r)
+            res = d.get('result', {})
+            if not isinstance(res, dict):
+                raise ValueError('CF: unexpected result shape')
+            ch = res.get('choices')
+            if isinstance(ch, list) and ch:
+                return ch[0]['message']['content']
+            content = res.get('response', '')
+            if isinstance(content, str) and content.strip():
+                return content
+            raise ValueError('CF: empty response')
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError,
+                ValueError, KeyError) as e:
+            code = getattr(e, 'code', None)
+            if attempt < retries - 1:
+                wait = 30 * (attempt + 1)
+                print(f'  retry {attempt + 1} ({type(e).__name__} {code}) in {wait}s', flush=True)
+                time.sleep(wait)
+                continue
+            raise
+    raise RuntimeError('unreachable')
+
+
 def call_gemini(key: str, prompt: str, retries: int = 4) -> str:
     body = json.dumps({'contents': [{'parts': [{'text': prompt}]}],
                        'generationConfig': {'temperature': 0.2,
@@ -266,6 +347,8 @@ def jparse(text: str):
 
 def make_llm():
     provider = load_provider()
+    if provider == 'cloudflare':
+        return call_cloudflare
     if provider == 'pollinations':
         return call_pollinations
     if provider == 'gemini':
@@ -273,7 +356,8 @@ def make_llm():
         if not key:
             sys.exit('ERROR: provider=gemini but no key (set GEMINI_KEY)')
         return lambda prompt, retries=4: call_gemini(key, prompt, retries)
-    sys.exit(f'ERROR: unknown LLM_PROVIDER {provider!r} (pollinations | gemini)')
+    sys.exit(f'ERROR: unknown LLM_PROVIDER {provider!r} '
+             '(cloudflare | pollinations | gemini)')
 
 
 def run_word(word: str, source: str, out_dir: str) -> dict:
@@ -304,7 +388,7 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
         return val
 
     print(f'== {word} ==', flush=True)
-    time.sleep(15)
+    time.sleep(8)
     skeleton = step('p1a', lambda: jparse(llm(P1A.format(source=source), retries)))
     card = {k: v for k, v in skeleton.items() if k != 'pos_groups'}
     card['senses_by_pos'] = []
@@ -317,10 +401,10 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
                                           'senses': group.get('senses', [])})
         print(f'  P1b ok ({pos}, {len(group.get("senses", []))} senses)', flush=True)
     card['synant_by_sense'] = []
-    for group in card['senses_by_pos']:
-        pos = group.get('pos')
-        res = step('p2_' + pos, lambda pos=pos: jparse(llm(
-            P2.format(word=word, senses=json.dumps(group, ensure_ascii=False)), retries)))
+
+    def p2_call(groups):
+        res = jparse(llm(P2.format(
+            word=word, senses=json.dumps(groups, ensure_ascii=False)), retries))
         if isinstance(res, dict):
             for k in ('results', 'senses', 'synant', 'data', 'items'):
                 if isinstance(res.get(k), list):
@@ -329,35 +413,76 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
             else:
                 lists = [v for v in res.values() if isinstance(v, list)]
                 res = lists[0] if lists else []
-        card['synant_by_sense'].extend(res)
-        print(f'  P2 ok ({pos})', flush=True)
-    card['patterns_by_sense'] = step('p3', lambda: jparse(
-        llm(P3.format(word=word, source=source), retries)))
-    print('  P3 ok', flush=True)
+        if not isinstance(res, list):
+            raise ValueError('P2: not a list')
+        fixed = [e for e in res if isinstance(e, dict) and 'sense_id' in e]
+        if not fixed:
+            raise ValueError('P2: no sense_id entries')
+        return fixed
+
+    try:
+        card['synant_by_sense'] = step('p2_all',
+                                       lambda: p2_call(card['senses_by_pos']))
+        print('  P2 ok (all POS, merged)', flush=True)
+    except Exception as ex:
+        if 'p2_all' in done:
+            done.remove('p2_all')
+            st.pop('p2_all', None)
+        print(f'  P2 merged failed ({ex}) — per-POS fallback', flush=True)
+        for group in card['senses_by_pos']:
+            pos = group.get('pos')
+            card['synant_by_sense'].extend(
+                step('p2_' + pos, lambda pos=pos, group=group: p2_call([group])))
+            print(f'  P2 ok ({pos})', flush=True)
+    card['patterns_by_sense'] = []
+    print('  P3 skipped (P1B already extracts patterns/prepositions)', flush=True)
     card['fa_overrides'] = []
-    for group in card['senses_by_pos']:
-        pos = group.get('pos')
-        res = step('p4_' + pos, lambda pos=pos: jparse(llm(
-            P4.format(word=word, pos=pos, source=source), retries)))
-        if isinstance(res, list):
-            card['fa_overrides'].extend(res)
-        else:
-            card['fa_overrides'].append(res)
-        print(f'  P4 ok ({pos})', flush=True)
-    time.sleep(15)
-    card['ielts_meta'] = step('p5', lambda: jparse(
-        llm(P5.format(word=word, source=source), retries)))
-    print('  P5 ok', flush=True)
-    time.sleep(15)
-    wf = step('p6', lambda: jparse(llm(P6.format(word=word), retries)))
-    card['word_family'] = wf.get('word_family', wf) if isinstance(wf, dict) else wf
-    print('  P6 ok', flush=True)
+    try:
+        res = step('p4_all', lambda: jparse(llm(
+            P4ALL.format(word=word, source=source), retries)))
+        if isinstance(res, dict):
+            res = res.get('results', res)
+        if not isinstance(res, list) or not res:
+            raise ValueError('P4: not a list')
+        card['fa_overrides'] = res
+        print('  P4 ok (all POS, merged)', flush=True)
+    except Exception as ex:
+        if 'p4_all' in done:
+            done.remove('p4_all')
+            st.pop('p4_all', None)
+        print(f'  P4 merged failed ({ex}) — per-POS fallback', flush=True)
+        for group in card['senses_by_pos']:
+            pos = group.get('pos')
+            res = step('p4_' + pos, lambda pos=pos: jparse(llm(
+                P4.format(word=word, pos=pos, source=source), retries)))
+            if isinstance(res, dict):
+                res = res.get('results', res)
+            if isinstance(res, list):
+                card['fa_overrides'].extend(res)
+            else:
+                card['fa_overrides'].append(res)
+            print(f'  P4 ok ({pos})', flush=True)
+    time.sleep(8)
+    meta = step('p56', lambda: jparse(
+        llm(P56.format(word=word, source=source), retries)))
+    if isinstance(meta, dict) and 'word_family' in meta:
+        card['ielts_meta'] = {k: v for k, v in meta.items() if k != 'word_family'}
+        card['word_family'] = meta['word_family']
+        print('  P5+P6 ok (merged)', flush=True)
+    else:
+        card['ielts_meta'] = step('p5', lambda: jparse(
+            llm(P5.format(word=word, source=source), retries)))
+        print('  P5 ok', flush=True)
+        time.sleep(8)
+        wf = step('p6', lambda: jparse(llm(P6.format(word=word), retries)))
+        card['word_family'] = wf.get('word_family', wf) if isinstance(wf, dict) else wf
+        print('  P6 ok', flush=True)
     if ' ' in word.strip():
-        time.sleep(15)
+        time.sleep(8)
         card['phrase_details'] = step('p7', lambda: jparse(
             llm(P7.format(word=word, source=source), retries)))
         print('  P7 ok', flush=True)
-    time.sleep(15)
+    time.sleep(8)
     issues = []
     for group in card['senses_by_pos']:
         pos = group.get('pos')

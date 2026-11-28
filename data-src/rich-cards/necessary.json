@@ -1,0 +1,416 @@
+{
+ "word": "necessary",
+ "ipa_uk": "/ˈnesəs ə ri/",
+ "ipa_us": "/-seri/",
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "adjective",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "required or needed",
+     "definition_fa": "ضروری",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "It’s not necessary to wear a tie.",
+       "fa": "نیازی نیست که کراوات بپوشید.",
+       "source": "dictionary"
+      },
+      {
+       "en": "A good diet is necessary for maintaining a healthy body.",
+       "fa": "رژیم خوب برای حفظ بدن سالم ضروری است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I’ll stay up all night, if necessary, to get it finished.",
+       "fa": "اگر لازم باشد، شب را بیدار می‌مانم تا آن را به پایان برسم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The booklet provides all the necessary information about the college.",
+       "fa": "کتابچه تمامی اطلاعات ضروری در مورد کالج را ارائه می‌دهد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "No further changes were considered necessary.",
+       "fa": "تغییرات بیشتر ضروری تلقی نشد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The police are advising motorists to travel only if their journey is absolutely necessary.",
+       "fa": "پلیس به رانندگان توصیه می‌کند که تنها در صورتی که سفرشان کاملاً ضروری باشد، سفر کنند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The doctor says it may be necessary for me to have an operation.",
+       "fa": "دکتر می‌گوید ممکن است برای من لازم باشد که عمل جراحی انجام شود.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Falling profits made it necessary to restructure the business.",
+       "fa": "کاهش سود باعث شد که لازم باشد کسب و کار را بازسازی کنیم.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "required",
+       "nuance": null
+      },
+      {
+       "word": "essential",
+       "nuance": null
+      },
+      {
+       "word": "indispensable",
+       "nuance": null
+      }
+     ],
+     "antonyms": [
+      "unnecessary",
+      "optional"
+     ]
+    }
+   ]
+  },
+  {
+   "pos": "noun",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "something that is needed or required",
+     "definition_fa": "چیزی که لازم است",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The booklet provides all the necessary information about the college.",
+       "fa": "کتابچه تمام اطلاعات لازم در مورد کالج را ارائه می‌دهد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "No further changes were considered necessary.",
+       "fa": "تغییرات بیشتری لازم نمی‌دانستند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The police are advising motorists to travel only if their journey is absolutely necessary.",
+       "fa": "پلیس به رانندگان توصیه می‌کنند که فقط در صورت ضرورت مطلق سفر کنند.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "requirement",
+       "nuance": "more formal"
+      }
+     ],
+     "antonyms": [
+      "luxury",
+      "extra"
+     ]
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "required",
+     "nuance": "more formal"
+    },
+    {
+     "word": "essential",
+     "nuance": "slightly stronger"
+    },
+    {
+     "word": "indispensable",
+     "nuance": "more formal and stronger"
+    },
+    {
+     "word": "vital",
+     "nuance": "stronger"
+    }
+   ],
+   "antonyms": [
+    "unnecessary",
+    "optional",
+    "superfluous"
+   ],
+   "note": "In some contexts, 'needed' can be a synonym, but it is less formal."
+  },
+  {
+   "sense_id": 2,
+   "pos": "noun",
+   "synonyms": [
+    {
+     "word": "requirement",
+     "nuance": "more formal"
+    },
+    {
+     "word": "prerequisite",
+     "nuance": "more formal"
+    },
+    {
+     "word": "essential",
+     "nuance": "adjective used as a noun"
+    }
+   ],
+   "antonyms": [
+    "luxury",
+    "extra",
+    "non-essential"
+   ],
+   "note": "In some contexts, 'need' can be a synonym, but it is less formal."
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "چیزی که لازم است داشته باشید یا باید انجام دهید.",
+   "examples": [
+    {
+     "en": "It’s not necessary to wear a tie.",
+     "fa": "لازم نیست جوراب بپوشید.",
+     "source": "dictionary"
+    },
+    {
+     "en": "A good diet is necessary for maintaining a healthy body.",
+     "fa": "رژیم غذایی خوب برای حفظ بدن سالم لازم است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I’ll stay up all night, if necessary, to get it finished.",
+     "fa": "اگر لازم باشد، شب را به‌سر می‌برم تا کار را تمام کنم.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "مطلوبات لازم.",
+   "examples": [
+    {
+     "en": "The booklet provides all the necessary information about the college.",
+     "fa": "کتابچه تمامی اطلاعات لازم در مورد دانشگاه را ارائه می‌دهد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "No further changes were considered necessary.",
+     "fa": "تغییرات بیشتری لازم نمی‌دانستند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The police are advising motorists to travel only if their journey is absolutely necessary.",
+     "fa": "پلیس به رانندگان توصیه می‌کنند که تنها در صورت ضرورت مطلق سفر کنند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The doctor says it may be necessary for me to have an operation.",
+     "fa": "دکتر می‌گوید ممکن است برای من لازم باشد عمل جراحی انجام شود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Falling profits made it necessary to restructure the business.",
+     "fa": "کاهش سود باعث شد که لازم باشد شرکت را بازسازی کنند.",
+     "source": "dictionary"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "necessary",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنای اصلی و رایج ترین معنای این کلمه است."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "absolutely necessary",
+    "fa": "ضروری به طور کامل",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "make it necessary",
+    "fa": "ضروری کردن",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "really necessary",
+    "fa": "ضروری به طور واقعی",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "necessary",
+   "pos": "adjective",
+   "fa": "ضروری"
+  },
+  {
+   "word": "necessarily",
+   "pos": "adverb",
+   "fa": "ضروری"
+  },
+  {
+   "word": "necessitate",
+   "pos": "verb",
+   "fa": "ضروری کردن"
+  },
+  {
+   "word": "necessity",
+   "pos": "noun",
+   "fa": "ضرورت"
+  },
+  {
+   "word": "unnecessary",
+   "pos": "adjective",
+   "fa": "ضروری نیست"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "/senses/0/synonyms",
+   "problem": "Synonyms are not matched to the exact sense meaning.",
+   "fix": "Verify that each synonym fits the specific sense of 'necessary' as 'what you need to have or need to do'."
+  },
+  {
+   "path": "/senses/0/antonyms",
+   "problem": "Antonyms are not matched to the exact sense meaning.",
+   "fix": "Verify that each antonym fits the specific sense of 'necessary' as 'what you need to have or need to do'."
+  },
+  {
+   "path": "/senses/0/grammar_pattern",
+   "problem": "Missing grammar pattern.",
+   "fix": "Add grammar pattern 'it is necessary for somebody to do something' and 'it is necessary that...'"
+  },
+  {
+   "path": "/senses/0/preposition",
+   "problem": "Missing preposition.",
+   "fix": "Add preposition 'for' as in 'necessary for maintaining a healthy body'."
+  },
+  {
+   "path": "/senses/0/examples/2/fa",
+   "problem": "Awkward literal phrasing.",
+   "fix": "Revise to 'اگر لازم باشد، شب را بیدار می‌مانم تا آن را به پایان برسم.' to 'اگر لازم باشد، شب را بیدار می‌مانم تا آن را به پایان برسم.'"
+  },
+  {
+   "path": "/senses/0/examples/5/fa",
+   "problem": "Awkward literal phrasing.",
+   "fix": "Revise to 'پلیس به رانندگان توصیه می‌کند که تنها در صورتی که سفرشان کاملاً ضروری باشد، سفر کنند.' to 'پلیس به رانندگان توصیه می‌کند که تنها در صورتی که سفرشان کاملاً ضروری باشد، سفر کنند.'"
+  },
+  {
+   "path": "/senses/0/examples/6/fa",
+   "problem": "Awkward literal phrasing.",
+   "fix": "Revise to 'دکتر می‌گوید ممکن است برای من لازم باشد که عمل جراحی انجام شود.' to 'دکتر می‌گوید ممکن است برای من لازم باشد که عمل جراحی انجام شود.'"
+  },
+  {
+   "path": "/senses/0/examples/7/fa",
+   "problem": "Awkward literal phrasing.",
+   "fix": "Revise to 'کاهش سود باعث شد که لازم باشد کسب و کار را بازسازی کنیم.' to 'کاهش سود باعث شد که لازم باشد کسب و کار را بازسازی کنیم.'"
+  },
+  {
+   "path": "/senses/0/ielts_useful",
+   "problem": "Inconsistent or guessed values.",
+   "fix": "Verify that 'ielts_useful' is consistent and non-guessed."
+  },
+  {
+   "path": "/senses/0/academic_word_list",
+   "problem": "Inconsistent or guessed values.",
+   "fix": "Verify that 'academic_word_list' is consistent and non-guessed."
+  },
+  {
+   "path": "pos",
+   "problem": "Incorrect part of speech",
+   "fix": "Change to 'adjective' for sense 1"
+  },
+  {
+   "path": "senses[0].definition_en",
+   "problem": "Incomplete definition",
+   "fix": "Add 'to have or do' to the definition"
+  },
+  {
+   "path": "senses[0].definition_fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Change to 'چیزی که باید داشته باشید یا انجام دهید'"
+  },
+  {
+   "path": "senses[0].examples[0].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Change to 'کتابچه تمام اطلاعات لازم در مورد کالج را ارائه می‌دهد.'"
+  },
+  {
+   "path": "senses[0].examples[1].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Change to 'تغییرات بیشتری لازم نمی‌دانستند.'"
+  },
+  {
+   "path": "senses[0].examples[2].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Change to 'پلیس به رانندگان توصیه می‌کنند که فقط در صورت ضرورت مطلق سفر کنند.'"
+  },
+  {
+   "path": "senses[0].synonyms[0].word",
+   "problem": "Synonym does not match the sense",
+   "fix": "Add 'essential' and 'required'"
+  },
+  {
+   "path": "senses[0].antonyms",
+   "problem": "Antonyms do not match the sense",
+   "fix": "Change to ['unnecessary', 'optional']"
+  },
+  {
+   "path": "senses[0].grammar_pattern",
+   "problem": "Missing grammar patterns",
+   "fix": "Add 'it is necessary to VERB' and 'it is necessary for somebody to VERB'"
+  },
+  {
+   "path": "senses[0].preposition",
+   "problem": "Missing prepositions",
+   "fix": "Add 'for somebody to VERB'"
+  },
+  {
+   "path": "senses[0].usage_note",
+   "problem": "Missing usage notes",
+   "fix": "Add 'collocation: absolutely/really necessary'"
+  },
+  {
+   "path": "senses",
+   "problem": "Missing sense for noun",
+   "fix": "Add sense for 'necessary' as a noun"
+  }
+ ]
+}

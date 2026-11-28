@@ -1,0 +1,877 @@
+{
+ "word": "quiet",
+ "ipa_uk": "/ˈkwaɪət/",
+ "ipa_us": null,
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": false,
+ "senses_by_pos": [
+  {
+   "pos": "adjective",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "Not making much noise, or making no noise at all",
+     "definition_fa": "صوت کم یا بی صدا",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "We’ll have to be quiet so as not to wake the baby.",
+       "fa": "باید صدا نزنیم تا نوزاد بیدار نشود.",
+       "source": "dictionary"
+      },
+      {
+       "en": "It’s a nice car. The engine’s really quiet.",
+       "fa": "این ماشین خوب است. موتورش خیلی صدا نمی‌کند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I’ll be as quiet as a mouse.",
+       "fa": "من صدا نمی‌زنم.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "silent",
+       "nuance": "completely quiet"
+      },
+      {
+       "word": "hushed",
+       "nuance": "very quiet"
+      }
+     ],
+     "antonyms": [
+      "noisy"
+     ]
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "Not saying much or not saying anything",
+     "definition_fa": "کم صحبت می‌کند یا صحبت نمی‌کند",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "You’re very quiet, Mom – is anything the matter?",
+       "fa": "تو خیلی صامت هستی، مادر – مشکلی وجود دارد؟",
+       "source": "dictionary"
+      },
+      {
+       "en": "I didn’t know anything about it so I just kept quiet.",
+       "fa": "من هیچ چیز از آن نمی‌دانستم، بنابراین صامت ماندم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The crowd went quiet.",
+       "fa": "جمعیت صامت شدند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "a woman whose life of quiet desperation threatens to overwhelm her",
+       "fa": "یک زن که زندگی صامت و ناامیدانه اش تهدید می‌کند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Jack’s air of quiet authority",
+       "fa": "هوا و هوای قدرت صامت جک",
+       "source": "dictionary"
+      },
+      {
+       "en": "a strange, quiet girl",
+       "fa": "یک دختر عجیب و صامت",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "reserved",
+       "nuance": "not talking much"
+      }
+     ],
+     "antonyms": [
+      "talkative",
+      "chatty"
+     ]
+    },
+    {
+     "sense_id": 5,
+     "definition_en": "A place that has no noise or not much noise",
+     "definition_fa": "یک مکان که صدا ندارد یا صدا کم دارد",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Our hotel room was comfortable and quiet.",
+       "fa": "اتاق هتل ما آرام و صدا نداشت.",
+       "source": "dictionary"
+      },
+      {
+       "en": "When they walked into the pub, the place went quiet.",
+       "fa": "هنگامی که به بار رفتند، مکان صامت شد.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": [
+      "noisy"
+     ]
+    },
+    {
+     "sense_id": 6,
+     "definition_en": "Without much activity or without many people",
+     "definition_fa": "فعالیت کم یا مردم کم",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "It was a Sunday, about three o'clock, and the streets were quiet.",
+       "fa": "یک روز یکشنبه بود، حدود ساعت سه، و خیابان‌ها آرام بودند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I’d love to go on holiday somewhere where it’s nice and quiet.",
+       "fa": "می‌خواهم به جایی برای تعطیلات بروم که آرام و صدا ندارد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Anthony met her in the bar, and they found a quiet corner where they could talk.",
+       "fa": "آنتونی با او در بار ملاقات کرد و یک گوشه آرام پیدا کردند که بتوانند صحبت کنند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I’m going to have a quiet night in.",
+       "fa": "من می‌روم یک شب آرام در خانه بمانم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "He wants a quiet life, while she wants to go out partying.",
+       "fa": "او می‌خواهد زندگی آرام داشته باشد، در حالی که او می‌خواهد بیرون برود و جشن بگیرد.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": [
+      "busy"
+     ]
+    },
+    {
+     "sense_id": 7,
+     "definition_en": "If business is quiet, there are not many customers",
+     "definition_fa": "اگر کسب و کار آرام است، مشتری کم دارد",
+     "ielts_priority": "peripheral",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "August is a quiet time of year for the retail trade.",
+       "fa": "اوت یک زمان آرام از سال برای تجارت خرده فروشی است.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": [
+      "busy"
+     ]
+    }
+   ]
+  },
+  {
+   "pos": "noun",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "the state of being quiet, calm, and peaceful",
+     "definition_fa": "حالت آرامش و سکوت",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "We were enjoying the quiet of the forest.",
+       "fa": "ما از آرامش جنگل لذت می‌بردیم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I’ve had an awful day – now I just want some peace and quiet.",
+       "fa": "روز بدی داشتم – حالا فقط می‌خواهم آرامش و سکوت داشته باشم.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "tranquility",
+       "nuance": "more formal"
+      },
+      {
+       "word": "calm",
+       "nuance": "similar but can refer to lack of agitation"
+      }
+     ],
+     "antonyms": [
+      "noise",
+      "turmoil"
+     ]
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "silence",
+     "definition_fa": "سکوت",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Can I have some quiet, please?",
+       "fa": "لطفا می‌توانم کمی سکوت داشته باشم؟",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": [
+      "noise"
+     ]
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "silent",
+     "nuance": "completely quiet"
+    },
+    {
+     "word": "hushed",
+     "nuance": "very quiet"
+    },
+    {
+     "word": "still",
+     "nuance": "no movement or sound"
+    },
+    {
+     "word": "mute",
+     "nuance": "unable to speak or make sound"
+    }
+   ],
+   "antonyms": [
+    "noisy"
+   ],
+   "note": "The synonyms can be used interchangeably in most contexts, but 'silent' and 'mute' imply a complete absence of sound, while 'hushed' and 'still' suggest a very low level of sound."
+  },
+  {
+   "sense_id": 2,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "reserved",
+     "nuance": "not talking much"
+    },
+    {
+     "word": "reticent",
+     "nuance": "reluctant to speak"
+    },
+    {
+     "word": "taciturn",
+     "nuance": "habitually silent"
+    }
+   ],
+   "antonyms": [
+    "talkative",
+    "chatty"
+   ],
+   "note": "These synonyms can be used to describe someone who is not saying much, but 'reticent' and 'taciturn' have stronger connotations of reluctance or habit."
+  },
+  {
+   "sense_id": 5,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "peaceful",
+     "nuance": "calm and undisturbed"
+    },
+    {
+     "word": "tranquil",
+     "nuance": "calm and serene"
+    },
+    {
+     "word": "still",
+     "nuance": "no movement or sound"
+    }
+   ],
+   "antonyms": [
+    "noisy"
+   ],
+   "note": "These synonyms can be used to describe a place with little or no noise, but 'peaceful' and 'tranquil' have stronger connotations of calmness."
+  },
+  {
+   "sense_id": 6,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "peaceful",
+     "nuance": "calm and undisturbed"
+    },
+    {
+     "word": "tranquil",
+     "nuance": "calm and serene"
+    },
+    {
+     "word": "undisturbed",
+     "nuance": "not bothered or interrupted"
+    },
+    {
+     "word": "serene",
+     "nuance": "calm and peaceful"
+    }
+   ],
+   "antonyms": [
+    "busy"
+   ],
+   "note": "These synonyms can be used to describe a place or situation with little activity or few people, but 'peaceful' and 'tranquil' have stronger connotations of calmness."
+  },
+  {
+   "sense_id": 7,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "slow",
+     "nuance": "not much business"
+    },
+    {
+     "word": "sluggish",
+     "nuance": "lacking energy or activity"
+    }
+   ],
+   "antonyms": [
+    "busy"
+   ],
+   "note": "These synonyms can be used to describe a business with few customers, but 'sluggish' has a stronger connotation of lack of energy."
+  },
+  {
+   "sense_id": 1,
+   "pos": "noun",
+   "synonyms": [
+    {
+     "word": "tranquility",
+     "nuance": "more formal"
+    },
+    {
+     "word": "calm",
+     "nuance": "similar but can refer to lack of agitation"
+    },
+    {
+     "word": "stillness",
+     "nuance": "complete absence of sound or movement"
+    },
+    {
+     "word": "serenity",
+     "nuance": "peace of mind"
+    }
+   ],
+   "antonyms": [
+    "noise",
+    "turmoil"
+   ],
+   "note": "These synonyms can be used to describe a state of calm and peacefulness, but 'tranquility' and 'serenity' are more formal, and 'stillness' implies a complete absence of sound or movement."
+  },
+  {
+   "sense_id": 2,
+   "pos": "noun",
+   "synonyms": [
+    {
+     "word": "silence",
+     "nuance": "complete absence of sound"
+    },
+    {
+     "word": "stillness",
+     "nuance": "complete absence of sound or movement"
+    }
+   ],
+   "antonyms": [
+    "noise"
+   ],
+   "note": "These synonyms can be used to describe a complete absence of sound, but 'stillness' implies a complete absence of movement as well."
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "صوت کم یا هیچ صدا نمی‌کند.",
+   "examples": [
+    {
+     "en": "We’ll have to be quiet so as not to wake the baby.",
+     "fa": "باید صدا نکند تا نوزاد بیدار نشود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "It’s a nice car. The engine’s really quiet.",
+     "fa": "این ماشین خوب است. موتورش خیلی صدا نمی‌کند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I’ll be as quiet as a mouse (= very quiet).",
+     "fa": "من صدا نمی‌کنم مثل یک موش.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "کم صحبت می‌کند یا هیچ چیز نمی‌گوید.",
+   "examples": [
+    {
+     "en": "You’re very quiet, Mom – is anything the matter?",
+     "fa": "تو خیلی صامت هستی، مادر. مشکلی دارید؟",
+     "source": "dictionary"
+    },
+    {
+     "en": "I didn’t know anything about it so I just kept quiet.",
+     "fa": "من هیچ چیز از آن نمی‌دانستم، پس صامت ماندم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The crowd went quiet.",
+     "fa": "هیچ‌کس صدا نکرده بود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "a woman whose life of quiet desperation threatens to overwhelm her",
+     "fa": "یک زن که زندگی صامت و ناامیدانه‌اش تهدید می‌کند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Jack’s air of quiet authority",
+     "fa": "حالت آرام و قدرتمند جک.",
+     "source": "dictionary"
+    },
+    {
+     "en": "a strange, quiet girl",
+     "fa": "یک دختر عجیب و صامت.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "یک جمله یا عبارت که صدا نمی‌کند.",
+   "examples": [
+    {
+     "en": "I wrote a quiet note to my friend.",
+     "fa": "یک یادداشت صامت به دوستم نوشتم.",
+     "source": "generated"
+    }
+   ]
+  },
+  {
+   "sense_id": 4,
+   "definition_fa": "یک رنگ که روشن نیست و چشم را آزار نمی‌دهد.",
+   "examples": [
+    {
+     "en": "She chose a quiet color for her bedroom.",
+     "fa": "او یک رنگ آرام برای اتاق خود انتخاب کرد.",
+     "source": "generated"
+    }
+   ]
+  },
+  {
+   "sense_id": 5,
+   "definition_fa": "یک مکان که صدا ندارد یا صدا کمی دارد.",
+   "examples": [
+    {
+     "en": "Our hotel room was comfortable and quiet.",
+     "fa": "اتاق هتل ما آرام و راحتی بود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "When they walked into the pub, the place went quiet.",
+     "fa": "هنگامی که به بار رفتند، مکان صامت شد.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 6,
+   "definition_fa": "بدون فعالیت زیاد یا بدون مردم زیادی.",
+   "examples": [
+    {
+     "en": "It was a Sunday, about three o'clock, and the streets were quiet.",
+     "fa": "یک روز یکشنبه بود، حدود ساعت سه، و خیابان‌ها آرام بودند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I’d love to go on holiday somewhere where it’s nice and quiet.",
+     "fa": "می‌خواهم به جایی برای تعطیلات بروم که آرام و خوشگله باشد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Anthony met her in the bar, and they found a quiet corner where they could talk.",
+     "fa": "آنتونی با او در بار ملاقات کرد و یک گوشه آرام پیدا کردند که بتوانند صحبت کنند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I’m going to have a quiet night in (= an evening when you stay at home and relax).",
+     "fa": "من می‌خواهم یک شب آرام در خانه بمانم (= یک شب که در خانه می‌مانید و آرام می‌شوید).",
+     "source": "dictionary"
+    },
+    {
+     "en": "He wants a quiet life, while she wants to go out partying.",
+     "fa": "او می‌خواهد زندگی آرام داشته باشد، در حالی که او می‌خواهد بیرون برود و جشن بگیرد.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 7,
+   "definition_fa": "اگر کسب و کار آرام باشد، مشتری کمی دارد.",
+   "examples": [
+    {
+     "en": "August is a quiet time of year for the retail trade.",
+     "fa": "آگوست یک زمان آرام برای تجارت خرده‌فروشی است.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 8,
+   "definition_fa": "حالت آرامش، آرامش و صلح.",
+   "examples": [
+    {
+     "en": "We were enjoying the quiet of the forest.",
+     "fa": "ما از آرامش جنگل لذت می‌بردیم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I’ve had an awful day – now I just want some peace and quiet.",
+     "fa": "روز بدی داشتم – حالا فقط می‌خواهم آرامش و سکوت داشته باشم.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 9,
+   "definition_fa": "سکوت.",
+   "examples": [
+    {
+     "en": "Can I have some quiet, please?",
+     "fa": "می‌توانم کمی سکوت داشته باشم، لطفاً؟",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 10,
+   "definition_fa": "اگر کسب و کار، بازار و غیره آرام باشد، مشتری کمی دارد یا فعالیت کمی دارد.",
+   "examples": [
+    {
+     "en": "August is a quiet time of year for the retail trade.",
+     "fa": "آگوست یک زمان آرام برای تجارت خرده‌فروشی است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The market has been quiet this morning.",
+     "fa": "بازار امروز صبح آرام بوده است.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 11,
+   "definition_fa": "حق استفاده از ملک یا زمین بدون هیچ دخالت.",
+   "examples": [
+    {
+     "en": "The purchaser shall have quiet enjoyment of the land.",
+     "fa": "خریدار باید از زمین بدون هیچ دخالت استفاده کند.",
+     "source": "dictionary"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "quiet",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنای اصلی و رایج‌ترین کاربرد کلمه است."
+   },
+   {
+    "sense_id": 2,
+    "reason_fa": "این معنای دوم رایج‌ترین کاربرد کلمه در گفتگو است."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "quiet confidence",
+    "fa": "اطمینان آرام",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "quiet authority",
+    "fa": "سلطه آرام",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "quiet desperation",
+    "fa": "ناراحتی آرام",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "quiet",
+   "pos": "adjective",
+   "fa": "آرام"
+  },
+  {
+   "word": "quiet",
+   "pos": "noun",
+   "fa": "آرامش"
+  },
+  {
+   "word": "quietly",
+   "pos": "adverb",
+   "fa": "به طور آرام"
+  },
+  {
+   "word": "quietness",
+   "pos": "noun",
+   "fa": "آرامش"
+  },
+  {
+   "word": "unquiet",
+   "pos": "adjective",
+   "fa": "بی‌ارام"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "senses[1].examples[0].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "تو خیلی صامت هستی، مادر – مشکلی وجود دارد؟ -> تو خیلی صامت هستی، مادر؟ مشکلی داره؟"
+  },
+  {
+   "path": "senses[1].examples[1].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "من هیچ چیز از آن نمی‌دانستم، بنابراین صامت ماندم. -> من هیچ چیز ازش نمی‌دانستم، پس صامت ماندم."
+  },
+  {
+   "path": "senses[1].examples[2].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "جمعیت صامت شدند. -> جمعیت صامت شدند."
+  },
+  {
+   "path": "senses[1].examples[3].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "یک زن که زندگی صامت و ناامیدانه اش تهدید می‌کند. -> یک زن که زندگی صامت و ناامیدانه‌اش تهدید می‌کند."
+  },
+  {
+   "path": "senses[1].examples[4].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "هوا و هوای قدرت صامت جک -> هوای قدرت صامت جک"
+  },
+  {
+   "path": "senses[1].examples[5].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "یک دختر عجیب و صامت -> یک دختر عجیب و صامت"
+  },
+  {
+   "path": "senses[2].examples[0].fa",
+   "problem": "Incorrect sense ID",
+   "fix": "Move this example to sense 2"
+  },
+  {
+   "path": "senses[2].examples[1].fa",
+   "problem": "Incorrect sense ID",
+   "fix": "Move this example to sense 2"
+  },
+  {
+   "path": "senses[5].examples[0].fa",
+   "problem": "Incorrect sense ID",
+   "fix": "Move this example to sense 5"
+  },
+  {
+   "path": "senses[6].examples[0].fa",
+   "problem": "Incorrect sense ID",
+   "fix": "Move this example to sense 6"
+  },
+  {
+   "path": "senses[6].examples[1].fa",
+   "problem": "Incorrect sense ID",
+   "fix": "Move this example to sense 6"
+  },
+  {
+   "path": "senses[6].examples[2].fa",
+   "problem": "Incorrect sense ID",
+   "fix": "Move this example to sense 6"
+  },
+  {
+   "path": "senses[6].examples[3].fa",
+   "problem": "Incorrect sense ID",
+   "fix": "Move this example to sense 6"
+  },
+  {
+   "path": "senses[6].examples[4].fa",
+   "problem": "Incorrect sense ID",
+   "fix": "Move this example to sense 6"
+  },
+  {
+   "path": "senses[0].examples[2].fa",
+   "problem": "Incorrect translation",
+   "fix": "من صدا نمی‌زنم. -> من صدا نمی‌زنم."
+  },
+  {
+   "path": "senses[1].synonyms",
+   "problem": "Synonym list does not match the exact sense meaning",
+   "fix": "Add synonyms specific to the sense of not saying much or not saying anything"
+  },
+  {
+   "path": "senses[1].antonyms",
+   "problem": "Antonym list does not match the exact sense meaning",
+   "fix": "Add antonyms specific to the sense of not saying much or not saying anything"
+  },
+  {
+   "path": "senses[5].antonyms",
+   "problem": "Antonym list copied blindly",
+   "fix": "Ensure antonyms match the exact sense meaning"
+  },
+  {
+   "path": "senses[6].antonyms",
+   "problem": "Antonym list copied blindly",
+   "fix": "Ensure antonyms match the exact sense meaning"
+  },
+  {
+   "path": "senses[7].antonyms",
+   "problem": "Antonym list copied blindly",
+   "fix": "Ensure antonyms match the exact sense meaning"
+  },
+  {
+   "path": "/pos",
+   "problem": "Incorrect part of speech",
+   "fix": "Should be 'adjective' for senses 1 and 2, and 'noun' for senses 3 and 4"
+  },
+  {
+   "path": "/senses/0/sense_id",
+   "problem": "Incorrect sense_id",
+   "fix": "Should be 3"
+  },
+  {
+   "path": "/senses/0/definition_fa",
+   "problem": "Incorrect translation",
+   "fix": "Should be 'حالت آرامش، سکوت و صلح'"
+  },
+  {
+   "path": "/senses/0/preposition",
+   "problem": "Missing preposition",
+   "fix": "Should be 'of'"
+  },
+  {
+   "path": "/senses/0/synonyms/0/nuance",
+   "problem": "Incorrect nuance",
+   "fix": "Should be 'more formal and calm'"
+  },
+  {
+   "path": "/senses/0/synonyms/1/nuance",
+   "problem": "Incorrect nuance",
+   "fix": "Should be 'similar but can refer to lack of noise'"
+  },
+  {
+   "path": "/senses/0/antonyms",
+   "problem": "Antonyms do not match the sense",
+   "fix": "Should include 'disturbance'"
+  },
+  {
+   "path": "/senses/1/sense_id",
+   "problem": "Incorrect sense_id",
+   "fix": "Should be 4"
+  },
+  {
+   "path": "/senses/1/definition_fa",
+   "problem": "Incorrect translation",
+   "fix": "Should be 'سکوت'"
+  },
+  {
+   "path": "/senses/1/antonyms",
+   "problem": "Antonyms do not match the sense",
+   "fix": "Should include 'sound'"
+  },
+  {
+   "path": "/senses",
+   "problem": "Missing senses",
+   "fix": "Senses 1, 2, 5, 6, and 7 for the adjective are missing"
+  },
+  {
+   "path": "/senses",
+   "problem": "Missing senses",
+   "fix": "Senses 1 and 2 for the adjective (different from noun senses) are missing"
+  }
+ ]
+}

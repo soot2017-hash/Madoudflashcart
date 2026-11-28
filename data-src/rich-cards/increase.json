@@ -1,0 +1,641 @@
+{
+ "word": "increase",
+ "ipa_uk": "/ɪnˈkriːs/",
+ "ipa_us": null,
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "verb",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "to become larger in amount, number, or degree",
+     "definition_fa": "بیشتر شدن در مقدار، تعداد یا درجه",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[intransitive]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The yen is forecast to increase in value over the next year.",
+       "fa": "پیش‌بینی می‌شود در سال آینده ین در ارزش افزایش یابد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Manufacturing output increased 0.6% in July.",
+       "fa": "تولید صنعتی در ژوئیه 0.6% افزایش یافت.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Sales increased to 11.5 million tons from 11 million tons.",
+       "fa": "فروش از 11 میلیون تن به 11.5 میلیون تن افزایش یافت.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The oil that it uses has increased in price to $13 a barrel.",
+       "fa": "نفت که از آن استفاده می‌کند، قیمت آن به 13 دلار بر بارل افزایش یافته است.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "rise",
+       "nuance": "more formal"
+      },
+      {
+       "word": "grow",
+       "nuance": "more general"
+      }
+     ],
+     "antonyms": [
+      "decrease"
+     ]
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "to make something larger in amount, number, or degree",
+     "definition_fa": "چیز را در مقدار، تعداد یا درجه بزرگتر کرد",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[transitive]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The rail company increased the number of passengers it carried last year by 14%.",
+       "fa": "شرکت راه‌آهن در سال گذشته تعداد مسافران را که حمل کرد 14% افزایش داد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "He has increased the number of his licensing agreements.",
+       "fa": "او تعداد قراردادهای مجوز خود را افزایش داده است.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "raise",
+       "nuance": "more formal"
+      }
+     ],
+     "antonyms": [
+      "decrease"
+     ]
+    }
+   ]
+  },
+  {
+   "pos": "noun",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "a rise in amount, number, or degree",
+     "definition_fa": "افزایش در مقدار، تعداد یا درجه",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "an increase in the crime rate",
+       "fa": "افزایش در میزان جرم",
+       "source": "dictionary"
+      },
+      {
+       "en": "Recent tax increases have affected the poor more than the rich.",
+       "fa": "افزایش‌های اخیر مالیات بر فقرا بیشتر از غنی‌ها تأثیر گذاشته است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "the dramatic increase in the population aged over 65",
+       "fa": "افزایش چشمگیری در جمعیت بالای ۶۵ سال",
+       "source": "dictionary"
+      },
+      {
+       "en": "There has been a marked increase in the use of firearms.",
+       "fa": "افزایش قابل توجهی در استفاده از سلاح‌های آتشین رخ داده است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Cases of tuberculosis are on the increase.",
+       "fa": "موردهای بیماری سل در حال افزایش است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "There was an increase in delays of deliveries of supplies.",
+       "fa": "افزایش در تأخیرات در تحویل مواد مورد نیاز رخ داده است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Demand for low-cost housing is on the increase.",
+       "fa": "طلب برای مسکن ارزان قیمت در حال افزایش است.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "rise",
+       "nuance": null
+      },
+      {
+       "word": "growth",
+       "nuance": null
+      }
+     ],
+     "antonyms": [
+      "decrease",
+      "decline",
+      "drop"
+     ]
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "when an amount is increased by a company or government",
+     "definition_fa": "وقتی یک مبلغ توسط یک شرکت یا دولت افزایش می‌یابد",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Tobacco use in the state fell mostly because of the rise in the cost of cigarettes as a result of the tax increase.",
+       "fa": "استفاده از تنباکو در ایالت بیشتر به دلیل افزایش قیمت سیگار به دلیل افزایش مالیات کاهش یافت.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": [
+      "decrease",
+      "reduction"
+     ]
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "rise",
+     "nuance": "more formal"
+    },
+    {
+     "word": "grow",
+     "nuance": "more general"
+    },
+    {
+     "word": "expand",
+     "nuance": "more formal"
+    },
+    {
+     "word": "escalate",
+     "nuance": "more formal, often used for negative contexts"
+    }
+   ],
+   "antonyms": [
+    "decrease",
+    "diminish",
+    "reduce"
+   ],
+   "note": "Intransitive verb, often used with 'in' + noun phrase."
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "raise",
+     "nuance": "more formal"
+    },
+    {
+     "word": "boost",
+     "nuance": "informal"
+    },
+    {
+     "word": "augment",
+     "nuance": "more formal"
+    }
+   ],
+   "antonyms": [
+    "decrease",
+    "reduce",
+    "lower"
+   ],
+   "note": "Transitive verb, often used with direct object + noun phrase."
+  },
+  {
+   "sense_id": 1,
+   "pos": "noun",
+   "synonyms": [
+    {
+     "word": "rise",
+     "nuance": null
+    },
+    {
+     "word": "growth",
+     "nuance": null
+    },
+    {
+     "word": "uptrend",
+     "nuance": "more formal, often used in economics"
+    },
+    {
+     "word": "escalation",
+     "nuance": "more formal, often used for negative contexts"
+    }
+   ],
+   "antonyms": [
+    "decrease",
+    "decline",
+    "drop"
+   ],
+   "note": "Uncountable noun, often used with 'in' + noun phrase."
+  },
+  {
+   "sense_id": 2,
+   "pos": "noun",
+   "synonyms": [],
+   "antonyms": [
+    "decrease",
+    "reduction"
+   ],
+   "note": "Uncountable noun, often used in formal contexts."
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "اگر چیزی را افزایش دهید یا آن افزایش یابد، مقدار، تعداد یا درجه آن بیشتر می‌شود.",
+   "examples": [
+    {
+     "en": "Food prices increased by 10% in less than a year.",
+     "fa": "قیمت غذاها در کمتر از یک سال ۱۰ درصد افزایش یافت.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The salary is £18,600 a year, increasing to £23,000.",
+     "fa": "حقوق سالانه ۱۸۶۰۰ پوند است که به ۲۳۰۰۰ پوند افزایش می‌یابد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The population increased dramatically in the first half of the century.",
+     "fa": "جمعیت در نیمهٔ اول قرن به طور چشمگیری افزایش یافت.",
+     "source": "dictionary"
+    },
+    {
+     "en": "political tensions that might increase the likelihood of war",
+     "fa": "تensions سیاسی که احتمال جنگ را افزایش می‌دهند",
+     "source": "dictionary"
+    },
+    {
+     "en": "Visits to the site have increased threefold since May.",
+     "fa": "بازدیدها از این سایت از ماه مه به سه برابر افزایش یافته‌اند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Investments are certain to increase in value.",
+     "fa": "سرمایه‌گذاری‌ها قطعاً ارزش بیشتری خواهند داشت.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The population has gone up a lot.",
+     "fa": "جمعیت بسیار افزایش یافته است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Her investments all went up in value.",
+     "fa": "سرمایه‌گذاری‌های او همه ارزش بیشتری یافتند.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "مقدار، تعداد یا درجه چیزی را بیشتر می‌کند.",
+   "examples": [
+    {
+     "en": "The rail company increased the number of passengers it carried last year by 14%.",
+     "fa": "شرکت راه‌آهن تعداد مسافران را که در سال گذشته حمل کرد، ۱۴ درصد افزایش داد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "He has increased the number of his licensing agreements.",
+     "fa": "او تعداد قراردادهای مجوز خود را افزایش داده است.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "مقدار، تعداد یا درجه چیزی بیشتر می‌شود.",
+   "examples": [
+    {
+     "en": "The yen is forecast to increase in value over the next year.",
+     "fa": "پیش‌بینی می‌شود که ین در سال آینده ارزش بیشتری داشته باشد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Manufacturing output increased 0.6% in July.",
+     "fa": "تولید صنعتی در ژوئیه ۰٫۶ درصد افزایش یافت.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Sales increased to 11.5 million tons from 11 million tons.",
+     "fa": "فروش از ۱۱ میلیون تن به ۱۱٫۵ میلیون تن افزایش یافت.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The oil that it uses has increased in price to $13 a barrel.",
+     "fa": "قیمت نفت که آن را مصرف می‌کند به ۱۳ دلار بر barrel افزایش یافته است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The company increased its workforce by 20% this year.",
+     "fa": "شرکت این سال نیروی کار خود را ۲۰ درصد افزایش داد.",
+     "source": "generated"
+    }
+   ]
+  },
+  {
+   "sense_id": 1,
+   "definition_fa": "افزایش در مقدار، تعداد یا درجه",
+   "examples": [
+    {
+     "en": "an increase in the crime rate",
+     "fa": "افزایش در میزان جرم و جنایت",
+     "source": "dictionary"
+    },
+    {
+     "en": "Recent tax increases have affected the poor more than the rich.",
+     "fa": "افزایش‌های اخیر مالیات بر فقرا بیشتر از ثروتمندان تأثیر گذاشته است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "the dramatic increase in the population aged over 65",
+     "fa": "افزایش چشمگیر جمعیت بالای ۶۵ سال",
+     "source": "dictionary"
+    },
+    {
+     "en": "There has been a marked increase in the use of firearms.",
+     "fa": "افزایش قابل توجهی در استفاده از سلاح‌های آتشین رخ داده است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Cases of tuberculosis are on the increase.",
+     "fa": "مردم مبتلا به سل در حال افزایش هستند.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "وقتی یک مبلغ توسط یک شرکت یا دولت افزایش می‌یابد",
+   "examples": [
+    {
+     "en": "Tobacco use in the state fell mostly because of the rise in the cost of cigarettes as a result of the tax increase.",
+     "fa": "استفاده از توتون در ایالت بیشتر به دلیل افزایش قیمت سیگار به دلیل افزایش مالیات کاهش یافت.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The government is planning an increase in the minimum wage.",
+     "fa": "دولت برنامه‌ای برای افزایش حداقل دستمزد دارد.",
+     "source": "generated"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "increase",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنای اصلی و رایج‌تر است."
+   },
+   {
+    "sense_id": 2,
+    "reason_fa": "این معنای دیگر رایج است."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "increase in value",
+    "fa": "افزایش ارزش",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "increase in price",
+    "fa": "افزایش قیمت",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "increase in importance",
+    "fa": "افزایش اهمیت",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "increase",
+   "pos": "verb",
+   "fa": "افزایش دادن"
+  },
+  {
+   "word": "increase",
+   "pos": "noun",
+   "fa": "افزایش"
+  },
+  {
+   "word": "increasing",
+   "pos": "adjective",
+   "fa": "در حال افزایش"
+  },
+  {
+   "word": "increasingly",
+   "pos": "adverb",
+   "fa": "به طور متناوب"
+  },
+  {
+   "word": "decrease",
+   "pos": "verb",
+   "fa": "کاهش دادن"
+  },
+  {
+   "word": "decrease",
+   "pos": "noun",
+   "fa": "کاهش"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "pos",
+   "problem": "Missing noun part of speech",
+   "fix": "Add noun part of speech"
+  },
+  {
+   "path": "senses[0].definition_fa",
+   "problem": "AWKWARD PHRASE",
+   "fix": "Use more natural Persian phrasing"
+  },
+  {
+   "path": "senses[0].examples[0].fa",
+   "problem": "AWKWARD PHRASE",
+   "fix": "Use more natural Persian phrasing"
+  },
+  {
+   "path": "senses[0].examples[1].fa",
+   "problem": "AWKWARD PHRASE",
+   "fix": "Use more natural Persian phrasing"
+  },
+  {
+   "path": "senses[0].examples[2].fa",
+   "problem": "AWKWARD PHRASE",
+   "fix": "Use more natural Persian phrasing"
+  },
+  {
+   "path": "senses[0].examples[3].fa",
+   "problem": "AWKWARD PHRASE",
+   "fix": "Use more natural Persian phrasing"
+  },
+  {
+   "path": "senses[1].definition_fa",
+   "problem": "AWKWARD PHRASE",
+   "fix": "Use more natural Persian phrasing"
+  },
+  {
+   "path": "senses[1].examples[0].fa",
+   "problem": "AWKWARD PHRASE",
+   "fix": "Use more natural Persian phrasing"
+  },
+  {
+   "path": "senses[1].examples[1].fa",
+   "problem": "AWKWARD PHRASE",
+   "fix": "Use more natural Persian phrasing"
+  },
+  {
+   "path": "senses[0].grammar_pattern",
+   "problem": "MISSING INFORMATION",
+   "fix": "Add transitive pattern"
+  },
+  {
+   "path": "senses[0].synonyms",
+   "problem": "SYNONYM DOES NOT MATCH SENSE",
+   "fix": "Remove 'grow'"
+  },
+  {
+   "path": "senses[0].antonyms",
+   "problem": "ANTONYM LIST COPIED",
+   "fix": "Remove antonyms list"
+  },
+  {
+   "path": "senses[1].antonyms",
+   "problem": "ANTONYM LIST COPIED",
+   "fix": "Remove antonyms list"
+  },
+  {
+   "path": "senses[1].synonyms",
+   "problem": "SYNONYM DOES NOT MATCH SENSE",
+   "fix": "Add 'enlarge'"
+  },
+  {
+   "path": "senses[1].synonyms",
+   "problem": "SYNONYM DOES NOT MATCH SENSE",
+   "fix": "Add 'augment'"
+  },
+  {
+   "path": "/pos",
+   "problem": "Incomplete data",
+   "fix": "Include both 'verb' and 'noun' parts of speech"
+  },
+  {
+   "path": "/senses/0/examples/1/fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Use natural Persian phrasing"
+  },
+  {
+   "path": "/senses/0/examples/2/fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Use natural Persian phrasing"
+  },
+  {
+   "path": "/senses/0/examples/3/fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Use natural Persian phrasing"
+  },
+  {
+   "path": "/senses/0/examples/4/fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Use natural Persian phrasing"
+  },
+  {
+   "path": "/senses/0/examples/5/fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Use natural Persian phrasing"
+  },
+  {
+   "path": "/senses/0/examples/6/fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Use natural Persian phrasing"
+  },
+  {
+   "path": "/senses/0/synonyms/0/nuance",
+   "problem": "Missing value",
+   "fix": "Set to null"
+  },
+  {
+   "path": "/senses/0/synonyms/1/nuance",
+   "problem": "Missing value",
+   "fix": "Set to null"
+  },
+  {
+   "path": "/senses/0/antonyms",
+   "problem": "Synonym or antonym lists copied blindly across different senses",
+   "fix": "Remove 'decline' and 'drop'"
+  },
+  {
+   "path": "/senses/1/antonyms",
+   "problem": "Synonym or antonym lists copied blindly across different senses",
+   "fix": "Remove 'reduction'"
+  },
+  {
+   "path": "/senses/1/examples/0/fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Use natural Persian phrasing"
+  }
+ ]
+}

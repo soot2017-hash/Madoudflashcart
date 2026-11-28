@@ -1,0 +1,515 @@
+{
+ "word": "suggest",
+ "ipa_uk": "/səˈdʒest/",
+ "ipa_us": "/səɡˈdʒest/",
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "verb",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "to tell someone your ideas about what they should do, where they should go, etc.",
+     "definition_fa": "به کسی پیشنهاد می‌دهد که چه کاری انجام دهد یا به کجا برود.",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[transitive]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Her mother suggested that she should go and see the doctor.",
+       "fa": "مادرش پیشنهاد داد که به پزشک برود.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Johnson suggested to Boswell that they should buy the island.",
+       "fa": "جونسون به بوسول پیشنهاد داد که جزیره را بخرند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Tracey suggested meeting for a drink after work.",
+       "fa": "تریسی پیشنهاد داد که بعد از کار برای نوشیدن ملاقات کنند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Can you suggest what kind of tool I should use?",
+       "fa": "می‌توانید پیشنهاد دهید که چه نوع ابزار باید بکار ببردم؟",
+       "source": "dictionary"
+      },
+      {
+       "en": "The zoo asked its visitors to suggest a name for the new baby panda.",
+       "fa": "زو پیشنهاد داد که بازدیدکنندگان نامی برای پاندای نوظهور پیشنهاد دهند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I suggest you call him first.",
+       "fa": "پیشنهاد می‌کنم که ابتدا به او تلفن کنید.",
+       "source": "dictionary"
+      },
+      {
+       "en": "It has been suggested that the manager will resign if any more players are sold.",
+       "fa": "پیشنهاد شده است که مدیر استعفا خواهد داد اگر بازیکنان بیشتری فروخته شوند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "May I suggest that you think carefully before rushing into this?",
+       "fa": "می‌توانم پیشنهاد کنم که قبل از ورود به این موضوع، فکر کنید؟",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "propose",
+       "nuance": "more formal"
+      },
+      {
+       "word": "advise",
+       "nuance": "more formal"
+      }
+     ],
+     "antonyms": []
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "to make someone think that a particular thing is true",
+     "definition_fa": "به کسی این فکر را می‌دهد که یک چیز خاص درست است.",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[transitive]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Opinion polls suggest that only 10% of the population trust the government.",
+       "fa": "آمار نظرسنجی نشان می‌دهد که فقط 10% از جمعیت به دولت اعتماد دارند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Trends in spending and investment suggest a gradual economic recovery.",
+       "fa": "روندهای مصرف و سرمایه‌گذاری به یک بهبود اقتصادی تدریجی اشاره می‌کنند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The evidence suggests that single fathers are more likely to work than single mothers.",
+       "fa": "دلیل‌ها نشان می‌دهند که پدرانی که تنها هستند، بیشتر از مادران تنها کار می‌کنند.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "indicate",
+       "nuance": "neutral"
+      }
+     ],
+     "antonyms": []
+    },
+    {
+     "sense_id": 3,
+     "definition_en": "to tell someone about someone or something that is suitable for a particular job or activity",
+     "definition_fa": "به کسی درباره کسی یا چیزی که برای یک شغل یا فعالیت مناسب است، می‌گوید.",
+     "ielts_priority": "peripheral",
+     "ielts_skills": [
+      "writing",
+      "speaking"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[transitive]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "John Roberts has been suggested for the post of manager.",
+       "fa": "جان رابرتز برای سمت مدیر پیشنهاد شده است.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "recommend",
+       "nuance": "neutral"
+      }
+     ],
+     "antonyms": []
+    },
+    {
+     "sense_id": 4,
+     "definition_en": "to state something in an indirect way",
+     "definition_fa": "یک چیز را به طور غیرمستقیم بیان می‌کند.",
+     "ielts_priority": "peripheral",
+     "ielts_skills": [
+      "writing",
+      "speaking"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[transitive]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Are you suggesting my husband’s been drinking?",
+       "fa": "آیا می‌گویید که شوهرم می‌خورد؟",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 5,
+     "definition_en": "to remind someone of something or help them to imagine it",
+     "definition_fa": "به کسی یادآوری می‌کند یا به آنها کمک می‌کند تا آن را تصور کنند.",
+     "ielts_priority": "peripheral",
+     "ielts_skills": [
+      "writing",
+      "reading"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[transitive]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The stage was bare, with only the lighting to suggest a prison.",
+       "fa": "صحنه خالی بود، فقط روشنایی به زندان اشاره می‌کرد.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "evoke",
+       "nuance": "neutral"
+      }
+     ],
+     "antonyms": []
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "propose",
+     "nuance": "more formal"
+    },
+    {
+     "word": "advise",
+     "nuance": "more formal"
+    },
+    {
+     "word": "recommend",
+     "nuance": "neutral"
+    },
+    {
+     "word": "propose",
+     "nuance": "neutral"
+    }
+   ],
+   "antonyms": [],
+   "note": "The synonyms 'propose' and 'advise' are more formal than 'suggest'. 'Recommend' is neutral and can be used interchangeably in many contexts."
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "indicate",
+     "nuance": "neutral"
+    },
+    {
+     "word": "imply",
+     "nuance": "neutral"
+    },
+    {
+     "word": "point to",
+     "nuance": "neutral"
+    }
+   ],
+   "antonyms": [],
+   "note": "The synonyms 'indicate', 'imply', and 'point to' can be used interchangeably in many contexts."
+  },
+  {
+   "sense_id": 3,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "recommend",
+     "nuance": "neutral"
+    }
+   ],
+   "antonyms": [],
+   "note": "The synonym 'recommend' is neutral and can be used interchangeably in many contexts."
+  },
+  {
+   "sense_id": 4,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "imply",
+     "nuance": "neutral"
+    }
+   ],
+   "antonyms": [],
+   "note": "The synonym 'imply' is neutral and can be used interchangeably in many contexts."
+  },
+  {
+   "sense_id": 5,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "evoke",
+     "nuance": "neutral"
+    },
+    {
+     "word": "conjure up",
+     "nuance": "neutral"
+    }
+   ],
+   "antonyms": [],
+   "note": "The synonyms 'evoke' and 'conjure up' are neutral and can be used interchangeably in many contexts."
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "به کسی ایده‌هایی در مورد آنچه باید انجام دهد یا به کجا باید برود ارائه دهد.",
+   "examples": [
+    {
+     "en": "Her mother suggested that she should go and see the doctor.",
+     "fa": "مادرش پیشنهاد داد که به پزشک برود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Johnson suggested to Boswell that they should buy the island.",
+     "fa": "جانسون به بوسول پیشنهاد داد که جزیره را خریدند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Tracey suggested meeting for a drink after work.",
+     "fa": "تریسی پیشنهاد داد که بعد از کار برای نوشیدن ملاقات کنند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Can you suggest what kind of tool I should use?",
+     "fa": "می‌توانید به من بگویید که چه نوع ابزار باید استفاده کنم؟",
+     "source": "dictionary"
+    },
+    {
+     "en": "The zoo asked its visitors to suggest a name for the new baby panda.",
+     "fa": "باغ‌وحش از بازدیدکنندگان خود خواست تا نامی برای پاندای نوظهور پیشنهاد دهند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I suggest you call him first.",
+     "fa": "پیشنهاد می‌کنم که ابتدا به او تلفن کنید.",
+     "source": "dictionary"
+    },
+    {
+     "en": "It has been suggested that the manager will resign if any more players are sold.",
+     "fa": "پیشنهاد شده است که مدیر استعفا خواهد داد اگر بازیکنان بیشتری فروخته شوند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "May I suggest that you think carefully before rushing into this?",
+     "fa": "می‌توانم پیشنهاد کنم که قبل از ورود به این موضوع، فکر کنید؟",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "به کسی فکر کردن که یک چیز خاص درست است.",
+   "examples": [
+    {
+     "en": "Opinion polls suggest that only 10% of the population trust the government.",
+     "fa": "آمار نظرسنجی نشان می‌دهد که تنها 10% از جمعیت به دولت اعتماد دارند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Trends in spending and investment suggest a gradual economic recovery.",
+     "fa": "روندهای مصرف و سرمایه‌گذاری به بهبود اقتصادی تدریجی اشاره می‌کنند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The evidence suggests that single fathers are more likely to work than single mothers.",
+     "fa": "دليل‌ها نشان می‌دهند که پدرهایشان بیشتر از مادران تک‌خانوار به کار مشغول هستند.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "به کسی در مورد کسی یا چیزی که برای یک شغل یا فعالیت مناسب است، اطلاع دهد.",
+   "examples": [
+    {
+     "en": "John Roberts has been suggested for the post of manager.",
+     "fa": "جان رابرتز برای پست مدیر پیشنهاد شده است.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 4,
+   "definition_fa": "چیزی را به صورت غیرمستقیم بیان کند.",
+   "examples": [
+    {
+     "en": "Are you suggesting my husband’s been drinking?",
+     "fa": "آیا می‌گویید شوهرم می‌خورد؟",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 5,
+   "definition_fa": "به کسی یادآوری کند یا به او کمک کند تا چیزی را تصور کند.",
+   "examples": [
+    {
+     "en": "The stage was bare, with only the lighting to suggest a prison.",
+     "fa": "ساحه خالی بود، فقط روشنایی به زندان اشاره می‌کرد.",
+     "source": "dictionary"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "suggest",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنا از نظر کاربرد در زبان روزمره و در آزمون‌های زبان بسیار مهم است."
+   },
+   {
+    "sense_id": 2,
+    "reason_fa": "این معنا در بیان نظرات و نتایج تحقیقات بسیار کاربردی است."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "can/may I suggest",
+    "fa": "می‌توانم پیشنهاد کنم",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "evidence/results/data/studies etc suggest(s) that",
+    "fa": "دلیل/نتایج/داده‌ها/تحقیقات etc نشان می‌دهند که",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "suggest",
+   "pos": "verb",
+   "fa": "پیشنهاد کردن"
+  },
+  {
+   "word": "suggestion",
+   "pos": "noun",
+   "fa": "پیشنهاد"
+  },
+  {
+   "word": "suggestive",
+   "pos": "adjective",
+   "fa": "پیشنهادکننده"
+  },
+  {
+   "word": "unsuggestive",
+   "pos": "adjective",
+   "fa": "غیرپیشنهادکننده"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "senses[0].examples[4].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "زو از بازدیدکنندگان خواسته است که نامی برای پاندای نوظهور پیشنهاد دهند."
+  },
+  {
+   "path": "senses[0].examples[5].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "پیشنهاد می‌کنم که ابتدا به او تلفن کنید."
+  },
+  {
+   "path": "senses[0].examples[6].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "پیشنهاد شده است که اگر بازیکنان بیشتری فروخته شوند، مدیر استعفا خواهد داد."
+  },
+  {
+   "path": "senses[0].examples[7].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "آیا می‌توانم پیشنهاد کنم که قبل از ورود به این موضوع، فکر کنید؟"
+  },
+  {
+   "path": "senses[1].examples[0].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "آمار نظرسنجی نشان می‌دهد که تنها 10% از جمعیت به دولت اعتماد دارند."
+  },
+  {
+   "path": "senses[1].examples[1].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "روندهای مصرف و سرمایه‌گذاری به یک بهبود اقتصادی تدریجی اشاره می‌کنند."
+  },
+  {
+   "path": "senses[1].examples[2].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "دلیل‌ها نشان می‌دهند که پدرانی که تنها هستند، بیشتر از مادران تنها کار می‌کنند."
+  },
+  {
+   "path": "senses[2].examples[0].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "جان رابرتز برای سمت مدیر پیشنهاد شده است."
+  },
+  {
+   "path": "senses[3].examples[0].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "آیا می‌گویید که شوهرم می‌خورد؟"
+  },
+  {
+   "path": "senses[4].examples[0].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "صحنه خالی بود، فقط روشنایی به زندان اشاره می‌کرد."
+  },
+  {
+   "path": "senses[0].synonyms[0].word",
+   "problem": "Synonym does not match the exact sense meaning",
+   "fix": "propose is not always more formal"
+  },
+  {
+   "path": "senses[0].synonyms[1].word",
+   "problem": "Synonym does not match the exact sense meaning",
+   "fix": "advise is not always more formal"
+  },
+  {
+   "path": "senses[1].synonyms[0].word",
+   "problem": "Synonym does not match the exact sense meaning",
+   "fix": "indicate is not always neutral"
+  },
+  {
+   "path": "senses[2].synonyms[0].word",
+   "problem": "Synonym does not match the exact sense meaning",
+   "fix": "recommend is not always neutral"
+  },
+  {
+   "path": "senses[4].synonyms[0].word",
+   "problem": "Synonym does not match the exact sense meaning",
+   "fix": "evoke is not always neutral"
+  }
+ ]
+}

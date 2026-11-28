@@ -1,0 +1,395 @@
+{
+ "word": "difficult",
+ "ipa_uk": "/ˈdɪfɪk ə lt/",
+ "ipa_us": null,
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "adjective",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "Hard to do, understand, or deal with.",
+     "definition_fa": "سخت و دشوار برای انجام دادن، فهمیدن یا کنار آمدن با آن",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "difficult (for somebody) to understand/find/obtain etc",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "a difficult question",
+       "fa": "یک سؤال دشوار",
+       "source": "dictionary"
+      },
+      {
+       "en": "an immensely difficult task",
+       "fa": "یک کار بسیار دشوار",
+       "source": "dictionary"
+      },
+      {
+       "en": "Was the exam very difficult?",
+       "fa": "آیا امتحان خیلی دشوار بود؟",
+       "source": "dictionary"
+      },
+      {
+       "en": "It’s difficult to see how more savings can be made.",
+       "fa": "درک اینکه چگونه می‌توان صرفه‌جویی بیشتری کرد دشوار است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "That’s rather difficult for me to explain.",
+       "fa": "توضیح دادن آن برای من نسبتاً دشوار است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "He’s finding it difficult to get a job.",
+       "fa": "او برای پیدا کردن کار با دشواری روبه‌رو است.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "Involving many problems and causing a lot of trouble or worry.",
+     "definition_fa": "پر از مشکل و موجب دردسر یا نگرانی",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "make life/things difficult for somebody",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "a difficult situation",
+       "fa": "یک موقعیت دشوار",
+       "source": "dictionary"
+      },
+      {
+       "en": "Things are a bit difficult at home at the moment.",
+       "fa": "اوضاع خانه در حال حاضر کمی دشوار است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "There could be difficult times ahead.",
+       "fa": "ممکن است روزهای دشواری در پیش باشد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "She’s doing everything she can to make life difficult for him.",
+       "fa": "او هر کاری از دستش برمی‌آید می‌کند تا زندگی را برای او دشوار کند.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 3,
+     "definition_en": "Describes someone who never seems pleased or satisfied.",
+     "definition_fa": "کسی که به نظر می‌رسد هیچ‌وقت راضی یا خشنود نیست",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "informal",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Don’t be so difficult!",
+       "fa": "این‌قدر سخت‌گیر نباش!",
+       "source": "dictionary"
+      },
+      {
+       "en": "a difficult customer",
+       "fa": "مشتری ناسازگار",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "hard",
+     "nuance": "Common and neutral; can describe tasks, questions, or exams."
+    },
+    {
+     "word": "challenging",
+     "nuance": "Often suggests that the task requires considerable effort or skill, but may be worthwhile."
+    },
+    {
+     "word": "demanding",
+     "nuance": "Emphasises that something requires sustained effort, skill, or attention."
+    },
+    {
+     "word": "arduous",
+     "nuance": "More formal; usually describes something requiring prolonged, strenuous effort."
+    }
+   ],
+   "antonyms": [
+    "easy",
+    "straightforward",
+    "simple"
+   ],
+   "note": "These synonyms fit the sense of requiring effort to do, understand, or deal with something. For example, “a challenging question” and “a straightforward question” are natural."
+  },
+  {
+   "sense_id": 2,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "troublesome",
+     "nuance": "Emphasises that something causes problems or inconvenience."
+    },
+    {
+     "word": "trying",
+     "nuance": "Often describes a period or situation that tests someone's patience or resilience."
+    },
+    {
+     "word": "problematic",
+     "nuance": "More formal; highlights complications or undesirable features."
+    },
+    {
+     "word": "tough",
+     "nuance": "Informal and common, especially for times or circumstances that are harsh or burdensome."
+    }
+   ],
+   "antonyms": [
+    "easy",
+    "smooth",
+    "trouble-free"
+   ],
+   "note": "This sense focuses on problems, worry, or hardship rather than simply the effort needed to complete a task. “A trying situation” and “a trouble-free situation” are natural alternatives."
+  },
+  {
+   "sense_id": 3,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "awkward",
+     "nuance": "Informal; suggests someone is being uncooperative or hard to deal with."
+    },
+    {
+     "word": "unreasonable",
+     "nuance": "Stronger and more critical; suggests that the person’s demands or behaviour are unfair."
+    },
+    {
+     "word": "fussy",
+     "nuance": "Suggests being hard to please, often about small details or preferences."
+    },
+    {
+     "word": "demanding",
+     "nuance": "Suggests that the person expects a great deal from others; not always as negative as “difficult.”"
+    }
+   ],
+   "antonyms": [
+    "easygoing",
+    "cooperative",
+    "accommodating"
+   ],
+   "note": "These describe a person who is hard to please or deal with. In “Don’t be so difficult!”, “Don’t be so awkward!” is informal, while “Don’t be so unreasonable!” is more forceful."
+  }
+ ],
+ "patterns_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "adjective",
+   "pattern": "difficult (for somebody) to do something",
+   "preposition": "for",
+   "example_with_pattern": "That’s rather difficult for me to explain."
+  },
+  {
+   "sense_id": 2,
+   "pos": "adjective",
+   "pattern": "make life/things difficult for somebody",
+   "preposition": "for",
+   "example_with_pattern": "She’s doing everything she can to make life difficult for him."
+  },
+  {
+   "sense_id": 3,
+   "pos": "adjective",
+   "pattern": null,
+   "preposition": null,
+   "example_with_pattern": null
+  }
+ ],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "انجام‌دادن، فهمیدن یا از عهده‌اش برآمدن دشوار",
+   "examples": [
+    {
+     "en": "a difficult question",
+     "fa": "یک پرسش دشوار",
+     "source": "dictionary"
+    },
+    {
+     "en": "an immensely difficult task",
+     "fa": "کاری فوق‌العاده دشوار",
+     "source": "dictionary"
+    },
+    {
+     "en": "Was the exam very difficult?",
+     "fa": "آیا امتحان خیلی دشوار بود؟",
+     "source": "dictionary"
+    },
+    {
+     "en": "It’s difficult to see how more savings can be made.",
+     "fa": "به‌سختی می‌توان فهمید چطور می‌شود باز هم صرفه‌جویی کرد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "That’s rather difficult for me to explain.",
+     "fa": "توضیح‌دادن آن برای من کمی دشوار است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "He’s finding it difficult to get a job.",
+     "fa": "او برای پیدا کردن کار به مشکل برخورده است.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "پر از مشکل و موجب دردسر یا نگرانی",
+   "examples": [
+    {
+     "en": "a difficult situation",
+     "fa": "وضعیتی دشوار",
+     "source": "dictionary"
+    },
+    {
+     "en": "Things are a bit difficult at home at the moment.",
+     "fa": "این روزها اوضاع در خانه کمی دشوار است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "There could be difficult times ahead.",
+     "fa": "ممکن است روزهای دشواری در پیش باشد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "She’s doing everything she can to make life difficult for him.",
+     "fa": "او هر کاری از دستش برمی‌آید می‌کند تا زندگی را برای او سخت کند.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "دربارهٔ کسی که به نظر می‌رسد هیچ‌وقت راضی یا خشنود نمی‌شود",
+   "examples": [
+    {
+     "en": "Don’t be so difficult!",
+     "fa": "این‌قدر سخت‌گیر نباش!",
+     "source": "dictionary"
+    },
+    {
+     "en": "a difficult customer",
+     "fa": "مشتری بدقلق",
+     "source": "dictionary"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "difficult",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "کاربرد رایج برای توصیف دشواریِ وظایف، پرسش‌ها و فهم موضوعات در آزمون و نوشتار."
+   },
+   {
+    "sense_id": 2,
+    "reason_fa": "برای توصیف موقعیت‌های پیچیده و مسئله‌دار در موضوعات اجتماعی و شخصی مفید است."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "difficult to understand",
+    "fa": "دشوار برای فهمیدن",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "a difficult situation",
+    "fa": "یک موقعیت دشوار",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "difficult times ahead",
+    "fa": "روزهای دشوار پیشِ رو",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "difficulty",
+   "pos": "noun",
+   "fa": "سختی"
+  },
+  {
+   "word": "difficult",
+   "pos": "adjective",
+   "fa": "دشوار"
+  },
+  {
+   "word": "difficultly",
+   "pos": "adverb",
+   "fa": "به‌سختی"
+  },
+  {
+   "word": "difficulty-free",
+   "pos": "adjective",
+   "fa": "بی‌دردسر"
+  },
+  {
+   "word": "difficulties",
+   "pos": "noun (plural)",
+   "fa": "مشکلات"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "senses[2].examples[0].fa",
+   "problem": "«سخت‌گیر» معمولاً به معنی strict است و دقیقاً حسِ «راضی یا خشنود نشدن» را نمی‌رساند.",
+   "fix": "ترجمه‌ای مانند «این‌قدر بهانه‌گیر نباش!» به‌کار ببرید."
+  },
+  {
+   "path": "senses[2].examples[1].fa",
+   "problem": "«مشتری ناسازگار» طبیعی نیست و معنای این حس را به‌روشنی منتقل نمی‌کند.",
+   "fix": "«مشتری بهانه‌گیر» یا «مشتری‌ای که راضی‌کردنش دشوار است» بنویسید."
+  }
+ ]
+}

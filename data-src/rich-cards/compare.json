@@ -1,0 +1,421 @@
+{
+ "word": "compare",
+ "ipa_uk": "/kəmˈpeə/",
+ "ipa_us": "/-ˈper/",
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "verb",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "to consider two or more things or people to show how they are similar or different",
+     "definition_fa": "دو چیز یا دو نفر را بررسی کرد تا تفاوت یا شباهت آن‌ها را نشان دهد",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[transitive]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The police compared the suspect’s fingerprints with those found at the crime scene.",
+       "fa": "پلیس اثر انگشت متهم را با آن‌هایی که در محل جرم یافت شده بود مقایسه کرد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Davies’ style of writing has been compared to Dickens’.",
+       "fa": "سبک نوشتن دیویس با دیکنز مقایسه شده است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The report compares the different types of home computer available.",
+       "fa": "گزارش انواع مختلف رایانه خانگی موجود را مقایسه می‌کند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Compare and contrast the main characters of these two novels.",
+       "fa": "کاراکترهای اصلی این دو رمان را مقایسه و تباین دهید.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "contrast",
+       "nuance": "emphasize differences"
+      },
+      {
+       "word": "analyze",
+       "nuance": "examine in detail"
+      }
+     ],
+     "antonyms": [
+      "ignore"
+     ]
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "to be better or worse than something else",
+     "definition_fa": "بهتر یا بدتر از چیزی دیگر باشد",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "speaking",
+      "writing"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[intransitive]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The quality of English wines can now compare with wines from Germany.",
+       "fa": "کیفیت شراب‌های انگلیسی اکنون می‌تواند با شراب‌های آلمان مقایسه شود.",
+       "source": "dictionary"
+      },
+      {
+       "en": "How does life in Britain compare with life in the States?",
+       "fa": "زندگی در بریتانیا چگونه با زندگی در ایالات متحده مقایسه می‌شود؟",
+       "source": "dictionary"
+      },
+      {
+       "en": "The imported fabric is 30% cheaper and compares favourably in quality.",
+       "fa": "نماهای وارداتی ۳۰٪ ارزان‌تر است و در کیفیت بهتر است.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    }
+   ]
+  },
+  {
+   "pos": "noun",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "an examination of two or more things to see how they are similar or different",
+     "definition_fa": "مقایسه دو چیز یا بیشتر برای دیدن تفاوت و شباهت",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "reading"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The report makes a detailed compare of the different types of home computer available.",
+       "fa": "گزارش یک مقایسه مفصل از انواع مختلف رایانه خانگی موجود ارائه می‌دهد.",
+       "source": "generated"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "comparison",
+       "nuance": null
+      }
+     ],
+     "antonyms": []
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "contrast",
+     "nuance": "emphasize differences"
+    },
+    {
+     "word": "analyze",
+     "nuance": "examine in detail"
+    },
+    {
+     "word": "examine",
+     "nuance": null
+    },
+    {
+     "word": "evaluate",
+     "nuance": "assess the value or quality"
+    }
+   ],
+   "antonyms": [
+    "ignore",
+    "overlook",
+    "disregard"
+   ],
+   "note": "In formal contexts, 'compare' can also mean 'to be similar to' (e.g., 'Her work compares favorably with that of her peers.')."
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "measure up",
+     "nuance": "be equal or superior to"
+    },
+    {
+     "word": "match",
+     "nuance": "be equal to"
+    },
+    {
+     "word": "stand up to",
+     "nuance": "be equal or superior to"
+    },
+    {
+     "word": "rival",
+     "nuance": "be equal or superior to"
+    }
+   ],
+   "antonyms": [
+    "differ",
+    "dissimilar"
+   ],
+   "note": "This sense is often used with 'with' or 'to'."
+  },
+  {
+   "sense_id": 1,
+   "pos": "noun",
+   "synonyms": [
+    {
+     "word": "comparison",
+     "nuance": null
+    },
+    {
+     "word": "analysis",
+     "nuance": "detailed examination"
+    },
+    {
+     "word": "evaluation",
+     "nuance": "assessment of value or quality"
+    }
+   ],
+   "antonyms": [],
+   "note": "In formal contexts, 'compare' can also refer to a person or thing used for comparison (e.g., 'There is no compare to her talent.')."
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "دو چیز یا دو نفر را بررسی کرد تا شباهت‌ها و تفاوت‌هایشان را نشان دهد.",
+   "examples": [
+    {
+     "en": "The police compared the suspect’s fingerprints with those found at the crime scene.",
+     "fa": "پلیس اثر انگشت متهم را با آثار انگشت‌هایی که در محل جرم یافت شده بودند مقایسه کرد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Davies’ style of writing has been compared to Dickens’.",
+     "fa": "سبک نوشتن دیویس را با دیکنز مقایسه کرده‌اند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The report compares the different types of home computer available.",
+     "fa": "گزارش انواع مختلف رایانه‌های خانگی موجود را مقایسه می‌کند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Compare and contrast the main characters of these two novels.",
+     "fa": "شخصیت‌های اصلی این دو رمان را مقایسه و تباین دهید.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "بهتر یا بدتر از چیزی دیگر باشد.",
+   "examples": [
+    {
+     "en": "The quality of English wines can now compare with wines from Germany.",
+     "fa": "کیفیت شراب‌های انگلیسی الان می‌تواند با شراب‌های آلمان مقایسه شود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "How does life in Britain compare with life in the States?",
+     "fa": "زندگی در بریتانیا چگونه با زندگی در ایالات متحده مقایسه می‌شود؟",
+     "source": "dictionary"
+    },
+    {
+     "en": "The imported fabric is 30% cheaper and compares favourably in quality.",
+     "fa": "نماهای وارداتی ۳۰ درصد ارزان‌تر هستند و در کیفیت بهتر مقایسه می‌شوند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The new car compares unfavorably with the old model.",
+     "fa": "ماشین جدید در مقایسه با مدل قدیمی بهتر نیست.",
+     "source": "generated"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "عمل یا فرایند مقایسه کردن.",
+   "examples": [
+    {
+     "en": "The compare between the two products was quite interesting.",
+     "fa": "مقایسه بین دو محصول بسیار جالب بود.",
+     "source": "generated"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "compare",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنا به طور گسترده در نوشتارهای علمی و مقایسه‌ای استفاده می‌شود."
+   },
+   {
+    "sense_id": 3,
+    "reason_fa": "این معنا به طور گسترده در نوشتارهای علمی و مقایسه‌ای استفاده می‌شود."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "compare and contrast",
+    "fa": "مقایسه و مقایسه",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "compare favourably with something",
+    "fa": "بهتر از چیزی باشد",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "compare unfavourably with something",
+    "fa": "بدتر از چیزی باشد",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "compare",
+   "pos": "verb",
+   "fa": "مقایسه کردن"
+  },
+  {
+   "word": "comparison",
+   "pos": "noun",
+   "fa": "مقایسه"
+  },
+  {
+   "word": "comparative",
+   "pos": "adjective",
+   "fa": "مقایسه‌ای"
+  },
+  {
+   "word": "comparatively",
+   "pos": "adverb",
+   "fa": "به طور مقایسه‌ای"
+  },
+  {
+   "word": "incomparable",
+   "pos": "adjective",
+   "fa": "بدون همتای"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "/senses/0/synonyms",
+   "problem": "Synonyms do not match the exact sense meaning.",
+   "fix": "Remove 'analyze' as it does not fit the sense of comparing similarities or differences."
+  },
+  {
+   "path": "/senses/0/synonyms",
+   "problem": "Synonyms do not match the exact sense meaning.",
+   "fix": "Remove 'contrast' as it is not a synonym but rather a related concept."
+  },
+  {
+   "path": "/senses/0/antonyms",
+   "problem": "Antonym does not match the exact sense meaning.",
+   "fix": "Remove 'ignore' as it is not a valid antonym for comparing similarities or differences."
+  },
+  {
+   "path": "/senses/0/definition_fa",
+   "problem": "Awkward literal phrasing.",
+   "fix": "Change to 'دو چیز یا دو نفر را بررسی کرد تا شباهت یا تفاوت آن‌ها را نشان دهد'."
+  },
+  {
+   "path": "/senses/0/examples/1/fa",
+   "problem": "Awkward literal phrasing.",
+   "fix": "Change to 'سبک نوشتن دیویس با دیکنز مقایسه شده است.'"
+  },
+  {
+   "path": "/senses/0/examples/3/fa",
+   "problem": "Awkward literal phrasing.",
+   "fix": "Change to 'کاراکترهای اصلی این دو رمان را مقایسه و تباین دهید.'"
+  },
+  {
+   "path": "/senses/1/definition_fa",
+   "problem": "Awkward literal phrasing.",
+   "fix": "Change to 'بهتر یا بدتر از چیزی دیگر باشد'."
+  },
+  {
+   "path": "/senses/1/examples/2/fa",
+   "problem": "Awkward literal phrasing.",
+   "fix": "Change to 'نماهای وارداتی ۳۰٪ ارزان‌تر است و در کیفیت بهتر است.'"
+  },
+  {
+   "path": "/pos",
+   "problem": "Incorrect part of speech",
+   "fix": "Change to \"verb\" for sense 1 and add a separate entry for the noun sense."
+  },
+  {
+   "path": "/senses/0/definition_en",
+   "problem": "Definition does not match the source",
+   "fix": "Change to \"to consider two or more things or people, in order to show how they are similar or different\""
+  },
+  {
+   "path": "/senses/0/definition_fa",
+   "problem": "Definition is not natural Persian",
+   "fix": "Change to \"دو چیز یا چند چیز را بررسی کرد تا تفاوت و شباهت آنها را نشان دهد\""
+  },
+  {
+   "path": "/senses/0/grammar_pattern",
+   "problem": "Missing grammar pattern",
+   "fix": "Add \"[transitive]\""
+  },
+  {
+   "path": "/senses/0/examples/0/en",
+   "problem": "Example does not match the source",
+   "fix": "Change to \"The police compared the suspect’s fingerprints with those found at the crime scene.\""
+  },
+  {
+   "path": "/senses/0/examples/0/fa",
+   "problem": "Example is not a natural translation",
+   "fix": "Change to \"پلیس اثر انگشت متهم را با آن‌هایی که در محل جرم یافت شده بودند مقایسه کردند.\""
+  },
+  {
+   "path": "/senses/0/examples/0/source",
+   "problem": "Example source is incorrect",
+   "fix": "Change to \"source\""
+  },
+  {
+   "path": "/senses/0/synonyms/0/word",
+   "problem": "Synonym does not match the sense",
+   "fix": "Change to \"contrast\" or remove it if it does not fit."
+  },
+  {
+   "path": "/senses",
+   "problem": "Missing sense for intransitive use",
+   "fix": "Add a new sense for the intransitive use with the appropriate definition, examples, and grammar pattern."
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+WORD: achieve
+SOURCE: Longman Dictionary of Contemporary English (ldoceonline.com)
+
+HEADWORD: achieve
+PRONUNCIATION BrE: /əˈtʃiːv/
+PART OF SPEECH: verb
+
+SENSE 1 — to successfully complete something or get a good result, especially by working hard — [grammar: [ transitive ]] — example: She eventually achieved her goal of becoming a professor. — example: Wilson has achieved considerable success as an artist. — example: Frances achieved very good exam results. — example: He got good grades in his final exams.
+SENSE 2 — to be successful in a particular kind of job or activity — [grammar: [ intransitive ]] — example: We want all our students to achieve within their chosen profession.

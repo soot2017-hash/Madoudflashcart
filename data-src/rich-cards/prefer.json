@@ -1,0 +1,297 @@
+{
+ "word": "prefer",
+ "ipa_uk": "/prɪˈfɜː/",
+ "ipa_us": "/-ˈfɜːr/",
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "verb",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "to like someone or something more than someone or something else, so that you would choose it if you could",
+     "definition_fa": "از کسی یا چیزی بیشتر دوست داشتن",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[transitive]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "a child that prefers his imaginary world to reality",
+       "fa": "یک کودک که دنیای تخیلی خود را به واقعیت ترجیح می‌دهد",
+       "source": "dictionary"
+      },
+      {
+       "en": "I prefer to wear clothes made of natural fibers.",
+       "fa": "من از پوشیدن لباس‌هایی که از الیاف طبیعی ساخته شده‌اند، ترجیح می‌دهم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Chantal prefers travelling by train.",
+       "fa": "شانتال از سفر با قطار ترجیح می‌دهد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "We prefer that our teachers have a degree in early childhood education.",
+       "fa": "ما می‌خواهیم معلمان ما دارای مدرک در آموزش کودکانه باشند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "This type of owl prefers a desert habitat.",
+       "fa": "این نوع جغد زیستگاه بیابانی را ترجیح می‌دهد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "She prefers her coffee black.",
+       "fa": "او قهوه سیاه را ترجیح می‌دهد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "the government’s preferred option",
+       "fa": "گزینه مورد ترجیح دولت",
+       "source": "dictionary"
+      },
+      {
+       "en": "Employees said they would prefer more flexible working hours.",
+       "fa": "کارمندان گفتند که ساعت کاری بیشتر انعطاف‌پذیر ترجیح می‌دهند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Or, if you prefer, you can email us.",
+       "fa": "یا اگر ترجیح می‌دهید، می‌توانید به ما ایمیل بزنید.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "favor",
+       "nuance": "more formal"
+      },
+      {
+       "word": "choose",
+       "nuance": "more about the act of selecting"
+      }
+     ],
+     "antonyms": [
+      "dislike",
+      "avoid"
+     ]
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "favor",
+     "nuance": "more formal"
+    },
+    {
+     "word": "choose",
+     "nuance": "more about the act of selecting"
+    },
+    {
+     "word": "opt for",
+     "nuance": "more formal"
+    },
+    {
+     "word": "lean towards",
+     "nuance": "less formal"
+    }
+   ],
+   "antonyms": [
+    "dislike",
+    "avoid",
+    "shun"
+   ],
+   "note": "The synonyms 'favor' and 'opt for' are more formal and suitable for academic writing. 'Choose' and 'lean towards' are more casual and suitable for speaking. 'Avoid' and 'shun' are strong antonyms indicating a strong dislike or deliberate evasion."
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "یک شخص یا چیز را از شخص یا چیز دیگر بیشتر دوست داشتن، به طوری که اگر می‌توانستید آن را انتخاب می‌کردید.",
+   "examples": [
+    {
+     "en": "a child that prefers his imaginary world to reality",
+     "fa": "یک کودک که جهان خیالی خود را به واقعیت ترجیح می‌دهد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I prefer to wear clothes made of natural fibers.",
+     "fa": "من از پوشیدن لباس‌هایی که از الیاف طبیعی ساخته شده‌اند، ترجیح می‌دهم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Chantal prefers travelling by train.",
+     "fa": "شانتل از سفر با قطار ترجیح می‌دهد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "We prefer that our teachers have a degree in early childhood education.",
+     "fa": "ما ترجیح می‌دهیم که معلمان ما مدرک تحصیلی در آموزش کودکانه داشته باشند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "This type of owl prefers a desert habitat.",
+     "fa": "این نوع جغد زیستگاه صحرایی را ترجیح می‌دهد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "She prefers her coffee black.",
+     "fa": "او قهوه خود را سیاه ترجیح می‌دهد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "the government’s preferred option",
+     "fa": "گزینه مورد ترجیح دولت",
+     "source": "dictionary"
+    },
+    {
+     "en": "Employees said they would prefer more flexible working hours.",
+     "fa": "کارمندان گفتند که ساعت کاری بیشتر متحرک ترجیح می‌دهند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Or, if you prefer, you can email us.",
+     "fa": "یا اگر ترجیح می‌دهید، می‌توانید به ما ایمیل بزنید.",
+     "source": "dictionary"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "prefer",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنا از جمله معانی رایج ترین است."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "prefer to",
+    "fa": "ترجیح دادن به",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "prefer more",
+    "fa": "ترجیح دادن به بیشتر",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "preferred option",
+    "fa": "گزینه ترجیحی",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "preference",
+   "pos": "noun",
+   "fa": "ترجیح"
+  },
+  {
+   "word": "preferable",
+   "pos": "adjective",
+   "fa": "ترجیح داده شده"
+  },
+  {
+   "word": "preferably",
+   "pos": "adverb",
+   "fa": "بهتر است"
+  },
+  {
+   "word": "disprefer",
+   "pos": "verb",
+   "fa": "ترجیح ندادن"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "senses[0].definition_fa",
+   "problem": "Translation is awkward and not natural.",
+   "fix": "Use more natural Persian phrasing."
+  },
+  {
+   "path": "senses[0].examples[3].fa",
+   "problem": "Translation is awkward and not natural.",
+   "fix": "Use more natural Persian phrasing."
+  },
+  {
+   "path": "senses[0].examples[4].fa",
+   "problem": "Translation is awkward and not natural.",
+   "fix": "Use more natural Persian phrasing."
+  },
+  {
+   "path": "senses[0].examples[5].fa",
+   "problem": "Translation is awkward and not natural.",
+   "fix": "Use more natural Persian phrasing."
+  },
+  {
+   "path": "senses[0].examples[6].fa",
+   "problem": "Translation is awkward and not natural.",
+   "fix": "Use more natural Persian phrasing."
+  },
+  {
+   "path": "senses[0].examples[7].fa",
+   "problem": "Translation is awkward and not natural.",
+   "fix": "Use more natural Persian phrasing."
+  },
+  {
+   "path": "senses[0].examples[8].fa",
+   "problem": "Translation is awkward and not natural.",
+   "fix": "Use more natural Persian phrasing."
+  },
+  {
+   "path": "senses[0].synonyms[0].word",
+   "problem": "Synonym 'favor' does not match the exact sense meaning.",
+   "fix": "Remove or replace with a more accurate synonym."
+  },
+  {
+   "path": "senses[0].synonyms[1].word",
+   "problem": "Synonym 'choose' does not match the exact sense meaning.",
+   "fix": "Remove or replace with a more accurate synonym."
+  },
+  {
+   "path": "senses[0].antonyms",
+   "problem": "Antonyms 'dislike' and 'avoid' do not match the exact sense meaning.",
+   "fix": "Remove or replace with more accurate antonyms."
+  },
+  {
+   "path": "senses[0].ielts_priority",
+   "problem": "Value is guessed.",
+   "fix": "Set to null or verify with a reliable source."
+  },
+  {
+   "path": "senses[0].ielts_skills",
+   "problem": "Values are guessed.",
+   "fix": "Set to [] or verify with a reliable source."
+  },
+  {
+   "path": "senses[0].register",
+   "problem": "Value is guessed.",
+   "fix": "Set to null or verify with a reliable source."
+  },
+  {
+   "path": "senses[0].grammar_pattern",
+   "problem": "Value is not accurately extracted from the source.",
+   "fix": "Remove or correct the grammar pattern."
+  }
+ ]
+}
