@@ -110,6 +110,8 @@ jobs:
           "$APKSIGNER" rotate \
             --old-signer --ks "$RUNNER_TEMP/ks/old.keystore" --ks-key-alias flashcards \
               --ks-pass env:OLD_STORE_PASS \
+              --set-installed-data true --set-shared-uid true --set-permission true \
+              --set-rollback false --set-auth true \
             --new-signer --ks "$RUNNER_TEMP/ks/new.keystore" --ks-key-alias flashcards \
               --ks-pass env:NEW_STORE_PASS \
             --out lineage.bin
