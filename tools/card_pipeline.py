@@ -353,13 +353,20 @@ def jparse(text: str):
         raise
 
 
-JUDGE_PROVIDER = os.environ.get('JUDGE_PROVIDER', 'mistral')
+JUDGE_PROVIDER = os.environ.get('JUDGE_PROVIDER', 'cerebras')
 CF_JUDGE_MODEL = os.environ.get('CF_MODEL_JUDGE',
                                '@cf/meta/llama-3.3-70b-instruct-fp8-fast')
 JUDGE_MODEL = os.environ.get('JUDGE_MODEL') or (
-    CF_JUDGE_MODEL if JUDGE_PROVIDER == 'cloudflare'
+    'qwen-3.8-27b' if JUDGE_PROVIDER == 'cerebras'
+    else CF_JUDGE_MODEL if JUDGE_PROVIDER == 'cloudflare'
     else 'mistral-small-latest' if JUDGE_PROVIDER == 'mistral'
     else GEMINI_MODEL)
+
+
+def load_cerebras_key() -> str:
+    return os.environ.get('CEREBRAS_API_KEY') or (
+        open('/tmp/cerebras_key.txt').read().strip()
+        if os.path.exists('/tmp/cerebras_key.txt') else '')
 JUDGE_USAGE = {}
 
 PJUDGE = """You are a strict lexical semantics judge. For the headword "{word}", each sense below has an example sentence, synonyms and antonyms.
@@ -379,6 +386,31 @@ SENSES:
 def call_judge(prompt: str) -> tuple:
     """One judge call; returns (text, usage_dict)."""
     usage = {}
+    if JUDGE_PROVIDER == 'cerebras':
+        key = load_cerebras_key()
+        if not key:
+            sys.exit('ERROR: judge provider=cerebras but no CEREBRAS_API_KEY '
+                     '(or /tmp/cerebras_key.txt)')
+        body = json.dumps({'model': JUDGE_MODEL,
+                           'messages': [{'role': 'system',
+                                         'content': 'You are a strict lexical '
+                                                    'semantics judge. Return ONLY '
+                                                    'valid JSON.'},
+                                        {'role': 'user', 'content': prompt}],
+                           'temperature': 0.2,
+                           'top_p': 1,
+                           'max_completion_tokens': 4000,
+                           'stream': False,
+                           'reasoning_effort': 'medium',
+                           'response_format': {'type': 'json_object'}}).encode()
+        req = urllib.request.Request('https://api.cerebras.ai/v1/chat/completions',
+                                     data=body, headers={
+                                         'Authorization': 'Bearer ' + key,
+                                         'Content-Type': 'application/json'})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            d = json.load(r)
+        usage = d.get('usage', {})
+        return d['choices'][0]['message']['content'], usage
     if JUDGE_PROVIDER == 'mistral':
         key = os.environ.get('MISTRAL_API_KEY')
         if not key:
