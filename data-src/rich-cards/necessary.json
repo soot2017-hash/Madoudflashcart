@@ -12,7 +12,7 @@
     {
      "sense_id": 1,
      "definition_en": "required or needed",
-     "definition_fa": "ضروری",
+     "definition_fa": "لازم و مورد نیاز، به‌طوری‌که بدون آن نمی‌توان کاری را انجام داد",
      "ielts_priority": "core",
      "ielts_skills": [
       "writing",
@@ -184,8 +184,7 @@
    ],
    "antonyms": [
     "luxury",
-    "extra",
-    "non-essential"
+    "extra"
    ],
    "note": "In some contexts, 'need' can be a synonym, but it is less formal."
   }
