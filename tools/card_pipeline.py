@@ -34,8 +34,9 @@ import urllib.parse
 import urllib.request
 import urllib.error
 
+GEMINI_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.5-flash-lite')
 API = ('https://generativelanguage.googleapis.com/v1beta/models/'
-       'gemini-flash-latest:generateContent')
+       + GEMINI_MODEL + ':generateContent')
 POLLINATIONS_API = 'https://text.pollinations.ai/openai'
 
 P1A = """You are an expert lexicographer and IELTS vocabulary specialist building flashcards for a Persian-speaking IELTS learner.
