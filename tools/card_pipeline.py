@@ -353,6 +353,201 @@ def jparse(text: str):
         raise
 
 
+JUDGE_PROVIDER = os.environ.get('JUDGE_PROVIDER', 'cloudflare')
+JUDGE_MODEL = (os.environ.get('CF_MODEL_JUDGE')
+               or os.environ.get('JUDGE_MODEL')
+               or '@cf/meta/llama-3.3-70b-instruct-fp8-fast')
+JUDGE_USAGE = {}
+
+PJUDGE = """You are a strict lexical semantics judge. For the headword "{word}", each sense below has an example sentence, synonyms and antonyms.
+
+For EVERY synonym answer: can this word replace the headword in THIS sense's example sentence with the SAME meaning and SAME register? Answer YES only if clearly yes.
+For EVERY antonym answer: is it a true opposite of THIS exact sense? Answer YES only if clearly yes.
+Default to NO. Rare, archaic, or wrong-part-of-speech words are always NO.
+
+Return ONLY valid JSON:
+[{{"sense_id": 1, "pos": "noun", "keep_syn": ["..."], "drop_syn": ["..."], "keep_ant": ["..."], "drop_ant": ["..."]}}]
+
+SENSES:
+{senses}
+"""
+
+
+def call_judge(prompt: str) -> tuple:
+    """One judge call; returns (text, usage_dict)."""
+    usage = {}
+    if JUDGE_PROVIDER == 'cloudflare':
+        tok, acc = load_cf_creds()
+        if not tok or not acc:
+            sys.exit('ERROR: judge provider=cloudflare but no CF_TOKEN/CF_ACCOUNT')
+        url = (f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/'
+               + JUDGE_MODEL)
+        body = json.dumps({'messages': [{'role': 'system',
+                                         'content': 'You are a strict lexical '
+                                                    'semantics judge. Return ONLY '
+                                                    'valid JSON.'},
+                                        {'role': 'user', 'content': prompt}],
+                           'temperature': 0.1,
+                           'max_tokens': 4000}).encode()
+        req = urllib.request.Request(url, data=body, headers={
+            'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json'})
+        with urllib.request.urlopen(req, timeout=300) as r:
+            d = json.load(r)
+        res = d.get('result', {})
+        usage = res.get('usage', {}) if isinstance(res, dict) else {}
+        text = (res.get('response') or (res.get('choices') or [{}])[0]
+                .get('message', {}).get('content', ''))
+        return text, usage
+    if JUDGE_PROVIDER == 'pollinations':
+        key = load_pollinations_key()
+        headers = {'Content-Type': 'application/json'}
+        if key:
+            headers['Authorization'] = 'Bearer ' + key
+        body = json.dumps({'model': JUDGE_MODEL,
+                           'messages': [{'role': 'system',
+                                         'content': 'You are a strict lexical '
+                                                    'semantics judge. Return ONLY '
+                                                    'valid JSON.'},
+                                        {'role': 'user', 'content': prompt}],
+                           'temperature': 0.1,
+                           'max_tokens': 4000,
+                           'response_format': {'type': 'json_object'}}).encode()
+        req = urllib.request.Request(POLLINATIONS_API, data=body, headers=headers)
+        with urllib.request.urlopen(req, timeout=120) as r:
+            d = json.load(r)
+        usage = d.get('usage', {})
+        return d['choices'][0]['message']['content'], usage
+    if JUDGE_PROVIDER == 'gemini':
+        key = load_key()
+        if not key:
+            sys.exit('ERROR: judge provider=gemini but no GEMINI_KEY')
+        url = ('https://generativelanguage.googleapis.com/v1beta/models/'
+               + JUDGE_MODEL + ':generateContent?key=' + key)
+        body = json.dumps({'contents': [{'parts': [{'text': prompt}]}]}).encode()
+        for attempt in range(3):
+            req = urllib.request.Request(url, data=body,
+                                         headers={'Content-Type': 'application/json'})
+            try:
+                with urllib.request.urlopen(req, timeout=280) as r:
+                    d = json.load(r)
+                um = d.get('usageMetadata', {})
+                usage = {'prompt': um.get('promptTokenCount'),
+                         'output': um.get('candidatesTokenCount')}
+                text = ''.join(p.get('text', '') for p in
+                               d['candidates'][0]['content'].get('parts', [])
+                               if not p.get('thought'))
+                return text, usage
+            except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
+                code = getattr(e, 'code', None)
+                if attempt < 2:
+                    print(f'  judge retry {attempt + 1} ({type(e).__name__} {code}) '
+                          f'in 20s', flush=True)
+                    time.sleep(20)
+                    continue
+                raise
+    sys.exit(f'ERROR: unknown JUDGE_PROVIDER {JUDGE_PROVIDER!r}')
+
+
+def sync_synant(card: dict):
+    """Make senses-level and synant_by_sense lists identical so the judge,
+    validator and app all see the same effective data."""
+    by_key = {}
+    for group in card.get('senses_by_pos', []):
+        pos = group.get('pos')
+        for s in group.get('senses', []):
+            by_key[(pos, s.get('sense_id'))] = s
+    for e in card.get('synant_by_sense', []):
+        if not isinstance(e, dict):
+            continue
+        key = (e.get('pos'), e.get('sense_id'))
+        s = by_key.get(key)
+        if s is None:
+            continue
+        if e.get('synonyms'):
+            s['synonyms'] = [dict(x) if isinstance(x, dict) else {'word': x, 'nuance': ''}
+                             for x in e['synonyms']]
+        elif s.get('synonyms'):
+            e['synonyms'] = [dict(x) if isinstance(x, dict) else x
+                             for x in s['synonyms']]
+        if e.get('antonyms'):
+            s['antonyms'] = list(e['antonyms'])
+        elif s.get('antonyms'):
+            e['antonyms'] = list(s['antonyms'])
+
+
+def publish_synant(card: dict):
+    """Copy the (judge-filtered) senses-level lists back into synant_by_sense."""
+    by_key = {}
+    for group in card.get('senses_by_pos', []):
+        pos = group.get('pos')
+        for s in group.get('senses', []):
+            by_key[(pos, s.get('sense_id'))] = s
+    for e in card.get('synant_by_sense', []):
+        if not isinstance(e, dict):
+            continue
+        s = by_key.get((e.get('pos'), e.get('sense_id')))
+        if s is None:
+            continue
+        e['synonyms'] = [dict(x) if isinstance(x, dict) else {'word': x, 'nuance': ''}
+                         for x in s.get('synonyms') or []]
+        e['antonyms'] = list(s.get('antonyms') or [])
+
+
+def apply_judge(card: dict, word: str) -> dict:
+    """Run the judge over all senses; drop syn/ant not clearly approved."""
+    payload = []
+    for group in card.get('senses_by_pos', []):
+        pos = group.get('pos')
+        for s in group.get('senses', []):
+            ex = ''
+            for e in s.get('examples') or []:
+                ex = e.get('en', '')
+                break
+            payload.append({
+                'sense_id': s.get('sense_id'), 'pos': pos,
+                'definition_en': s.get('definition_en', ''),
+                'example_en': ex,
+                'synonyms': [x.get('word') if isinstance(x, dict) else x
+                             for x in s.get('synonyms') or []],
+                'antonyms': list(s.get('antonyms') or [])})
+    if not payload:
+        return {'checked': 0}
+    text, usage = call_judge(PJUDGE.format(word=word,
+                                           senses=json.dumps(payload, ensure_ascii=False)))
+    JUDGE_USAGE[word] = usage
+    verdicts = jparse(text)
+    if isinstance(verdicts, dict):
+        for k in ('results', 'senses', 'data', 'items'):
+            if isinstance(verdicts.get(k), list):
+                verdicts = verdicts[k]
+                break
+    vmap = {(v.get('pos'), v.get('sense_id')): v
+            for v in verdicts if isinstance(v, dict)}
+    kept_syn = kept_ant = dropped = 0
+    for group in card.get('senses_by_pos', []):
+        pos = group.get('pos')
+        for s in group.get('senses', []):
+            v = vmap.get((pos, s.get('sense_id')))
+            if not v:
+                continue
+            keep_s = {str(w).lower() for w in v.get('keep_syn') or []}
+            keep_a = {str(w).lower() for w in v.get('keep_ant') or []}
+            before = (len(s.get('synonyms') or []), len(s.get('antonyms') or []))
+            if s.get('synonyms'):
+                s['synonyms'] = [x for x in s['synonyms']
+                                 if (x.get('word') if isinstance(x, dict) else x).lower() in keep_s]
+            if s.get('antonyms'):
+                s['antonyms'] = [a for a in s['antonyms']
+                                 if str(a).lower() in keep_a]
+            after = (len(s.get('synonyms') or []), len(s.get('antonyms') or []))
+            dropped += (before[0] - after[0]) + (before[1] - after[1])
+            kept_syn += after[0]
+            kept_ant += after[1]
+    return {'checked': len(payload), 'kept_syn': kept_syn,
+            'kept_ant': kept_ant, 'dropped': dropped,
+            'judge_model': JUDGE_PROVIDER + ':' + JUDGE_MODEL}
+
+
 def make_llm():
     provider = load_provider()
     if provider == 'cloudflare':
@@ -526,6 +721,17 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
         flag_specialized(card)
     except Exception as ex:
         print(f'  reconcile failed ({ex}) - card saved unvalidated', flush=True)
+    sync_synant(card)
+    if os.environ.get('JUDGE_ON', '0') == '1':
+        print('  judge (syn/ant substitution test)...', flush=True)
+        try:
+            jr = apply_judge(card, word)
+            publish_synant(card)
+            print(f"  judge ok ({jr.get('checked')} senses, kept_syn={jr.get('kept_syn')}, "
+                  f"kept_ant={jr.get('kept_ant')}, dropped={jr.get('dropped')}, "
+                  f"model={jr.get('judge_model')}, usage={JUDGE_USAGE.get(word)})", flush=True)
+        except Exception as ex:
+            print(f'  judge failed ({ex}) - keeping generated lists', flush=True)
     for warn in validate_card_local(card):
         print('  WARN:', warn, flush=True)
     path = os.path.join(out_dir, word.strip().replace('/', '_').replace(' ', '_') + '.json')

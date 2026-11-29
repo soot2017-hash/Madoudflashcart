@@ -20,8 +20,62 @@ import sys
 import urllib.parse
 import urllib.request
 
+try:
+    from wordfreq import zipf_frequency
+except ImportError:
+    zipf_frequency = None
+
+try:
+    from spellchecker import SpellChecker
+    _SPELL = SpellChecker(language='en')
+except ImportError:
+    _SPELL = None
+
+
+def load_whitelist():
+    import os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        'zipf_whitelist.txt')
+    words = set()
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as f:
+            for line in f:
+                w = line.strip().lower()
+                if w and not w.startswith('#'):
+                    words.add(w)
+    return words
+
+
+WHITELIST = load_whitelist()
+
 TAG_FOR = {'noun': 'n', 'verb': 'v', 'adjective': 'adj', 'adverb': 'adv'}
 MIN_FREQ_PER_MILLION = 0.05
+MIN_ZIPF = 3.0
+
+
+BRE_ALLOW = {'labour', 'colour', 'favour', 'behaviour', 'centre', 'metre',
+             'theatre', 'practise', 'organise', 'realise', 'recognise',
+             'analyse', 'apologise', 'travelling', 'cancelled', 'counselling'}
+
+
+def spell_flag(word):
+    """True if an English word looks misspelled. Returns 'hard' | 'warn' | None."""
+    if _SPELL is None:
+        return None
+    wl = word.lower().replace('\u2019', "'")
+    if not re.fullmatch(r"[a-zA-Z'-]+", wl):
+        return None
+    if wl in BRE_ALLOW:
+        return None
+    wl = re.sub(r"n't$", '', wl)
+    wl = re.sub(r"'(ll|s|t|re|ve|d|m)$", '', wl)
+    parts = [p for p in wl.replace('-', "'").split("'") if p]
+    if all(p in _SPELL or p in BRE_ALLOW for p in parts):
+        return None
+    if zipf_frequency is not None and all(zipf_frequency(p, 'en') == 0
+                                          for p in parts):
+        return 'hard'
+    return 'warn'
 MAX_SYNONYMS = 3
 
 
@@ -128,6 +182,31 @@ def check_card(card, online=False, source_text=None):
             checks = [(w, 'syn', pos) for w in syn_words]
             checks += [(str(a).strip(), 'ant', pos)
                        for a in s.get('antonyms') or [] if str(a).strip()]
+            if zipf_frequency is not None:
+                for w, _kind, _ in checks:
+                    if ' ' in w or '-' in w:
+                        continue
+                    z = zipf_frequency(w.lower(), 'en')
+                    if z < MIN_ZIPF and w.lower() not in WHITELIST:
+                        errors.append(f'{sid}: "{w}" too rare (zipf {z:.2f} < '
+                                      f'{MIN_ZIPF}) - hard filter'
+                                      + ('' if z else ' [non-word]'))
+            for w, _kind, _ in checks:
+                flag = spell_flag(w)
+                if flag == 'hard':
+                    errors.append(f'{sid}: misspelled word "{w}" (not in '
+                                  'dictionary and zero frequency)')
+                elif flag == 'warn':
+                    warns.append(f'{sid}: possible misspelling "{w}"')
+            for ex in s.get('examples') or []:
+                en = str(ex.get('en') or '').replace('\u2019', "'")
+                for tok in re.findall(r"[A-Za-z][A-Za-z'-]+", en):
+                    flag = spell_flag(tok)
+                    if flag == 'hard':
+                        errors.append(f'{sid}: misspelled word "{tok}" in example '
+                                      f'"{en[:60]}"')
+                    elif flag == 'warn':
+                        warns.append(f'{sid}: possible misspelling "{tok}" in example')
             if online:
                 for w, kind, _ in checks:
                     if not re.fullmatch(r"[a-zA-Z' -]{2,}", w):
@@ -168,6 +247,52 @@ def check_card(card, online=False, source_text=None):
                             warns.append(f'{sid}: antonym "{w}" not supported by '
                                          'Datamuse rel_ant (sparse oracle) - '
                                          'thesaurus/substitution review needed')
+    for e in card.get('synant_by_sense') or []:
+        if not isinstance(e, dict):
+            continue
+        sid = ("P2/" + str(e.get('pos')) + '/' + str(e.get('sense_id')))
+        pos_e = str(e.get('pos') or '').lower()
+        s_match = None
+        for group in card.get('senses_by_pos', []):
+            if str(group.get('pos', '')).lower() != pos_e:
+                continue
+            for s2 in group.get('senses', []):
+                if s2.get('sense_id') == e.get('sense_id'):
+                    s_match = s2
+        if s_match is None:
+            errors.append(f'{sid}: synant_by_sense entry has no matching sense '
+                          'in senses_by_pos (structures disagree)')
+        else:
+            sab_syn = sorted(w.lower() for w in
+                             [str((x.get('word') if isinstance(x, dict) else x) or '').strip()
+                              for x in e.get('synonyms') or []] if w)
+            sen_syn = sorted(w.lower() for w in
+                             [str((x.get('word') if isinstance(x, dict) else x) or '').strip()
+                              for x in s_match.get('synonyms') or []] if w)
+            sab_ant = sorted(str(a).strip().lower() for a in e.get('antonyms') or [])
+            sen_ant = sorted(str(a).strip().lower() for a in s_match.get('antonyms') or [])
+            if sab_syn != sen_syn:
+                errors.append(f'{sid}: synant_by_sense synonyms {sab_syn} disagree '
+                              f'with senses {sen_syn} - single source of truth required')
+            if sab_ant != sen_ant:
+                errors.append(f'{sid}: synant_by_sense antonyms {sab_ant} disagree '
+                              f'with senses {sen_ant} - single source of truth required')
+        syns = [str((x.get('word') if isinstance(x, dict) else x) or '').strip()
+                for x in e.get('synonyms') or []]
+        syns = [w for w in syns if w]
+        ants = [str(a).strip() for a in e.get('antonyms') or [] if str(a).strip()]
+        if zipf_frequency is not None:
+            for w in syns + ants:
+                if ' ' in w or '-' in w:
+                    continue
+                z = zipf_frequency(w.lower(), 'en')
+                if z < MIN_ZIPF and w.lower() not in WHITELIST:
+                    errors.append(f'{sid}: "{w}" too rare (zipf {z:.2f} < '
+                                  f'{MIN_ZIPF}) - hard filter')
+        if len(syns) != len(set(w.lower() for w in syns)):
+            errors.append(f'{sid}: duplicate words inside synonym list')
+        if len(syns) > MAX_SYNONYMS:
+            errors.append(f'{sid}: more than {MAX_SYNONYMS} synonyms ({len(syns)})')
     return errors, warns
 
 

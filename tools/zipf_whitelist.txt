@@ -1,0 +1,2 @@
+# Words exempt from the zipf<3.0 rare-word filter (one per line, lowercase).
+# Add exceptions here only after manual review.
