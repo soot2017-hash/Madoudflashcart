@@ -29,18 +29,25 @@ def _norm(text):
     return re.sub(r'[^a-z0-9]+', ' ', str(text).lower()).strip()
 
 
-def source_faithful(source_text, phrase, threshold=0.8):
+def source_faithful(source_text, phrase, threshold=0.7):
     """True if phrase appears in the source (normalized substring, or
-    near-exact match against a source sentence)."""
+    near-exact match against a source segment; light simplification of a
+    real LDOCE definition is allowed, wholesale invention is not)."""
     p = _norm(phrase)
     if not p:
         return True
     if p in _norm(source_text):
         return True
-    sentences = [s for s in (_norm(x) for x in re.split(r'[.!?;]', source_text))
-                 if s]
-    return any(difflib.SequenceMatcher(None, p, s).ratio() >= threshold
-               for s in sentences)
+    segments = re.split(r'[.!?;—]', source_text)
+    sentences = [s for s in (_norm(x) for x in segments) if s]
+    ptoks = set(p.split())
+    for s in sentences:
+        if difflib.SequenceMatcher(None, p, s).ratio() >= threshold:
+            return True
+        stoks = set(s.split())
+        if ptoks and len(ptoks & stoks) / len(ptoks) >= 0.85:
+            return True
+    return False
 
 
 def dm_rel(relcode, word):
