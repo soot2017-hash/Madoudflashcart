@@ -353,10 +353,13 @@ def jparse(text: str):
         raise
 
 
-JUDGE_PROVIDER = os.environ.get('JUDGE_PROVIDER', 'cloudflare')
-JUDGE_MODEL = (os.environ.get('CF_MODEL_JUDGE')
-               or os.environ.get('JUDGE_MODEL')
-               or '@cf/meta/llama-3.3-70b-instruct-fp8-fast')
+JUDGE_PROVIDER = os.environ.get('JUDGE_PROVIDER', 'mistral')
+CF_JUDGE_MODEL = os.environ.get('CF_MODEL_JUDGE',
+                               '@cf/meta/llama-3.3-70b-instruct-fp8-fast')
+JUDGE_MODEL = os.environ.get('JUDGE_MODEL') or (
+    CF_JUDGE_MODEL if JUDGE_PROVIDER == 'cloudflare'
+    else 'mistral-small-latest' if JUDGE_PROVIDER == 'mistral'
+    else GEMINI_MODEL)
 JUDGE_USAGE = {}
 
 PJUDGE = """You are a strict lexical semantics judge. For the headword "{word}", each sense below has an example sentence, synonyms and antonyms.
@@ -376,6 +379,27 @@ SENSES:
 def call_judge(prompt: str) -> tuple:
     """One judge call; returns (text, usage_dict)."""
     usage = {}
+    if JUDGE_PROVIDER == 'mistral':
+        key = os.environ.get('MISTRAL_API_KEY')
+        if not key:
+            sys.exit('ERROR: judge provider=mistral but MISTRAL_API_KEY is not set')
+        body = json.dumps({'model': JUDGE_MODEL,
+                           'messages': [{'role': 'system',
+                                         'content': 'You are a strict lexical '
+                                                    'semantics judge. Return ONLY '
+                                                    'valid JSON.'},
+                                        {'role': 'user', 'content': prompt}],
+                           'temperature': 0.1,
+                           'max_tokens': 4000,
+                           'response_format': {'type': 'json_object'}}).encode()
+        req = urllib.request.Request('https://api.mistral.ai/v1/chat/completions',
+                                     data=body, headers={
+                                         'Authorization': 'Bearer ' + key,
+                                         'Content-Type': 'application/json'})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            d = json.load(r)
+        usage = d.get('usage', {})
+        return d['choices'][0]['message']['content'], usage
     if JUDGE_PROVIDER == 'cloudflare':
         tok, acc = load_cf_creds()
         if not tok or not acc:
