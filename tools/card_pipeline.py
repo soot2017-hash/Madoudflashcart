@@ -353,13 +353,15 @@ def jparse(text: str):
         raise
 
 
-JUDGE_PROVIDER = os.environ.get('JUDGE_PROVIDER', 'ovh')
+JUDGE_PROVIDER = os.environ.get('JUDGE_PROVIDER', 'llm7')
+LLM7_BASE = os.environ.get('LLM7_BASE', 'https://api.llm7.io/v1')
 OVH_BASE = os.environ.get('OVH_AI_BASE',
                           'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1')
 CF_JUDGE_MODEL = os.environ.get('CF_MODEL_JUDGE',
                                '@cf/meta/llama-3.3-70b-instruct-fp8-fast')
 JUDGE_MODEL = os.environ.get('JUDGE_MODEL') or (
-    'Meta-Llama-3_3-70B-Instruct' if JUDGE_PROVIDER == 'ovh'
+    'glm-5.2' if JUDGE_PROVIDER == 'llm7'
+    else 'Meta-Llama-3_3-70B-Instruct' if JUDGE_PROVIDER == 'ovh'
     else 'qwen-3.8-27b' if JUDGE_PROVIDER == 'cerebras'
     else CF_JUDGE_MODEL if JUDGE_PROVIDER == 'cloudflare'
     else 'mistral-small-latest' if JUDGE_PROVIDER == 'mistral'
@@ -376,6 +378,12 @@ def load_ovh_token() -> str:
     return os.environ.get('OVH_AI_TOKEN') or (
         open('/tmp/ovh_token.txt').read().strip()
         if os.path.exists('/tmp/ovh_token.txt') else '')
+
+
+def load_llm7_key() -> str:
+    return os.environ.get('LLM7_API_KEY') or (
+        open('/tmp/llm7_key.txt').read().strip()
+        if os.path.exists('/tmp/llm7_key.txt') else '')
 JUDGE_USAGE = {}
 
 PJUDGE = """You are a strict lexical semantics judge. For the headword "{word}", each sense below has an example sentence, synonyms and antonyms.
@@ -395,6 +403,27 @@ SENSES:
 def call_judge(prompt: str) -> tuple:
     """One judge call; returns (text, usage_dict)."""
     usage = {}
+    if JUDGE_PROVIDER == 'llm7':
+        key = load_llm7_key()
+        if not key:
+            sys.exit('ERROR: judge provider=llm7 but no LLM7_API_KEY '
+                     '(free token at token.llm7.io, or /tmp/llm7_key.txt)')
+        body = json.dumps({'model': JUDGE_MODEL,
+                           'messages': [{'role': 'system',
+                                         'content': 'You are a strict lexical '
+                                                    'semantics judge. Return ONLY '
+                                                    'valid JSON.'},
+                                        {'role': 'user', 'content': prompt}],
+                           'temperature': 0.1,
+                           'max_tokens': 4000}).encode()
+        req = urllib.request.Request(LLM7_BASE + '/chat/completions',
+                                     data=body, headers={
+                                         'Authorization': 'Bearer ' + key,
+                                         'Content-Type': 'application/json'})
+        with urllib.request.urlopen(req, timeout=180) as r:
+            d = json.load(r)
+        usage = d.get('usage', {})
+        return d['choices'][0]['message']['content'], usage
     if JUDGE_PROVIDER == 'ovh':
         tok = load_ovh_token()
         if not tok:
