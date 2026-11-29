@@ -98,7 +98,8 @@ def check_card(card, online=False):
                         warns.append(f'{sid}: "{w}" is multi-POS ({",".join(tags)}) - '
                                      'substitution test needed (replace the headword '
                                      'in this sense\'s example without changing the meaning?)')
-                    if freq and freq < MIN_FREQ_PER_MILLION:
+                    if ' ' not in w and '-' not in w and freq \
+                            and freq < MIN_FREQ_PER_MILLION:
                         errors.append(f'{sid}: "{w}" is too rare for B2+ '
                                       f'({freq}/million)')
     return errors, warns
