@@ -65,7 +65,7 @@ STRICT RULES:
 2. Output ONE valid JSON object only: the senses for the part of speech "{pos}" ONLY.
 
 For each sense of "{word}" as "{pos}", tag it with:
-"sense_id" (int, starting at 1 for this POS), "definition_en" (faithful to source, lightly simplified without altering meaning), "definition_fa" (natural Persian that translates the WHOLE definition - never a single word like a bare noun; must convey every part of the definition), "ielts_priority" ("core"|"secondary"|"peripheral"), "ielts_skills" (subset of ["writing","speaking","reading","listening"]), "register" ("formal"|"informal"|"academic"|"neutral"|null), "grammar_pattern" (from source or null), "preposition" (or null), "usage_note" (or null), "examples" (array of {{"en","fa","source":"dictionary"|"generated"}} - source examples first; EVERY sense MUST end up with at least one example and EVERY example MUST have a Persian "fa" translation; if the source has no example for this sense, generate exactly ONE natural B2-level example with "source":"generated"), "synonyms" (array of {{"word","nuance"}} - ONLY words that substitute for THIS exact sense, with the SAME part of speech, that are common modern words suitable for IELTS B2+, each attested in Longman Thesaurus, Cambridge, or Collins; NEVER rare, archaic, dialectal, vulgar, legal or technical-jargon words; [] if none truly fit - never guess and never reuse another sense's list), "antonyms" (array of strings - same rules: this sense, same POS, common B2+ words, thesaurus-attested; [] if none).
+"sense_id" (int, starting at 1 for this POS), "definition_en" (faithful to source, lightly simplified without altering meaning), "definition_fa" (natural Persian that translates the WHOLE definition - never a single word like a bare noun; must convey every part of the definition), "ielts_priority" ("core"|"secondary"|"peripheral"), "ielts_skills" (subset of ["writing","speaking","reading","listening"]), "register" ("formal"|"informal"|"academic"|"neutral"|null), "grammar_pattern" (from source or null), "preposition" (or null), "usage_note" (or null), "examples" (array of {{"en","fa","source":"dictionary"|"generated"}} - source examples first; EVERY sense MUST end up with at least one example and EVERY example MUST have a Persian "fa" translation; if the source has no example for this sense, generate exactly ONE natural B2-level example with "source":"generated"), "synonyms" (array of {{"word","nuance"}} - ONLY words that substitute for THIS exact sense, with the SAME part of speech as the sense, common modern words only (roughly B2 and above; NEVER rare, archaic, dialectal, vulgar, legal or technical-jargon words), each one you know from Longman Thesaurus, Cambridge, or Collins. SUBSTITUTION TEST (mandatory for every candidate): can this word replace the headword in the example sentence of THIS sense without changing the meaning? If not, remove it. [] if none truly fit - never guess and never reuse another sense's list), "antonyms" (array of strings - same rules: this exact sense, same POS, common B2+ words, substitution test passed; [] if none).
 
 Return valid JSON only:
 {{ "pos": "{pos}", "senses": [ ... ] }}
@@ -79,9 +79,8 @@ P2 = """Analyze the senses of "{word}" below. For EACH sense independently, prov
 
 RULES:
 - Match the exact part of speech of each sense: a verb sense gets verbs only, a noun sense gets nouns only - never nouns or adjectives for a verb sense (for a verb "load" the synonyms are pack, fill, stow; NEVER "encumbrance", "freight", "laden").
-- Only common, modern words suitable for IELTS Band 7+ (B2 or above in frequency). NEVER include rare, archaic, dialectal, vulgar, legal or technical-jargon words (e.g. "carrus", "cumwad", "encumbrance" are all REJECTED).
-- Each synonym/antonym must be attested in Longman Thesaurus, Cambridge, or Collins. If you cannot confirm a word in one of those, do not include it.
-- Mental substitution test: replacing the target word in the sense's example with a synonym must keep the sentence grammatical and natural IN THIS SENSE.
+- Only common, modern words suitable for IELTS Band 7+ (roughly B2 and above in frequency). NEVER include rare, archaic, dialectal, vulgar, legal or technical-jargon words (e.g. "carrus", "cumwad", "encumbrance" are all REJECTED).
+- SUBSTITUTION TEST (mandatory for every candidate): can this word replace the headword in the example sentence of THIS sense without changing the meaning? If not, remove it. Only include words you actually know from Longman Thesaurus, Cambridge, or Collins.
 - 0 to 4 synonyms and 0 to 3 antonyms per sense. Use [] rather than forcing an inaccurate word - an empty list is always better than a wrong one.
 - NEVER give two senses the same synonym list. If two senses would end up with identical lists, the output is INVALID - recheck each sense and keep only the words that fit that specific sense.
 - Note formality/connotation/context differences in "nuance" and "note".
@@ -108,7 +107,7 @@ SOURCE:
 P4 = """For each sense of "{word}" with part of speech "{pos}" in the SOURCE below:
 1. Keep every existing dictionary example unchanged in "en" and set "source": "dictionary".
 2. If a sense has NO example in the source, write ONE natural B2-level example sentence and set "source": "generated".
-3. Translate each definition and example into fluent, natural Persian that captures the exact meaning in context—never word-for-word. Avoid mixed RTL/LTR punctuation glitches.
+3. Persian rule: write the Persian translation as a full-sentence translation of the WHOLE definition or example - never a single word. Fluent, natural Persian capturing the exact meaning in context; never word-for-word. Avoid mixed RTL/LTR punctuation glitches.
 
 Return valid JSON only:
 {{ "results": [ {{"sense_id": 1, "definition_fa": "...", "examples": [{{"en": "...", "fa": "...", "source": "dictionary"}}]}} ] }}
@@ -119,7 +118,7 @@ SOURCE:
 P4ALL = """For EVERY sense of "{word}" (all parts of speech) in the SOURCE below:
 1. Keep every existing dictionary example unchanged in "en" and set "source": "dictionary".
 2. EVERY sense MUST end up with at least one example and EVERY example MUST have a Persian "fa" translation. If a sense has NO example in the source, write ONE natural B2-level example sentence and set "source": "generated".
-3. "definition_fa" must translate the WHOLE definition into fluent, natural Persian - never a single word (e.g. for "load" the noun sense is never just "بار"); capture the exact meaning in context. Never word-for-word. Avoid mixed RTL/LTR punctuation glitches.
+3. Persian rule: "definition_fa" must be a full-sentence translation of the WHOLE definition - never a single word (e.g. for "load" the noun sense is never just "بار"). Fluent, natural Persian capturing the exact meaning in context; never word-for-word. Avoid mixed RTL/LTR punctuation glitches.
 4. Number the senses with "sense_id" in source order, continuing across parts of speech.
 
 Return valid JSON only:
@@ -174,7 +173,7 @@ P7 = """"{word}" is a phrase or phrasal verb. Using ONLY the SOURCE below, retur
 RULES:
 - Include "type": "phrasal_verb"|"phrase", "word": "{word}", "ipa_uk", "ipa_us", "register", and "senses".
 - For phrasal verbs, specify "separability": "separable"|"inseparable"|"always_separated"|"not_applicable"|"unknown" based on the source.
-- Include grammar pattern, one example per sense with natural Persian translation ("source": "dictionary" or "generated" only if missing).
+- Include grammar pattern, one example per sense with natural Persian translation ("source": "dictionary" or "generated" only if missing). Persian rule: write each Persian translation as a full-sentence translation of the WHOLE definition or example - never a single word.
 - Do not invent facts missing from the source; use null or [] when absent.
 
 Return valid JSON only.
@@ -192,6 +191,8 @@ CHECKLIST:
 5. Is all Persian natural, accurate for the sense, and free of awkward literal phrasing or broken punctuation?
 6. Are missing values properly set to null or [] rather than guessed or left as empty strings?
 7. Are "cefr_level", "ielts_useful", and "academic_word_list" consistent and non-guessed?
+8. SUBSTITUTION TEST: for every synonym and antonym, can it replace the headword in the example sentence of THIS sense without changing the meaning? Flag any word that fails, has the wrong part of speech, or is rare/archaic/legal (not roughly B2+).
+9. Is every "definition_fa" and example "fa" a full-sentence translation of the WHOLE definition/example, never a single word?
 
 Return valid JSON only:
 {{"passed": true, "issues": [{{"path": "...", "problem": "...", "fix": "..."}}]}}
@@ -266,17 +267,18 @@ def load_cf_creds():
 CF_MODEL = os.environ.get('CF_MODEL', '@cf/mistralai/mistral-small-3.1-24b-instruct')
 
 
-def call_cloudflare(prompt: str, retries: int = 4) -> str:
+def call_cloudflare(prompt: str, retries: int = 4, model: str = None) -> str:
     tok, acc = load_cf_creds()
     if not tok or not acc:
         sys.exit('ERROR: provider=cloudflare but no CF_TOKEN/CF_ACCOUNT')
+    model = model or CF_MODEL
     body = json.dumps({'messages': [{'role': 'system',
                                      'content': 'You are an expert lexicographer. '
                                                 'Return ONLY valid JSON, no commentary.'},
                                     {'role': 'user', 'content': prompt}],
                        'temperature': 0.2,
                        'max_tokens': 6000}).encode()
-    url = (f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{CF_MODEL}')
+    url = (f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}')
     for attempt in range(retries):
         req = urllib.request.Request(url, data=body, headers={
             'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json'})
@@ -366,6 +368,8 @@ def make_llm():
 
 def run_word(word: str, source: str, out_dir: str) -> dict:
     llm = make_llm()
+    model_p2 = os.environ.get('CF_MODEL_P2') if load_provider() == 'cloudflare' else None
+    llm_p2 = (lambda p, r=6: call_cloudflare(p, r, model=model_p2)) if model_p2 else llm
     retries = 6
     ck_path = os.path.join(out_dir, '.' + word.strip().replace(' ', '_') + '.ckpt.json')
     st, done = {}, []
@@ -407,7 +411,7 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
     card['synant_by_sense'] = []
 
     def p2_call(groups, strict=True):
-        res = jparse(llm(P2.format(
+        res = jparse(llm_p2(P2.format(
             word=word, senses=json.dumps(groups, ensure_ascii=False)), retries))
         if isinstance(res, dict):
             for k in ('results', 'senses', 'synant', 'data', 'items'):
@@ -517,6 +521,7 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
     print('  reconcile (POS/frequency/duplicate lists)...', flush=True)
     try:
         reconcile_card(card)
+        flag_specialized(card)
     except Exception as ex:
         print(f'  reconcile failed ({ex}) - card saved unvalidated', flush=True)
     for warn in validate_card_local(card):
@@ -554,6 +559,28 @@ def _dm_word_info(word: str):
 TAG_FOR = {'noun': 'n', 'verb': 'v', 'adjective': 'adj', 'adverb': 'adv'}
 MIN_FREQ = 0.05
 
+SPECIALIZED_MARKERS = [
+    ('finance', ('investment fund', 'financial', 'fund manager',
+                 'stock market', 'shares')),
+    ('insurance', ('insurance',)),
+    ('law', ('legal', 'statute', 'court of law', 'lawsuit')),
+    ('medicine', ('medical', 'clinical', 'surgical', 'dosage')),
+    ('technical', ('electrical', 'mechanical', 'engineering',
+                   'hydraulic', 'electronic')),]
+
+
+def flag_specialized(card: dict):
+    """Mark domain-specific senses with a 'specialized' flag (finance,
+    insurance, law, ...) so the app can show common senses first."""
+    for group in card.get('senses_by_pos', []):
+        for s in group.get('senses', []):
+            text = (str(s.get('definition_en') or '') + ' '
+                    + str(s.get('usage_note') or '')).lower()
+            for domain, markers in SPECIALIZED_MARKERS:
+                if any(m in text for m in markers):
+                    s['specialized'] = domain
+                    break
+
 
 def _syn_words(lst):
     for x in lst or []:
@@ -574,13 +601,15 @@ def reconcile_card(card: dict):
             return False
         if ' ' in w:
             return True
-        if w not in cache:
+        hyphenated = '-' in w
+        check = w.split('-')[-1] if hyphenated else w
+        if check not in cache:
             try:
-                cache[w] = _dm_word_info(w)
+                cache[check] = _dm_word_info(check)
             except Exception as ex:
                 print(f'  reconcile: keep {w} (lookup failed: {ex})', flush=True)
-                cache[w] = 'skip'
-        info = cache[w]
+                cache[check] = 'skip'
+        info = cache[check]
         if info == 'skip':
             return True
         tags, freq = info
@@ -589,9 +618,9 @@ def reconcile_card(card: dict):
             print(f'  reconcile: dropped {w} (not in Datamuse)', flush=True)
             return False
         if want and want not in tags and 'u' not in tags:
-            print(f'  reconcile: dropped {w} (POS {want} not in tags {tags})', flush=True)
+            print(f'  reconcile: dropped {w} (POS {want} not in tags of {check})', flush=True)
             return False
-        if freq < MIN_FREQ:
+        if not hyphenated and freq < MIN_FREQ:
             print(f'  reconcile: dropped {w} (freq {freq}/M < {MIN_FREQ})', flush=True)
             return False
         return True
@@ -687,6 +716,7 @@ def validate_card_local(card: dict):
 def to_app_schema(card: dict) -> dict:
     """Convert the rich pipeline output to the app's backward-compatible schema."""
     senses = []
+    specialized = []
     for group in card.get('senses_by_pos', []):
         pos = group.get('pos', '')
         for s in group.get('senses', []):
@@ -720,7 +750,12 @@ def to_app_schema(card: dict) -> dict:
                 if not isinstance(prep, list):
                     prep = [p.strip() for p in str(prep).split(',') if p.strip()]
                 sense['prep'] = prep
-            senses.append(sense)
+            if s.get('specialized'):
+                sense['sp'] = s['specialized']
+                specialized.append(sense)
+            else:
+                senses.append(sense)
+    senses.extend(specialized)
     ipa = card.get('ipa_uk') or ''
     if ipa and not ipa.startswith('/'):
         ipa = '/' + ipa + '/'
