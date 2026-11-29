@@ -27,8 +27,10 @@ and writes nothing.
 import argparse
 import json
 import os
+import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 import urllib.error
 
@@ -63,7 +65,7 @@ STRICT RULES:
 2. Output ONE valid JSON object only: the senses for the part of speech "{pos}" ONLY.
 
 For each sense of "{word}" as "{pos}", tag it with:
-"sense_id" (int, starting at 1 for this POS), "definition_en" (faithful to source, lightly simplified without altering meaning), "definition_fa" (concise, natural Persian - never literal), "ielts_priority" ("core"|"secondary"|"peripheral"), "ielts_skills" (subset of ["writing","speaking","reading","listening"]), "register" ("formal"|"informal"|"academic"|"neutral"|null), "grammar_pattern" (from source or null), "preposition" (or null), "usage_note" (or null), "examples" (array of {{"en","fa","source":"dictionary"|"generated"}} - source examples first; at most ONE generated B2 example if the source has none; [] if neither), "synonyms" (array of {{"word","nuance"}} - ONLY words matching THIS exact sense and part of speech; [] if none truly fit), "antonyms" (array of strings - only true antonyms of THIS sense/POS; [] if none).
+"sense_id" (int, starting at 1 for this POS), "definition_en" (faithful to source, lightly simplified without altering meaning), "definition_fa" (natural Persian that translates the WHOLE definition - never a single word like a bare noun; must convey every part of the definition), "ielts_priority" ("core"|"secondary"|"peripheral"), "ielts_skills" (subset of ["writing","speaking","reading","listening"]), "register" ("formal"|"informal"|"academic"|"neutral"|null), "grammar_pattern" (from source or null), "preposition" (or null), "usage_note" (or null), "examples" (array of {{"en","fa","source":"dictionary"|"generated"}} - source examples first; EVERY sense MUST end up with at least one example and EVERY example MUST have a Persian "fa" translation; if the source has no example for this sense, generate exactly ONE natural B2-level example with "source":"generated"), "synonyms" (array of {{"word","nuance"}} - ONLY words that substitute for THIS exact sense, with the SAME part of speech, that are common modern words suitable for IELTS B2+, each attested in Longman Thesaurus, Cambridge, or Collins; NEVER rare, archaic, dialectal, vulgar, legal or technical-jargon words; [] if none truly fit - never guess and never reuse another sense's list), "antonyms" (array of strings - same rules: this sense, same POS, common B2+ words, thesaurus-attested; [] if none).
 
 Return valid JSON only:
 {{ "pos": "{pos}", "senses": [ ... ] }}
@@ -76,10 +78,12 @@ SOURCE TEXT:
 P2 = """Analyze the senses of "{word}" below. For EACH sense independently, provide accurate synonyms and antonyms suited for an IELTS learner aiming for Band 7+.
 
 RULES:
-- Match the exact part of speech of each sense.
-- Mental substitution test: replacing the target word in the sense's example with a synonym must keep the sentence grammatical and natural.
-- 0 to 4 synonyms and 0 to 3 antonyms per sense. Use [] rather than forcing an inaccurate word.
-- Do not duplicate identical synonym lists across senses unless genuinely accurate for both.
+- Match the exact part of speech of each sense: a verb sense gets verbs only, a noun sense gets nouns only - never nouns or adjectives for a verb sense (for a verb "load" the synonyms are pack, fill, stow; NEVER "encumbrance", "freight", "laden").
+- Only common, modern words suitable for IELTS Band 7+ (B2 or above in frequency). NEVER include rare, archaic, dialectal, vulgar, legal or technical-jargon words (e.g. "carrus", "cumwad", "encumbrance" are all REJECTED).
+- Each synonym/antonym must be attested in Longman Thesaurus, Cambridge, or Collins. If you cannot confirm a word in one of those, do not include it.
+- Mental substitution test: replacing the target word in the sense's example with a synonym must keep the sentence grammatical and natural IN THIS SENSE.
+- 0 to 4 synonyms and 0 to 3 antonyms per sense. Use [] rather than forcing an inaccurate word - an empty list is always better than a wrong one.
+- NEVER give two senses the same synonym list. If two senses would end up with identical lists, the output is INVALID - recheck each sense and keep only the words that fit that specific sense.
 - Note formality/connotation/context differences in "nuance" and "note".
 
 Return valid JSON only (an OBJECT with a "results" array; ONE entry per sense_id, covering ALL senses):
@@ -114,8 +118,8 @@ SOURCE:
 
 P4ALL = """For EVERY sense of "{word}" (all parts of speech) in the SOURCE below:
 1. Keep every existing dictionary example unchanged in "en" and set "source": "dictionary".
-2. If a sense has NO example in the source, write ONE natural B2-level example sentence and set "source": "generated".
-3. Translate each definition and example into fluent, natural Persian that captures the exact meaning in context—never word-for-word. Avoid mixed RTL/LTR punctuation glitches.
+2. EVERY sense MUST end up with at least one example and EVERY example MUST have a Persian "fa" translation. If a sense has NO example in the source, write ONE natural B2-level example sentence and set "source": "generated".
+3. "definition_fa" must translate the WHOLE definition into fluent, natural Persian - never a single word (e.g. for "load" the noun sense is never just "بار"); capture the exact meaning in context. Never word-for-word. Avoid mixed RTL/LTR punctuation glitches.
 4. Number the senses with "sense_id" in source order, continuing across parts of speech.
 
 Return valid JSON only:
@@ -402,7 +406,7 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
         print(f'  P1b ok ({pos}, {len(group.get("senses", []))} senses)', flush=True)
     card['synant_by_sense'] = []
 
-    def p2_call(groups):
+    def p2_call(groups, strict=True):
         res = jparse(llm(P2.format(
             word=word, senses=json.dumps(groups, ensure_ascii=False)), retries))
         if isinstance(res, dict):
@@ -418,6 +422,21 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
         fixed = [e for e in res if isinstance(e, dict) and 'sense_id' in e]
         if not fixed:
             raise ValueError('P2: no sense_id entries')
+        seen_lists = {}
+        for e in fixed:
+            words = tuple(sorted(str(x.get('word', '') if isinstance(x, dict) else x).lower()
+                                 for x in (e.get('synonyms') or [])))
+            if words:
+                if words in seen_lists:
+                    if strict:
+                        raise ValueError(
+                            f'P2: senses {seen_lists[words]} and {e["sense_id"]} '
+                            'have identical synonym lists')
+                    print(f'  P2 repair: sense {e["sense_id"]} copied the synonym '
+                          f'list of sense {seen_lists[words]} - emptied it', flush=True)
+                    e['synonyms'] = []
+                else:
+                    seen_lists[words] = e['sense_id']
         return fixed
 
     try:
@@ -432,7 +451,7 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
         for group in card['senses_by_pos']:
             pos = group.get('pos')
             card['synant_by_sense'].extend(
-                step('p2_' + pos, lambda pos=pos, group=group: p2_call([group])))
+                step('p2_' + pos, lambda pos=pos, group=group: p2_call([group], strict=False)))
             print(f'  P2 ok ({pos})', flush=True)
     card['patterns_by_sense'] = []
     print('  P3 skipped (P1B already extracts patterns/prepositions)', flush=True)
@@ -494,6 +513,14 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
     audit = {'passed': not issues, 'issues': issues}
     if issues:
         card['audit_issues'] = issues
+    time.sleep(4)
+    print('  reconcile (POS/frequency/duplicate lists)...', flush=True)
+    try:
+        reconcile_card(card)
+    except Exception as ex:
+        print(f'  reconcile failed ({ex}) - card saved unvalidated', flush=True)
+    for warn in validate_card_local(card):
+        print('  WARN:', warn, flush=True)
     path = os.path.join(out_dir, word.strip().replace('/', '_').replace(' ', '_') + '.json')
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(card, f, ensure_ascii=False, indent=1)
@@ -504,6 +531,157 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
 
 POS_FA = {'noun': 'اسم', 'verb': 'فعل', 'adjective': 'صفت', 'adverb': 'قید',
           'phrasal verb': 'فعل عبارتی'}
+
+
+def _dm_word_info(word: str):
+    """Datamuse lookup: returns (pos_tags, frequency_per_million) or (None, 0.0)."""
+    url = ('https://api.datamuse.com/words?sp='
+           + urllib.parse.quote(word) + '&md=pf&max=1')
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        data = json.loads(r.read().decode())
+    if not data:
+        return None, 0.0
+    tags = data[0].get('tags', [])
+    freq = 0.0
+    for t in tags:
+        m = re.match(r'^f:([\d.]+)$', t)
+        if m:
+            freq = float(m.group(1))
+    return tags, freq
+
+
+TAG_FOR = {'noun': 'n', 'verb': 'v', 'adjective': 'adj', 'adverb': 'adv'}
+MIN_FREQ = 0.05
+
+
+def _syn_words(lst):
+    for x in lst or []:
+        w = x.get('word') if isinstance(x, dict) else x
+        if isinstance(w, str) and w.strip():
+            yield w.strip()
+
+
+def reconcile_card(card: dict):
+    """Deterministic cleanup: drop POS-mismatched or too-rare synonym/antonym
+    words (Datamuse POS tag + frequency) and empty synonym lists that duplicate
+    an earlier sense's list."""
+    cache = {}
+
+    def word_ok(word, pos):
+        w = str(word).strip().lower()
+        if not w:
+            return False
+        if ' ' in w:
+            return True
+        if w not in cache:
+            try:
+                cache[w] = _dm_word_info(w)
+            except Exception as ex:
+                print(f'  reconcile: keep {w} (lookup failed: {ex})', flush=True)
+                cache[w] = 'skip'
+        info = cache[w]
+        if info == 'skip':
+            return True
+        tags, freq = info
+        want = TAG_FOR.get(pos)
+        if tags is None:
+            print(f'  reconcile: dropped {w} (not in Datamuse)', flush=True)
+            return False
+        if want and want not in tags and 'u' not in tags:
+            print(f'  reconcile: dropped {w} (POS {want} not in tags {tags})', flush=True)
+            return False
+        if freq < MIN_FREQ:
+            print(f'  reconcile: dropped {w} (freq {freq}/M < {MIN_FREQ})', flush=True)
+            return False
+        return True
+
+    def filter_list(lst, pos):
+        return [x for x in (lst or [])
+                if all(word_ok(w, pos) for w in _syn_words([x]))]
+
+    seen_syn = {}
+    for group in card.get('senses_by_pos', []):
+        pos = group.get('pos', '')
+        for s in group.get('senses', []):
+            sid = s.get('sense_id')
+            n_syn, n_ant = len(s.get('synonyms') or []), len(s.get('antonyms') or [])
+            s['synonyms'] = filter_list(s.get('synonyms'), pos)
+            s['antonyms'] = filter_list(s.get('antonyms'), pos)
+            if len(s['synonyms']) != n_syn or len(s['antonyms']) != n_ant:
+                print(f'  reconcile: {pos}/{sid} syn {n_syn}->{len(s["synonyms"])}, '
+                      f'ant {n_ant}->{len(s["antonyms"])}', flush=True)
+            key = tuple(sorted(w.lower() for w in _syn_words(s.get('synonyms'))))
+            owner = (pos, sid)
+            if key and key in seen_syn and owner not in seen_syn[key]:
+                print(f'  reconcile: {pos}/{sid} synonyms duplicate '
+                      f'{sorted(seen_syn[key])} - emptied', flush=True)
+                s['synonyms'] = []
+            elif key:
+                seen_syn.setdefault(key, set()).add(owner)
+
+    for e in card.get('synant_by_sense', []):
+        if not isinstance(e, dict):
+            continue
+        pos = e.get('pos') or ''
+        sid = e.get('sense_id')
+        n_syn, n_ant = len(e.get('synonyms') or []), len(e.get('antonyms') or [])
+        e['synonyms'] = filter_list(e.get('synonyms'), pos)
+        e['antonyms'] = filter_list(e.get('antonyms'), pos)
+        if len(e['synonyms']) != n_syn or len(e['antonyms']) != n_ant:
+            print(f'  reconcile: P2/{sid} syn {n_syn}->{len(e["synonyms"])}, '
+                  f'ant {n_ant}->{len(e["antonyms"])}', flush=True)
+        key = tuple(sorted(w.lower() for w in _syn_words(e.get('synonyms'))))
+        owner = (pos, sid)
+        if key and key in seen_syn and owner not in seen_syn[key]:
+            print(f'  reconcile: P2/{sid} synonyms duplicate '
+                  f'{sorted(seen_syn[key])} - emptied', flush=True)
+            e['synonyms'] = []
+        elif key:
+            seen_syn.setdefault(key, set()).add(owner)
+
+
+def validate_card_local(card: dict):
+    """Deterministic quality checks; returns a list of warning strings."""
+    warns = []
+
+    def key_of(lst):
+        return tuple(sorted(w.lower() for w in _syn_words(lst)))
+
+    seen_syn = {}
+    for group in card.get('senses_by_pos', []):
+        pos = group.get('pos', '?')
+        for s in group.get('senses', []):
+            sid = s.get('sense_id')
+            fa = str(s.get('definition_fa') or '')
+            if fa and len(fa.split()) < 2:
+                warns.append(f'{pos}/{sid}: definition_fa is a single word (must translate the whole definition): {fa}')
+            if not s.get('examples'):
+                warns.append(f'{pos}/{sid}: no example')
+            for ex in s.get('examples') or []:
+                if isinstance(ex, dict) and not str(ex.get('fa') or '').strip():
+                    warns.append(f'{pos}/{sid}: example without Persian translation')
+            key = key_of(s.get('synonyms'))
+            if key:
+                others = [f'{p}/{i}' for (p, i) in seen_syn.get(key, set())
+                          if (p, i) != (pos, sid)]
+                if others:
+                    warns.append(f'{pos}/{sid}: synonym list identical to sense {others[0]}')
+                seen_syn.setdefault(key, set()).add((pos, sid))
+    for e in card.get('synant_by_sense', []):
+        if not isinstance(e, dict):
+            continue
+        sid = e.get('sense_id')
+        pos = e.get('pos') or '?'
+        key = key_of(e.get('synonyms'))
+        if not key:
+            continue
+        others = [f'{p}/{i}' for (p, i) in seen_syn.get(key, set())
+                  if (p, i) != (pos, sid)]
+        if others:
+            warns.append(f'P2/{sid}: synonym list identical to sense {others[0]}')
+        seen_syn.setdefault(key, set()).add((pos, sid))
+    return warns
 
 
 def to_app_schema(card: dict) -> dict:
