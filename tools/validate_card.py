@@ -13,6 +13,7 @@ Usage:
   python3 tools/validate_card.py card1.json [card2.json ...] [--online]
 """
 import argparse
+import difflib
 import json
 import re
 import sys
@@ -21,6 +22,33 @@ import urllib.request
 
 TAG_FOR = {'noun': 'n', 'verb': 'v', 'adjective': 'adj', 'adverb': 'adv'}
 MIN_FREQ_PER_MILLION = 0.05
+MAX_SYNONYMS = 3
+
+
+def _norm(text):
+    return re.sub(r'[^a-z0-9]+', ' ', str(text).lower()).strip()
+
+
+def source_faithful(source_text, phrase, threshold=0.8):
+    """True if phrase appears in the source (normalized substring, or
+    near-exact match against a source sentence)."""
+    p = _norm(phrase)
+    if not p:
+        return True
+    if p in _norm(source_text):
+        return True
+    sentences = [s for s in (_norm(x) for x in re.split(r'[.!?;]', source_text))
+                 if s]
+    return any(difflib.SequenceMatcher(None, p, s).ratio() >= threshold
+               for s in sentences)
+
+
+def dm_rel(relcode, word):
+    url = (f'https://api.datamuse.com/words?rel_{relcode}='
+           + urllib.parse.quote(word) + '&max=50')
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return [x['word'] for x in json.loads(r.read().decode())]
 
 
 def dm_tags(word):
@@ -40,10 +68,12 @@ def dm_tags(word):
     return tags, freq
 
 
-def check_card(card, online=False):
+def check_card(card, online=False, source_text=None):
     errors = []
     warns = []
     seen_syn = {}
+    word = card.get('word', '')
+    ant_cache = {}
     for group in card.get('senses_by_pos', []):
         pos = str(group.get('pos', '?')).lower()
         tag = TAG_FOR.get(pos)
@@ -60,6 +90,18 @@ def check_card(card, online=False):
             for ex in s.get('examples') or []:
                 if not str(ex.get('fa') or '').strip():
                     errors.append(f'{sid}: example without Persian translation')
+            if source_text is not None:
+                de = str(s.get('definition_en') or '').strip()
+                if de and not source_faithful(source_text, de):
+                    errors.append(f'{sid}: definition_en not found in SOURCE '
+                                  f'(fabricated?): "{de[:70]}"')
+                for ex in s.get('examples') or []:
+                    if str(ex.get('source') or '') == 'generated':
+                        continue
+                    en = str(ex.get('en') or '').strip()
+                    if en and not source_faithful(source_text, en):
+                        errors.append(f'{sid}: example not found in SOURCE '
+                                      f'(fabricated?): "{en[:70]}"')
             syn_words = []
             for x in s.get('synonyms') or []:
                 w = str(x.get('word', '') if isinstance(x, dict) else x).strip()
@@ -73,11 +115,14 @@ def check_card(card, online=False):
                 seen_syn[key] = sid
             if len(syn_words) != len(set(w.lower() for w in syn_words)):
                 errors.append(f'{sid}: duplicate words inside synonym list')
-            checks = [(w, syn_words, pos) for w in syn_words]
-            checks += [(str(a).strip(), None, pos)
+            if len(syn_words) > MAX_SYNONYMS:
+                errors.append(f'{sid}: more than {MAX_SYNONYMS} synonyms '
+                              f'({len(syn_words)})')
+            checks = [(w, 'syn', pos) for w in syn_words]
+            checks += [(str(a).strip(), 'ant', pos)
                        for a in s.get('antonyms') or [] if str(a).strip()]
             if online:
-                for w, _, _ in checks:
+                for w, kind, _ in checks:
                     if not re.fullmatch(r"[a-zA-Z' -]{2,}", w):
                         errors.append(f'{sid}: malformed word "{w}"')
                         continue
@@ -102,6 +147,20 @@ def check_card(card, online=False):
                             and freq < MIN_FREQ_PER_MILLION:
                         errors.append(f'{sid}: "{w}" is too rare for B2+ '
                                       f'({freq}/million)')
+                    if kind == 'ant' and ' ' not in w and '-' not in w:
+                        if w.lower() not in ant_cache:
+                            try:
+                                fwd = dm_rel('ant', word)
+                                rev = dm_rel('ant', w.lower())
+                                ant_cache[w.lower()] = (
+                                    (fwd and w.lower() in fwd)
+                                    or (rev and word.lower() in rev))
+                            except Exception:
+                                ant_cache.pop(w.lower(), None)
+                        if ant_cache.get(w.lower()) is False:
+                            warns.append(f'{sid}: antonym "{w}" not supported by '
+                                         'Datamuse rel_ant (sparse oracle) - '
+                                         'thesaurus/substitution review needed')
     return errors, warns
 
 
@@ -135,6 +194,9 @@ def main():
                     help='also verify POS + frequency of every synonym/antonym via Datamuse')
     ap.add_argument('--review', action='store_true',
                     help='print a per-sense review table (for the manual substitution test)')
+    ap.add_argument('--source-dir',
+                    help='check every definition_en and non-generated example '
+                         'against sources/<word>.txt (fabrication check)')
     args = ap.parse_args()
     bad = 0
     for path in args.cards:
@@ -145,7 +207,16 @@ def main():
             bad += 1
             continue
         name = card.get('word', path)
-        errors, warns = check_card(card, online=args.online)
+        source_text = None
+        if args.source_dir:
+            spath = (args.source_dir.rstrip('/') + '/'
+                     + str(name).replace(' ', '_') + '.txt')
+            try:
+                source_text = open(spath, encoding='utf-8').read()
+            except OSError:
+                errors.append(f'source text not found: {spath}')
+        errors, warns = check_card(card, online=args.online,
+                                   source_text=source_text)
         n_senses = sum(len(g.get('senses', [])) for g in card.get('senses_by_pos', []))
         print(f'{name}: {n_senses} senses, {len(errors)} errors, {len(warns)} warnings')
         for e in errors:
