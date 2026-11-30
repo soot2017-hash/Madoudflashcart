@@ -1,0 +1,75 @@
+# Standalone key test (test-api-keys branch ONLY).
+# workflow_dispatch trigger only. Reads keys from Repository secrets,
+# prints ONLY OK/FAIL + HTTP status — never a key value, never a full URL.
+# Makes no git changes; safe to delete with the branch afterwards.
+
+name: test-keys (mistral + copilot, status only)
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Test Mistral key (GET /v1/models with Bearer)
+        env:
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY || secrets.MISTRAL_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          mk = os.environ.get('MISTRAL_API_KEY', '')
+          if not mk:
+              print('MISTRAL: no key (secret empty/missing)')
+          else:
+              req = urllib.request.Request('https://api.mistral.ai/v1/models',
+                                           headers={'Authorization': 'Bearer ' + mk})
+              try:
+                  d = json.load(urllib.request.urlopen(req, timeout=60))
+                  print(f'MISTRAL OK ({len(d.get("data", []))} models)')
+              except urllib.error.HTTPError as e:
+                  print(f'MISTRAL FAIL: HTTP {e.code} (status only, body not printed)')
+          PY
+
+      - name: Test Copilot key (PAT validation + temp token exchange)
+        env:
+          COPILOT_KEY: ${{ secrets.COPILOT || secrets.Copilot }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error
+          ck = os.environ.get('COPILOT_KEY', '')
+          if not ck:
+              print('COPILOT: no key (secret empty/missing)')
+          else:
+              # 1) validate the PAT (never prints the user object)
+              req = urllib.request.Request('https://api.github.com/user',
+                                           headers={'Authorization': 'Bearer ' + ck,
+                                                    'User-Agent': 'test-keys'})
+              ok = False
+              try:
+                  urllib.request.urlopen(req, timeout=60)
+                  ok = True
+                  print('COPILOT-PAT OK (user validated)')
+              except urllib.error.HTTPError as e:
+                  print(f'COPILOT-PAT FAIL: HTTP {e.code} (status only)')
+              # 2) exchange for a short-lived Copilot chat token (never printed)
+              if ok:
+                  req = urllib.request.Request(
+                      'https://api.github.com/copilot_internal/v2/token',
+                      method='POST',
+                      headers={'Authorization': 'Bearer ' + ck,
+                               'Accept': 'application/json',
+                               'Editor-Version': 'vscode/1.90.0',
+                               'Editor-Plugin-Version': 'copilot-chat/0.16.0',
+                               'User-Agent': 'test-keys'})
+                  try:
+                      t = json.load(urllib.request.urlopen(req, timeout=60))
+                      exp = int(t.get('expires_at', 0))
+                      print(f'COPILOT OK (chat token acquired, expires in '
+                            f'{max(0, exp - int(time.time()))}s)')
+                  except urllib.error.HTTPError as e:
+                      print(f'COPILOT FAIL: HTTP {e.code} (status only)')
+          PY
