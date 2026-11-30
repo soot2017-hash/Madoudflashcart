@@ -29,6 +29,9 @@ jobs:
   batch:
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    env:
+      WORDS: ${{ github.event.inputs.words }}
+      JUDGE_MODEL: ${{ github.event.inputs.judge_model }}
     steps:
       - name: Checkout PR branch
         uses: actions/checkout@v4
@@ -46,19 +49,19 @@ jobs:
       - name: Fetch LDOCE sources
         run: |
           mkdir -p /tmp/sources
-          python3 tools/ldoce_fetch.py ${{ github.event.inputs.words }} -d /tmp/sources
+          python3 tools/ldoce_fetch.py $WORDS -d /tmp/sources
 
       - name: Generate + judge cards
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ github.event.inputs.judge_model }}
+          GEMINI_MODEL: ${{ env.JUDGE_MODEL }}
           GEMINI_MODEL_FALLBACK: 'gemini-flash-latest'
           JUDGE_ON: '1'
           JUDGE_PROVIDER: 'gemini'
-          JUDGE_MODEL: ${{ github.event.inputs.judge_model }}
+          JUDGE_MODEL: ${{ env.JUDGE_MODEL }}
         run: |
           python3 tools/card_pipeline.py \
-            --words ${{ github.event.inputs.words }} \
+            --words $WORDS \
             --source-dir /tmp/sources --out /tmp/batch
 
       - name: Reassert user-approved syn/ant
@@ -81,6 +84,8 @@ jobs:
           git config user.name "card-bot"
           git config user.email "actions@users.noreply.github.com"
           git add cards/batch4
-          git commit -m "batch4 cards (judge=gemini/${{ github.event.inputs.judge_model }}): ${{ github.event.inputs.words }}" || echo "nothing to commit"
+          git commit -m "batch4 cards (judge=gemini/$JUDGE_MODEL): $WORDS" || echo "nothing to commit"
+          git checkout -B vibe/card-quality-fix-015372
+          git pull --rebase origin vibe/card-quality-fix-015372
           git push origin HEAD:vibe/card-quality-fix-015372
           echo "committed cards: $(git show --stat HEAD | grep -c 'cards/batch4')"
