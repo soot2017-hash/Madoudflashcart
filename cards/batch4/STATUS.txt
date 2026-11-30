@@ -1,4 +1,4 @@
-run_id: 46499554261
+run_id: 46518026047
 event: push
 words: reduce demonstrate challenge benefit advantage significant essential efficient significantly gradually
 steps:
@@ -82,14 +82,14 @@ generate_log_last_30_lines:
   gen | significantly | gemini-3.8-flash | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 6/6 will_retry=False
   gen | significantly | gemini-3.8-flash | giving up after 6 attempts
   gen | significantly | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 1/6 will_retry=True
+  gen | significantly | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 2/6 will_retry=True
+  gen | significantly | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 3/6 will_retry=True
   gen | gradually | gemini-3.8-flash | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 6/6 will_retry=False
   gen | gradually | gemini-3.8-flash | giving up after 6 attempts
   gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 1/6 will_retry=True
-  gen | significantly | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 2/6 will_retry=True
   gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 2/6 will_retry=True
-  gen | significantly | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 3/6 will_retry=True
-  gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 3/6 will_retry=True
   gen | significantly | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 4/6 will_retry=True
+  gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 3/6 will_retry=True
   gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 4/6 will_retry=True
   gen | significantly | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 5/6 will_retry=True
   gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 5/6 will_retry=True
