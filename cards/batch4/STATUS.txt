@@ -1,4 +1,4 @@
-run_id: 46468738269
+run_id: 46470631425
 event: push
 words: reduce gradually
 steps:
@@ -11,6 +11,100 @@ steps:
   copy:     skipped
   commit:   skipped
 models_available_to_key:
-DIAGNOSE FAIL: HTTP 403 (status only, body not printed)
+models available to this key: 65
+  models/gemini-2.5-flash
+  models/gemini-2.5-pro
+  models/gemini-2.5-flash-preview-tts
+  models/gemini-2.5-pro-preview-tts
+  models/gemma-4-26b-a4b-it
+  models/gemma-4-31b-it
+  models/gemini-flash-latest
+  models/gemini-flash-lite-latest
+  models/gemini-pro-latest
+  models/gemini-2.5-flash-lite
+  models/gemini-2.5-flash-image
+  models/gemini-3-flash-preview
+  models/gemini-3.1-pro-preview
+  models/gemini-3.1-pro-preview-customtools
+  models/gemini-3.1-flash-lite-preview
+  models/gemini-3.1-flash-lite
+  models/gemini-3-pro-image-preview
+  models/gemini-3-pro-image
+  models/nano-banana-pro-preview
+  models/gemini-3.1-flash-image-preview
+  models/gemini-3.1-flash-image
+  models/gemini-3.1-flash-lite-image
+  models/gemini-nano-banana-2.1
+  models/gemini-3.5-flash
+  models/gemini-3.5-flash-lite
+  models/gemini-omni-flash-preview
+  models/gemini-omni-1.1-flash
+  models/gemini-omni-1.2-flash
+  models/gemini-3.5-transcribe
+  models/gemini-3.6-flash
+  models/gemini-3.7-flash
+  models/gemini-3.8-flash
+  models/gemini-4-argon
+  models/gemini-4-carbon
+  models/gemini-4-hydrogen
+  models/gemini-4-neon
+  models/lyria-3-clip-preview
+  models/lyria-3-pro-preview
+  models/lyria-3.5
+  models/gemini-3.1-flash-tts-preview
+  models/gemini-3.8-flash-tts
+  models/gemini-3.8-flash-lite-tts
+  models/gemini-robotics-er-2-preview
+  models/gemini-2.5-computer-use-preview-10-2025
+  models/antigravity-preview-05-2026
+  models/antigravity-preview-09-2026
+  models/antigravity-preview-latest
+  models/deep-research-max-preview-04-2026
+  models/deep-research-preview-04-2026
+  models/gemini-embedding-001
+  models/gemini-embedding-2-preview
+  models/gemini-embedding-2
+  models/aqa
+  models/gemini-3.5-transcribe-live
+  models/gemini-2.5-flash-native-audio-latest
+  models/gemini-2.5-flash-native-audio-preview-09-2025
+  models/gemini-2.5-flash-native-audio-preview-12-2025
+  models/gemini-3.1-flash-live-preview
+  models/gemini-3.8-live
+  models/gemini-3.8-live-extended-thinking
+  models/genie-4
+  models/gemini-robotics-er-2-streaming-preview
+  models/gemini-3.5-live-translate-preview
+  models/lyria-realtime-exp
+  models/gemini-decision-1
 generate_log_last_30_lines:
-ERROR: provider=gemini but no key (set GEMINI_KEY)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 391, in call_gemini
+    raise RuntimeError(
+RuntimeError: gemini gen failed for word 'reduce' on all models (fails=12, last: HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 1193, in <module>
+    main()
+  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 1188, in main
+    run_word(word, source, args.out)
+  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 846, in run_word
+    step('p2_' + pos, lambda pos=pos, group=group: p2_call([group], strict=False)))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 779, in step
+    val = fn()
+          ^^^^
+  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 846, in <lambda>
+    step('p2_' + pos, lambda pos=pos, group=group: p2_call([group], strict=False)))
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 802, in p2_call
+    res = jparse(llm_p2(P2.format(
+                 ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 751, in <lambda>
+    return lambda prompt, retries=4: call_gemini(key, prompt, retries)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 391, in call_gemini
+    raise RuntimeError(
+RuntimeError: gemini gen failed for word 'reduce' on all models (fails=12, last: HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,)
