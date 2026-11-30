@@ -58,8 +58,10 @@ jobs:
                   headers={'Authorization': 'Bearer ' + tok})
               try:
                   d = json.load(urllib.request.urlopen(req, timeout=60))
-                  n = len((d.get('result') or {}).get('models') or [])
-                  print(f'CLOUDFLARE OK (account reachable, {n}+ models listed)')
+                  models = d.get('result') if isinstance(d, dict) else d
+                  if isinstance(models, dict):
+                      models = models.get('models') or models.get('data') or []
+                  print(f'CLOUDFLARE OK (account reachable, {len(models or [])} models listed)')
               except urllib.error.HTTPError as e:
                   print(f'CLOUDFLARE FAIL: HTTP {e.code} (status only, body not printed)')
           PY
