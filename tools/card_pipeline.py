@@ -310,6 +310,22 @@ def call_cloudflare(prompt: str, retries: int = 4, model: str = None) -> str:
 GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/'
 GEMINI_MODEL_FALLBACK = os.environ.get('GEMINI_MODEL_FALLBACK', 'gemini-flash-latest')
 
+# log context: which step and which word a gemini call belongs to
+CALL_CTX = {'step': 'gen', 'word': '?'}
+
+
+def _err_short(e) -> str:
+    """Short, key-free error description: type + HTTP status + first 160
+    chars of the response body (never the key, never the full URL)."""
+    code = getattr(e, 'code', '')
+    body = ''
+    try:
+        raw = e.read() if hasattr(e, 'read') else b''
+        body = raw.decode('utf-8', 'replace').replace('\n', ' ')[:160]
+    except Exception:
+        pass
+    return f'{type(e).__name__} HTTP {code} {body}'.strip()
+
 
 def _gemini_models(primary: str) -> list:
     """Primary model first, then fallback (deduped, no empties)."""
@@ -331,40 +347,50 @@ def call_gemini(key: str, prompt: str, retries: int = 4) -> str:
     """Gemini generation, strict JSON output (responseMimeType).
 
     Retry policy: per model up to `retries` attempts on 429/500/503 and
-    timeouts; then one fallback model (GEMINI_MODEL_FALLBACK). Logs only
-    OK/FAIL and counts - never URLs, keys or full response bodies.
+    timeouts; then one fallback model (GEMINI_MODEL_FALLBACK). Logs one
+    explicit line per failed call: step | word | model | HTTP status |
+    short error (no key, no full URL).
     """
+    CALL_CTX['step'] = 'gen'
     body = json.dumps({'contents': [{'parts': [{'text': prompt}]}],
                        'generationConfig': {'temperature': 0.2,
                                             'responseMimeType': 'application/json'}}).encode()
     fails = 0
+    last = ''
     for model in _gemini_models(GEMINI_MODEL):
+        attempts_used = 0
         for attempt in range(retries):
+            attempts_used += 1
             try:
                 d = _gemini_post(key, model, body, timeout=120)
-                print(f'  gemini {model}: OK (attempt {attempt + 1}, '
-                      f'fails_so_far={fails})', flush=True)
+                print(f"  {CALL_CTX['step']} | {CALL_CTX['word']} | {model} | OK "
+                      f"(attempt {attempt + 1}, fails_so_far={fails})", flush=True)
                 return d['candidates'][0]['content']['parts'][0]['text']
             except urllib.error.HTTPError as e:
                 fails += 1
+                last = _err_short(e)
                 retryable = e.code in (429, 500, 503) and attempt < retries - 1
-                print(f'  gemini {model}: FAIL HTTP {e.code} '
-                      f'(attempt {attempt + 1}/{retries}, '
-                      f'will_retry={retryable})', flush=True)
+                print(f"  {CALL_CTX['step']} | {CALL_CTX['word']} | {model} | "
+                      f"{last} | attempt {attempt + 1}/{retries} "
+                      f"will_retry={retryable}", flush=True)
                 if not retryable:
                     break
                 time.sleep(30 * (attempt + 1))
             except (urllib.error.URLError, TimeoutError) as e:
                 fails += 1
+                last = _err_short(e)
                 retryable = attempt < retries - 1
-                print(f'  gemini {model}: FAIL {type(e).__name__} '
-                      f'(attempt {attempt + 1}/{retries}, '
-                      f'will_retry={retryable})', flush=True)
+                print(f"  {CALL_CTX['step']} | {CALL_CTX['word']} | {model} | "
+                      f"{last} | attempt {attempt + 1}/{retries} "
+                      f"will_retry={retryable}", flush=True)
                 if not retryable:
                     break
                 time.sleep(30 * (attempt + 1))
-        print(f'  gemini {model}: giving up after {retries} attempts', flush=True)
-    raise RuntimeError(f'gemini generation failed on all models (fails={fails})')
+        print(f"  {CALL_CTX['step']} | {CALL_CTX['word']} | {model} | "
+              f"giving up after {attempts_used} attempts", flush=True)
+    raise RuntimeError(
+        f"gemini {CALL_CTX['step']} failed for word '{CALL_CTX['word']}' "
+        f"on all models (fails={fails}, last: {last})")
 
 
 def jparse(text: str):
@@ -573,12 +599,16 @@ def call_judge(prompt: str) -> tuple:
         key = load_key()
         if not key:
             sys.exit('ERROR: judge provider=gemini but no GEMINI_KEY')
+        CALL_CTX['step'] = 'judge'
         body = json.dumps({'contents': [{'parts': [{'text': prompt}]}],
                            'generationConfig': {
                                'responseMimeType': 'application/json'}}).encode()
         fails = 0
+        last = ''
         for model in _gemini_models(JUDGE_MODEL):
+            attempts_used = 0
             for attempt in range(3):
+                attempts_used += 1
                 try:
                     d = _gemini_post(key, model, body, timeout=280)
                     um = d.get('usageMetadata', {})
@@ -587,23 +617,24 @@ def call_judge(prompt: str) -> tuple:
                     text = ''.join(p.get('text', '') for p in
                                    d['candidates'][0]['content'].get('parts', [])
                                    if not p.get('thought'))
-                    print(f'  judge {model}: OK (attempt {attempt + 1}, '
-                          f'fails_so_far={fails})', flush=True)
+                    print(f"  judge | {CALL_CTX['word']} | {model} | OK "
+                          f"(attempt {attempt + 1}, fails_so_far={fails})", flush=True)
                     return text, usage
                 except (urllib.error.HTTPError, urllib.error.URLError,
                         TimeoutError) as e:
                     fails += 1
-                    code = getattr(e, 'code', None)
+                    last = _err_short(e)
                     retryable = attempt < 2
-                    print(f'  judge {model}: FAIL '
-                          f'{type(e).__name__}{" HTTP " + str(code) if code else ""} '
-                          f'(attempt {attempt + 1}/3, '
-                          f'will_retry={retryable})', flush=True)
+                    print(f"  judge | {CALL_CTX['word']} | {model} | {last} | "
+                          f"attempt {attempt + 1}/3 will_retry={retryable}", flush=True)
                     if not retryable:
                         break
                     time.sleep(20)
-            print(f'  judge {model}: giving up after 3 attempts', flush=True)
-        raise RuntimeError(f'gemini judge failed on all models (fails={fails})')
+            print(f"  judge | {CALL_CTX['word']} | {model} | "
+                  f"giving up after {attempts_used} attempts", flush=True)
+        raise RuntimeError(
+            f"gemini judge failed for word '{CALL_CTX['word']}' "
+            f"on all models (fails={fails}, last: {last})")
     sys.exit(f'ERROR: unknown JUDGE_PROVIDER {JUDGE_PROVIDER!r}')
 
 
@@ -751,6 +782,7 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
         save()
         return val
 
+    CALL_CTX['word'] = word
     print(f'== {word} ==', flush=True)
     time.sleep(8)
     skeleton = step('p1a', lambda: jparse(llm(P1A.format(source=source), retries)))
