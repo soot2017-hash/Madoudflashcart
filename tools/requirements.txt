@@ -1,0 +1,6 @@
+# Third-party deps for the card pipeline tools (workflow: card-batch).
+# Stdlib-only: card_pipeline.py, reassert_approved.py
+beautifulsoup4   # ldoce_fetch.py (HTML parsing)
+lxml             # parser backend used explicitly by ldoce_fetch.py
+wordfreq         # validate_card.py (zipf filter >= 3.0)
+pyspellchecker   # validate_card.py (English spell check)
