@@ -1,0 +1,79 @@
+name: card-batch (generate + judge + validate)
+
+on:
+  workflow_dispatch:
+    inputs:
+      words:
+        description: 'Space-separated headwords'
+        required: true
+        default: 'reduce demonstrate challenge benefit advantage significant essential efficient significantly gradually'
+      judge_provider:
+        description: 'Judge provider (gemini | mistral)'
+        required: true
+        default: 'gemini'
+      judge_model:
+        description: 'Judge/generation model (gemini-3.8-flash or mistral-small-latest)'
+        required: true
+        default: 'gemini-3.8-flash'
+
+permissions:
+  contents: write
+
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@v4
+        with:
+          ref: vibe/card-quality-fix-015372
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install deps
+        run: pip install wordfreq pyspellchecker
+
+      - name: Fetch LDOCE sources
+        run: |
+          mkdir -p /tmp/sources
+          python3 tools/ldoce_fetch.py ${{ github.event.inputs.words }} -d /tmp/sources
+
+      - name: Generate + judge cards (keys only via repo secrets)
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY || secrets.GEMINI_API_KEY }}
+          MISTRAL_KEY: ${{ secrets.MISTRAL_KEY || secrets.MISTRAL_API_KEY }}
+          LLM_PROVIDER: gemini
+          GEMINI_MODEL: ${{ github.event.inputs.judge_model }}
+          JUDGE_ON: '1'
+          JUDGE_PROVIDER: ${{ github.event.inputs.judge_provider }}
+          JUDGE_MODEL: ${{ github.event.inputs.judge_model }}
+        run: |
+          python3 tools/card_pipeline.py \
+            --words ${{ github.event.inputs.words }} \
+            --source-dir /tmp/sources --out /tmp/batch
+
+      - name: Reassert user-approved syn/ant
+        run: python3 tools/reassert_approved.py --cards /tmp/batch
+
+      - name: Validate (errors do not block the report)
+        run: |
+          python3 tools/validate_card.py /tmp/batch/*.json \
+            --source-dir /tmp/sources --review || echo '::notice::validation finished with findings - see log'
+
+      - name: Copy batch into repo for review
+        run: |
+          mkdir -p cards/batch4
+          find /tmp/batch -name '*.json' ! -name '.*' -exec cp {} cards/batch4/ \;
+          ls -la cards/batch4/
+
+      - name: Commit batch to PR branch
+        run: |
+          git config user.name "card-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add cards/batch4
+          git commit -m "batch4 cards: ${{ github.event.inputs.words }} (judge=${{ github.event.inputs.judge_provider }}/${{ github.event.inputs.judge_model }})" || echo "nothing to commit"
+          git push origin HEAD:vibe/card-quality-fix-015372
