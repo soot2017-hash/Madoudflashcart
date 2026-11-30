@@ -111,6 +111,7 @@ jobs:
           set -o pipefail
           python3 tools/card_pipeline.py \
             --words $WORDS \
+            --skip-existing \
             --source-dir /tmp/sources --out /tmp/batch 2>&1 | tee /tmp/generate.log
 
       - name: Reassert user-approved syn/ant
