@@ -21,6 +21,10 @@ on:
         description: 'Primary Gemini model (fallback: gemini-flash-latest)'
         required: true
         default: 'gemini-3.8-flash'
+      diagnose_models:
+        description: 'List Gemini models available to this key (before the batch)'
+        required: false
+        default: 'true'
 
 permissions:
   contents: write
@@ -45,6 +49,26 @@ jobs:
 
       - name: Install deps
         run: pip install -r tools/requirements.txt
+
+      - name: Diagnose - list Gemini models available to this key
+        if: ${{ github.event.inputs.diagnose_models == 'true' }}
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          req = urllib.request.Request(
+              'https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000',
+              headers={'x-goog-api-key': os.environ['GEMINI_KEY']})
+          try:
+              d = json.load(urllib.request.urlopen(req, timeout=60))
+              names = [m['name'] for m in d.get('models', [])]
+              print(f'models available to this key: {len(names)}')
+              for n in names:
+                  print(' ', n)
+          except urllib.error.HTTPError as e:
+              print(f'DIAGNOSE FAIL: HTTP {e.code} (status only, body not printed)')
+          PY
 
       - name: Fetch LDOCE sources
         run: |
