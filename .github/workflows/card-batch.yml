@@ -1,18 +1,24 @@
+# Card batch: generate + judge + validate, then commit ONLY to the PR #5
+# branch (cards/batch4/). Never touches main content; main only hosts this
+# workflow file so workflow_dispatch can find it.
+#
+# Trigger: workflow_dispatch ONLY (manual).
+# Permissions: contents:write (needed to push cards/batch4 to the PR branch).
+# Secrets: GEMINI_API_KEY only. The key is sent ONLY via the x-goog-api-key
+# header (card_pipeline.py never puts it in a URL). No step prints secrets,
+# keys, or full request URLs; logs contain OK/FAIL and counts only.
+
 name: card-batch (generate + judge + validate)
 
 on:
   workflow_dispatch:
     inputs:
       words:
-        description: 'Space-separated headwords'
+        description: 'Space-separated headwords (review batch only)'
         required: true
         default: 'reduce demonstrate challenge benefit advantage significant essential efficient significantly gradually'
-      judge_provider:
-        description: 'Judge provider (gemini | mistral)'
-        required: true
-        default: 'gemini'
       judge_model:
-        description: 'Judge/generation model (gemini-3.8-flash or mistral-small-latest)'
+        description: 'Primary Gemini model (fallback: gemini-flash-latest)'
         required: true
         default: 'gemini-3.8-flash'
 
@@ -42,14 +48,13 @@ jobs:
           mkdir -p /tmp/sources
           python3 tools/ldoce_fetch.py ${{ github.event.inputs.words }} -d /tmp/sources
 
-      - name: Generate + judge cards (keys only via repo secrets)
+      - name: Generate + judge cards
         env:
-          GEMINI_KEY: ${{ secrets.GEMINI_KEY || secrets.GEMINI_API_KEY }}
-          MISTRAL_KEY: ${{ secrets.MISTRAL_KEY || secrets.MISTRAL_API_KEY }}
-          LLM_PROVIDER: gemini
+          GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ github.event.inputs.judge_model }}
+          GEMINI_MODEL_FALLBACK: 'gemini-flash-latest'
           JUDGE_ON: '1'
-          JUDGE_PROVIDER: ${{ github.event.inputs.judge_provider }}
+          JUDGE_PROVIDER: 'gemini'
           JUDGE_MODEL: ${{ github.event.inputs.judge_model }}
         run: |
           python3 tools/card_pipeline.py \
@@ -59,21 +64,23 @@ jobs:
       - name: Reassert user-approved syn/ant
         run: python3 tools/reassert_approved.py --cards /tmp/batch
 
-      - name: Validate (errors do not block the report)
+      - name: Validate (findings do not block the report)
         run: |
           python3 tools/validate_card.py /tmp/batch/*.json \
-            --source-dir /tmp/sources --review || echo '::notice::validation finished with findings - see log'
+            --source-dir /tmp/sources --review \
+            || echo '::notice::validation finished with findings - see log'
 
       - name: Copy batch into repo for review
         run: |
           mkdir -p cards/batch4
           find /tmp/batch -name '*.json' ! -name '.*' -exec cp {} cards/batch4/ \;
-          ls -la cards/batch4/
+          echo "cards copied: $(ls cards/batch4/*.json | wc -l)"
 
-      - name: Commit batch to PR branch
+      - name: Commit batch to PR branch only
         run: |
           git config user.name "card-bot"
           git config user.email "actions@users.noreply.github.com"
           git add cards/batch4
-          git commit -m "batch4 cards: ${{ github.event.inputs.words }} (judge=${{ github.event.inputs.judge_provider }}/${{ github.event.inputs.judge_model }})" || echo "nothing to commit"
+          git commit -m "batch4 cards (judge=gemini/${{ github.event.inputs.judge_model }}): ${{ github.event.inputs.words }}" || echo "nothing to commit"
           git push origin HEAD:vibe/card-quality-fix-015372
+          echo "committed cards: $(git show --stat HEAD | grep -c 'cards/batch4')"

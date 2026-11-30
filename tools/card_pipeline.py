@@ -35,8 +35,6 @@ import urllib.request
 import urllib.error
 
 GEMINI_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.5-flash-lite')
-API = ('https://generativelanguage.googleapis.com/v1beta/models/'
-       + GEMINI_MODEL + ':generateContent')
 POLLINATIONS_API = 'https://text.pollinations.ai/openai'
 
 P1A = """You are an expert lexicographer and IELTS vocabulary specialist building flashcards for a Persian-speaking IELTS learner.
@@ -309,25 +307,64 @@ def call_cloudflare(prompt: str, retries: int = 4, model: str = None) -> str:
     raise RuntimeError('unreachable')
 
 
+GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/'
+GEMINI_MODEL_FALLBACK = os.environ.get('GEMINI_MODEL_FALLBACK', 'gemini-flash-latest')
+
+
+def _gemini_models(primary: str) -> list:
+    """Primary model first, then fallback (deduped, no empties)."""
+    return [m for m in dict.fromkeys([primary, GEMINI_MODEL_FALLBACK]) if m]
+
+
+def _gemini_post(key: str, model: str, body: bytes, timeout: int):
+    """One Gemini generateContent POST. Key ONLY via x-goog-api-key header,
+    never in the URL."""
+    url = GEMINI_API_BASE + model + ':generateContent'
+    req = urllib.request.Request(url, data=body, headers={
+        'Content-Type': 'application/json',
+        'x-goog-api-key': key})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.load(r)
+
+
 def call_gemini(key: str, prompt: str, retries: int = 4) -> str:
+    """Gemini generation, strict JSON output (responseMimeType).
+
+    Retry policy: per model up to `retries` attempts on 429/500/503 and
+    timeouts; then one fallback model (GEMINI_MODEL_FALLBACK). Logs only
+    OK/FAIL and counts - never URLs, keys or full response bodies.
+    """
     body = json.dumps({'contents': [{'parts': [{'text': prompt}]}],
                        'generationConfig': {'temperature': 0.2,
                                             'responseMimeType': 'application/json'}}).encode()
-    req = urllib.request.Request(API + '?key=' + key, data=body,
-                                 headers={'Content-Type': 'application/json'})
-    for attempt in range(retries):
-        try:
-            with urllib.request.urlopen(req, timeout=120) as r:
-                d = json.load(r)
-            return d['candidates'][0]['content']['parts'][0]['text']
-        except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 503) and attempt < retries - 1:
-                wait = 30 * (attempt + 1)
-                print(f'  retry {attempt + 1} (HTTP {e.code}) in {wait}s', flush=True)
-                time.sleep(wait)
-                continue
-            raise
-    raise RuntimeError('unreachable')
+    fails = 0
+    for model in _gemini_models(GEMINI_MODEL):
+        for attempt in range(retries):
+            try:
+                d = _gemini_post(key, model, body, timeout=120)
+                print(f'  gemini {model}: OK (attempt {attempt + 1}, '
+                      f'fails_so_far={fails})', flush=True)
+                return d['candidates'][0]['content']['parts'][0]['text']
+            except urllib.error.HTTPError as e:
+                fails += 1
+                retryable = e.code in (429, 500, 503) and attempt < retries - 1
+                print(f'  gemini {model}: FAIL HTTP {e.code} '
+                      f'(attempt {attempt + 1}/{retries}, '
+                      f'will_retry={retryable})', flush=True)
+                if not retryable:
+                    break
+                time.sleep(30 * (attempt + 1))
+            except (urllib.error.URLError, TimeoutError) as e:
+                fails += 1
+                retryable = attempt < retries - 1
+                print(f'  gemini {model}: FAIL {type(e).__name__} '
+                      f'(attempt {attempt + 1}/{retries}, '
+                      f'will_retry={retryable})', flush=True)
+                if not retryable:
+                    break
+                time.sleep(30 * (attempt + 1))
+        print(f'  gemini {model}: giving up after {retries} attempts', flush=True)
+    raise RuntimeError(f'gemini generation failed on all models (fails={fails})')
 
 
 def jparse(text: str):
@@ -536,30 +573,37 @@ def call_judge(prompt: str) -> tuple:
         key = load_key()
         if not key:
             sys.exit('ERROR: judge provider=gemini but no GEMINI_KEY')
-        url = ('https://generativelanguage.googleapis.com/v1beta/models/'
-               + JUDGE_MODEL + ':generateContent?key=' + key)
-        body = json.dumps({'contents': [{'parts': [{'text': prompt}]}]}).encode()
-        for attempt in range(3):
-            req = urllib.request.Request(url, data=body,
-                                         headers={'Content-Type': 'application/json'})
-            try:
-                with urllib.request.urlopen(req, timeout=280) as r:
-                    d = json.load(r)
-                um = d.get('usageMetadata', {})
-                usage = {'prompt': um.get('promptTokenCount'),
-                         'output': um.get('candidatesTokenCount')}
-                text = ''.join(p.get('text', '') for p in
-                               d['candidates'][0]['content'].get('parts', [])
-                               if not p.get('thought'))
-                return text, usage
-            except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
-                code = getattr(e, 'code', None)
-                if attempt < 2:
-                    print(f'  judge retry {attempt + 1} ({type(e).__name__} {code}) '
-                          f'in 20s', flush=True)
+        body = json.dumps({'contents': [{'parts': [{'text': prompt}]}],
+                           'generationConfig': {
+                               'responseMimeType': 'application/json'}}).encode()
+        fails = 0
+        for model in _gemini_models(JUDGE_MODEL):
+            for attempt in range(3):
+                try:
+                    d = _gemini_post(key, model, body, timeout=280)
+                    um = d.get('usageMetadata', {})
+                    usage = {'prompt': um.get('promptTokenCount'),
+                             'output': um.get('candidatesTokenCount')}
+                    text = ''.join(p.get('text', '') for p in
+                                   d['candidates'][0]['content'].get('parts', [])
+                                   if not p.get('thought'))
+                    print(f'  judge {model}: OK (attempt {attempt + 1}, '
+                          f'fails_so_far={fails})', flush=True)
+                    return text, usage
+                except (urllib.error.HTTPError, urllib.error.URLError,
+                        TimeoutError) as e:
+                    fails += 1
+                    code = getattr(e, 'code', None)
+                    retryable = attempt < 2
+                    print(f'  judge {model}: FAIL '
+                          f'{type(e).__name__}{" HTTP " + str(code) if code else ""} '
+                          f'(attempt {attempt + 1}/3, '
+                          f'will_retry={retryable})', flush=True)
+                    if not retryable:
+                        break
                     time.sleep(20)
-                    continue
-                raise
+            print(f'  judge {model}: giving up after 3 attempts', flush=True)
+        raise RuntimeError(f'gemini judge failed on all models (fails={fails})')
     sys.exit(f'ERROR: unknown JUDGE_PROVIDER {JUDGE_PROVIDER!r}')
 
 
