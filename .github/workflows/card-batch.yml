@@ -44,7 +44,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install deps
-        run: pip install wordfreq pyspellchecker
+        run: pip install -r tools/requirements.txt
 
       - name: Fetch LDOCE sources
         run: |
