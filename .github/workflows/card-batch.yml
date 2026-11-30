@@ -71,7 +71,7 @@ jobs:
         id: diagnose
         if: ${{ github.event.inputs.diagnose_models != 'false' }}
         env:
-          GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_KEY }}
         run: |
           python3 - <<'PY' | tee /tmp/diagnose_models.txt
           import json, os, urllib.request, urllib.error
@@ -99,7 +99,8 @@ jobs:
       - name: Generate + judge cards
         id: generate
         env:
-          GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_KEY }}
+          LLM_PROVIDER: 'gemini'
           WORDS: ${{ steps.trig.outputs.words }}
           GEMINI_MODEL: ${{ github.event.inputs.judge_model || 'gemini-3.8-flash' }}
           GEMINI_MODEL_FALLBACK: 'gemini-flash-latest'
