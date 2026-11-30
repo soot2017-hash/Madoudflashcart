@@ -520,7 +520,7 @@ def call_judge(prompt: str) -> tuple:
     if JUDGE_PROVIDER == 'llm7':
         key = load_llm7_key()
         if not key:
-            sys.exit('ERROR: judge provider=llm7 but no LLM7_API_KEY '
+            raise RuntimeError('ERROR: judge provider=llm7 but no LLM7_API_KEY '
                      '(free token at token.llm7.io, or /tmp/llm7_key.txt)')
         body = json.dumps({'model': JUDGE_MODEL,
                            'messages': [{'role': 'system',
@@ -541,7 +541,7 @@ def call_judge(prompt: str) -> tuple:
     if JUDGE_PROVIDER == 'ovh':
         tok = load_ovh_token()
         if not tok:
-            sys.exit('ERROR: judge provider=ovh but no OVH_AI_TOKEN '
+            raise RuntimeError('ERROR: judge provider=ovh but no OVH_AI_TOKEN '
                      '(or /tmp/ovh_token.txt)')
         body = json.dumps({'model': JUDGE_MODEL,
                            'messages': [{'role': 'system',
@@ -562,7 +562,7 @@ def call_judge(prompt: str) -> tuple:
     if JUDGE_PROVIDER == 'cerebras':
         key = load_cerebras_key()
         if not key:
-            sys.exit('ERROR: judge provider=cerebras but no CEREBRAS_API_KEY '
+            raise RuntimeError('ERROR: judge provider=cerebras but no CEREBRAS_API_KEY '
                      '(or /tmp/cerebras_key.txt)')
         body = json.dumps({'model': JUDGE_MODEL,
                            'messages': [{'role': 'system',
@@ -587,7 +587,7 @@ def call_judge(prompt: str) -> tuple:
     if JUDGE_PROVIDER == 'mistral':
         key = os.environ.get('MISTRAL_API_KEY')
         if not key:
-            sys.exit('ERROR: judge provider=mistral but MISTRAL_API_KEY is not set')
+            raise RuntimeError('ERROR: judge provider=mistral but MISTRAL_API_KEY is not set')
         body = json.dumps({'model': JUDGE_MODEL,
                            'messages': [{'role': 'system',
                                          'content': 'You are a strict lexical '
@@ -608,7 +608,7 @@ def call_judge(prompt: str) -> tuple:
     if JUDGE_PROVIDER == 'cloudflare':
         tok, acc = load_cf_creds()
         if not tok or not acc:
-            sys.exit('ERROR: judge provider=cloudflare but no CF_TOKEN/CF_ACCOUNT')
+            raise RuntimeError('ERROR: judge provider=cloudflare but no CF_TOKEN/CF_ACCOUNT')
         url = (f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/'
                + JUDGE_MODEL)
         body = json.dumps({'messages': [{'role': 'system',
@@ -649,7 +649,7 @@ def call_judge(prompt: str) -> tuple:
     if JUDGE_PROVIDER == 'gemini':
         key = load_key()
         if not key:
-            sys.exit('ERROR: judge provider=gemini but no GEMINI_KEY')
+            raise RuntimeError('ERROR: judge provider=gemini but no GEMINI_KEY')
         CALL_CTX.step = 'judge'
         body = json.dumps({'contents': [{'parts': [{'text': prompt}]}],
                            'generationConfig': {
@@ -686,7 +686,7 @@ def call_judge(prompt: str) -> tuple:
         raise RuntimeError(
             f"gemini judge failed for word '{_ctx_word()}' "
             f"on all models (fails={fails}, last: {last})")
-    sys.exit(f'ERROR: unknown JUDGE_PROVIDER {JUDGE_PROVIDER!r}')
+    raise RuntimeError(f'ERROR: unknown JUDGE_PROVIDER {JUDGE_PROVIDER!r}')
 
 
 def sync_synant(card: dict):
@@ -1302,6 +1302,13 @@ def main():
     ap.add_argument('--source-dir', help='sources/<word>.txt per word')
     ap.add_argument('--out', default='/tmp/cards_out')
     ap.add_argument('--convert', help='convert a rich JSON card to app schema and print')
+    ap.add_argument('--skip-existing', action='store_true',
+                    help='skip words whose card JSON already exists in --out or '
+                         '--existing-dir (cross-run resume: failed batches cost '
+                         'only the unfinished words on the next run)')
+    ap.add_argument('--existing-dir', default='cards/batch4',
+                    help='extra directory checked by --skip-existing '
+                         '(default: committed cards on the PR branch)')
     args = ap.parse_args()
 
     if args.convert:
@@ -1312,15 +1319,34 @@ def main():
     if not args.words:
         ap.error('--words required (or --convert)')
     os.makedirs(args.out, exist_ok=True)
-    make_llm()
     pairs = []
+    skipped = []
     for word in args.words:
+        fname = word.strip().replace('/', '_').replace(' ', '_') + '.json'
+        if args.skip_existing:
+            hit = next((os.path.join(d, fname) for d in (args.out, args.existing_dir)
+                        if d and os.path.exists(os.path.join(d, fname))), None)
+            if hit:
+                # keep the finished card visible to downstream steps
+                # (reassert/validate/copy all read --out)
+                dst = os.path.join(args.out, fname)
+                if os.path.abspath(hit) != os.path.abspath(dst):
+                    import shutil
+                    shutil.copy2(hit, dst)
+                skipped.append(word)
+                print(f'skip {word}: card already exists ({hit})', flush=True)
+                continue
         src_path = args.source or (args.source_dir and os.path.join(args.source_dir, word.replace(' ', '_') + '.txt'))
         if not src_path or not os.path.exists(src_path):
             sys.exit(f'ERROR: source text for "{word}" not found ({src_path}) — '
                      'the pipeline never invents source content')
         pairs.append((word, open(src_path, encoding='utf-8').read()))
+    if skipped:
+        print(f'\n{len(skipped)} word(s) skipped (already generated): '
+              f'{" ".join(skipped)} — delete the card file to force regeneration', flush=True)
 
+    if pairs:
+        make_llm()  # validates provider/key — skipped only when everything is done
     if WORD_CONCURRENCY > 1 and len(pairs) > 1:
         # Words are fully independent: run several word-pipelines at once.
         # Each word's steps are additionally capped by LLM_CONCURRENCY.
