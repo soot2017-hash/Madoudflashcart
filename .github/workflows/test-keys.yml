@@ -5,7 +5,7 @@
 # with the branch afterwards.
 # Note: Mistral and Copilot checks were removed (shelved for now, per user).
 
-name: test-keys (cloudflare, status only)
+name: test-keys (cloudflare + groq + aviationstack, status only)
 
 on:
   workflow_dispatch:
@@ -44,4 +44,52 @@ jobs:
                   print(f'CLOUDFLARE OK (account reachable, {len(models or [])} models listed)')
               except urllib.error.HTTPError as e:
                   print(f'CLOUDFLARE FAIL: HTTP {e.code} (status only, body not printed)')
+          PY
+
+      - name: Test Groq key (GET models list — no inference cost)
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROQ_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          key = os.environ.get('GROQ_API_KEY', '')
+          if not key:
+              print('GROQ: no key (secret empty/missing)')
+          else:
+              req = urllib.request.Request(
+                  'https://api.groq.com/openai/v1/models',
+                  headers={'Authorization': 'Bearer ' + key})
+              try:
+                  d = json.load(urllib.request.urlopen(req, timeout=60))
+                  models = d.get('data', []) if isinstance(d, dict) else []
+                  print(f'GROQ OK ({len(models)} models listed)')
+              except urllib.error.HTTPError as e:
+                  print(f'GROQ FAIL: HTTP {e.code} (status only, body not printed)')
+          PY
+
+      - name: Test Aviationstack key (1-flight lookup, free tier)
+        env:
+          AVIATIONSTACK_API_KEY: ${{ secrets.AVIATIONSTACK_API_KEY || secrets.AVIATIONSTACK_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error, urllib.parse
+          key = os.environ.get('AVIATIONSTACK_API_KEY', '')
+          if not key:
+              print('AVIATIONSTACK: no key (secret empty/missing)')
+          else:
+              # Aviationstack free tier is HTTP-only (HTTPS requires a paid plan).
+              # The access_key goes in the query string (the API has no other auth
+              # method) but is NEVER printed in the log — status only.
+              base = 'http://api.aviationstack.com/v1/flights'
+              url = base + '?' + urllib.parse.urlencode({'access_key': key, 'limit': 1})
+              try:
+                  d = json.load(urllib.request.urlopen(url, timeout=60))
+                  err = d.get('error') if isinstance(d, dict) else None
+                  if err:
+                      print(f"AVIATIONSTACK FAIL: API code {err.get('code')} — {err.get('type')}")
+                  else:
+                      n = len(d.get('data', []) or [])
+                      print(f'AVIATIONSTACK OK ({n} flight record(s) returned)')
+              except urllib.error.HTTPError as e:
+                  print(f'AVIATIONSTACK FAIL: HTTP {e.code} (status only, body not printed)')
           PY
