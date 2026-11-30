@@ -1,4 +1,4 @@
-run_id: 46470631425
+run_id: 46476098288
 event: push
 words: reduce gradually
 steps:
@@ -78,33 +78,33 @@ models available to this key: 65
   models/lyria-realtime-exp
   models/gemini-decision-1
 generate_log_last_30_lines:
-                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 391, in call_gemini
-    raise RuntimeError(
-RuntimeError: gemini gen failed for word 'reduce' on all models (fails=12, last: HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later)
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 1193, in <module>
-    main()
-  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 1188, in main
-    run_word(word, source, args.out)
-  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 846, in run_word
-    step('p2_' + pos, lambda pos=pos, group=group: p2_call([group], strict=False)))
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 779, in step
-    val = fn()
-          ^^^^
-  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 846, in <lambda>
-    step('p2_' + pos, lambda pos=pos, group=group: p2_call([group], strict=False)))
-                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 802, in p2_call
-    res = jparse(llm_p2(P2.format(
-                 ^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 751, in <lambda>
-    return lambda prompt, retries=4: call_gemini(key, prompt, retries)
-                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 391, in call_gemini
-    raise RuntimeError(
-RuntimeError: gemini gen failed for word 'reduce' on all models (fails=12, last: HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,)
+  gen | reduce | gemini-3.8-flash | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 1/6 will_retry=True
+  gen | gradually | gemini-3.8-flash | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 2/6 will_retry=True
+  gen | reduce | gemini-3.8-flash | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 2/6 will_retry=True
+  gen | gradually | gemini-3.8-flash | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 3/6 will_retry=True
+  gen | reduce | gemini-3.8-flash | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 3/6 will_retry=True
+  gen | gradually | gemini-3.8-flash | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 4/6 will_retry=True
+  gen | reduce | gemini-3.8-flash | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 4/6 will_retry=True
+  gen | reduce | gemini-3.8-flash | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 5/6 will_retry=True
+  gen | reduce | gemini-3.8-flash | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 6/6 will_retry=False
+  gen | reduce | gemini-3.8-flash | giving up after 6 attempts
+  gen | reduce | gemini-flash-latest | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 1/6 will_retry=True
+  gen | reduce | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 2/6 will_retry=True
+  gen | gradually | gemini-3.8-flash | TimeoutError HTTP | attempt 5/6 will_retry=True
+  gen | reduce | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 3/6 will_retry=True
+  gen | gradually | gemini-3.8-flash | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 6/6 will_retry=False
+  gen | gradually | gemini-3.8-flash | giving up after 6 attempts
+  gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 1/6 will_retry=True
+  gen | reduce | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 4/6 will_retry=True
+  gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 2/6 will_retry=True
+  gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 3/6 will_retry=True
+  gen | reduce | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 5/6 will_retry=True
+  gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 4/6 will_retry=True
+  gen | reduce | gemini-flash-latest | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 6/6 will_retry=False
+  gen | reduce | gemini-flash-latest | giving up after 6 attempts
+  gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 5/6 will_retry=True
+  gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 6/6 will_retry=False
+  gen | gradually | gemini-flash-latest | giving up after 6 attempts
+WORD FAILED: reduce: gemini gen failed for word 'reduce' on all models (fails=12, last: HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later)
+WORD FAILED: gradually: gemini gen failed for word 'gradually' on all models (fails=12, last: HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,)
+ERROR: one or more words failed — see WORD FAILED lines above (checkpoints allow a resume without redoing finished steps)
