@@ -1,12 +1,12 @@
 # Card batch: generate + judge + validate, then commit ONLY to the PR #5
-# branch (cards/batch4/). Never touches main content; main only hosts this
-# workflow file so workflow_dispatch can find it.
+# branch (cards/batch4/). Never touches main content.
 #
-# Trigger: workflow_dispatch ONLY (manual).
-# Permissions: contents:write (needed to push cards/batch4 to the PR branch).
-# Secrets: GEMINI_API_KEY only. The key is sent ONLY via the x-goog-api-key
-# header (card_pipeline.py never puts it in a URL). No step prints secrets,
-# keys, or full request URLs; logs contain OK/FAIL and counts only.
+# Triggers:
+#   - workflow_dispatch (manual, inputs as before)
+#   - push to main touching ONLY .github/triggers/card-batch.run
+#     (first line of that file = words; default "reduce gradually")
+# Nothing else may trigger it. Key only via x-goog-api-key header, never
+# printed; STATUS.txt is secret-safe (no keys, no full URLs).
 
 name: card-batch (generate + judge + validate)
 
@@ -25,22 +25,38 @@ on:
         description: 'List Gemini models available to this key (before the batch)'
         required: false
         default: 'true'
+  push:
+    branches: [main]
+    paths: ['.github/triggers/card-batch.run']
 
 permissions:
   contents: write
 
+concurrency:
+  group: card-batch
+  cancel-in-progress: false
+
 jobs:
   batch:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
-    env:
-      WORDS: ${{ github.event.inputs.words }}
-      JUDGE_MODEL: ${{ github.event.inputs.judge_model }}
+    timeout-minutes: 120
     steps:
-      - name: Checkout PR branch
+      - name: Checkout PR branch (scripts live here)
         uses: actions/checkout@v4
         with:
           ref: vibe/card-quality-fix-015372
+
+      - name: Resolve words (trigger file for push, input for dispatch)
+        id: trig
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            git fetch origin main --depth 1
+            line="$(git show FETCH_HEAD:.github/triggers/card-batch.run 2>/dev/null | head -1 | tr -d '\r' | xargs || true)"
+            [ -n "$line" ] || line="reduce gradually"
+            echo "words=$line" >> "$GITHUB_OUTPUT"
+          else
+            echo "words=${{ github.event.inputs.words }}" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -48,14 +64,16 @@ jobs:
           python-version: '3.11'
 
       - name: Install deps
+        id: install
         run: pip install -r tools/requirements.txt
 
       - name: Diagnose - list Gemini models available to this key
-        if: ${{ github.event.inputs.diagnose_models == 'true' }}
+        id: diagnose
+        if: ${{ github.event.inputs.diagnose_models != 'false' }}
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python3 - <<'PY'
+          python3 - <<'PY' | tee /tmp/diagnose_models.txt
           import json, os, urllib.request, urllib.error
           req = urllib.request.Request(
               'https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000',
@@ -71,45 +89,88 @@ jobs:
           PY
 
       - name: Fetch LDOCE sources
+        id: fetch
+        env:
+          WORDS: ${{ steps.trig.outputs.words }}
         run: |
           mkdir -p /tmp/sources
           python3 tools/ldoce_fetch.py $WORDS -d /tmp/sources
 
       - name: Generate + judge cards
+        id: generate
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ env.JUDGE_MODEL }}
+          WORDS: ${{ steps.trig.outputs.words }}
+          GEMINI_MODEL: ${{ github.event.inputs.judge_model || 'gemini-3.8-flash' }}
           GEMINI_MODEL_FALLBACK: 'gemini-flash-latest'
           JUDGE_ON: '1'
           JUDGE_PROVIDER: 'gemini'
-          JUDGE_MODEL: ${{ env.JUDGE_MODEL }}
+          JUDGE_MODEL: ${{ github.event.inputs.judge_model || 'gemini-3.8-flash' }}
         run: |
+          set -o pipefail
           python3 tools/card_pipeline.py \
             --words $WORDS \
-            --source-dir /tmp/sources --out /tmp/batch
+            --source-dir /tmp/sources --out /tmp/batch 2>&1 | tee /tmp/generate.log
 
       - name: Reassert user-approved syn/ant
+        id: reassert
         run: python3 tools/reassert_approved.py --cards /tmp/batch
 
       - name: Validate (findings do not block the report)
+        id: validate
         run: |
           python3 tools/validate_card.py /tmp/batch/*.json \
             --source-dir /tmp/sources --review \
             || echo '::notice::validation finished with findings - see log'
 
       - name: Copy batch into repo for review
+        id: copy
         run: |
           mkdir -p cards/batch4
           find /tmp/batch -name '*.json' ! -name '.*' -exec cp {} cards/batch4/ \;
           echo "cards copied: $(ls cards/batch4/*.json | wc -l)"
 
       - name: Commit batch to PR branch only
+        id: commit
         run: |
           git config user.name "card-bot"
           git config user.email "actions@users.noreply.github.com"
           git add cards/batch4
-          git commit -m "batch4 cards (judge=gemini/$JUDGE_MODEL): $WORDS" || echo "nothing to commit"
+          git commit -m "batch4 cards (judge=gemini/${{ github.event.inputs.judge_model || 'gemini-3.8-flash' }}): ${{ steps.trig.outputs.words }}" || echo "nothing to commit"
           git checkout -B vibe/card-quality-fix-015372
           git pull --rebase origin vibe/card-quality-fix-015372
           git push origin HEAD:vibe/card-quality-fix-015372
           echo "committed cards: $(git show --stat HEAD | grep -c 'cards/batch4')"
+
+      - name: Write STATUS.txt to PR branch (secret-safe, always)
+        if: always()
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          {
+            echo "run_id: $RUN_ID"
+            echo "event: ${{ github.event_name }}"
+            echo "words: ${{ steps.trig.outputs.words }}"
+            echo "steps:"
+            echo "  install:  ${{ steps.install.conclusion }}"
+            echo "  diagnose: ${{ steps.diagnose.conclusion }}"
+            echo "  fetch:    ${{ steps.fetch.conclusion }}"
+            echo "  generate: ${{ steps.generate.conclusion }}"
+            echo "  reassert: ${{ steps.reassert.conclusion }}"
+            echo "  validate: ${{ steps.validate.conclusion }}"
+            echo "  copy:     ${{ steps.copy.conclusion }}"
+            echo "  commit:   ${{ steps.commit.conclusion }}"
+            echo "models_available_to_key:"
+            if [ -f /tmp/diagnose_models.txt ]; then cat /tmp/diagnose_models.txt; else echo "  (diagnose did not run or failed)"; fi
+            echo "generate_log_last_30_lines:"
+            if [ -f /tmp/generate.log ]; then tail -30 /tmp/generate.log; else echo "  (no generate log)"; fi
+          } > /tmp/STATUS.txt
+          git config user.name "card-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -B vibe/card-quality-fix-015372
+          git pull --rebase origin vibe/card-quality-fix-015372 || true
+          mkdir -p cards/batch4
+          cp /tmp/STATUS.txt cards/batch4/STATUS.txt
+          git add cards/batch4
+          git commit -m "batch status: run $RUN_ID" || echo "nothing to commit"
+          git push origin HEAD:vibe/card-quality-fix-015372 || echo "::warning::STATUS push failed"
