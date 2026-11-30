@@ -88,6 +88,62 @@ jobs:
               print(f'DIAGNOSE FAIL: HTTP {e.code} (status only, body not printed)')
           PY
 
+      - name: Diagnose - Mistral + Copilot keys (status only)
+        id: diagnose_keys
+        env:
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY || secrets.MISTRAL_KEY }}
+          COPILOT_KEY: ${{ secrets.COPILOT || secrets.Copilot }}
+        run: |
+          python3 - <<'PY' | tee /tmp/diagnose_keys.txt
+          import json, os, time, urllib.request, urllib.error
+
+          # --- Mistral: model list with Bearer auth (status only, no body) ---
+          mk = os.environ.get('MISTRAL_API_KEY', '')
+          if not mk:
+              print('MISTRAL: no key (secret empty/missing)')
+          else:
+              req = urllib.request.Request('https://api.mistral.ai/v1/models',
+                                           headers={'Authorization': 'Bearer ' + mk})
+              try:
+                  d = json.load(urllib.request.urlopen(req, timeout=60))
+                  print(f'MISTRAL OK ({len(d.get("data", []))} models)')
+              except urllib.error.HTTPError as e:
+                  print(f'MISTRAL FAIL: HTTP {e.code} (status only)')
+
+          # --- Copilot: PAT validation, then short-lived chat-token exchange ---
+          # (tokens are never printed; only OK/FAIL + HTTP status)
+          ck = os.environ.get('COPILOT_KEY', '')
+          if not ck:
+              print('COPILOT: no key (secret empty/missing)')
+          else:
+              req = urllib.request.Request('https://api.github.com/user',
+                                           headers={'Authorization': 'Bearer ' + ck,
+                                                    'User-Agent': 'card-batch'})
+              ok = False
+              try:
+                  urllib.request.urlopen(req, timeout=60)
+                  ok = True
+                  print('COPILOT-PAT OK (user validated)')
+              except urllib.error.HTTPError as e:
+                  print(f'COPILOT-PAT FAIL: HTTP {e.code} (status only)')
+              if ok:
+                  req = urllib.request.Request(
+                      'https://api.github.com/copilot_internal/v2/token',
+                      method='POST',
+                      headers={'Authorization': 'Bearer ' + ck,
+                               'Accept': 'application/json',
+                               'Editor-Version': 'vscode/1.90.0',
+                               'Editor-Plugin-Version': 'copilot-chat/0.16.0',
+                               'User-Agent': 'card-batch'})
+                  try:
+                      t = json.load(urllib.request.urlopen(req, timeout=60))
+                      exp = int(t.get('expires_at', 0))
+                      print(f'COPILOT OK (chat token acquired, expires in '
+                            f'{max(0, exp - int(time.time()))}s)')
+                  except urllib.error.HTTPError as e:
+                      print(f'COPILOT FAIL: HTTP {e.code} (status only)')
+          PY
+
       - name: Fetch LDOCE sources
         id: fetch
         env:
@@ -163,6 +219,8 @@ jobs:
             echo "  commit:   ${{ steps.commit.conclusion }}"
             echo "models_available_to_key:"
             if [ -f /tmp/diagnose_models.txt ]; then cat /tmp/diagnose_models.txt; else echo "  (diagnose did not run or failed)"; fi
+            echo "provider_keys:"
+            if [ -f /tmp/diagnose_keys.txt ]; then cat /tmp/diagnose_keys.txt; else echo "  (key diagnose did not run)"; fi
             echo "generate_log_last_30_lines:"
             if [ -f /tmp/generate.log ]; then tail -30 /tmp/generate.log; else echo "  (no generate log)"; fi
           } > /tmp/STATUS.txt
