@@ -1,0 +1,26 @@
+run_id: 46427396320
+event: push
+words: reduce gradually
+steps:
+  install:  success
+  diagnose: success
+  fetch:    success
+  generate: failure
+  reassert: skipped
+  validate: skipped
+  copy:     skipped
+  commit:   skipped
+models_available_to_key:
+DIAGNOSE FAIL: HTTP 403 (status only, body not printed)
+generate_log_last_30_lines:
+== reduce ==
+  P1a ok (1 POS groups)
+  P1b ok (verb, 3 senses)
+  P2 ok (all POS, merged)
+  P3 skipped (P1B already extracts patterns/prepositions)
+  P4 ok (all POS, merged)
+  P5+P6 ok (merged)
+  P8 ok (verb, issues=13)
+  reconcile (POS/frequency/duplicate lists)...
+  judge (syn/ant substitution test)...
+ERROR: judge provider=gemini but no GEMINI_KEY
