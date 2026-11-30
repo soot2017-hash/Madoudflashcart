@@ -25,14 +25,19 @@ The script never invents content: if Gemini is unreachable it exits non-zero
 and writes nothing.
 """
 import argparse
+import asyncio
+import functools
 import json
 import os
+import random
 import re
 import sys
+import threading
 import time
 import urllib.parse
 import urllib.request
 import urllib.error
+from concurrent.futures import ThreadPoolExecutor
 
 GEMINI_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.5-flash-lite')
 POLLINATIONS_API = 'https://text.pollinations.ai/openai'
@@ -311,7 +316,53 @@ GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/'
 GEMINI_MODEL_FALLBACK = os.environ.get('GEMINI_MODEL_FALLBACK', 'gemini-flash-latest')
 
 # log context: which step and which word a gemini call belongs to
-CALL_CTX = {'step': 'gen', 'word': '?'}
+# ---- concurrency / backoff configuration (env-tunable) ----
+# LLM_CONCURRENCY: max simultaneous LLM API calls inside one word pipeline.
+# WORD_CONCURRENCY: how many words the batch runs in parallel.
+# LLM_BACKOFF_BASE / LLM_BACKOFF_CAP: exponential backoff for 429/5xx/timeouts.
+MAX_CONCURRENCY = int(os.environ.get('LLM_CONCURRENCY', '4'))
+WORD_CONCURRENCY = int(os.environ.get('WORD_CONCURRENCY', '2'))
+
+# Thread-local context so parallel workers never mix up word/step in logs.
+CALL_CTX = threading.local()
+
+
+def _ctx_step() -> str:
+    return getattr(CALL_CTX, 'step', 'gen')
+
+
+def _ctx_word() -> str:
+    return getattr(CALL_CTX, 'word', '?')
+
+
+def _backoff(attempt: int, headers=None) -> float:
+    """Exponential backoff with jitter (seconds). Honors a numeric Retry-After
+    response header when the server sends one (429/503), capped at LLM_BACKOFF_CAP.
+    Defaults: 15s -> 30s -> 60s -> 90s (cap). Set LLM_BACKOFF_BASE=5 for 5/10/20/40."""
+    base = float(os.environ.get('LLM_BACKOFF_BASE', '15'))
+    cap = float(os.environ.get('LLM_BACKOFF_CAP', '90'))
+    if headers is not None:
+        try:
+            ra = headers.get('Retry-After')
+            if ra:
+                return min(float(ra), cap)
+        except (TypeError, ValueError):
+            pass
+    return min(base * (2 ** attempt), cap) + random.uniform(0, 2)
+
+
+_EXECUTOR = None
+
+
+def _executor():
+    """Lazy shared thread pool for blocking urllib calls (I/O bound)."""
+    global _EXECUTOR
+    if _EXECUTOR is None:
+        # +WORD_CONCURRENCY: word-level runners occupy pool threads too, so the
+        # LLM-call budget stays intact (avoids starvation/deadlock).
+        _EXECUTOR = ThreadPoolExecutor(
+            max_workers=MAX_CONCURRENCY + max(WORD_CONCURRENCY, 1))
+    return _EXECUTOR
 
 
 def _err_short(e) -> str:
@@ -351,7 +402,7 @@ def call_gemini(key: str, prompt: str, retries: int = 4) -> str:
     explicit line per failed call: step | word | model | HTTP status |
     short error (no key, no full URL).
     """
-    CALL_CTX['step'] = 'gen'
+    CALL_CTX.step = 'gen'
     body = json.dumps({'contents': [{'parts': [{'text': prompt}]}],
                        'generationConfig': {'temperature': 0.2,
                                             'responseMimeType': 'application/json'}}).encode()
@@ -363,33 +414,33 @@ def call_gemini(key: str, prompt: str, retries: int = 4) -> str:
             attempts_used += 1
             try:
                 d = _gemini_post(key, model, body, timeout=120)
-                print(f"  {CALL_CTX['step']} | {CALL_CTX['word']} | {model} | OK "
+                print(f"  {_ctx_step()} | {_ctx_word()} | {model} | OK "
                       f"(attempt {attempt + 1}, fails_so_far={fails})", flush=True)
                 return d['candidates'][0]['content']['parts'][0]['text']
             except urllib.error.HTTPError as e:
                 fails += 1
                 last = _err_short(e)
                 retryable = e.code in (429, 500, 503) and attempt < retries - 1
-                print(f"  {CALL_CTX['step']} | {CALL_CTX['word']} | {model} | "
+                print(f"  {_ctx_step()} | {_ctx_word()} | {model} | "
                       f"{last} | attempt {attempt + 1}/{retries} "
                       f"will_retry={retryable}", flush=True)
                 if not retryable:
                     break
-                time.sleep(30 * (attempt + 1))
+                time.sleep(_backoff(attempt, getattr(e, 'headers', None)))
             except (urllib.error.URLError, TimeoutError) as e:
                 fails += 1
                 last = _err_short(e)
                 retryable = attempt < retries - 1
-                print(f"  {CALL_CTX['step']} | {CALL_CTX['word']} | {model} | "
+                print(f"  {_ctx_step()} | {_ctx_word()} | {model} | "
                       f"{last} | attempt {attempt + 1}/{retries} "
                       f"will_retry={retryable}", flush=True)
                 if not retryable:
                     break
-                time.sleep(30 * (attempt + 1))
-        print(f"  {CALL_CTX['step']} | {CALL_CTX['word']} | {model} | "
+                time.sleep(_backoff(attempt))
+        print(f"  {_ctx_step()} | {_ctx_word()} | {model} | "
               f"giving up after {attempts_used} attempts", flush=True)
     raise RuntimeError(
-        f"gemini {CALL_CTX['step']} failed for word '{CALL_CTX['word']}' "
+        f"gemini {_ctx_step()} failed for word '{_ctx_word()}' "
         f"on all models (fails={fails}, last: {last})")
 
 
@@ -599,7 +650,7 @@ def call_judge(prompt: str) -> tuple:
         key = load_key()
         if not key:
             sys.exit('ERROR: judge provider=gemini but no GEMINI_KEY')
-        CALL_CTX['step'] = 'judge'
+        CALL_CTX.step = 'judge'
         body = json.dumps({'contents': [{'parts': [{'text': prompt}]}],
                            'generationConfig': {
                                'responseMimeType': 'application/json'}}).encode()
@@ -617,7 +668,7 @@ def call_judge(prompt: str) -> tuple:
                     text = ''.join(p.get('text', '') for p in
                                    d['candidates'][0]['content'].get('parts', [])
                                    if not p.get('thought'))
-                    print(f"  judge | {CALL_CTX['word']} | {model} | OK "
+                    print(f"  judge | {_ctx_word()} | {model} | OK "
                           f"(attempt {attempt + 1}, fails_so_far={fails})", flush=True)
                     return text, usage
                 except (urllib.error.HTTPError, urllib.error.URLError,
@@ -625,15 +676,15 @@ def call_judge(prompt: str) -> tuple:
                     fails += 1
                     last = _err_short(e)
                     retryable = attempt < 2
-                    print(f"  judge | {CALL_CTX['word']} | {model} | {last} | "
+                    print(f"  judge | {_ctx_word()} | {model} | {last} | "
                           f"attempt {attempt + 1}/3 will_retry={retryable}", flush=True)
                     if not retryable:
                         break
-                    time.sleep(20)
-            print(f"  judge | {CALL_CTX['word']} | {model} | "
+                    time.sleep(_backoff(attempt, getattr(e, 'headers', None)))
+            print(f"  judge | {_ctx_word()} | {model} | "
                   f"giving up after {attempts_used} attempts", flush=True)
         raise RuntimeError(
-            f"gemini judge failed for word '{CALL_CTX['word']}' "
+            f"gemini judge failed for word '{_ctx_word()}' "
             f"on all models (fails={fails}, last: {last})")
     sys.exit(f'ERROR: unknown JUDGE_PROVIDER {JUDGE_PROVIDER!r}')
 
@@ -757,6 +808,7 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
     llm = make_llm()
     model_p2 = os.environ.get('CF_MODEL_P2') if load_provider() == 'cloudflare' else None
     llm_p2 = (lambda p, r=6: call_cloudflare(p, r, model=model_p2)) if model_p2 else llm
+    CALL_CTX.word = word  # thread-local: sync parts (judge, validate) log the right word
     retries = 6
     ck_path = os.path.join(out_dir, '.' + word.strip().replace(' ', '_') + '.ckpt.json')
     st, done = {}, []
@@ -767,6 +819,8 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
         st = ck
         print(f'  resuming from checkpoint ({len(done)} steps done)', flush=True)
 
+    ck_lock = threading.Lock()
+
     def save():
         tmp = dict(st)
         tmp['_done'] = done
@@ -774,28 +828,27 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
             json.dump(tmp, f, ensure_ascii=False, indent=1)
 
     def step(name, fn):
-        if name in done:
-            return st.get(name)
+        """Checkpointed step — thread-safe: parallel workers share st/done."""
+        with ck_lock:
+            if name in done:
+                return st.get(name)
         val = fn()
-        st[name] = val
-        done.append(name)
-        save()
+        with ck_lock:
+            st[name] = val
+            done.append(name)
+            save()
         return val
 
-    CALL_CTX['word'] = word
     print(f'== {word} ==', flush=True)
-    time.sleep(8)
+    provider = load_provider()
+    # pollinations needs polite pacing; gemini is throttled by the semaphore only
+    pause = 0 if provider == 'gemini' else 8
+    time.sleep(pause)
     skeleton = step('p1a', lambda: jparse(llm(P1A.format(source=source), retries)))
     card = {k: v for k, v in skeleton.items() if k != 'pos_groups'}
     card['senses_by_pos'] = []
     print(f'  P1a ok ({len(skeleton.get("pos_groups", []))} POS groups)', flush=True)
-    for pos in skeleton.get('pos_groups', []):
-        group = step('p1b_' + pos, lambda pos=pos: jparse(
-            llm(P1B.format(pos=pos, word=word, source=source), retries)))
-        if not any(g.get('pos') == group.get('pos', pos) for g in card['senses_by_pos']):
-            card['senses_by_pos'].append({'pos': group.get('pos', pos),
-                                          'senses': group.get('senses', [])})
-        print(f'  P1b ok ({pos}, {len(group.get("senses", []))} senses)', flush=True)
+    pos_groups = skeleton.get('pos_groups', [])
     card['synant_by_sense'] = []
 
     def p2_call(groups, strict=True):
@@ -831,41 +884,67 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
                     seen_lists[words] = e['sense_id']
         return fixed
 
-    try:
-        card['synant_by_sense'] = step('p2_all',
-                                       lambda: p2_call(card['senses_by_pos']))
-        print('  P2 ok (all POS, merged)', flush=True)
-    except Exception as ex:
-        if 'p2_all' in done:
-            done.remove('p2_all')
-            st.pop('p2_all', None)
-        print(f'  P2 merged failed ({ex}) — per-POS fallback', flush=True)
-        for group in card['senses_by_pos']:
-            pos = group.get('pos')
-            card['synant_by_sense'].extend(
-                step('p2_' + pos, lambda pos=pos, group=group: p2_call([group], strict=False)))
-            print(f'  P2 ok ({pos})', flush=True)
+    # ---- concurrent execution helper (asyncio.gather over a thread pool) ----
+    # Blocking urllib calls run in the shared executor; a per-stage asyncio
+    # Semaphore caps simultaneous LLM calls at LLM_CONCURRENCY (429-safe).
+    async def _gather(jobs):
+        """jobs: list of (name, callable) -> {name: result_or_Exception}.
+        Failed steps are NOT checkpointed, so a retry re-runs only the failure."""
+        sem = asyncio.Semaphore(MAX_CONCURRENCY)
+        loop = asyncio.get_running_loop()
+
+        async def _one(name, fn):
+            async with sem:
+                def _ctx_run():
+                    # thread-local ctx keeps logs attributable per word/step
+                    CALL_CTX.word = word
+                    CALL_CTX.step = 'gen'
+                    return step(name, fn)
+                try:
+                    return name, await loop.run_in_executor(
+                        _executor(), functools.partial(_ctx_run))
+                except Exception as ex:
+                    return name, ex
+
+        return dict(await asyncio.gather(*[_one(n, f) for n, f in jobs]))
+
+    # ---- Stage B (parallel): P1b per POS || P4 || P5+P6 || P7 ----
+    # All of these depend only on P1a/word/source — they are mutually independent.
+    b_jobs = [('p1b_' + pos, lambda pos=pos: jparse(
+        llm(P1B.format(pos=pos, word=word, source=source), retries)))
+        for pos in pos_groups]
+    b_jobs.append(('p4_all', lambda: jparse(
+        llm(P4ALL.format(word=word, source=source), retries))))
+    b_jobs.append(('p56', lambda: jparse(
+        llm(P56.format(word=word, source=source), retries))))
+    if ' ' in word.strip():
+        b_jobs.append(('p7', lambda: jparse(
+            llm(P7.format(word=word, source=source), retries))))
+    b = asyncio.run(_gather(b_jobs))
+
+    for pos in pos_groups:
+        group = b['p1b_' + pos]
+        if isinstance(group, Exception):
+            raise group
+        if not any(g.get('pos') == group.get('pos', pos) for g in card['senses_by_pos']):
+            card['senses_by_pos'].append({'pos': group.get('pos', pos),
+                                          'senses': group.get('senses', [])})
+        print(f'  P1b ok ({pos}, {len(group.get("senses", []))} senses)', flush=True)
+
     card['patterns_by_sense'] = []
     print('  P3 skipped (P1B already extracts patterns/prepositions)', flush=True)
     card['fa_overrides'] = []
-    try:
-        res = step('p4_all', lambda: jparse(llm(
-            P4ALL.format(word=word, source=source), retries)))
-        if isinstance(res, dict):
-            res = res.get('results', res)
-        if not isinstance(res, list) or not res:
-            raise ValueError('P4: not a list')
-        card['fa_overrides'] = res
-        print('  P4 ok (all POS, merged)', flush=True)
-    except Exception as ex:
-        if 'p4_all' in done:
-            done.remove('p4_all')
-            st.pop('p4_all', None)
-        print(f'  P4 merged failed ({ex}) — per-POS fallback', flush=True)
-        for group in card['senses_by_pos']:
-            pos = group.get('pos')
-            res = step('p4_' + pos, lambda pos=pos: jparse(llm(
+
+    def _p4_fallback():
+        fb = asyncio.run(_gather([
+            ('p4_' + pos, lambda pos=pos: jparse(llm(
                 P4.format(word=word, pos=pos, source=source), retries)))
+            for pos in pos_groups]))
+        for pos in pos_groups:
+            res = fb.get('p4_' + pos)
+            if isinstance(res, Exception):
+                print(f'  P4 failed ({pos}): {res}', flush=True)
+                continue
             if isinstance(res, dict):
                 res = res.get('results', res)
             if isinstance(res, list):
@@ -873,39 +952,94 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
             else:
                 card['fa_overrides'].append(res)
             print(f'  P4 ok ({pos})', flush=True)
-    time.sleep(8)
-    meta = step('p56', lambda: jparse(
-        llm(P56.format(word=word, source=source), retries)))
-    if isinstance(meta, dict) and 'word_family' in meta:
-        card['ielts_meta'] = {k: v for k, v in meta.items() if k != 'word_family'}
-        card['word_family'] = meta['word_family']
+
+    r4 = b.get('p4_all')
+    if isinstance(r4, Exception):
+        print(f'  P4 merged failed ({r4}) — per-POS fallback', flush=True)
+        _p4_fallback()
+    else:
+        if isinstance(r4, dict):
+            r4 = r4.get('results', r4)
+        if not isinstance(r4, list) or not r4:
+            print('  P4 merged empty — per-POS fallback', flush=True)
+            _p4_fallback()
+        else:
+            card['fa_overrides'] = r4
+            print('  P4 ok (all POS, merged)', flush=True)
+
+    r56 = b.get('p56')
+    if not isinstance(r56, Exception) and isinstance(r56, dict) and 'word_family' in r56:
+        card['ielts_meta'] = {k: v for k, v in r56.items() if k != 'word_family'}
+        card['word_family'] = r56['word_family']
         print('  P5+P6 ok (merged)', flush=True)
     else:
-        card['ielts_meta'] = step('p5', lambda: jparse(
-            llm(P5.format(word=word, source=source), retries)))
+        if isinstance(r56, Exception):
+            print(f'  P5+P6 merged failed ({r56}) — P5/P6 fallback', flush=True)
+        fb = asyncio.run(_gather([
+            ('p5', lambda: jparse(llm(P5.format(word=word, source=source), retries))),
+            ('p6', lambda: jparse(llm(P6.format(word=word), retries))),
+        ]))
+        r5, r6 = fb.get('p5'), fb.get('p6')
+        if isinstance(r5, Exception):
+            raise r5
+        if not isinstance(r5, dict):
+            raise ValueError(f'P5: unexpected payload: {r5!r}')
+        card['ielts_meta'] = r5
         print('  P5 ok', flush=True)
-        time.sleep(8)
-        wf = step('p6', lambda: jparse(llm(P6.format(word=word), retries)))
-        card['word_family'] = wf.get('word_family', wf) if isinstance(wf, dict) else wf
-        print('  P6 ok', flush=True)
+        if isinstance(r6, Exception):
+            print(f'  P6 failed ({r6}) — word_family left empty', flush=True)
+            card['word_family'] = []
+        else:
+            card['word_family'] = r6.get('word_family', r6) if isinstance(r6, dict) else r6
+            print('  P6 ok', flush=True)
+
     if ' ' in word.strip():
-        time.sleep(8)
-        card['phrase_details'] = step('p7', lambda: jparse(
-            llm(P7.format(word=word, source=source), retries)))
+        r7 = b.get('p7')
+        if isinstance(r7, Exception):
+            raise r7
+        card['phrase_details'] = r7
         print('  P7 ok', flush=True)
-    time.sleep(8)
+
+    # ---- Stage C (parallel, after P1b): P2 || P8 ----
+    # P2 needs the senses produced by P1b; P8 audits those same groups.
+    # They are independent of each other, so they run concurrently.
+    c_jobs = [('p2_all', lambda: p2_call(card['senses_by_pos']))]
+    for group in card['senses_by_pos']:
+        pos = group.get('pos')
+        c_jobs.append(('p8_' + pos, lambda pos=pos, group=group: jparse(llm(P8.format(
+            source=source, card=json.dumps(group, ensure_ascii=False)), retries))))
+    c = asyncio.run(_gather(c_jobs))
+
+    r2 = c.get('p2_all')
+    if isinstance(r2, Exception):
+        print(f'  P2 merged failed ({r2}) — per-POS fallback', flush=True)
+        fb = asyncio.run(_gather([
+            ('p2_' + group.get('pos'), lambda group=group: p2_call([group], strict=False))
+            for group in card['senses_by_pos']]))
+        for group in card['senses_by_pos']:
+            r = fb.get('p2_' + group.get('pos'))
+            if isinstance(r, Exception):
+                print(f'  P2 failed ({group.get("pos")}): {r}', flush=True)
+                continue
+            card['synant_by_sense'].extend(r)
+            print(f'  P2 ok ({group.get("pos")})', flush=True)
+    else:
+        card['synant_by_sense'] = r2
+        print('  P2 ok (all POS, merged)', flush=True)
+
     issues = []
     for group in card['senses_by_pos']:
         pos = group.get('pos')
-        res = step('p8_' + pos, lambda pos=pos: jparse(llm(P8.format(
-            source=source, card=json.dumps(group, ensure_ascii=False)), retries)))
+        res = c.get('p8_' + pos)
+        if isinstance(res, Exception):
+            raise res
         if not res.get('passed', True):
             issues.extend(res.get('issues', []))
         print(f"  P8 ok ({pos}, issues={len(res.get('issues', []))})", flush=True)
     audit = {'passed': not issues, 'issues': issues}
     if issues:
         card['audit_issues'] = issues
-    time.sleep(4)
+    time.sleep(pause // 2)
     print('  reconcile (POS/frequency/duplicate lists)...', flush=True)
     try:
         reconcile_card(card)
@@ -1179,13 +1313,47 @@ def main():
         ap.error('--words required (or --convert)')
     os.makedirs(args.out, exist_ok=True)
     make_llm()
+    pairs = []
     for word in args.words:
         src_path = args.source or (args.source_dir and os.path.join(args.source_dir, word.replace(' ', '_') + '.txt'))
         if not src_path or not os.path.exists(src_path):
             sys.exit(f'ERROR: source text for "{word}" not found ({src_path}) — '
                      'the pipeline never invents source content')
-        source = open(src_path, encoding='utf-8').read()
-        run_word(word, source, args.out)
+        pairs.append((word, open(src_path, encoding='utf-8').read()))
+
+    if WORD_CONCURRENCY > 1 and len(pairs) > 1:
+        # Words are fully independent: run several word-pipelines at once.
+        # Each word's steps are additionally capped by LLM_CONCURRENCY.
+        print(f'batch: {len(pairs)} words, WORD_CONCURRENCY={WORD_CONCURRENCY}, '
+              f'LLM_CONCURRENCY={MAX_CONCURRENCY}', flush=True)
+        wsem = asyncio.Semaphore(WORD_CONCURRENCY)
+        pool = _executor()
+
+        async def _one_word(word, source):
+            async with wsem:
+                loop = asyncio.get_running_loop()
+                try:
+                    await loop.run_in_executor(
+                        pool, functools.partial(run_word, word, source, args.out))
+                    return word, None
+                except Exception as ex:
+                    return word, ex
+
+        async def _all_words():
+            return await asyncio.gather(*[_one_word(w, s) for w, s in pairs])
+
+        results = asyncio.run(_all_words())
+        failed = False
+        for word, ex in results:
+            if ex is not None:
+                failed = True
+                print(f'WORD FAILED: {word}: {ex}', flush=True)
+        if failed:
+            sys.exit('ERROR: one or more words failed — see WORD FAILED lines above '
+                     '(checkpoints allow a resume without redoing finished steps)')
+    else:
+        for word, source in pairs:
+            run_word(word, source, args.out)
     print('done')
 
 
