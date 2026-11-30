@@ -1,12 +1,18 @@
 # Standalone key test (test-api-keys branch ONLY).
-# workflow_dispatch trigger only. Reads keys from Repository secrets,
-# prints ONLY OK/FAIL + HTTP status — never a key value, never a full URL.
-# Makes no git changes; safe to delete with the branch afterwards.
+# Triggers: workflow_dispatch (usable only if this file ever lands on the
+# default branch) + push to THIS branch touching only the trigger file
+# (GitHub cannot dispatch a workflow that is absent from the default branch).
+# Reads keys from Repository secrets, prints ONLY OK/FAIL + HTTP status —
+# never a key value, never a full URL. Makes no git changes; safe to delete
+# with the branch afterwards.
 
 name: test-keys (mistral + copilot, status only)
 
 on:
   workflow_dispatch:
+  push:
+    branches: [test-api-keys]
+    paths: ['.github/triggers/test-keys.run']
 
 permissions: {}
 
