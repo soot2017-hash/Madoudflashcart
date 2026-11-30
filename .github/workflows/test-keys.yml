@@ -40,6 +40,30 @@ jobs:
                   print(f'MISTRAL FAIL: HTTP {e.code} (status only, body not printed)')
           PY
 
+      - name: Test Cloudflare Workers AI key (GET models — no inference cost)
+        env:
+          CF_TOKEN: ${{ secrets.CF_TOKEN || secrets.CF_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CF_ACCOUNT || secrets.CF_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          tok = os.environ.get('CF_TOKEN', '')
+          acc = os.environ.get('CF_ACCOUNT', '')
+          if not tok or not acc:
+              print('CLOUDFLARE: no key/account (one of the two secrets empty/missing)')
+          else:
+              req = urllib.request.Request(
+                  'https://api.cloudflare.com/client/v4/accounts/' + acc
+                  + '/ai/models/search?per_page=5',
+                  headers={'Authorization': 'Bearer ' + tok})
+              try:
+                  d = json.load(urllib.request.urlopen(req, timeout=60))
+                  n = len((d.get('result') or {}).get('models') or [])
+                  print(f'CLOUDFLARE OK (account reachable, {n}+ models listed)')
+              except urllib.error.HTTPError as e:
+                  print(f'CLOUDFLARE FAIL: HTTP {e.code} (status only, body not printed)')
+          PY
+
       - name: Test Copilot key (PAT validation + temp token exchange)
         env:
           COPILOT_KEY: ${{ secrets.COPILOT || secrets.Copilot }}
