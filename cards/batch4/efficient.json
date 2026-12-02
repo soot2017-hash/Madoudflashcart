@@ -1,0 +1,363 @@
+{
+ "word": "efficient",
+ "ipa_uk": "/ɪˈfɪʃ ə nt/",
+ "ipa_us": null,
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "adjective",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "producing goods using as little time, money etc as possible",
+     "definition_fa": "تولید کالا با استفاده از کمترین زمان، پول و غیره",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The United States has developed the most efficient methods of food production and distribution.",
+       "fa": "ایالات متحده آمریکا روش‌های تولید و توزیع غذا را با کارایی بیشترین توسعه داده است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Is this really an efficient use of resources?",
+       "fa": "آیا این استفاده از منابع به طور واقعی کارآمد است؟",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "productive",
+       "nuance": "focuses on the amount of output"
+      },
+      {
+       "word": "effective",
+       "nuance": "focuses on achieving desired results"
+      }
+     ],
+     "antonyms": [
+      "inefficient"
+     ]
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "costing as little as possible, using as little fuel as possible etc",
+     "definition_fa": "کمترین هزینه و مصرف سوخت",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "energy-efficient light bulbs",
+       "fa": "لوله‌های روشنایی با مصرف انرژی کم",
+       "source": "dictionary"
+      },
+      {
+       "en": "This car is very fuel efficient.",
+       "fa": "این ماشین بسیار مصرف سوخت کم است.",
+       "source": "generated"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "economical",
+       "nuance": "focuses on saving money"
+      },
+      {
+       "word": "thrifty",
+       "nuance": "focuses on saving resources"
+      }
+     ],
+     "antonyms": [
+      "wasteful"
+     ]
+    },
+    {
+     "sense_id": 3,
+     "definition_en": "doing a job quickly and well",
+     "definition_fa": "کار را سریع و خوب انجام دادن",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "a very efficient young secretary",
+       "fa": "یک دبیر جوان بسیار کارآمد",
+       "source": "dictionary"
+      },
+      {
+       "en": "a fast and efficient transport system",
+       "fa": "یک سیستم حمل و نقل سریع و کارآمد",
+       "source": "dictionary"
+      },
+      {
+       "en": "The new manager is very efficient at organizing meetings.",
+       "fa": "مدیر جدید در سازماندهی جلسات بسیار کارآمد است.",
+       "source": "generated"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "competent",
+       "nuance": "focuses on ability"
+      },
+      {
+       "word": "proficient",
+       "nuance": "focuses on skill"
+      }
+     ],
+     "antonyms": [
+      "inept"
+     ]
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "productive",
+     "nuance": "focuses on the amount of output"
+    },
+    {
+     "word": "effective",
+     "nuance": "focuses on achieving desired results"
+    }
+   ],
+   "antonyms": [
+    "inefficient"
+   ],
+   "note": ""
+  },
+  {
+   "sense_id": 2,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "economical",
+     "nuance": "focuses on saving money"
+    },
+    {
+     "word": "thrifty",
+     "nuance": "focuses on saving resources"
+    }
+   ],
+   "antonyms": [
+    "wasteful"
+   ],
+   "note": ""
+  },
+  {
+   "sense_id": 3,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "competent",
+     "nuance": "focuses on ability"
+    },
+    {
+     "word": "proficient",
+     "nuance": "focuses on skill"
+    }
+   ],
+   "antonyms": [
+    "inept"
+   ],
+   "note": ""
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "اگر کسی یا چیزی کارآمد باشد، بدون زمان، پول یا انرژی زائد کار می‌کند.",
+   "examples": [
+    {
+     "en": "a very efficient secretary",
+     "fa": "یک دبیر بسیار کارآمد",
+     "source": "dictionary"
+    },
+    {
+     "en": "an efficient use of land",
+     "fa": "استفاده کارآمد از زمین",
+     "source": "dictionary"
+    },
+    {
+     "en": "Lighting is now more energy efficient.",
+     "fa": "روشنایی اکنون انرژی کارآمدتر است.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "کالا تولید می‌کند که به حداقل زمان، پول و غیره نیاز دارد.",
+   "examples": [
+    {
+     "en": "The United States has developed the most efficient methods of food production and distribution.",
+     "fa": "ایالات متحده آمریکا روش‌های تولید و توزیع غذا را به بهترین نحو کارآمد ساخته است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Is this really an efficient use of resources?",
+     "fa": "آیا این استفاده از منابع به طور واقعی کارآمد است؟",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "به حداقل هزینه و مصرف سوخت و غیره نیاز دارد.",
+   "examples": [
+    {
+     "en": "energy-efficient light bulbs",
+     "fa": "لوله‌های روشنایی انرژی کارآمد",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 4,
+   "definition_fa": "یک کار را سریع و خوب انجام می‌دهد.",
+   "examples": [
+    {
+     "en": "a very efficient young secretary",
+     "fa": "یک دبیر جوان بسیار کارآمد",
+     "source": "dictionary"
+    },
+    {
+     "en": "a fast and efficient transport system",
+     "fa": "یک سیستم حمل و نقل سریع و کارآمد",
+     "source": "dictionary"
+    },
+    {
+     "en": "The new manager is very efficient at organizing meetings.",
+     "fa": "مدیر جدید در سازماندهی جلسات بسیار کارآمد است.",
+     "source": "generated"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "efficient",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 3,
+    "reason_fa": "این معنای مورد استفاده در توضیح کارایی و سرعت در انجام کار است."
+   },
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنای مورد استفاده در توضیح استفاده بهینه از منابع است."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "efficient use",
+    "fa": "استفاده بهینه",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "energy efficient",
+    "fa": "بهینه انرژی",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "efficient method",
+    "fa": "روش بهینه",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "efficiency",
+   "pos": "noun",
+   "fa": "کارایی"
+  },
+  {
+   "word": "inefficient",
+   "pos": "adjective",
+   "fa": "بی‌کارایی"
+  },
+  {
+   "word": "efficiently",
+   "pos": "adverb",
+   "fa": "به طور کارآمد"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "senses[1].definition_fa",
+   "problem": "Not a full-sentence translation",
+   "fix": "کمترین هزینه و مصرف سوخت را دارد"
+  },
+  {
+   "path": "senses[1].examples[1].source",
+   "problem": "Generated example not marked",
+   "fix": "Mark as \"source\": \"generated\""
+  },
+  {
+   "path": "senses[1].synonyms[1].word",
+   "problem": "Substitution test failed",
+   "fix": "Remove \"thrifty\""
+  },
+  {
+   "path": "senses[2].antonyms[1]",
+   "problem": "Not a real opposite",
+   "fix": "Remove \"wasteful\""
+  },
+  {
+   "path": "senses[2].synonyms",
+   "problem": "More than 3 synonyms",
+   "fix": "Remove one synonym"
+  },
+  {
+   "path": "senses[0].antonyms[0]",
+   "problem": "Substitution test failed",
+   "fix": "Replace \"inefficient\" with a more appropriate antonym"
+  },
+  {
+   "path": "senses[1].antonyms[0]",
+   "problem": "Substitution test failed",
+   "fix": "Replace \"inefficient\" with a more appropriate antonym"
+  },
+  {
+   "path": "senses[2].antonyms[0]",
+   "problem": "Substitution test failed",
+   "fix": "Replace \"inefficient\" with a more appropriate antonym"
+  },
+  {
+   "path": "senses[2].antonyms[1]",
+   "problem": "Not a real opposite",
+   "fix": "Remove \"inept\""
+  }
+ ]
+}

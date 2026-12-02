@@ -1,0 +1,374 @@
+{
+ "word": "significant",
+ "ipa_uk": "/sɪɡˈnɪfɪkənt/",
+ "ipa_us": null,
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "adjective",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "having an important effect or influence, especially on what will happen in the future",
+     "definition_fa": "تاثیر یا نفوذ مهمی داشتن، به‌ویژه بر آنچه در آینده خواهد رخ داد",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The result is highly significant for the future of the province.",
+       "fa": "نتیجه برای آینده استان بسیار مهم است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "It is significant that the writers of the report were all men.",
+       "fa": "مهم است که نویسندگان گزارش همه مردان بودند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "His most significant political achievement was the abolition of the death penalty.",
+       "fa": "بزرگ‌ترین دستاورد سیاسی او لغو مجازات اعدام بود.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Please inform us if there are any significant changes in your plans.",
+       "fa": "لطفاً به ما اطلاع دهید اگر تغییرات مهمی در برنامه‌های شما وجود دارد.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "important",
+       "nuance": "having great value or influence"
+      },
+      {
+       "word": "meaningful",
+       "nuance": "having a clear and important meaning"
+      },
+      {
+       "word": "crucial",
+       "nuance": "extremely important or necessary"
+      }
+     ],
+     "antonyms": [
+      "insignificant",
+      "trivial",
+      "unimportant"
+     ]
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "large enough to be noticeable or have noticeable effects",
+     "definition_fa": "به اندازه‌ای بزرگ که قابل توجه باشد یا تاثیر قابل توجهی داشته باشد",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "A significant number of drivers fail to keep to speed limits.",
+       "fa": "تعداد قابل توجهی از رانندگان قادر به رعایت محدودیت سرعت نیستند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "A significant part of Japan’s wealth is invested in the West.",
+       "fa": "بخش قابل توجهی از ثروت ژاپن در غرب سرمایه‌گذاری شده است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "There is a significant difference between the number of home births now and ten years ago.",
+       "fa": "تعدادی قابل توجه از تولدهای خانگی بین حال و ده سال پیش وجود دارد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The rise in temperature is not statistically significant.",
+       "fa": "افزایش دما از نظر آمار قابل توجه نیست.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "considerable",
+       "nuance": "large in amount or importance"
+      },
+      {
+       "word": "notable",
+       "nuance": "worthy of attention or notice"
+      },
+      {
+       "word": "substantial",
+       "nuance": "large in amount or value"
+      }
+     ],
+     "antonyms": [
+      "insignificant",
+      "minor",
+      "negligible"
+     ]
+    },
+    {
+     "sense_id": 3,
+     "definition_en": "a significant look, smile etc has a special meaning that is not known to everyone",
+     "definition_fa": "یک نگاه، لبخند یا چیز مشابه مهم، معنایی خاص دارد که به همه معلوم نیست",
+     "ielts_priority": "peripheral",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "He gave me a significant look.",
+       "fa": "او به من نگاهی مهم داد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "She gave a significant smile when she heard the news.",
+       "fa": "او لبخندی مهم داد وقتی خبر را شنید.",
+       "source": "generated"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "important",
+     "nuance": "having great value or influence"
+    },
+    {
+     "word": "meaningful",
+     "nuance": "having a clear and important meaning"
+    },
+    {
+     "word": "crucial",
+     "nuance": "extremely important or necessary"
+    }
+   ],
+   "antonyms": [
+    "insignificant",
+    "trivial",
+    "unimportant"
+   ],
+   "note": ""
+  },
+  {
+   "sense_id": 2,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "considerable",
+     "nuance": "large in amount or importance"
+    },
+    {
+     "word": "notable",
+     "nuance": "worthy of attention or notice"
+    },
+    {
+     "word": "substantial",
+     "nuance": "large in amount or value"
+    }
+   ],
+   "antonyms": [
+    "insignificant",
+    "minor",
+    "negligible"
+   ],
+   "note": ""
+  },
+  {
+   "sense_id": 3,
+   "pos": "adjective",
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "تاثیری مهم دارد، به‌ویژه بر روی آنچه در آینده خواهد رخ داد.",
+   "examples": [
+    {
+     "en": "The result is highly significant for the future of the province.",
+     "fa": "نتیجه برای آینده استان بسیار مهم است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "It is significant that the writers of the report were all men.",
+     "fa": "مهم است که نویسندگان گزارش همه مردان بودند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "His most significant political achievement was the abolition of the death penalty.",
+     "fa": "بزرگ‌ترین دستاورد سیاسی او لغو مجازات اعدام بود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Please inform us if there are any significant changes in your plans.",
+     "fa": "لطفاً به ما اطلاع دهید اگر تغییرات مهمی در برنامه‌های شما وجود دارد.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "بسیار بزرگ است تا قابل توجه باشد یا تاثیر قابل توجهی داشته باشد.",
+   "examples": [
+    {
+     "en": "A significant number of drivers fail to keep to speed limits.",
+     "fa": "تعداد قابل توجهی از رانندگان قادر به رعایت محدودیت سرعت نیستند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "A significant part of Japan’s wealth is invested in the West.",
+     "fa": "بخش قابل توجهی از ثروت ژاپن در غرب سرمایه‌گذاری شده است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "There is a significant difference between the number of home births now and ten years ago.",
+     "fa": "تعداد تولدهای خانگی در حال حاضر با ده سال پیش تفاوت قابل توجهی دارد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The rise in temperature is not statistically significant.",
+     "fa": "افزایش دما از نظر آماری قابل توجه نیست.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "یک نگاه، لبخند یا چیز مشابه با معنی خاصی دارد که به همه معلوم نیست.",
+   "examples": [
+    {
+     "en": "He gave me a significant look.",
+     "fa": "او به من نگاهی با معنی خاص داد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "She gave a significant smile when she heard the news.",
+     "fa": "وقتی خبر را شنید، لبخندی با معنی خاص داد.",
+     "source": "generated"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "significant",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنای اصلی و مهم است که در بسیاری از زمینه‌ها کاربرد دارد."
+   },
+   {
+    "sense_id": 2,
+    "reason_fa": "این معنای هم به طور گسترده‌ای در مقالات علمی و گزارش‌ها استفاده می‌شود."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "significant changes",
+    "fa": "تغییرات مهم",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "significant number",
+    "fa": "تعداد قابل توجه",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "significant difference",
+    "fa": "تفاوت قابل توجه",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "significance",
+   "pos": "noun",
+   "fa": "اهمیت"
+  },
+  {
+   "word": "signify",
+   "pos": "verb",
+   "fa": "معنی دادن"
+  },
+  {
+   "word": "insignificant",
+   "pos": "adjective",
+   "fa": "بی‌اهمیت"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "senses[0].synonyms",
+   "problem": "More than 3 synonyms per sense",
+   "fix": "Remove excess synonyms"
+  },
+  {
+   "path": "senses[0].antonyms",
+   "problem": "Antonym 'trivial' fails substitution test",
+   "fix": "Remove 'trivial'"
+  },
+  {
+   "path": "senses[1].synonyms",
+   "problem": "More than 3 synonyms per sense",
+   "fix": "Remove excess synonyms"
+  },
+  {
+   "path": "senses[1].antonyms",
+   "problem": "Antonym 'minor' fails substitution test",
+   "fix": "Remove 'minor'"
+  },
+  {
+   "path": "senses[2].examples[1].fa",
+   "problem": "Not a full-sentence translation",
+   "fix": "Translate the whole example"
+  },
+  {
+   "path": "senses[2].examples[1]",
+   "problem": "Example marked as 'generated' but not flagged in JSON",
+   "fix": "Flag the example as 'generated'"
+  },
+  {
+   "path": "senses[2].examples[1].fa",
+   "problem": "Awkward literal phrasing",
+   "fix": "Use natural Persian phrasing"
+  }
+ ]
+}

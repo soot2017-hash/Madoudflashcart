@@ -1,0 +1,408 @@
+{
+ "word": "essential",
+ "ipa_uk": "/ɪˈsenʃ ə l/",
+ "ipa_us": null,
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "adjective",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "extremely important and necessary",
+     "definition_fa": "خیلی مهم و ضروری",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "A good diet is essential for everyone.",
+       "fa": "رژیم خوب برای همه ضروری است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Even in small companies, computers are an essential tool.",
+       "fa": "هم در شرکت‌های کوچک، کامپیوتر ابزار ضروری است.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "crucial",
+       "nuance": "slightly stronger"
+      },
+      {
+       "word": "vital",
+       "nuance": "slightly stronger"
+      },
+      {
+       "word": "necessary",
+       "nuance": "slightly weaker"
+      }
+     ],
+     "antonyms": [
+      "unimportant",
+      "optional"
+     ]
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "the most basic part, quality, or feature of something",
+     "definition_fa": "بخش، کیفیت یا ویژگی اصلی‌ترین چیزی",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading"
+     ],
+     "register": "academic",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The essential point of relay racing is that it is a team effort.",
+       "fa": "نقطه اصلی در مسابقه استاف، این است که تلاش گروهی است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The essential difference between Sam and me was the fact that I took life seriously.",
+       "fa": "تفاوت اصلی بین سام و من این بود که من زندگی را جدی می‌گرفتم.",
+       "source": "generated"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "fundamental",
+       "nuance": "slightly more formal"
+      },
+      {
+       "word": "basic",
+       "nuance": "slightly less formal"
+      }
+     ],
+     "antonyms": [
+      "superficial",
+      "minor"
+     ]
+    }
+   ]
+  },
+  {
+   "pos": "noun",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "something that is necessary to do something or in a particular situation",
+     "definition_fa": "چیزی که برای انجام کاری یا در یک وضعیت خاص ضروری است",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[ countable usually plural ]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "She packed a few essentials.",
+       "fa": "او چند چیز ضروری را بسته‌بندی کرد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "We need to buy some essentials for the trip.",
+       "fa": "ما باید چند چیز ضروری برای سفر خریداری کنیم.",
+       "source": "generated"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "necessities",
+       "nuance": "things that are needed"
+      },
+      {
+       "word": "basics",
+       "nuance": "fundamental things"
+      }
+     ],
+     "antonyms": [
+      "luxuries"
+     ]
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "crucial",
+     "nuance": "slightly stronger"
+    },
+    {
+     "word": "vital",
+     "nuance": "slightly stronger"
+    },
+    {
+     "word": "necessary",
+     "nuance": "slightly weaker"
+    }
+   ],
+   "antonyms": [
+    "unimportant",
+    "optional"
+   ],
+   "note": ""
+  },
+  {
+   "sense_id": 2,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "fundamental",
+     "nuance": "slightly more formal"
+    },
+    {
+     "word": "basic",
+     "nuance": "slightly less formal"
+    }
+   ],
+   "antonyms": [
+    "superficial",
+    "minor"
+   ],
+   "note": ""
+  },
+  {
+   "sense_id": 1,
+   "pos": "noun",
+   "synonyms": [
+    {
+     "word": "necessities",
+     "nuance": "things that are needed"
+    },
+    {
+     "word": "basics",
+     "nuance": "fundamental things"
+    }
+   ],
+   "antonyms": [
+    "luxuries"
+   ],
+   "note": ""
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "بسیار مهم و ضروری است.",
+   "examples": [
+    {
+     "en": "A good diet is essential for everyone.",
+     "fa": "رژیم خوب برای همه ضروری است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "It is essential that our pilots be given the best possible training.",
+     "fa": "ضروری است که به خلبانان ما بهترین آموزش ممکن داده شود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "It is essential to book in advance.",
+     "fa": "ضروری است که قبلاً رزرو کنید.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Window locks are fairly cheap and absolutely essential.",
+     "fa": "قفل‌های پنجره نسبتاً ارزان و کاملاً ضروری هستند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Even in small companies, computers are an essential tool.",
+     "fa": "همانند شرکت‌های کوچک، کامپیوترها ابزار ضروری هستند.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "جزئیات اساسی یا ویژگی‌های یک چیز، بخش اصلی آن است.",
+   "examples": [
+    {
+     "en": "The essential difference between Sam and me was the fact that I took life seriously.",
+     "fa": "تفاوت اساسی بین سام و من این بود که من زندگی را جدی می‌گرفتم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The essential point of relay racing is that it is a team effort.",
+     "fa": "نقطه اساسی در مسابقه استاف این است که یک تلاش تیمی است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The essential quality of a good leader is honesty.",
+     "fa": "ویژگی اساسی یک رهبر خوب صداقت است.",
+     "source": "generated"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "چیزی که برای انجام کاری یا در یک وضعیت خاص ضروری است.",
+   "examples": [
+    {
+     "en": "She packed a few essentials.",
+     "fa": "او چند چیز ضروری را بسته‌بندی کرد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "We only had the bare essentials.",
+     "fa": "ما فقط چیزهای ضروری را داشتند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "For a camping trip, a tent is an essential.",
+     "fa": "برای یک سفر کمپینگ، چادر ضروری است.",
+     "source": "generated"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "essential",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنا به طور گسترده در متن‌های مختلف استفاده می‌شود."
+   },
+   {
+    "sense_id": 2,
+    "reason_fa": "این معنا در توضیح ویژگی‌های اساسی و مهم یک موضوع استفاده می‌شود."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "essential for",
+    "fa": "ضروری برای",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "essential to",
+    "fa": "ضروری برای",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "essential part",
+    "fa": "جزئی اساسی",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "essence",
+   "pos": "noun",
+   "fa": "ماده اساسی"
+  },
+  {
+   "word": "essentialism",
+   "pos": "noun",
+   "fa": "اصولی‌گرایی"
+  },
+  {
+   "word": "essentially",
+   "pos": "adverb",
+   "fa": "به طور اساسی"
+  },
+  {
+   "word": "inessential",
+   "pos": "adjective",
+   "fa": "غیرضروری"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "/senses/0/antonyms/0",
+   "problem": "not a real opposite of this sense",
+   "fix": "remove \"unimportant\""
+  },
+  {
+   "path": "/senses/0/antonyms/1",
+   "problem": "not a real opposite of this sense",
+   "fix": "remove \"optional\""
+  },
+  {
+   "path": "/senses/0/synonyms/2",
+   "problem": "wrong part of speech",
+   "fix": "remove \"necessary\""
+  },
+  {
+   "path": "/senses/1/examples/1",
+   "problem": "example marked as generated but is a direct translation of the source",
+   "fix": "change \"source\": \"generated\" to \"source\": \"dictionary\""
+  },
+  {
+   "path": "/senses/1/definition_fa",
+   "problem": "not a full-sentence translation",
+   "fix": "change to \"بخش، کیفیت یا ویژگی اصلی‌ترین چیزی است\""
+  },
+  {
+   "path": "/senses/1/examples/0/fa",
+   "problem": "not a full-sentence translation",
+   "fix": "change to \"نقطه اصلی در مسابقه استاف، این است که تلاش گروهی است.\""
+  },
+  {
+   "path": "/senses/1/examples/1/fa",
+   "problem": "not a full-sentence translation",
+   "fix": "change to \"تفاوت اصلی بین سام و من این بود که من زندگی را جدی می‌گرفتم.\""
+  },
+  {
+   "path": "/pos",
+   "problem": "Missing adjective part of speech",
+   "fix": "Add adjective part of speech with its senses"
+  },
+  {
+   "path": "/senses/0/examples/1",
+   "problem": "Generated example not marked",
+   "fix": "Mark the generated example with \"source\": \"generated\""
+  },
+  {
+   "path": "/senses/0/antonyms",
+   "problem": "Antonym does not match the sense meaning",
+   "fix": "Remove or replace \"luxuries\" with a suitable antonym"
+  },
+  {
+   "path": "/senses/0/synonyms",
+   "problem": "More than 3 synonyms per sense",
+   "fix": "Remove excess synonyms"
+  },
+  {
+   "path": "/senses/0/definition_fa",
+   "problem": "Definition translation is not a full sentence",
+   "fix": "Translate the whole definition into a full sentence"
+  },
+  {
+   "path": "/senses/0/examples/0/fa",
+   "problem": "Example translation is not a full sentence",
+   "fix": "Translate the whole example into a full sentence"
+  }
+ ]
+}

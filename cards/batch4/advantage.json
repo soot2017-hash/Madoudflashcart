@@ -1,0 +1,293 @@
+{
+ "word": "advantage",
+ "ipa_uk": "/ədˈvɑːntɪdʒ/",
+ "ipa_us": "/ədˈvæn-/",
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "noun",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "something that helps you to be more successful than others, or the state of having this",
+     "definition_fa": "چیزی که به شما کمک می‌کند تا موفق‌تر از دیگران باشید یا وضعیت داشتن این چیز",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[ countable, uncountable ]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Her experience meant that she had a big advantage over her opponent.",
+       "fa": "تجربه او به این معنی بود که او نسبت به حریفش یک مزیت بزرگ داشت.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Younger workers tend to be at an advantage when applying for jobs.",
+       "fa": "کارگران جوان معمولاً در زمان درخواست شغل در موقعیت مزیت قرار دارند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "It might be to your advantage to take a computer course of some kind.",
+       "fa": "امکان دارد که برای شما مفید باشد که یک دوره کامپیوتر بگیرید.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "benefit",
+       "nuance": "a good or helpful result"
+      },
+      {
+       "word": "edge",
+       "nuance": "a small advantage"
+      }
+     ],
+     "antonyms": [
+      "disadvantage"
+     ]
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "a good or useful feature that something has",
+     "definition_fa": "یک ویژگی خوب یا مفید که چیزی دارد",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[ countable, uncountable ]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "One of the many advantages of living in New York is that you can eat out at almost any time of day.",
+       "fa": "یکی از مزایای زندگی در نیویورک این است که می‌توانید در هر زمان از روز خارج از خانه غذا بخورید.",
+       "source": "dictionary"
+      },
+      {
+       "en": "This printer has several advantages over conventional printers.",
+       "fa": "این چاپگر چندین مزیت نسبت به چاپگرهای سنتی دارد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The main advantage of this car is its fuel efficiency.",
+       "fa": "مزیت اصلی این ماشین مصرف سوخت کم آن است.",
+       "source": "generated"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "asset",
+       "nuance": "a useful or valuable thing"
+      }
+     ],
+     "antonyms": [
+      "disadvantage",
+      "drawback"
+     ]
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "noun",
+   "synonyms": [
+    {
+     "word": "benefit",
+     "nuance": "a good or helpful result"
+    },
+    {
+     "word": "edge",
+     "nuance": "a small advantage"
+    }
+   ],
+   "antonyms": [
+    "disadvantage"
+   ],
+   "note": "The synonyms are interchangeable in the example sentences."
+  },
+  {
+   "sense_id": 2,
+   "pos": "noun",
+   "synonyms": [
+    {
+     "word": "asset",
+     "nuance": "a useful or valuable thing"
+    }
+   ],
+   "antonyms": [
+    "disadvantage",
+    "drawback"
+   ],
+   "note": "The synonyms are interchangeable in the example sentences."
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "چیز یا وضعیتی که به شما کمک می‌کند تا موفق‌تر از دیگران باشید.",
+   "examples": [
+    {
+     "en": "Her experience meant that she had a big advantage over her opponent.",
+     "fa": "تجربه او به این معنی بود که او نسبت به حریفش فایده زیادی داشت.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Younger workers tend to be at an advantage when applying for jobs.",
+     "fa": "کارگران جوان معمولاً در زمان درخواست شغل در موقعیت بهتری قرار دارند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "It might be to your advantage to take a computer course of some kind.",
+     "fa": "امکان دارد که برای شما مفید باشد که یک دوره کامپیوتر بگیرید.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "یک ویژگی خوب یا مفید که چیزی دارد.",
+   "examples": [
+    {
+     "en": "One of the many advantages of living in New York is that you can eat out at almost any time of day.",
+     "fa": "یکی از مزایای زندگی در نیویورک این است که می‌توانید در هر زمان از روز خارج از خانه غذا بخورید.",
+     "source": "dictionary"
+    },
+    {
+     "en": "This printer has several advantages over conventional printers.",
+     "fa": "این چاپگر چندین مزیت نسبت به چاپگرهای معمولی دارد.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "چیز یا وضعیتی که به شما کمک می‌کند تا موفق‌تر از دیگران باشید.",
+   "examples": [
+    {
+     "en": "It has an advantage over foreign manufacturers because of its flexible workforce.",
+     "fa": "این شرکت نسبت به تولیدکنندگان خارجی مزیت دارد زیرا نیروی کارش انعطاف‌پذیر است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "America’s lead in aerospace is one of its most important competitive advantages.",
+     "fa": "راهبری آمریکا در صنعت هوافضا یکی از مهم‌ترین مزایای رقابتی آن است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Government subsidies give these industries an unfair advantage.",
+     "fa": "پشتیبانی‌های دولتی به این صنایع مزیت نامنصفانه می‌دهد.",
+     "source": "dictionary"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "advantage",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنای اصلی و رایج ترین کاربرد کلمه است."
+   },
+   {
+    "sense_id": 2,
+    "reason_fa": "این معنای دیگر کاربرد رایج کلمه است."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "have an advantage",
+    "fa": "فایده داشتن",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "at an advantage",
+    "fa": "در وضعیت مطلوب",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "to your advantage",
+    "fa": "به سود شما",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "advantage",
+   "pos": "noun",
+   "fa": "فایده"
+  },
+  {
+   "word": "advantageous",
+   "pos": "adjective",
+   "fa": "مفید"
+  },
+  {
+   "word": "disadvantage",
+   "pos": "noun",
+   "fa": "معیوبیت"
+  },
+  {
+   "word": "advantageously",
+   "pos": "adverb",
+   "fa": "به طور مفید"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "/senses/0/synonyms",
+   "problem": "More than 3 synonyms per sense",
+   "fix": "Remove excess synonyms."
+  },
+  {
+   "path": "/senses/0/synonyms/0",
+   "problem": "Synonym 'benefit' fails substitution test",
+   "fix": "Remove 'benefit' as a synonym."
+  },
+  {
+   "path": "/senses/0/synonyms/1",
+   "problem": "Synonym 'edge' fails substitution test",
+   "fix": "Remove 'edge' as a synonym."
+  },
+  {
+   "path": "/senses/1/synonyms/0",
+   "problem": "Synonym 'benefit' fails substitution test",
+   "fix": "Remove 'benefit' as a synonym."
+  },
+  {
+   "path": "/senses/1/antonyms/1",
+   "problem": "Antonym 'drawback' is not a real opposite of this sense",
+   "fix": "Remove 'drawback' as an antonym."
+  },
+  {
+   "path": "/senses/1/examples/2",
+   "problem": "Example not in source",
+   "fix": "Mark as 'source': 'generated'."
+  },
+  {
+   "path": "/senses/0/definition_fa",
+   "problem": "Definition not a full-sentence translation",
+   "fix": "Translate the whole definition."
+  },
+  {
+   "path": "/senses/1/definition_fa",
+   "problem": "Definition not a full-sentence translation",
+   "fix": "Translate the whole definition."
+  }
+ ]
+}
