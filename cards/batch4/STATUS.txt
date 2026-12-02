@@ -1,6 +1,6 @@
-run_id: 46518026047
-event: push
-words: reduce demonstrate challenge benefit advantage significant essential efficient significantly gradually
+run_id: 46955206840
+event: workflow_dispatch
+words: reduce gradually challenge
 steps:
   install:  success
   diagnose: success
@@ -11,9 +11,7 @@ steps:
   copy:     skipped
   commit:   skipped
 models_available_to_key:
-models available to this key: 65
-  models/gemini-2.5-flash
-  models/gemini-2.5-pro
+models available to this key: 67
   models/gemini-2.5-flash-preview-tts
   models/gemini-2.5-pro-preview-tts
   models/gemma-4-26b-a4b-it
@@ -21,6 +19,8 @@ models available to this key: 65
   models/gemini-flash-latest
   models/gemini-flash-lite-latest
   models/gemini-pro-latest
+  models/gemini-2.5-pro
+  models/gemini-2.5-flash
   models/gemini-2.5-flash-lite
   models/gemini-2.5-flash-image
   models/gemini-3-flash-preview
@@ -72,39 +72,41 @@ models available to this key: 65
   models/gemini-3.1-flash-live-preview
   models/gemini-3.8-live
   models/gemini-3.8-live-extended-thinking
+  models/gemini-4-live
   models/genie-4
   models/gemini-robotics-er-2-streaming-preview
   models/gemini-3.5-live-translate-preview
+  models/gemini-4-live-translate
   models/lyria-realtime-exp
   models/gemini-decision-1
 generate_log_last_30_lines:
+  gen | challenge | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 2/6 will_retry=True
+  gen | challenge | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 3/6 will_retry=True
   gen | gradually | gemini-3.8-flash | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 5/6 will_retry=True
-  gen | significantly | gemini-3.8-flash | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 6/6 will_retry=False
-  gen | significantly | gemini-3.8-flash | giving up after 6 attempts
-  gen | significantly | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 1/6 will_retry=True
-  gen | significantly | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 2/6 will_retry=True
-  gen | significantly | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 3/6 will_retry=True
+  gen | gradually | gemini-3.8-flash | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 5/6 will_retry=True
+  gen | challenge | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 4/6 will_retry=True
   gen | gradually | gemini-3.8-flash | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 6/6 will_retry=False
   gen | gradually | gemini-3.8-flash | giving up after 6 attempts
   gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 1/6 will_retry=True
+  gen | gradually | gemini-3.8-flash | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 6/6 will_retry=False
+  gen | gradually | gemini-3.8-flash | giving up after 6 attempts
+  gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 1/6 will_retry=True
+  gen | challenge | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 5/6 will_retry=True
   gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 2/6 will_retry=True
-  gen | significantly | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 4/6 will_retry=True
+  gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 2/6 will_retry=True
   gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 3/6 will_retry=True
+  gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 3/6 will_retry=True
+  gen | challenge | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 6/6 will_retry=False
+  gen | challenge | gemini-flash-latest | giving up after 6 attempts
   gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 4/6 will_retry=True
-  gen | significantly | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 5/6 will_retry=True
+  gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 4/6 will_retry=True
   gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 5/6 will_retry=True
-  gen | significantly | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 6/6 will_retry=False
-  gen | significantly | gemini-flash-latest | giving up after 6 attempts
+  gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 5/6 will_retry=True
+  gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 6/6 will_retry=False
+  gen | gradually | gemini-flash-latest | giving up after 6 attempts
   gen | gradually | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 6/6 will_retry=False
   gen | gradually | gemini-flash-latest | giving up after 6 attempts
 WORD FAILED: reduce: gemini gen failed for word 'reduce' on all models (fails=12, last: HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,)
-WORD FAILED: demonstrate: gemini gen failed for word 'demonstrate' on all models (fails=12, last: HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,)
-WORD FAILED: challenge: gemini gen failed for word 'challenge' on all models (fails=12, last: HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,)
-WORD FAILED: benefit: gemini gen failed for word 'benefit' on all models (fails=12, last: HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,)
-WORD FAILED: advantage: gemini gen failed for word 'advantage' on all models (fails=12, last: HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,)
-WORD FAILED: significant: gemini gen failed for word 'significant' on all models (fails=12, last: HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,)
-WORD FAILED: essential: gemini gen failed for word 'essential' on all models (fails=12, last: HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,)
-WORD FAILED: efficient: gemini gen failed for word 'efficient' on all models (fails=12, last: HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,)
-WORD FAILED: significantly: gemini gen failed for word 'significantly' on all models (fails=12, last: HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,)
 WORD FAILED: gradually: gemini gen failed for word 'gradually' on all models (fails=12, last: HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,)
+WORD FAILED: challenge: gemini gen failed for word 'challenge' on all models (fails=12, last: HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error,)
 ERROR: one or more words failed — see WORD FAILED lines above (checkpoints allow a resume without redoing finished steps)
