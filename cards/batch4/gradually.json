@@ -1,0 +1,184 @@
+{
+ "word": "gradually",
+ "ipa_uk": "/ˈɡrædʒuəli/",
+ "ipa_us": null,
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": false,
+ "senses_by_pos": [
+  {
+   "pos": "adverb",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "slowly, over a long period of time",
+     "definition_fa": "به آرامی و در مدت زمانی طولانی",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Jill gradually became aware of an awful smell.",
+       "fa": "جیل به آرامی و در مدت زمانی طولانی به یک بوی بد آگاه شد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "As the sun rose, the temperature gradually increased.",
+       "fa": "هنگامی که خورشید طلوع کرد، دمای هوا به آرامی و در مدت زمانی طولانی افزایش یافت.",
+       "source": "generated"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "progressively",
+       "nuance": "in a way that develops or increases over time"
+      },
+      {
+       "word": "steadily",
+       "nuance": "in a consistent and unchanging way"
+      },
+      {
+       "word": "slowly",
+       "nuance": "at a slow pace"
+      },
+      {
+       "word": "little by little",
+       "nuance": "تأیید دستی کاربر — جانشین این معنی"
+      }
+     ],
+     "antonyms": [
+      "suddenly",
+      "abruptly"
+     ]
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "adverb",
+   "synonyms": [
+    {
+     "word": "progressively",
+     "nuance": "in a way that develops or increases over time"
+    },
+    {
+     "word": "steadily",
+     "nuance": "in a consistent and unchanging way"
+    },
+    {
+     "word": "slowly",
+     "nuance": "at a slow pace"
+    },
+    {
+     "word": "little by little",
+     "nuance": "تأیید دستی کاربر — جانشین این معنی"
+    }
+   ],
+   "antonyms": [
+    "suddenly",
+    "abruptly"
+   ],
+   "note": ""
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "آهسته، در طول مدت طولانی",
+   "examples": [
+    {
+     "en": "Jill gradually became aware of an awful smell.",
+     "fa": "جیل به تدریج به یک بو بد آگاه شد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Gradually, my ankle got better.",
+     "fa": "به تدریج، پا من بهتر شد.",
+     "source": "dictionary"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "gradually",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنای اصلی و رایج‌ترین کاربرد است."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "gradually become aware",
+    "fa": "تدریجاً آگاه می‌شود",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "gradually get better",
+    "fa": "تدریجاً بهتر می‌شود",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "grade",
+   "pos": "noun",
+   "fa": "درجه"
+  },
+  {
+   "word": "grade",
+   "pos": "verb",
+   "fa": "درجه‌بندی کردن"
+  },
+  {
+   "word": "gradual",
+   "pos": "adjective",
+   "fa": "تدریجی"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "/senses/0/examples/1",
+   "problem": "Example is not in the source and is not marked as generated.",
+   "fix": "Mark the example as \"source\": \"generated\""
+  },
+  {
+   "path": "/senses/0/synonyms",
+   "problem": "More than 3 synonyms per sense.",
+   "fix": "Remove excess synonyms."
+  },
+  {
+   "path": "/senses/0/synonyms/0",
+   "problem": "Synonym 'progressively' fails the substitution test.",
+   "fix": "Remove 'progressively' or provide a valid synonym."
+  },
+  {
+   "path": "/senses/0/antonyms",
+   "problem": "Antonym 'abruptly' is not a real opposite of this sense.",
+   "fix": "Remove 'abruptly' or provide a valid antonym."
+  },
+  {
+   "path": "/senses/0/examples/0/fa",
+   "problem": "Translation is not a full-sentence translation of the whole example.",
+   "fix": "Provide a full-sentence translation."
+  },
+  {
+   "path": "/senses/0/examples/1/fa",
+   "problem": "Translation is not a full-sentence translation of the whole example.",
+   "fix": "Provide a full-sentence translation."
+  }
+ ]
+}
