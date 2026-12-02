@@ -1,44 +1,19 @@
-run_id: 46994887031
+run_id: 46998842813
 event: workflow_dispatch
 llm_provider: cloudflare
 judge_provider: cloudflare (@cf/meta/llama-3.3-70b-instruct-fp8-fast)
-words: reduce gradually
+words: https://github.com/soot2017-hash/Madoudflashcart/actions/workflows/card-batch.yml
 preflight: success
 steps:
   install:  success
   diagnose: skipped
-  fetch:    success
-  generate: success
-  reassert: success
-  validate: success
-  copy:     success
-  commit:   success
+  fetch:    failure
+  generate: skipped
+  reassert: skipped
+  validate: skipped
+  copy:     skipped
+  commit:   skipped
 models_available_to_key:
   (diagnose did not run or is gemini-only)
 generate_log_last_30_lines:
-batch: 2 words, WORD_CONCURRENCY=2, LLM_CONCURRENCY=4
-== reduce ==
-== gradually ==
-  P1a ok (1 POS groups)
-  P1a ok (1 POS groups)
-  P1b ok (adverb, 1 senses)
-  P3 skipped (P1B already extracts patterns/prepositions)
-  P4 ok (all POS, merged)
-  P5+P6 ok (merged)
-  P2 ok (all POS, merged)
-  P8 ok (adverb, issues=6)
-  P1b ok (verb, 3 senses)
-  P3 skipped (P1B already extracts patterns/prepositions)
-  P4 ok (all POS, merged)
-  P5+P6 ok (merged)
-  reconcile (POS/frequency/duplicate lists)...
-  judge (syn/ant substitution test)...
-  judge failed ('list' object has no attribute 'strip') - keeping generated lists
-  saved /tmp/batch/gradually.json
-  P2 ok (all POS, merged)
-  P8 ok (verb, issues=7)
-  reconcile (POS/frequency/duplicate lists)...
-  judge (syn/ant substitution test)...
-  judge failed ('list' object has no attribute 'strip') - keeping generated lists
-  saved /tmp/batch/reduce.json
-done
+  (no generate log)
