@@ -698,7 +698,19 @@ async function dmInfo(word){
  try{v=await fetchJSON('https://api.datamuse.com/words?sp='+encodeURIComponent(word)+'&md=pf&max=1')}catch(e){}
  if(!v||!v.length){DMCACHE[k]=null;return null}
  const tags=(v[0].tags||[]).slice();const ft=tags.find(t=>/^f:[\d.]+$/.test(t));
- DMCACHE[k]={tags:tags,freq:ft?parseFloat(ft.slice(2)):0};
+ let freq=ft?parseFloat(ft.slice(2)):0;
+ if(k.includes('-')&&!freq){
+  const alt=k.replace(/-/g,' ');const alt2=alt.replace(/\s+/g,'');
+  for(const cand of [alt,alt2]){
+   try{const v2=await fetchJSON('https://api.datamuse.com/words?sp='+encodeURIComponent(cand)+'&md=pf&max=1');
+    if(v2&&v2.length){const f2=(v2[0].tags||[]).find(t=>/^f:[\d.]+$/.test(t));
+     if(f2&&parseFloat(f2.slice(2))>freq)freq=parseFloat(f2.slice(2));
+     (v2[0].tags||[]).forEach(t=>{if(!/^f:/.test(t)&&!tags.includes(t))tags.push(t)})}
+   }catch(e){}
+   if(freq)break;
+  }
+ }
+ DMCACHE[k]={tags:tags,freq:freq};
  return DMCACHE[k];
 }
 const DMPOS={noun:'n',verb:'v',adjective:'adj',adverb:'adv'};
@@ -747,12 +759,13 @@ async function enrichSynAnt(w,list){
     const wd=String(x.word||'').trim();
     if(!SYNCW.test(wd))continue;
     const lw=wd.toLowerCase();
-    if(lw===wl2||/(^be\w+|^non|^un\w{6,})/.test(lw))continue;
+    if(lw===wl2||/(^be\w+|^non(?!-)|^un\w{6,})/.test(lw))continue;
     if(sg.syn.some(a=>a.toLowerCase()===lw)||sg.ant.some(a=>a.toLowerCase()===lw))continue;
     const t=new Set(x.tags||[]);
     if(!t.size)continue;
     if(tag&&!t.has(tag)&&!t.has('u'))continue;
-    const f=(x.tags||[]).find(t2=>/^f:[\d.]+$/.test(t2));
+    let f=(x.tags||[]).find(t2=>/^f:[\d.]+$/.test(t2));
+    if((!f||parseFloat(f.slice(2))<0.05)&&lw.includes('-')){const info=await dmInfo(wd);if(info&&info.freq>=0.05)f='f:'+info.freq}
     if(!f||parseFloat(f.slice(2))<0.05)continue;
     out.push(wd);
     if(out.length>=(rel==='syn'?4:3))break;
