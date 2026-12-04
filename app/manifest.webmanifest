@@ -1,8 +1,8 @@
 {
- "name": "فلش‌کارت لغات انگلیسی",
- "short_name": "فلش‌کارت",
- "lang": "fa",
- "dir": "rtl",
+ "name": "English Flashcards",
+ "short_name": "Flashcards",
+ "lang": "en",
+ "dir": "ltr",
  "display": "standalone",
  "start_url": ".",
  "scope": "./",
