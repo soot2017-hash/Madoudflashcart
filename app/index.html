@@ -107,7 +107,7 @@ label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 4px}
 .sheet{background:var(--card);width:100%;max-width:600px;margin:0 auto;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow:auto}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(190px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:20px;z-index:20;font-size:.9rem;max-width:92vw;text-align:center}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}.btnrow .btn{flex:1 1 40%;font-size:.9rem;text-align:center}
-.selbar{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:6px;align-items:center;padding:6px 10px;border-radius:14px;background:var(--card);border:1px solid var(--bd);box-shadow:0 6px 22px rgba(0,0,0,.5);max-width:94vw}
+.selbar{position:fixed;top:0;left:0;z-index:30;display:flex;gap:6px;align-items:center;padding:6px 10px;border-radius:14px;background:var(--card);border:1px solid var(--bd);box-shadow:0 6px 22px rgba(0,0,0,.5);max-width:94vw}
 .selbar .btn{min-height:34px;padding:3px 10px;font-size:.85rem;flex:none}
 .selmk{height:36px;border-radius:999px;border:none;cursor:pointer;flex:none;padding:0 12px 0 7px;display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#8b5cc4,#5b3fae);box-shadow:0 3px 10px rgba(91,63,174,.4);color:#fff;font-weight:700;font-size:.78rem}
 .selmk svg{width:22px;height:22px;display:block}
@@ -1990,8 +1990,16 @@ const MKICON='<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000
   if(!host||inField){hide();return}
   t=t.trim();
   sb.innerHTML='<b dir="ltr" style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(t)+'</b>'+'<button class="selmk" id="sbK" aria-label="کارت شو">'+MKICON+'<span>کارت شو</span></button>';
-  try{const rc=r.getRangeAt(0).getBoundingClientRect();sb.style.top=(rc.top>60?Math.max(10,Math.round(rc.top)-54):10)+'px'}catch(e){sb.style.top='10px'}
   sb.hidden=false;
+  try{
+   const rc=r.getRangeAt(0).getBoundingClientRect();
+   const bw=Math.min(sb.offsetWidth,Math.round(innerWidth*0.94)),bh=sb.offsetHeight||44;
+   let x=Math.round(rc.left+rc.width/2-bw/2);
+   x=Math.max(8,Math.min(x,innerWidth-bw-8));
+   let y=rc.top>bh+70?Math.round(rc.top)-bh-8:Math.round(rc.bottom)+8;
+   y=Math.max(8,Math.min(y,innerHeight-bh-8));
+   sb.style.left=x+'px';sb.style.top=y+'px';
+  }catch(e){sb.style.left='8px';sb.style.top='8px'}
   document.getElementById('sbK').onclick=()=>{
    hide();
    if(tb==='add'){$('#w').value=t;wv=t;return lookup()}
@@ -2008,6 +2016,8 @@ const MKICON='<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000
    selOpen(r&&!r.isCollapsed?String(r).trim():'');
   },250);
  });
+ document.addEventListener('scroll',()=>{if(!sb.hidden)hide()},true);
+ addEventListener('resize',()=>{if(!sb.hidden)hide()});
  window.__selTest=selOpen;
 })();
 
