@@ -13,8 +13,8 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <title>English Flashcards</title>
 <style>
-:root{--bg:#f5f2fb;--card:#ffffff;--btn:#e7e7ec;--tx:#1d1a2e;--mut:#69628a;--ac:#6d4dc4;--acx:#fff;--bd:#d5d5dd;--bad:#b3402f;--sf:#ece5f8;--ok:#2f8f6e}
-@media (prefers-color-scheme:dark){:root{--bg:#16121f;--card:#221b33;--btn:#43434e;--tx:#eeecf4;--mut:#9d97b3;--ac:#a98ff0;--acx:#1b1330;--bd:#4a4a56;--bad:#e07a68;--sf:#2b2340;--ok:#6fbf9b}
+:root{--bg:#c9b6ec;--card:#f0f0f3;--btn:#e2e2e8;--tx:#1d1a2e;--mut:#544d6e;--ac:#6d4dc4;--acx:#fff;--bd:#bfb3d6;--bad:#b3402f;--sf:#e4dbf6;--ok:#2f8f6e}
+@media (prefers-color-scheme:dark){:root{--bg:#2a1e4a;--card:#45454f;--btn:#54545f;--tx:#eeecf4;--mut:#b3accc;--ac:#a98ff0;--acx:#1b1330;--bd:#5a5a66;--bad:#e07a68;--sf:#3b2d63;--ok:#6fbf9b}
 .gtable{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .gtable th{background:#3d2f66;color:#fff}
 .gtable td{color:#e6e2f2;border-top-color:#39314f}
@@ -155,7 +155,7 @@ label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 4px}
  <nav id="nav">
   <button data-t="study">Review</button>
   <button data-t="add">Add</button>
-  <button data-t="spell">Spelling</button>
+  <button data-t="spell">املا</button>
   <button data-t="list">Cards</button>
   <button data-t="grammar">Grammar</button>
  </nav>
@@ -1517,7 +1517,7 @@ async function startSpell(mode){
 function spell(){
  const v=$('#view'),A=$('#act');
  if(!sp){
-  v.innerHTML='<div class="box" style="text-align:center"><h3>Spelling practice</h3><div class="mut">Choose a mode</div></div>'+
+  v.innerHTML='<div class="box" style="text-align:center"><h3>املا</h3><div class="mut">Choose a mode</div></div>'+
   '<button class="btn" id="m_s" style="width:100%;margin-top:8px">From saved words (with audio)</button>'+
   '<button class="btn" id="m_m" style="width:100%;margin-top:8px">From meaning</button>'+
   '<button class="btn" id="m_o" style="width:100%;margin-top:8px">Suggested words online</button>';
