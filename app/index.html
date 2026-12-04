@@ -131,8 +131,6 @@ label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 4px}
 .gchip{display:inline-block;background:color-mix(in srgb,var(--ac) 14%,var(--card));color:var(--ac);font-weight:700;font-size:.78rem;border-radius:8px;padding:1px 8px;margin-inline-end:4px;vertical-align:middle}
 .gchip-fa{background:color-mix(in srgb,#b06a00 14%,var(--card));color:#b06a00;direction:rtl}
 .spx{color:#c0504d;font-style:italic;font-size:.92rem;margin-bottom:2px}
-.trbtn{background:none;border:0;padding:2px 6px;color:var(--mut);font:inherit;font-size:.8rem;cursor:pointer;border-bottom:1px dashed var(--bd)}
-.trbtn:disabled{color:var(--mut);border-bottom-color:transparent}
 .gtr{color:var(--mut);font-size:.72rem;text-decoration:none;border-bottom:1px dashed var(--bd);margin-inline-start:8px;white-space:nowrap}
 .tr{direction:rtl;text-align:right;color:var(--ok);font-size:.9rem;margin-top:2px}
 /* FSRS: vertical rating bar on the left of the card */
@@ -419,7 +417,7 @@ function gh(ss,chk){
   a.map(({s,i},k)=>{
    const gr=gramFa(s.gram)||gramFa(s.g);
    const gRaw=(s.g&&GRAMOK.test(String(s.g))&&!gramFa(s.g))?'<span class="gchip" dir="ltr">'+esc(s.g)+'</span> ':'';
-   const body='<div class="sb">'+(s.sp?'<div class="spx" dir="ltr">'+boldPrep(s.sp,true)+'</div>':'')+'<div class="df">'+(gr?'<span class="gchip gchip-fa">'+gr+'</span> ':'')+gRaw+boldSensePrep(s,s.d)+'<a class="gtr" href="'+gTrUrl(s.d)+'" target="_blank" rel="noopener">ترجمه با گوگل ↗</a></div>'+(s.e?'<div class="ex">'+boldSensePrep(s,s.e)+'</div><button class="trbtn" type="button" data-src="'+esc(s.e)+'">🌐 ترجمهٔ مثال ▸</button><div class="tr" hidden>'+(s.ep?esc(s.ep):'')+'</div>':'')+(s.p?'<div class="fa">'+esc(s.p)+'</div>':'')+prepRow(s.prep)+sepRow(s.sep)+tagRow('s1','هم‌معنی',s.syn)+tagRow('s2','متضاد',s.ant)+'</div>';
+   const body='<div class="sb">'+(s.sp?'<div class="spx" dir="ltr">'+boldPrep(s.sp,true)+'</div>':'')+'<div class="df">'+(gr?'<span class="gchip gchip-fa">'+gr+'</span> ':'')+gRaw+boldSensePrep(s,s.d)+'<a class="gtr" href="'+gTrUrl(s.d)+'" target="_blank" rel="noopener">ترجمه با گوگل ↗</a></div>'+(s.e?'<div class="ex">'+boldSensePrep(s,s.e)+'</div>':'')+(s.p?'<div class="fa">'+esc(s.p)+'</div>':'')+prepRow(s.prep)+sepRow(s.sep)+tagRow('s1','هم‌معنی',s.syn)+tagRow('s2','متضاد',s.ant)+'</div>';
    return chk?'<label class="sn"><input type="checkbox" data-i="'+i+'"'+(s.on?' checked':'')+'><span class="nm">'+(k+1)+'</span>'+body+'</label>':'<div class="sn"><span class="nm">'+(k+1)+'</span>'+body+'</div>';
   }).join('')+'</div>').join('');
 }
@@ -1863,7 +1861,7 @@ function syncSheet(){
 const xexHTML=c=>{
  const x=c.xex||[];
  if(!x.length)return '';
- return '<div class="pg" style="--c:#6d8bc4;margin-top:14px"><div class="ph"><b>\u2728 \u0645\u062B\u0627\u0644\u200C\u0647\u0627\u06CC \u0628\u06CC\u0634\u062A\u0631</b><span class="cnt">'+x.length+'</span></div>'+x.map(x=>'<div class="sb"><div class="ex">'+esc(x.e)+'</div><button class="trbtn" type="button" data-src="'+esc(x.e)+'">\ud83c\udf10 \u062a\u0631\u062c\u0645\u0647\u0654 \u0645\u062b\u0627\u0644 \u25b8</button><div class="tr" hidden>'+(x.p?esc(x.p):'')+'</div></div>').join('')+'</div>';
+ return '<div class="pg" style="--c:#6d8bc4;margin-top:14px"><div class="ph"><b>\u2728 \u0645\u062B\u0627\u0644\u200C\u0647\u0627\u06CC \u0628\u06CC\u0634\u062A\u0631</b><span class="cnt">'+x.length+'</span></div>'+x.map(x=>'<div class="sb"><div class="ex">'+esc(x.e)+'</div></div>').join('')+'</div>';
 };
 async function genMoreEx(c){
  const defs=c.senses.slice(0,3).map((sg,k)=>(k+1)+'. '+(sg.d||'')).join('\n');
@@ -1997,13 +1995,6 @@ load();
 if(!location.hash)location.replace('#study');
 route();
 
-document.addEventListener('click',e=>{const b=e.target.closest('.trbtn');if(!b)return;e.preventDefault();e.stopPropagation();
- const tr=b.nextElementSibling;
- if(tr&&tr.textContent){tr.hidden=!tr.hidden;b.textContent=tr.hidden?'🌐 ترجمهٔ مثال ▸':'🌐 ترجمهٔ مثال ◂';return}
- const sent=norm(b.dataset.src||'');if(!sent)return;
- window.open(gTrUrl(sent),'_blank','noopener');
- b.textContent='🌐 ترجمه در گوگل ↗';
-});
 const olchip=()=>{const c=$('#olchip');if(c)c.hidden=navigator.onLine};
 addEventListener('online',()=>{olchip();toast('آنلاین شدید ✓')});
 addEventListener('offline',()=>{olchip();toast('آفلاین؛ کارت‌ها و مرور کار می‌کنند',3200)});
