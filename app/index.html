@@ -133,6 +133,7 @@ label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 4px}
 .spx{color:#c0504d;font-style:italic;font-size:.92rem;margin-bottom:2px}
 .trbtn{background:none;border:0;padding:2px 6px;color:var(--mut);font:inherit;font-size:.8rem;cursor:pointer;border-bottom:1px dashed var(--bd)}
 .trbtn:disabled{color:var(--mut);border-bottom-color:transparent}
+.gtr{color:var(--mut);font-size:.72rem;text-decoration:none;border-bottom:1px dashed var(--bd);margin-inline-start:8px;white-space:nowrap}
 .tr{direction:rtl;text-align:right;color:var(--ok);font-size:.9rem;margin-top:2px}
 /* FSRS: vertical rating bar on the left of the card */
 #fc.hasbar{display:grid;grid-template-columns:48px 1fr;gap:2px;align-items:start}
@@ -418,7 +419,7 @@ function gh(ss,chk){
   a.map(({s,i},k)=>{
    const gr=gramFa(s.gram)||gramFa(s.g);
    const gRaw=(s.g&&GRAMOK.test(String(s.g))&&!gramFa(s.g))?'<span class="gchip" dir="ltr">'+esc(s.g)+'</span> ':'';
-   const body='<div class="sb">'+(s.sp?'<div class="spx" dir="ltr">'+boldPrep(s.sp,true)+'</div>':'')+'<div class="df">'+(gr?'<span class="gchip gchip-fa">'+gr+'</span> ':'')+gRaw+boldSensePrep(s,s.d)+'</div>'+(s.e?'<div class="ex">'+boldSensePrep(s,s.e)+'</div><button class="trbtn" type="button" data-src="'+esc(s.e)+'">🌐 ترجمهٔ مثال ▸</button><div class="tr" hidden>'+(s.ep?esc(s.ep):'')+'</div>':'')+(s.p?'<div class="fa">'+esc(s.p)+'</div>':'')+prepRow(s.prep)+sepRow(s.sep)+tagRow('s1','هم‌معنی',s.syn)+tagRow('s2','متضاد',s.ant)+'</div>';
+   const body='<div class="sb">'+(s.sp?'<div class="spx" dir="ltr">'+boldPrep(s.sp,true)+'</div>':'')+'<div class="df">'+(gr?'<span class="gchip gchip-fa">'+gr+'</span> ':'')+gRaw+boldSensePrep(s,s.d)+'<a class="gtr" href="'+gTrUrl(s.d)+'" target="_blank" rel="noopener">ترجمه با گوگل ↗</a></div>'+(s.e?'<div class="ex">'+boldSensePrep(s,s.e)+'</div><button class="trbtn" type="button" data-src="'+esc(s.e)+'">🌐 ترجمهٔ مثال ▸</button><div class="tr" hidden>'+(s.ep?esc(s.ep):'')+'</div>':'')+(s.p?'<div class="fa">'+esc(s.p)+'</div>':'')+prepRow(s.prep)+sepRow(s.sep)+tagRow('s1','هم‌معنی',s.syn)+tagRow('s2','متضاد',s.ant)+'</div>';
    return chk?'<label class="sn"><input type="checkbox" data-i="'+i+'"'+(s.on?' checked':'')+'><span class="nm">'+(k+1)+'</span>'+body+'</label>':'<div class="sn"><span class="nm">'+(k+1)+'</span>'+body+'</div>';
   }).join('')+'</div>').join('');
 }
@@ -653,16 +654,8 @@ function freeLLM(prompt,mt){
 /* --- end free LLM --- */
 
 const isFa=t=>/[\u0600-\u06FF]/.test(t);
-async function faTr(t){
- t=norm(t);if(!t||isFa(t))return t;
- try{const x=norm(await freeLLM('Translate this English definition into Persian. Reply ONLY with the Persian translation, nothing else:\n"'+t+'"',300));
-  if(x&&isFa(x))return x}catch(e){}
- try{const j=await fetchJSON('https://api.mymemory.translated.net/get?q='+encodeURIComponent(t)+'&langpair=en|fa');
- const x=norm((j.responseData||{}).translatedText||'');
- return (x&&!/MYMEMORY WARNING/i.test(x)&&!x.includes('QUERY LENGTH'))?x:''}catch(e){return ''}
-}
-
-async function addPersian(list){await Promise.all((list||[]).slice(0,6).map(async s=>{if(!norm(s.p))s.p=await faTr(s.d)}))}
+/* --- Persian: on-demand Google Translate link (no API, no key, zero quota) v1.27 --- */
+const gTrUrl=t=>'https://translate.google.com/?sl=en&tl=fa&text='+encodeURIComponent(t)+'&op=translate';
 
 async function freeDict(w){
  const j=await fetchJSON('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));
@@ -802,7 +795,7 @@ async function familyFree(w){
  }catch(e){return []}
 }
 async function freeFin(w,res,onStatus){
- const jobs=[addPersian(res.list),enrichSynAnt(w,res.list)];
+ const jobs=[enrichSynAnt(w,res.list)];
  if(!res.fam||!res.fam.length){if(onStatus)onStatus('\ud83d\udc68\u200d\ud83d\udc66 \u062e\u0627\u0646\u0648\u0627\u062f\u0647\u0654 \u06a9\u0644\u0645\u0647\u2026');jobs.push(familyFree(w).then(f=>{res.fam=f}))}
  await Promise.all(jobs);
  return res;
@@ -844,7 +837,6 @@ async function askChain(prompt,onStatus,lite){
     localStorage.setItem('fc_last_ai',p.id);
     const res=parseResult(txt);
     if(onStatus)onStatus('🔄 ترجمهٔ فارسی…');
-    await addPersian(res.list);
     await enrichSynAnt(w,res.list);
     if(!lite&&!res.fam?.length){if(onStatus)onStatus('\ud83d\udc68\u200d\ud83d\udc67 \u062e\u0627\u0646\u0648\u0627\u062f\u0647\u0654 \u06a9\u0644\u0645\u0647\u2026');res.fam=await familyFree(w)}
     return {res,used:p.name,failed};
@@ -1110,7 +1102,7 @@ async function rewriteFetch(w){
  try{r=await longmanFetch(w);if(r&&r.list.length)used='Longman'}catch(e){}
  if(!r||!r.list.length){try{const fr=await askChainFree(w);if(fr&&fr.res&&fr.res.list.length){r=fr.res;used=fr.used}}catch(e){}}
  if(!r||!r.list.length)return null;
- try{await addPersian(r.list);await enrichSynAnt(w,r.list)}catch(e){}
+ try{await enrichSynAnt(w,r.list)}catch(e){}
  const list=normSenses(r.list.slice(0,12));
  if(!list.length)return null;
  return {list,ipa:r.ipa||'',fam:normFam(r.fam||[]).filter(f=>f.w.toLowerCase()!==String(w).toLowerCase()),used};
@@ -2008,15 +2000,9 @@ route();
 document.addEventListener('click',e=>{const b=e.target.closest('.trbtn');if(!b)return;e.preventDefault();e.stopPropagation();
  const tr=b.nextElementSibling;
  if(tr&&tr.textContent){tr.hidden=!tr.hidden;b.textContent=tr.hidden?'🌐 ترجمهٔ مثال ▸':'🌐 ترجمهٔ مثال ◂';return}
- if(!tr)return;const sent=norm(b.dataset.src||'');if(!sent)return;
- b.textContent='⏳ ترجمه…';
- faTr(sent).then(t=>{
-  if(t){tr.textContent=t;
-   cards.forEach(c=>c.senses.forEach(sg=>{if(sg.e===sent&&!sg.ep)sg.ep=t}));
-   sugg.forEach(sg=>{if(sg.e===sent&&!sg.ep)sg.ep=t});
-   save();tr.hidden=false;b.textContent='🌐 ترجمهٔ مثال ◂';
-  }else{tr.remove();b.textContent='🌐 ترجمه در دسترس نبود';b.disabled=true}
- });
+ const sent=norm(b.dataset.src||'');if(!sent)return;
+ window.open(gTrUrl(sent),'_blank','noopener');
+ b.textContent='🌐 ترجمه در گوگل ↗';
 });
 const olchip=()=>{const c=$('#olchip');if(c)c.hidden=navigator.onLine};
 addEventListener('online',()=>{olchip();toast('آنلاین شدید ✓')});
