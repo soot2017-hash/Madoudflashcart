@@ -2,12 +2,12 @@
 
 ## 📦 نصب روی گوشی اندروید
 
-1. فایل [**FlashCards-v1.38.apk**](https://raw.githubusercontent.com/soot2017-hash/Madoudflashcart/main/releases/FlashCards-v1.38.apk) را روی گوشی دانلود کنید (۷۴۰ کیلوبایت)
+1. فایل [**FlashCards-v1.40.apk**](https://raw.githubusercontent.com/soot2017-hash/Madoudflashcart/main/releases/FlashCards-v1.40.apk) را روی گوشی دانلود کنید (حدود ۱٫۱ مگابایت)
 > 🌐 اگر لینک بالا باز نشد (فیلتر raw.githubusercontent)، از این آینه‌ها استفاده کنید:
-> - `https://cdn.jsdelivr.net/gh/soot2017-hash/Madoudflashcart@main/releases/FlashCards-v1.38.apk`
-> - `https://fastly.jsdelivr.net/gh/soot2017-hash/Madoudflashcart@main/releases/FlashCards-v1.38.apk`
-> - `https://testingcf.jsdelivr.net/gh/soot2017-hash/Madoudflashcart@main/releases/FlashCards-v1.38.apk`
-> - `https://gcore.jsdelivr.net/gh/soot2017-hash/Madoudflashcart@main/releases/FlashCards-v1.38.apk`
+> - `https://cdn.jsdelivr.net/gh/soot2017-hash/Madoudflashcart@main/releases/FlashCards-v1.40.apk`
+> - `https://fastly.jsdelivr.net/gh/soot2017-hash/Madoudflashcart@main/releases/FlashCards-v1.40.apk`
+> - `https://testingcf.jsdelivr.net/gh/soot2017-hash/Madoudflashcart@main/releases/FlashCards-v1.40.apk`
+> - `https://gcore.jsdelivr.net/gh/soot2017-hash/Madoudflashcart@main/releases/FlashCards-v1.40.apk`
 
 2. روی فایل بزنید؛ اگر پرسید، اجازهٔ «نصب از منابع ناشناس» را بدهید
 3. تمام! اپ با آیکون اختصاصی نصب می‌شود
@@ -35,6 +35,13 @@
 3. تمام! اپ مثل یک برنامهٔ واقعی تمام‌صفحه باز می‌شود و بعد از اولین بار، آفلاین هم کار می‌کند
 
 داده‌ها کاملاً محلی‌اند: فلش‌کارت‌ها فقط در حافظهٔ همان دستگاه ذخیره می‌شوند (localStorage مرورگر) و روی هیچ سروری ارسال نمی‌شوند — هر کاربر دنیای خودش را دارد و دادهٔ هیچ‌کس با کسی اشتراکی نیست. ثبت‌نام هم لازم نیست.
+
+## ✨ در نسخه‌ی ۱٫۴۰ (versionCode 43) — دکمه گوگل ترنسلیت + پشتیبانی کامل آیفون
+
+- ترجمه فارسی خودکار حذف شد؛ به‌جای آن دکمه کوچک «ترجمه با گوگل ↗» کنار هر تعریف — بدون مصرف هیچ سهمیه و بدون خطای ترجمه
+- پشتیبانی کامل iPhone/iPad: نصب از Safari به‌صورت تمام‌صفحه، نوار وضعیت شفاف، آیکون اختصاصی، مقاوم به ناچ (safe-area)
+- در APK: فونت‌های وزیرمتن و موتور FSRS حالا داخل خود APK قرار دارند (قبل از این فقط در نسخه وب بودند)
+- دسترسی به همه نسخه‌های قدیمی: شاخه `archive/old-releases`
 
 ## ✨ در نسخهٔ ۱٫۳۶ — پاک‌سازی علمی لغت‌نامه + فیکس ۹ موردی
 
