@@ -146,3 +146,5 @@ jobs:
           git add cards/deepl-test
           git commit -m "deepl FA test result (key not logged)" || echo "nothing to commit"
           git push origin HEAD:test-deepl || echo "::warning::push of result failed"
+
+# run: fa quality comparison (path fix applied)
