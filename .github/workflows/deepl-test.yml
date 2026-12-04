@@ -68,14 +68,6 @@ jobs:
           probe = call('/v2/translate', {'text': ['Hello world'], 'target_lang': 'FA'})
           print('PROBE OK, FA sample:', probe['translations'][0]['text'][:60])
 
-          usage = call_usage = None
-          req = urllib.request.Request(f'https://{hosts[0]}/v2/usage',
-              headers={'Authorization': 'DeepL-Auth-Key ' + key})
-          try:
-              usage = json.load(urllib.request.urlopen(req, timeout=30))
-          except Exception:
-              pass
-
           rows = []
           for path in sorted(glob.glob('/tmp/batch4/*.json')):
               card = json.load(open(path))
@@ -108,6 +100,15 @@ jobs:
                   r['ex_dl'] = out[j]; j += 1
               else:
                   r['ex_dl'] = ''
+
+          # usage AFTER translating, so the reported count includes this run
+          usage = None
+          req = urllib.request.Request(f'https://{hosts[0]}/v2/usage',
+              headers={'Authorization': 'DeepL-Auth-Key ' + key})
+          try:
+              usage = json.load(urllib.request.urlopen(req, timeout=30))
+          except Exception:
+              pass
 
           def cell(x):
               return (x or '').replace('|', '\\|').replace('\n', ' ')
