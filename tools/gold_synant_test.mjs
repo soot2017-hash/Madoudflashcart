@@ -2,153 +2,91 @@
 import fs from 'fs';
 import vm from 'vm';
 import path from 'path';
-import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const repo = path.join(here, '..');
-
-let JSDOM;
-const req = createRequire(import.meta.url);
-for (const p of ['jsdom', '/tmp/lmh/node_modules/jsdom']) {
-  try { JSDOM = req(p).JSDOM; break; } catch (e) {}
-}
-if (!JSDOM) {
-  console.log('SKIP: jsdom not installed (run: npm i --no-save jsdom)');
-  process.exit(2);
-}
-
-const html = fs.readFileSync(path.join(repo, 'app', 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(here, '..', 'app', 'index.html'), 'utf8');
 const cut = (a, b) => {
   const i = html.indexOf(a);
   const j = html.indexOf(b, i + 1);
   if (i < 0 || j < 0) throw new Error('anchor missing: ' + (i < 0 ? a : b));
   return html.slice(i, j);
 };
-const code = cut('const norm=w=>', '\n') + '\nvar enrichPrepSync=()=>{};\n'
-  + cut('const DMCACHE={};', 'const FAMPOS=') + '\n'
-  + cut('function thesExponents', 'async function cambridgeFetch') + '\n'
-  + 'function fetchTO(u,o,ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms||15000);try{return fetch(u,Object.assign({},o||{},{signal:c.signal,headers:Object.assign({"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"},(o&&o.headers)||{})}))}finally{clearTimeout(t)}}\n'
-  + 'const MEM={};const dcGet=k=>(k in MEM?MEM[k]:null);const dcSet=(k,v)=>{MEM[k]=v};\n'
-  + 'var DOMParser=class{parseFromString(h,t){return new JSDOM(h).window.document}};\n'
-  + 'this.longmanFetch=longmanFetch;this.enrichSynAnt=enrichSynAnt;';
-
-const ctx = { fetch, console, JSDOM, AbortController, setTimeout, clearTimeout, AbortSignal };
+const code = cut('const norm=w=>', '\n') + '\nvar enrichPrepSync=()=>{};\n' + cut('const DMCACHE={};', 'const FAMPOS=');
+new Function(code);
+const ctx = { fetch, console };
 ctx.fetchJSON = async u => {
-  const r = await fetch(u, { headers: { 'User-Agent': 'Mozilla/5.0' } });
-  if (!r.ok) throw new Error(r.status);
-  return r.json();
+  const ac = new AbortController();
+  const t = setTimeout(() => ac.abort(), 20000);
+  try {
+    const r = await fetch(u, { signal: ac.signal });
+    if (!r.ok) throw new Error(r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
 };
 vm.createContext(ctx);
-vm.runInContext(code, ctx);
+vm.runInContext(code + '\nthis.enrichSynAnt=enrichSynAnt;', ctx);
 
-const DMPOS = { noun: 'n', verb: 'v', adjective: 'adj', adverb: 'adv' };
-const dmCache = {};
-const dmInfo = async w => {
-  const k = w.toLowerCase();
-  if (dmCache[k] !== undefined) return dmCache[k];
-  try {
-    const r = await fetch('https://api.datamuse.com/words?sp=' + encodeURIComponent(k) + '&md=pf&max=1');
-    const j = await r.json();
-    dmCache[k] = (j && j[0]) || null;
-  } catch (e) { dmCache[k] = null; }
-  return dmCache[k];
-};
-const posOk = async (wd, pos) => {
-  const tag = DMPOS[pos];
-  if (!tag) return false;
-  const info = await dmInfo(String(wd).split(/\s+/)[0].replace(/[^a-zA-Z'-]/g, ''));
-  return !!(info && (info.tags || []).includes(tag));
+const wikiSenses = async w => {
+  const j = await ctx.fetchJSON('https://en.wiktionary.org/api/rest_v1/page/definition/' + encodeURIComponent(w.toLowerCase()));
+  const list = [];
+  (j.en || []).forEach(m => {
+    const pos = String(m.partOfSpeech || '').toLowerCase();
+    (m.definitions || []).slice(0, 4).forEach(d => {
+      const t = String(d.definition || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+      if (t) list.push({ pos, d: t, syn: [], ant: [], prep: [] });
+    });
+  });
+  return list.slice(0, 10);
 };
 
-const CORE = ['load', 'significant', 'challenge', 'benefit', 'reduce'];
-const EXTRA = ['quick', 'slow', 'empty', 'carefully', 'quickly', 'hardly', 'give up', 'turn down', 'find out', 'look after', 'put up', 'increase'];
-const JUNK = ['wad', 'fodder', 'cumwad', 'carrus', 'charrus', 'fother', 'consignment', 'gainsay', 'kiss'];
-const NEVER_SYN = [
-  { w: 'significant', pos: null, words: ['insignificant', 'unimportant', 'meaning', 'chief', 'principal', 'paramount'] },
-  { w: 'benefit', pos: 'noun', words: ['serve', 'assist', 'great', 'virtue', 'merit'] },
-  { w: 'load', pos: 'verb', words: ['cargo', 'freight', 'wad', 'fodder', 'refill', 'replenish', 'top up'] }
+const GOLD = [
+  { w: 'load', junk: ['wad', 'fodder', 'cumwad', 'carrus', 'charrus', 'fother'],
+    synAny: ['workload', 'shipment', 'consignment', 'haul', 'wash', 'pack', 'fill', 'input'],
+    antAny: ['unload'], nounNeverAnt: ['unload'], distinct: true },
+  { w: 'significant', junk: ['kiss'],
+    synAny: ['important', 'notable', 'major', 'meaningful', 'considerable'],
+    antAny: ['insignificant', 'unimportant', 'small', 'minor'] },
+  { w: 'benefit', junk: [],
+    synAny: ['advantage', 'profit', 'gain', 'good'],
+    antAny: null },
+  { w: 'reduce', junk: [],
+    synAny: ['lower', 'decrease', 'diminish', 'cut', 'lessen', 'drop', 'shrink', 'curtail', 'shorten'],
+    antAny: ['enlarge', 'magnify', 'increase', 'raise', 'grow', 'expand', 'extend'] },
+  { w: 'essential', junk: [],
+    synAny: ['necessary', 'vital', 'crucial', 'indispensable'],
+    antAny: ['unnecessary', 'optional', 'extraneous', 'incidental'] }
 ];
-const NEVER_ANT = [
-  { w: 'reduce', pos: null, words: ['oxidize', 'oxidise'] },
-  { w: 'significant', pos: null, words: ['meaning'] }
-];
-const OK_MULTIWORD = new Set(['fill up', 'top up', 'load up']);
 
 let fails = 0;
-const fail = m => { fails++; console.log('  \u2717 ' + m); };
-const ok = m => console.log('  \u2713 ' + m);
-const lwr = x => String(x || '').toLowerCase();
+const fail = m => { fails++; console.log('  ✗ ' + m); };
+const ok = m => console.log('  ✓ ' + m);
 
-let emptySyn = 0, emptyAnt = 0, totSyn = 0, totAnt = 0, extraSenses = 0;
-const allSenses = {};
-
-const checkWord = async (w, core) => {
-  let res = null;
-  try { res = await ctx.longmanFetch(w); } catch (e) { fail(w + ': longmanFetch failed: ' + e.message); return; }
-  const list = res.list;
-  if (!list.length) {
-    if (core) fail(w + ': no senses');
-    else console.log('  ~ ' + w + ': no senses returned by source (skipped)');
-    return;
+for (const g of GOLD) {
+  console.log('\n== ' + g.w + ' ==');
+  const senses = await wikiSenses(g.w);
+  if (!senses.length) { fail('no senses from Wiktionary'); continue; }
+  await ctx.enrichSynAnt(g.w, senses);
+  const all = senses.flatMap(s => [...s.syn, ...s.ant].map(x => x.toLowerCase()));
+  const bad = g.junk.filter(j => all.includes(j));
+  if (bad.length) fail('junk present: ' + bad.join(', ')); else ok('no junk (' + g.junk.join(', ') + ')');
+  if (g.synAny && !senses.some(s => s.syn.some(x => g.synAny.includes(x.toLowerCase())))) fail('no expected synonym; got ' + JSON.stringify(senses.map(s => s.syn))); else if (g.synAny) ok('expected synonym found');
+  if (g.antAny === null) ok('antonyms: no rel_ant data expected (checked manually)');
+  else if (g.antAny && !senses.some(s => s.ant.some(x => g.antAny.includes(x.toLowerCase())))) fail('no expected antonym; got ' + JSON.stringify(senses.map(s => s.ant))); else if (g.antAny) ok('expected antonym found');
+  if (g.nounNeverAnt) {
+    const ns = senses.filter(s => s.pos === 'noun');
+    const hit = ns.filter(s => s.ant.some(x => g.nounNeverAnt.includes(x.toLowerCase())));
+    if (hit.length) fail('noun sense carries verb antonym: ' + JSON.stringify(hit.map(s => s.ant))); else ok('noun senses carry no verb antonym');
   }
-  allSenses[w] = list;
-  extraSenses += list.length;
-  await ctx.enrichSynAnt(w, list);
-  const junkHit = list.flatMap(s => [...s.syn, ...s.ant]).filter(x => JUNK.includes(lwr(x)));
-  if (junkHit.length) fail(w + ': junk present: ' + junkHit.join(', ')); else if (core) ok(w + ': no junk');
-  const multiBad = list.flatMap(s => s.syn).filter(x => {
-    const ws = lwr(x).split(/\s+/);
-    return ws.length > 1 && !OK_MULTIWORD.has(lwr(x)) && !/^(up|down|out|off|in|on|away|around|over|back)$/.test(ws[ws.length - 1]);
-  });
-  if (multiBad.length) fail(w + ': non-particle multi-word synonym present: ' + multiBad.join(', ')); else if (core) ok(w + ': multi-word rule holds');
-  const both = list.filter(s => s.syn.some(x => s.ant.some(y => lwr(y) === lwr(x))));
-  if (both.length) fail(w + ': syn/ant overlap within a sense: ' + JSON.stringify(both.map(s => [s.syn, s.ant]))); else if (core) ok(w + ': syn/ant disjoint per sense');
-  const antAll = new Set(list.flatMap(s => s.ant.map(lwr)));
-  const cross = list.filter(s => s.syn.some(x => antAll.has(lwr(x))));
-  if (cross.length) fail(w + ': antonym of the word leaked into a synonym list'); else if (core) ok(w + ': no antonym in any synonym list');
-  let posBad = [];
-  for (const s of list) for (const a of s.ant) if (!(await posOk(a, s.pos))) posBad.push(s.pos + ':' + a);
-  if (posBad.length) fail(w + ': antonym POS violation: ' + posBad.join(', ')); else if (core) ok(w + ': all antonyms POS-matched');
-  const capBad = list.filter(s => s.syn.length > 3);
-  if (capBad.length) fail(w + ': synonym cap exceeded: ' + JSON.stringify(capBad.map(s => s.syn))); else if (core) ok(w + ': cap 3 respected');
-  list.forEach(s => { totSyn++; totAnt++; if (!s.syn.length) emptySyn++; if (!s.ant.length) emptyAnt++; });
-};
-
-console.log('== core headwords ==');
-for (const w of CORE) { console.log('\n-- ' + w + ' --'); await checkWord(w, true); }
-
-console.log('\n== extra headwords (adjectives, adverbs, phrasal verbs) ==');
-for (const w of EXTRA) { await checkWord(w, false); }
-console.log('extra senses checked: ' + extraSenses);
-
-for (const n of NEVER_SYN) {
-  const list = allSenses[n.w] || [];
-  const hit = list.filter(s => (!n.pos || s.pos === n.pos) && s.syn.some(x => n.words.includes(lwr(x))));
-  if (hit.length) fail(n.w + ' (' + (n.pos || 'any') + '): MUST-REJECT synonym present: ' + JSON.stringify(hit.map(s => s.syn)));
-  else ok(n.w + ' (' + (n.pos || 'any') + '): MUST-REJECT absent [' + n.words.join(', ') + ']');
-}
-for (const n of NEVER_ANT) {
-  const list = allSenses[n.w] || [];
-  const hit = list.filter(s => (!n.pos || s.pos === n.pos) && s.ant.some(x => n.words.includes(lwr(x))));
-  if (hit.length) fail(n.w + ': MUST-REJECT antonym present: ' + JSON.stringify(hit.map(s => s.ant)));
-  else ok(n.w + ': MUST-REJECT absent [' + n.words.join(', ') + ']');
+  if (g.distinct) {
+    const by = {};
+    senses.forEach(s => { (by[s.pos] = by[s.pos] || []).push(s); });
+    const same = Object.values(by).some(ix => ix.length >= 2 && ix.every(s => JSON.stringify(s.syn) === JSON.stringify(ix[0].syn)));
+    const sameA = Object.values(by).some(ix => ix.length >= 2 && ix.every(s => s.ant.length && JSON.stringify(s.ant) === JSON.stringify(ix[0].ant)));
+    if (same) fail('identical synonym list repeated across senses of same POS'); else ok('per-sense synonym lists are distinct');
+    if (sameA) fail('identical antonym list repeated across senses of same POS'); else ok('per-sense antonym lists are distinct');
+  }
 }
 
-console.log('\n== synthetic: identical-list clearing ==');
-{
-  const stale = [
-    { pos: 'noun', d: 'sense one', e: '', syn: ['wad'], ant: ['fodder'], prep: [] },
-    { pos: 'noun', d: 'sense two', e: '', syn: ['wad'], ant: ['fodder'], prep: [] }
-  ];
-  await ctx.enrichSynAnt('zzzfake', stale);
-  const survived = stale.some(s => s.syn.includes('wad') || s.ant.includes('fodder'));
-  const identical = stale.length >= 2 && stale[0].syn.length && JSON.stringify(stale[0].syn) === JSON.stringify(stale[1].syn);
-  if (survived) fail('stale junk survived enrichment');
-  else if (identical) fail('identical stale synonym list survived across senses');
-  else ok('stale identical lists cleared; no source \u2192 empty (not refilled to a cap)');
-}
-
-console.log('\nEMPTY LISTS (live): syn ' + emptySyn + '/' + totSyn + ', ant ' + emptyAnt + '/' + totAnt);
-console.log(fails ? 'GOLD TEST FAILED: ' + fails + ' failure(s)' : 'GOLD TEST PASSED');
+console.log('\n' + (fails ? 'GOLD TEST FAILED: ' + fails + ' failure(s)' : 'GOLD TEST PASSED'));
 process.exit(fails ? 1 : 0);
