@@ -532,7 +532,7 @@ function grammarPage(){
    const arr=gramCustom();arr.push(g);gramCustomSave(arr);
    toast('Lesson \u00ab'+g.tf+'\u00bb created \u2713',3000);
    grammarTopic(g.id);
-  }catch(e){btn.disabled=false;btn.textContent='Create lesson with AI';$('#gms').textContent='\u26a0 Could not build the lesson \u2014 internet is needed, or try again later'}
+  }catch(e){btn.disabled=false;btn.textContent='Create lesson with AI';$('#gms').textContent=String(e&&e.message)==='ai-off'?'\u26a0 AI extras are turned off \u2014 enable them when asked':'\u26a0 Could not build the lesson \u2014 internet is needed, or try again later'}
  };
 }
 
@@ -649,7 +649,16 @@ async function gramGen(topic){
 /* --- free LLM (apisfreellm, no key) v1.26 --- */
 let llmChain=Promise.resolve();
 function llmQ(task){const p=llmChain.then(task);llmChain=p.catch(()=>{});return p}
+let aiConsent=false;
+function askAIConsent(){
+ return new Promise(res=>{
+  sheet('<div class="pg" style="--c:#6d8bc4"><div class="ph"><b>AI extra features</b></div><div class="ps" style="text-align:left;line-height:1.7">This feature sends your card text to a free third-party AI service (apisfreellm.com). No key or account is used, but the text is not private: the service logs the time, IP address and request. Nothing is sent unless you enable this.</div></div><div class="row"><button class="btn p" id="aiy">Enable and continue</button><button class="btn" id="ain">Not now</button></div>');
+  $('#aiy').onclick=()=>{aiConsent=true;hideSheet();res(true)};
+  $('#ain').onclick=()=>{hideSheet();res(false)};
+ });
+}
 function freeLLM(prompt,mt){
+ if(!aiConsent)return askAIConsent().then(ok=>{if(!ok)throw new Error('ai-off');return freeLLM(prompt,mt)});
  return llmQ(async()=>{
   const r=await fetchTO('https://api.apisfreellm.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'free-ai',messages:[{role:'user',content:prompt}],max_tokens:mt||800})},20000);
   if(!r.ok)throw new Error('HTTP '+r.status);
@@ -727,6 +736,22 @@ async function synOk(wd,pos,min){
  if(info.freq<(min||0.05))return false;
  return true;
 }
+function thesBoxFetch(ref,matchTxt){
+ if(!ref||typeof DOMParser==='undefined')return Promise.resolve([]);
+ const ck='tb:'+ref;
+ const c=dcGet(ck);
+ if(c)return Promise.resolve(c);
+ const path=String(ref).split('#')[0]||'';
+ const anch=String(ref).split('#')[1]||'';
+ if(!path||!anch)return Promise.resolve([]);
+ return fetchTO('https://www.ldoceonline.com'+path,null,15000).then(async r=>{
+  if(!r.ok)return c||[];
+  const doc=new DOMParser().parseFromString(await r.text(),'text/html');
+  const items=thesExponents(null,doc,anch,matchTxt);
+  dcSet(ck,items);
+  return items;
+ }).catch(()=>c||[]);
+}
 async function enrichSynAnt(w,list){
  enrichPrepSync(w,list);
  const wl=norm(w).toLowerCase();
@@ -736,107 +761,50 @@ async function enrichSynAnt(w,list){
   if(arr.length>=2&&arr.every(sg=>(sg.syn||[]).length&&JSON.stringify(sg.syn)===JSON.stringify(arr[0].syn)))arr.forEach(sg=>{sg.syn=[]});
   if(arr.length>=2&&arr.every(sg=>(sg.ant||[]).length&&JSON.stringify(sg.ant)===JSON.stringify(arr[0].ant)))arr.forEach(sg=>{sg.ant=[]});
  });
- const dpool={syn:[],ant:[]};
- try{
-  const j=await fetchJSON('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));
-  j.forEach(en=>(en.meanings||[]).forEach(mm=>(mm.definitions||[]).forEach(d=>{
-   (d.synonyms||[]).forEach(x=>{if(!dpool.syn.some(e=>e.x===x))dpool.syn.push({x:x,d:String(d.definition||'')})});
-   (d.antonyms||[]).forEach(x=>{if(!dpool.ant.some(e=>e.x===x))dpool.ant.push({x:x,d:String(d.definition||'')})});
-  })));
- }catch(e){}
- const dmp=async(rel,q,n)=>{try{return await fetchJSON('https://api.datamuse.com/words?'+rel+'='+encodeURIComponent(q)+'&max='+n+'&md=pf')}catch(e){return []}};
- const relSyn=await dmp('rel_syn',w,24);
- const relAnt=await dmp('rel_ant',w,24);
- const overlap=(a,b)=>{const A=new Set(String(a||'').toLowerCase().split(/[^a-z']+/).filter(x=>x.length>3));return String(b||'').toLowerCase().split(/[^a-z']+/).some(x=>x.length>3&&A.has(x))};
- const substOk=async(sg,wd,noMl)=>{
-  const l2=String(wd||'').toLowerCase();
-  const dt=norm(sg.d||'').toLowerCase();
-  const txt=dt+' '+norm(sg.x||'').toLowerCase();
-  if(new RegExp('\\b'+l2.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(txt))return true;
-  if(relSyn.some(y=>String(y.word||'').toLowerCase()===l2)){const inf=await dmInfo(wd);if(inf&&inf.freq>=2)return true}
-  const cws=dt.split(/[^a-z']+/).filter(x=>x.length>3&&!DMSTOP.has(x)&&x!==wl).slice(0,4);
-  for(const c of cws){const rs=await dmp('rel_syn',c,20);if(rs.some(y=>String(y.word||'').toLowerCase()===l2))return true}
-  if(!noMl&&dt.split(' ').length>=3){const m=await dmp('ml',dt,32);if(m.some(y=>String(y.word||'').toLowerCase()===l2))return true}
+ const posOk=async(wd,pos)=>{
+  const tag=DMPOS[pos];
+  if(!tag)return false;
+  const parts=String(wd||'').split(/\s*\/\s*/);
+  for(const p0 of parts){
+   const s0=p0.trim().split(/\s+/)[0].replace(/[^a-zA-Z'-]/g,'');
+   if(!s0||!SYNCW.test(s0))continue;
+   const info=await dmInfo(s0);
+   if(info&&info.tags.includes(tag))return true;
+  }
   return false;
  };
- const minF=rel=>rel==='syn'?0.5:0.05;
- const pick=async(r,sg,rel,scored,needSubst)=>{
-  const tag=DMPOS[sg.pos];
-  const r2=(scored&&r)?r.filter(x=>String(x.word||'').trim().toLowerCase()!==wl):r;
-  const top=(scored&&r2&&r2[0]&&r2[0].score)||0;const out=[];
-  const stem=x=>x.replace(/(ies|es|s)$/,'');
-  for(const x of (r2||[])){
-   const wd=String(x.word||'').trim();
-   if(!SYNCW.test(wd))continue;
-   const lw=wd.toLowerCase();
-   if(lw===wl||DMSTOP.has(lw)||/(^be\w+|^non(?!-)|^un\w{6,})/.test(lw))continue;
-   if(lw!==wl&&lw.replace(/(ing|ed|s|er)$/,'')===wl)continue;
-   if(sg.syn.some(a=>a.toLowerCase()===lw)||sg.ant.some(a=>a.toLowerCase()===lw))continue;
-   if(out.some(o=>stem(o.toLowerCase())===stem(lw)))continue;
-   if(scored&&top&&x.score<top*0.5)break;
-   const t=new Set(x.tags||[]);
-   if(!t.size)continue;
-   if(tag&&!t.has(tag)&&!t.has('u'))continue;
-   if(sg.pos==='noun'&&t.has('adj'))continue;
-   if(sg.pos==='noun'&&t.has('v')&&!t.has('n'))continue;
-   const mf=minF(rel);
-   let f=(x.tags||[]).find(t2=>/^f:[\d.]+$/.test(t2));
-   if((!f||parseFloat(f.slice(2))<mf)&&lw.includes('-')){const info=await dmInfo(wd);if(info&&info.freq>=mf)f='f:'+info.freq}
-   if(!f||parseFloat(f.slice(2))<mf)continue;
-   if(rel==='ant'){
-    const rev=await dmp('rel_ant',wd,8);
-    if(!rev.some(y=>String(y.word||'').trim().toLowerCase()===wl))continue;
-   }
-   if(rel==='syn'){
-    if(relAnt.some(y=>String(y.word||'').trim().toLowerCase()===lw))continue;
-    const rev=await dmp('rel_ant',wd,10);
-    if(rev.some(y=>String(y.word||'').trim().toLowerCase()===wl))continue;
-    if(needSubst&&!(await substOk(sg,wd,scored)))continue;
-   }
-   out.push(wd);
-   if(out.length>=(rel==='syn'?4:3))break;
+ const toks=x=>String(x||'').toLowerCase().split(/[^a-z']+/).filter(Boolean);
+ await Promise.all(list.map(async sg=>{
+  const raw=[];
+  (sg.syn||[]).forEach(x=>{const t=norm(String(x).replace(/^SYN\s*/i,''));if(t)raw.push(t)});
+  if(!raw.length){
+   if(sg.thesItems&&sg.thesItems.length)sg.thesItems.forEach(it=>{if(it&&it.w)raw.push(it.w)});
+   else if(sg.thesref)(await thesBoxFetch(sg.thesref,norm(sg.d||'')+' '+norm(sg.e||''))).forEach(it=>{if(it&&it.w)raw.push(it.w)});
   }
-  return out;
- };
- const mlPick=async sg=>{
-  const q=norm(sg.d||'').replace(/[^a-zA-Z' -]/g,' ').replace(/\s+/g,' ').trim();
-  if(q.split(' ').length<3)return [];
-  return pick(await dmp('ml',q,48),sg,'syn',true,true);
- };
- const seedOccur=async sg=>{
-  const txt=(norm(sg.d||'')+' '+norm(sg.x||'')).toLowerCase();
-  if(!txt.trim())return;
-  for(const e of [...dpool.syn,...relSyn]){
-   const s2=String(typeof e==='string'?e:((e&&e.x)||(e&&e.word)||'')).trim();
-   const ls=s2.toLowerCase();
-   if(!s2||ls===wl||sg.syn.some(a=>a.toLowerCase()===ls))continue;
-   if(relAnt.some(y=>String(y.word||'').trim().toLowerCase()===ls))continue;
-   if(!new RegExp('\\b'+ls.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(txt))continue;
-   if(!(await synOk(s2,sg.pos,0.5)))continue;
-   sg.syn.push(s2);if(sg.syn.length>=2)break;
+  const syn=[];
+  for(const r0 of raw)for(const p0 of String(r0).split(/\s*\/\s*/)){
+   const wd=norm(p0).replace(/\s+/g,' ');
+   if(!wd)continue;
+   const lt=wd.toLowerCase();
+   if(lt===wl||toks(lt).includes(wl))continue;
+   if(syn.some(a=>a.toLowerCase()===lt))continue;
+   if(!(await posOk(wd,sg.pos)))continue;
+   const ws2=wd.split(/\s+/);
+   if(ws2.length>1&&!/^(up|down|out|off|in|on|away|around|over|back)$/i.test(ws2[ws2.length-1]))continue;
+   syn.push(wd);
   }
- };
- const first={};
- list.forEach((sg,i)=>{if(!(sg.pos in first))first[sg.pos]=i});
- const antPos={};
- for(const x of relAnt){const info=await dmInfo(String(x.word||''));if(info)antPos[String(x.word||'').toLowerCase()]=info.tags||[]}
- await Promise.all(list.map((sg,i)=>(async()=>{
-  if(!sg.syn.length){
-   await seedOccur(sg);
-   (await mlPick(sg)).forEach(x=>{if(!sg.syn.includes(x)&&sg.syn.length<4)sg.syn.push(x)});
-   if(sg.syn.length<2)for(const e of dpool.syn){if(String(e.x).toLowerCase()===wl||sg.syn.some(a=>a.toLowerCase()===String(e.x).toLowerCase()))continue;if((overlap(sg.d,e.d)||first[sg.pos]===i)&&await synOk(e.x,sg.pos,0.5)&&await substOk(sg,e.x)){sg.syn.push(e.x);if(sg.syn.length>=4)break}}
-   if(sg.syn.length<2)(await pick(relSyn,sg,'syn',false,true)).forEach(x=>{if(!sg.syn.includes(x)&&sg.syn.length<4)sg.syn.push(x)});
+  sg.syn=syn;
+  const ant=[];
+  for(const x of (sg.ant||[])){
+   const wd=norm(String(x).replace(/^OPP\s*/i,''));
+   if(!wd||ant.some(a=>a.toLowerCase()===wd.toLowerCase()))continue;
+   if(!(await posOk(wd,sg.pos)))continue;
+   ant.push(wd);
   }
-  if(!sg.ant.length){
-   const tg=DMPOS[sg.pos];
-   const okA=relAnt.filter(x=>{const t2=antPos[String(x.word||'').toLowerCase()]||[];return !tg||t2.includes(tg)||t2.includes('u')});
-   if(okA.length)sg.ant=await pick(okA,sg,'ant');
-   if(!sg.ant.length)for(const e of dpool.ant){if(String(e.x).toLowerCase()===wl)continue;if(overlap(sg.d,e.d)&&await synOk(e.x,sg.pos)){sg.ant.push(e.x);if(sg.ant.length>=3)break}}
-  }
- })()));
+  sg.ant=ant;
+ }));
  const lwr=x=>String(x||'').toLowerCase();
  const antAll=new Set(list.flatMap(sg=>(sg.ant||[]).map(lwr)));
- (relAnt||[]).forEach(x=>antAll.add(String(x.word||'').toLowerCase()));
  list.forEach(sg=>{
   const mine=new Set((sg.ant||[]).map(lwr));
   sg.syn=(sg.syn||[]).filter(x=>!mine.has(lwr(x))&&!antAll.has(lwr(x)));
@@ -921,7 +889,41 @@ async function askChain(prompt,onStatus,lite){
  return {res:null,used:'',failed};
 }
 
-function longmanDom(doc){
+function thesExponents(host,doc,anchor,matchTxt){
+ let box=null;
+ if(anchor&&doc&&doc.getElementById){
+  const m=/^(.*?)(\d+)$/.exec(String(anchor));
+  if(m){
+   const base=m[1],n=parseInt(m[2],10);
+   const mw=new Set(String(matchTxt||'').toLowerCase().split(/[^a-z']+/).filter(x=>x.length>3));
+   let best=null,bs=-1;
+   for(let d2=0;d2<=4&&!best;d2++)for(const k of (d2===0?[n]:[n-d2,n+d2])){
+    const el=doc.getElementById(base+k);
+    if(!el)continue;
+    let bx=el.querySelector('.ThesBox');
+    if(!bx){let nx=el.nextElementSibling,c3=0;while(nx&&c3<3&&!bx){if(nx.querySelector&&nx.querySelector('.ThesBox'))bx=nx.querySelector('.ThesBox');nx=nx.nextElementSibling;c3++}}
+    if(!bx)continue;
+    const sc=mw.size?[...mw].filter(w2=>bx.textContent&&bx.textContent.toLowerCase().includes(w2)).length:0;
+    if(sc>bs){bs=sc;best=bx}
+    if(d2===0&&bs===0)best=best||bx;
+   }
+   box=best;
+  } else box=doc.getElementById(anchor);
+ }
+ if(!box&&host&&host.querySelector)box=host.querySelector('.ThesBox');
+ if(!box||!box.querySelectorAll)return [];
+ const clean=t=>norm(String(t||'').replace(/\(([^)]*)\)/g,''));
+ const out=[];
+ box.querySelectorAll('.Exponent').forEach(ex=>{
+  const w=clean((ex.querySelector('.EXP')||{}).textContent);
+  const d=norm((ex.querySelector('.DEF')||{}).textContent||'');
+  let e='';
+  ex.querySelectorAll('.EXAMPLE').forEach(x=>{if(!e)e=norm(x.textContent)});
+  if(w&&!out.some(o=>o.w.toLowerCase()===w.toLowerCase()))out.push({w:w,d:d,e:e});
+ });
+ return out;
+}
+function longmanDom(doc,hwd){
  const res={ipa:'',list:[],fam:[]};
  const txt=x=>norm((x||{}).textContent||'');
  const pushL=(a,t)=>{t=norm(t);if(t&&!a.includes(t))a.push(t)};
@@ -953,9 +955,19 @@ function longmanDom(doc){
     el.querySelectorAll('.GRAM').forEach(x=>{const t=norm(x.textContent).replace(/[\[\]]/g,'').trim();if(t&&!gram.includes(t))gram=gram?gram+', '+t:t});
     if(!gram&&pos=='verb'){const g2=txt(sg.querySelector(':scope>.GRAM')).replace(/[\[\]]/g,'').trim();if(g2)gram=g2}
     const syn=[],ant=[];
-    el.querySelectorAll('.SYN').forEach(x=>pushL(syn,norm(x.textContent).replace(/^SYN\s*/i,'')));
-    el.querySelectorAll('.OPP').forEach(x=>pushL(ant,norm(x.textContent).replace(/^OPP\s*/i,'')));
-    res.list.push({pos,d,e,g:(av||fw),gram,sp,syn,ant,prep});
+    el.querySelectorAll(':scope .SYN').forEach(x=>pushL(syn,norm(x.textContent).replace(/^SYN\s*/i,'')));
+    el.querySelectorAll(':scope .OPP').forEach(x=>pushL(ant,norm(x.textContent).replace(/^OPP\s*/i,'')));
+    let thesItems=thesExponents(el,null);
+    let thesref='';
+    const trEl=sg.querySelector('.Thesref a.crossRef');
+    if(trEl){
+     const href=norm(trEl.getAttribute('href')||'');
+     const anch=href.split('#')[1]||'';
+     const page=norm((href.split('#')[0]||'').replace(/.*\/dictionary\//,''));
+     if(anch&&page&&hwd&&page===norm(hwd).toLowerCase().replace(/\s+/g,'-')){if(!thesItems.length)thesItems=thesExponents(null,doc,anch,d+' '+(e||''))}
+     else if(anch)thesref=href;
+    }
+    res.list.push({pos,d,e,g:(av||fw),gram,sp,syn,ant,prep,thesref,thesItems});
    });
   });
   const wf=en.querySelector('.wordfams')||doc.querySelector('.wordfams');
@@ -978,7 +990,7 @@ async function longmanFetch(w){
  const ck='lm:'+url;const c=dcGet(ck);
  const tryDom=html=>{
   try{
-   const d=longmanDom(new DOMParser().parseFromString(html,'text/html'));
+   const d=longmanDom(new DOMParser().parseFromString(html,'text/html'),w);
    return (d.list.length||(d.fam&&d.fam.length))?d:null;
   }catch(e){return null}
  };
@@ -1315,7 +1327,7 @@ function studyInner(){
  if($('#rwc'))$('#rwc').onclick=e=>{e.stopPropagation();reworkCard(c.id)};
  if($('#mex'))$('#mex').onclick=async e=>{e.stopPropagation();const btn=$('#mex');btn.disabled=true;btn.textContent='Making more examples…';
   try{const n=await genMoreEx(c);save();const bx=$('#mxex');if(bx)bx.innerHTML=xexHTML(c);btn.textContent='More examples';btn.disabled=false;toast(n+' new examples added ✓',3000)}
-  catch(err){const m=String((err&&err.message)||'');const dup=m==='dup';const down=m==='empty'||/^HTTP/.test(m);btn.textContent=dup?'Duplicate example':'Not available';btn.disabled=false;toast(dup?'A duplicate example was generated — try again':down?'More examples are unavailable right now — try again later':'Internet needed for more examples',3000)}
+  catch(err){const m=String((err&&err.message)||'');const dup=m==='dup';const off=m==='ai-off';const down=m==='empty'||/^HTTP/.test(m);btn.textContent=off?'AI extras off':(dup?'Duplicate example':'Not available');btn.disabled=false;toast(off?'AI extras are turned off — enable them when asked':dup?'A duplicate example was generated — try again':down?'More examples are unavailable right now — try again later':'Internet needed for more examples',3000)}
  };
  document.querySelectorAll('[data-fm]').forEach(b=>b.onclick=e=>{e.stopPropagation();famMake(c,+b.dataset.fm)});
  if($('#ffind'))$('#ffind').onclick=()=>famFind(c);
