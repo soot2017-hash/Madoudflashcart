@@ -63,6 +63,8 @@ label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 4px}
 .mut{color:var(--mut);font-size:.85rem}
 .ipa{direction:ltr;color:var(--mut);min-height:1.2em}
 .w{font-size:2rem;font-weight:900;direction:ltr;text-align:center;word-break:break-word}
+.spk{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:none;background:var(--ac);cursor:pointer;flex:none;padding:0}
+.spk:hover{filter:brightness(1.12)}
 .warn{background:color-mix(in srgb,#d98a1f 16%,var(--card));border:1px solid #d98a1f;border-radius:12px;padding:8px 12px;margin-top:10px;font-size:.9rem}
 .fc{min-height:240px;display:flex;flex-direction:column;align-items:center;padding:20px;cursor:pointer;text-align:center}
 .fc.top{justify-content:flex-start;align-items:stretch;cursor:default}
@@ -1083,6 +1085,7 @@ async function out(text,title){
 }
 
 const FMICON='<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6.2" y="2.6" width="12.6" height="15.4" rx="2.4" fill="#ffffff" opacity=".55" transform="rotate(9 12.5 10.3)"/><rect x="3.6" y="5.2" width="12.6" height="15.4" rx="2.4" fill="#ffffff"/><path d="M9.9 12.9h4.4M12.1 10.7v4.4" stroke="#5b3fae" stroke-width="1.9" stroke-linecap="round"/></svg>';
+const SPKICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#fff"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const hasCardFn=w=>!!findCard(w);
 const famHTML=c=>{const has=c.fam&&c.fam.length;const head='<div class="ph"><b>Word family</b>'+(has?'<span class="cnt">'+c.fam.length+' words</span>':'<button class="fmb wide" id="ffind" aria-label="Make cards: find family">'+FMICON+'<span>Make cards</span></button>')+'</div>';const body=has?c.fam.map((f,i)=>'<div class="fm"><span dir="ltr"><b>'+esc(f.w)+'</b> <span class="mut">'+esc(f.pos?fa(npos(f.pos))+' · '+f.pos:'')+'</span></span>'+(hasCardFn(f.w)?'<span class="mut">✓ Saved</span>':'<button class="fmb" data-fm="'+i+'" aria-label="Make card '+esc(f.w)+'">'+FMICON+'</button>')+'</div>').join(''):'<div class="fm"><span class="mut">—</span></div>';return '<div class="pg" style="--c:#8b5cc4;margin-top:16px">'+head+body+'</div>';};
 async function famFind(c){
@@ -1814,7 +1817,6 @@ const xexHTML=c=>{
  if(!x.length)return '';
  return '<div class="pg" style="--c:#6d8bc4;margin-top:14px"><div class="ph"><b>More examples</b><span class="cnt">'+x.length+'</span></div>'+x.map(x=>'<div class="sb"><div class="ex">'+esc(x.e)+'</div></div>').join('')+'</div>';
 };
- const x=c.xex||[];
 async function genMoreEx(c){
  const defs=c.senses.slice(0,3).map((sg,k)=>(k+1)+'. '+(sg.d||'')).join('\n');
  const n=Math.min(3,c.senses.length);
