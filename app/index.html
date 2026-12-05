@@ -752,6 +752,37 @@ function thesBoxFetch(ref,matchTxt){
   return items;
  }).catch(()=>c||[]);
 }
+const LSTOP=new Set(['a','an','the','of','to','in','on','at','by','for','and','or','but','with','from','into','onto','about','that','this','these','those','is','are','was','were','be','been','being','it','its','your','you','they','them','their','he','she','his','her','we','us','our','as','if','not','no','do','does','did','done','can','could','will','would','shall','should','may','might','must','have','has','had','very','too','also','etc','especially','something','someone','somebody','anything','everything','when','what','which','who','how','than','then','there','here','one','used','use','more','most','less','least']);
+const lstem=x=>{
+ let s=String(x||'').toLowerCase();
+ if(s.endsWith('ing')&&s.length>5)s=s.slice(0,-3);
+ else if(s.endsWith('ed')&&s.length>4)s=s.slice(0,-2);
+ else if(s.endsWith('es')&&s.length>4)s=s.slice(0,-2);
+ else if(s.endsWith('s')&&s.length>3)s=s.slice(0,-1);
+ if(/([b-df-hj-np-tv-z])\1$/.test(s)&&s.length>3)s=s.slice(0,-1);
+ return s;
+};
+const lwords=x=>String(x||'').toLowerCase().split(/[^a-z']+/).filter(t=>t.length>2&&!LSTOP.has(t)).map(lstem);
+const lclose=(cand,sg)=>{
+ const cw=new Set(lwords((cand.d||'')+' '+(cand.e||'')));
+ if(!cw.size)return 0;
+ return lwords((sg.d||'')+' '+(sg.e||'')).filter(x=>cw.has(x)).length;
+};
+const boxOwns=(items,hw)=>{
+ const h=norm(hw||'').toLowerCase();
+ if(!h||!items||!items.length)return false;
+ return items.some(it=>String(it.w||'').toLowerCase().split(/\s*\/\s*/).some(p=>norm(p).toLowerCase().split(/\s+/).includes(h)));
+};
+async function longmanPos(wd){
+ const k='lp:'+norm(wd).toLowerCase().replace(/\s+/g,'-');
+ const c=dcGet(k);
+ if(c&&Array.isArray(c))return c;
+ let pos=[];
+ try{const r=await longmanFetch(wd);pos=[...new Set((r.list||[]).map(s=>s.pos).filter(Boolean))]}catch(e){}
+ if(!pos.length){const w2=String(wd||'').split(/\s+/)[0];if(w2&&norm(w2).toLowerCase()!==norm(wd).toLowerCase().replace(/\s+/g,''))try{const r=await longmanFetch(w2);pos=[...new Set((r.list||[]).map(s=>s.pos).filter(Boolean))]}catch(e){}}
+ dcSet(k,pos);
+ return pos;
+}
 async function enrichSynAnt(w,list){
  enrichPrepSync(w,list);
  const wl=norm(w).toLowerCase();
@@ -762,36 +793,52 @@ async function enrichSynAnt(w,list){
   if(arr.length>=2&&arr.every(sg=>(sg.ant||[]).length&&JSON.stringify(sg.ant)===JSON.stringify(arr[0].ant)))arr.forEach(sg=>{sg.ant=[]});
  });
  const posOk=async(wd,pos)=>{
-  const tag=DMPOS[pos];
-  if(!tag)return false;
-  const parts=String(wd||'').split(/\s*\/\s*/);
-  for(const p0 of parts){
-   const s0=p0.trim().split(/\s+/)[0].replace(/[^a-zA-Z'-]/g,'');
-   if(!s0||!SYNCW.test(s0))continue;
-   const info=await dmInfo(s0);
-   if(info&&info.tags.includes(tag))return true;
-  }
-  return false;
+  if(!wd||!DMPOS[pos])return false;
+  const ps=await longmanPos(wd);
+  return ps.includes(pos);
  };
  const toks=x=>String(x||'').toLowerCase().split(/[^a-z']+/).filter(Boolean);
+ const keepTok=wd=>{
+  const lt=String(wd||'').toLowerCase();
+  return lt&&lt!==wl&&!toks(lt).includes(wl);
+ };
+ const multiOk=wd=>{
+  const ws2=wd.split(/\s+/);
+  return ws2.length===1||/^(up|down|out|off|in|on|away|around|over|back)$/i.test(ws2[ws2.length-1]);
+ };
  await Promise.all(list.map(async sg=>{
-  const raw=[];
-  (sg.syn||[]).forEach(x=>{const t=norm(String(x).replace(/^SYN\s*/i,''));if(t)raw.push(t)});
-  if(!raw.length){
-   if(sg.thesItems&&sg.thesItems.length)sg.thesItems.forEach(it=>{if(it&&it.w)raw.push(it.w)});
-   else if(sg.thesref)(await thesBoxFetch(sg.thesref,norm(sg.d||'')+' '+norm(sg.e||''))).forEach(it=>{if(it&&it.w)raw.push(it.w)});
+  const rawBox=[];
+  if(!(sg.syn||[]).length){
+   let items=null;
+   if(sg.thesItems&&sg.thesItems.length)items=sg.thesItems;
+   else if(sg.thesref){
+    const fb=await thesBoxFetch(sg.thesref,norm(sg.d||'')+' '+norm(sg.e||''));
+    if(boxOwns(fb,w))items=fb;
+   }
+   if(items)items.forEach(it=>{if(it&&it.w)rawBox.push(it)});
   }
   const syn=[];
-  for(const r0 of raw)for(const p0 of String(r0).split(/\s*\/\s*/)){
+  for(const r0 of (sg.syn||[]))for(const p0 of String(r0).replace(/^SYN\s*/i,'').split(/\s*\/\s*/)){
    const wd=norm(p0).replace(/\s+/g,' ');
-   if(!wd)continue;
-   const lt=wd.toLowerCase();
-   if(lt===wl||toks(lt).includes(wl))continue;
-   if(syn.some(a=>a.toLowerCase()===lt))continue;
+   if(!keepTok(wd)||syn.some(a=>a.toLowerCase()===wd.toLowerCase()))continue;
+   if(!multiOk(wd))continue;
    if(!(await posOk(wd,sg.pos)))continue;
-   const ws2=wd.split(/\s+/);
-   if(ws2.length>1&&!/^(up|down|out|off|in|on|away|around|over|back)$/i.test(ws2[ws2.length-1]))continue;
    syn.push(wd);
+  }
+  if(rawBox.length){
+   rawBox.forEach(it=>{it.sc=lclose(it,sg)});
+   rawBox.sort((a,b)=>(b.sc-a.sc)||String(a.w).localeCompare(String(b.w)));
+   for(const it of rawBox){
+    if(syn.length>=3)break;
+    if(!(it.sc>=2))continue;
+    for(const p0 of String(it.w).split(/\s*\/\s*/)){
+     const wd=norm(p0).replace(/\s+/g,' ');
+     if(!keepTok(wd)||syn.some(a=>a.toLowerCase()===wd.toLowerCase()))continue;
+     if(!multiOk(wd))continue;
+     if(!(await posOk(wd,sg.pos)))continue;
+     syn.push(wd);break;
+    }
+   }
   }
   sg.syn=syn;
   const ant=[];
@@ -804,11 +851,79 @@ async function enrichSynAnt(w,list){
   sg.ant=ant;
  }));
  const lwr=x=>String(x||'').toLowerCase();
- const antAll=new Set(list.flatMap(sg=>(sg.ant||[]).map(lwr)));
- list.forEach(sg=>{
-  const mine=new Set((sg.ant||[]).map(lwr));
-  sg.syn=(sg.syn||[]).filter(x=>!mine.has(lwr(x))&&!antAll.has(lwr(x)));
- });
+ const stripAll=()=>{
+  const antAll=new Set(list.flatMap(sg=>(sg.ant||[]).map(lwr)));
+  list.forEach(sg=>{
+   const mine=new Set((sg.ant||[]).map(lwr));
+   sg.syn=(sg.syn||[]).filter(x=>!mine.has(lwr(x))&&!antAll.has(lwr(x)));
+  });
+ };
+ stripAll();
+ if(typeof aiConsent!=='undefined'&&aiConsent&&typeof freeLLM==='function'){
+  const buildPrompt=(sgx,strict)=>['You are an IELTS Academic vocabulary specialist (Band 7-9).',
+   'Target word/phrase: "'+w+'"',
+   sgx.pos?('Part of speech: '+sgx.pos):null,
+   sgx.d?('Sense definition: '+sgx.d):null,
+   sgx.e?('Context example: '+sgx.e):null,'',
+   'Task: Provide formal, academic English synonyms and antonyms that fit THIS exact sense and part of speech for IELTS Writing/Reading.',
+   'Rules:',
+   '- Prefer precise academic words/phrases over basic everyday words.',
+   '- For phrasal verbs or simple words, include formal academic equivalents when natural.',
+   '- Avoid simple prefix-only antonyms (un-, non-, in-, dis-) when a stronger academic antonym exists.',
+   '- If a strict opposite does not exist for a sense (e.g., some nouns/conjunctions), return [] for antonyms.',
+   '- Every synonym and antonym must match the part of speech exactly.',
+   '- Return ONLY valid JSON with keys "syn" and "ant" as string arrays (up to 3 items each). No markdown.',
+   strict?'CRITICAL: Your previous output failed JSON parsing. Output ONLY raw valid JSON like {"syn":["..."],"ant":["..."]} with no extra text.':null].filter(Boolean).join('\n');
+  const extractJson=raw=>{
+   if(raw&&typeof raw==='object')return raw;
+   if(typeof raw!=='string')throw new Error('Empty or non-string LLM response');
+   const t=raw.trim();
+   const f=/```(?:json)?\s*([\s\S]*?)\s*```/i.exec(t);
+   const c=f?f[1].trim():t;
+   const p=JSON.parse(c);
+   if(!p||typeof p!=='object')throw new Error('Parsed JSON is not an object');
+   return p;
+  };
+  const callRetry=async(maxRetries,baseDelayMs)=>{
+   let lastError=null;
+   for(let attempt=0;attempt<=maxRetries;attempt++){
+    try{
+     const raw=await freeLLM(buildPrompt(sg,attempt>0),500);
+     const parsed=extractJson(raw);
+     if(parsed.syn!==undefined&&!Array.isArray(parsed.syn))throw new Error('"syn" must be an array');
+     if(parsed.ant!==undefined&&!Array.isArray(parsed.ant))throw new Error('"ant" must be an array');
+     return parsed;
+    }catch(err){lastError=err;if(attempt<maxRetries)await new Promise(r2=>setTimeout(r2,baseDelayMs*(attempt+1)))}
+   }
+   throw lastError;
+  };
+  const fillAI=async(sgx,arr,cur)=>{
+   for(const it of (Array.isArray(arr)?arr:[])){
+    if(cur.length>=3)break;
+    const wd=norm(String(it||'').replace(/\s+/g,' '));
+    if(!keepTok(wd)||cur.some(a=>a.toLowerCase()===wd.toLowerCase())||!multiOk(wd))continue;
+    if(!(await posOk(wd,sgx.pos)))continue;
+    cur.push(wd);
+   }
+  };
+  const minSyn=3,minAnt=2;
+  const jobs=list.filter(s=>s.syn.length<minSyn||s.ant.length<minAnt);
+  let jidx=0;
+  const worker=async()=>{
+   while(jidx<jobs.length){
+    const sg=jobs[jidx++];
+    try{
+     const parsed=await callRetry(2,400);
+     const s0=sg.syn.length,a0=sg.ant.length;
+     await fillAI(sg,parsed&&parsed.syn,sg.syn);
+     await fillAI(sg,parsed&&parsed.ant,sg.ant);
+     if(sg.syn.length>s0||sg.ant.length>a0)sg.aiFilled=true;
+    }catch(err){console.warn('[enrichSynAnt] '+w+' sense "'+(sg.d||'').slice(0,40)+'" failed: '+((err&&err.message)||err))}
+   }
+  };
+  await Promise.all([worker(),worker()]);
+  stripAll();
+ }
 }
 const FAMPOS={n:'noun',v:'verb',adj:'adjective',adv:'adverb'};
 async function familyFree(w){
