@@ -783,6 +783,20 @@ async function longmanPos(wd){
  dcSet(k,pos);
  return pos;
 }
+const ACADEMIC_SUFFIX_RE=/(tion|sion|ment|ity|ty|ness|ance|ence|ive|ous|ious|ial|ic|ical|ize|ise|ate|ify|ary|ory|ent|ant|ism|ist)$/i;
+const ACADEMIC_BASIC_WORDS=new Set(['big','small','good','bad','get','got','make','do','put','set','take','give','go','come','say','tell','show','help','start','stop','end','hard','easy','fast','slow','old','new','high','low','many','much','more','less','true','false','right','wrong','sure','clear']);
+const ACADEMIC_PREFIX_ANT_RE=/^(un|in|im|ir|il|non|dis)[a-z]{3,}$/i;
+function acadScore(term){
+ const t=String(term||'').trim().toLowerCase();
+ if(!t)return -100;
+ let sc=0;
+ if(ACADEMIC_SUFFIX_RE.test(t))sc+=5;
+ const alpha=t.replace(/[^a-z]/g,'');
+ if(alpha.length>=9)sc+=4;else if(alpha.length>=7)sc+=2;else if(alpha.length<=3&&!t.includes(' '))sc-=3;
+ if(ACADEMIC_BASIC_WORDS.has(t))sc-=5;
+ if(ACADEMIC_PREFIX_ANT_RE.test(t))sc-=2;
+ return sc;
+}
 async function enrichSynAnt(w,list){
  enrichPrepSync(w,list);
  const wl=norm(w).toLowerCase();
@@ -827,7 +841,7 @@ async function enrichSynAnt(w,list){
   }
   if(rawBox.length){
    rawBox.forEach(it=>{it.sc=lclose(it,sg)});
-   rawBox.sort((a,b)=>(b.sc-a.sc)||String(a.w).localeCompare(String(b.w)));
+   rawBox.sort((a,b)=>(b.sc-a.sc)||(acadScore(b.w)-acadScore(a.w))||String(a.w).localeCompare(String(b.w)));
    for(const it of rawBox){
     if(syn.length>=3)break;
     if(!(it.sc>=2))continue;
