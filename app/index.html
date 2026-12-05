@@ -716,20 +716,26 @@ async function dmInfo(word){
 }
 const DMPOS={noun:'n',verb:'v',adjective:'adj',adverb:'adv'};
 const SYNCW=/^[a-zA-Z' -]{2,16}$/;
-async function synOk(wd,pos){
+const DMSTOP=new Set(['run','take','use','make','get','put','do','go','have','give','thing','stuff','way','line','field','hand','part','point','case']);
+async function synOk(wd,pos,min){
  const s=String(wd||'').trim();
  if(!SYNCW.test(s))return false;
  const info=await dmInfo(s);
  if(!info)return false;
  const tag=DMPOS[pos];
  if(tag&&!info.tags.includes(tag)&&!info.tags.includes('u'))return false;
- if(info.freq<0.05)return false;
+ if(info.freq<(min||0.05))return false;
  return true;
 }
-const DMSTOP=new Set(['run','take','use','make','get','put','do','go','have','give','thing','stuff','way','line','field','hand','part','point','case']);
 async function enrichSynAnt(w,list){
  enrichPrepSync(w,list);
  const wl=norm(w).toLowerCase();
+ const byPos={};
+ list.forEach(sg=>{(byPos[sg.pos]=byPos[sg.pos]||[]).push(sg)});
+ Object.values(byPos).forEach(arr=>{
+  if(arr.length>=2&&arr.every(sg=>(sg.syn||[]).length&&JSON.stringify(sg.syn)===JSON.stringify(arr[0].syn)))arr.forEach(sg=>{sg.syn=[]});
+  if(arr.length>=2&&arr.every(sg=>(sg.ant||[]).length&&JSON.stringify(sg.ant)===JSON.stringify(arr[0].ant)))arr.forEach(sg=>{sg.ant=[]});
+ });
  const dpool={syn:[],ant:[]};
  try{
   const j=await fetchJSON('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));
@@ -742,26 +748,50 @@ async function enrichSynAnt(w,list){
  const relSyn=await dmp('rel_syn',w,24);
  const relAnt=await dmp('rel_ant',w,24);
  const overlap=(a,b)=>{const A=new Set(String(a||'').toLowerCase().split(/[^a-z']+/).filter(x=>x.length>3));return String(b||'').toLowerCase().split(/[^a-z']+/).some(x=>x.length>3&&A.has(x))};
- const pick=async(r,sg,rel,scored)=>{
-  const tag=DMPOS[sg.pos];const top=(scored&&r&&r[0]&&r[0].score)||0;const out=[];
-  for(const x of (r||[])){
+ const substOk=async(sg,wd,noMl)=>{
+  const l2=String(wd||'').toLowerCase();
+  const dt=norm(sg.d||'').toLowerCase();
+  const txt=dt+' '+norm(sg.x||'').toLowerCase();
+  if(new RegExp('\\b'+l2.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(txt))return true;
+  if(relSyn.some(y=>String(y.word||'').toLowerCase()===l2)){const inf=await dmInfo(wd);if(inf&&inf.freq>=2)return true}
+  const cws=dt.split(/[^a-z']+/).filter(x=>x.length>3&&!DMSTOP.has(x)&&x!==wl).slice(0,4);
+  for(const c of cws){const rs=await dmp('rel_syn',c,20);if(rs.some(y=>String(y.word||'').toLowerCase()===l2))return true}
+  if(!noMl&&dt.split(' ').length>=3){const m=await dmp('ml',dt,32);if(m.some(y=>String(y.word||'').toLowerCase()===l2))return true}
+  return false;
+ };
+ const minF=rel=>rel==='syn'?0.5:0.05;
+ const pick=async(r,sg,rel,scored,needSubst)=>{
+  const tag=DMPOS[sg.pos];
+  const r2=(scored&&r)?r.filter(x=>String(x.word||'').trim().toLowerCase()!==wl):r;
+  const top=(scored&&r2&&r2[0]&&r2[0].score)||0;const out=[];
+  const stem=x=>x.replace(/(ies|es|s)$/,'');
+  for(const x of (r2||[])){
    const wd=String(x.word||'').trim();
    if(!SYNCW.test(wd))continue;
    const lw=wd.toLowerCase();
    if(lw===wl||DMSTOP.has(lw)||/(^be\w+|^non(?!-)|^un\w{6,})/.test(lw))continue;
    if(lw!==wl&&lw.replace(/(ing|ed|s|er)$/,'')===wl)continue;
    if(sg.syn.some(a=>a.toLowerCase()===lw)||sg.ant.some(a=>a.toLowerCase()===lw))continue;
+   if(out.some(o=>stem(o.toLowerCase())===stem(lw)))continue;
    if(scored&&top&&x.score<top*0.5)break;
    const t=new Set(x.tags||[]);
    if(!t.size)continue;
    if(tag&&!t.has(tag)&&!t.has('u'))continue;
    if(sg.pos==='noun'&&t.has('adj'))continue;
+   if(sg.pos==='noun'&&t.has('v')&&!t.has('n'))continue;
+   const mf=minF(rel);
    let f=(x.tags||[]).find(t2=>/^f:[\d.]+$/.test(t2));
-   if((!f||parseFloat(f.slice(2))<0.05)&&lw.includes('-')){const info=await dmInfo(wd);if(info&&info.freq>=0.05)f='f:'+info.freq}
-   if(!f||parseFloat(f.slice(2))<0.05)continue;
+   if((!f||parseFloat(f.slice(2))<mf)&&lw.includes('-')){const info=await dmInfo(wd);if(info&&info.freq>=mf)f='f:'+info.freq}
+   if(!f||parseFloat(f.slice(2))<mf)continue;
    if(rel==='ant'){
     const rev=await dmp('rel_ant',wd,8);
     if(!rev.some(y=>String(y.word||'').trim().toLowerCase()===wl))continue;
+   }
+   if(rel==='syn'){
+    if(relAnt.some(y=>String(y.word||'').trim().toLowerCase()===lw))continue;
+    const rev=await dmp('rel_ant',wd,10);
+    if(rev.some(y=>String(y.word||'').trim().toLowerCase()===wl))continue;
+    if(needSubst&&!(await substOk(sg,wd,scored)))continue;
    }
    out.push(wd);
    if(out.length>=(rel==='syn'?4:3))break;
@@ -771,21 +801,46 @@ async function enrichSynAnt(w,list){
  const mlPick=async sg=>{
   const q=norm(sg.d||'').replace(/[^a-zA-Z' -]/g,' ').replace(/\s+/g,' ').trim();
   if(q.split(' ').length<3)return [];
-  return pick(await dmp('ml',q,32),sg,'syn',true);
+  return pick(await dmp('ml',q,48),sg,'syn',true,true);
+ };
+ const seedOccur=async sg=>{
+  const txt=(norm(sg.d||'')+' '+norm(sg.x||'')).toLowerCase();
+  if(!txt.trim())return;
+  for(const e of [...dpool.syn,...relSyn]){
+   const s2=String(typeof e==='string'?e:((e&&e.x)||(e&&e.word)||'')).trim();
+   const ls=s2.toLowerCase();
+   if(!s2||ls===wl||sg.syn.some(a=>a.toLowerCase()===ls))continue;
+   if(relAnt.some(y=>String(y.word||'').trim().toLowerCase()===ls))continue;
+   if(!new RegExp('\\b'+ls.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(txt))continue;
+   if(!(await synOk(s2,sg.pos,0.5)))continue;
+   sg.syn.push(s2);if(sg.syn.length>=2)break;
+  }
  };
  const first={};
  list.forEach((sg,i)=>{if(!(sg.pos in first))first[sg.pos]=i});
+ const antPos={};
+ for(const x of relAnt){const info=await dmInfo(String(x.word||''));if(info)antPos[String(x.word||'').toLowerCase()]=info.tags||[]}
  await Promise.all(list.map((sg,i)=>(async()=>{
   if(!sg.syn.length){
-   sg.syn=await mlPick(sg);
-   if(sg.syn.length<2)for(const e of dpool.syn){if(String(e.x).toLowerCase()===wl||sg.syn.some(a=>a.toLowerCase()===String(e.x).toLowerCase()))continue;if((overlap(sg.d,e.d)||first[sg.pos]===i)&&await synOk(e.x,sg.pos)){sg.syn.push(e.x);if(sg.syn.length>=4)break}}
-   if(sg.syn.length<2)(await pick(relSyn,sg,'syn')).forEach(x=>{if(!sg.syn.includes(x)&&sg.syn.length<4)sg.syn.push(x)});
+   await seedOccur(sg);
+   (await mlPick(sg)).forEach(x=>{if(!sg.syn.includes(x)&&sg.syn.length<4)sg.syn.push(x)});
+   if(sg.syn.length<2)for(const e of dpool.syn){if(String(e.x).toLowerCase()===wl||sg.syn.some(a=>a.toLowerCase()===String(e.x).toLowerCase()))continue;if((overlap(sg.d,e.d)||first[sg.pos]===i)&&await synOk(e.x,sg.pos,0.5)&&await substOk(sg,e.x)){sg.syn.push(e.x);if(sg.syn.length>=4)break}}
+   if(sg.syn.length<2)(await pick(relSyn,sg,'syn',false,true)).forEach(x=>{if(!sg.syn.includes(x)&&sg.syn.length<4)sg.syn.push(x)});
   }
   if(!sg.ant.length){
-   if(first[sg.pos]===i)sg.ant=await pick(relAnt,sg,'ant');
+   const tg=DMPOS[sg.pos];
+   const okA=relAnt.filter(x=>{const t2=antPos[String(x.word||'').toLowerCase()]||[];return !tg||t2.includes(tg)||t2.includes('u')});
+   if(okA.length)sg.ant=await pick(okA,sg,'ant');
    if(!sg.ant.length)for(const e of dpool.ant){if(String(e.x).toLowerCase()===wl)continue;if(overlap(sg.d,e.d)&&await synOk(e.x,sg.pos)){sg.ant.push(e.x);if(sg.ant.length>=3)break}}
   }
  })()));
+ const lwr=x=>String(x||'').toLowerCase();
+ const antAll=new Set(list.flatMap(sg=>(sg.ant||[]).map(lwr)));
+ (relAnt||[]).forEach(x=>antAll.add(String(x.word||'').toLowerCase()));
+ list.forEach(sg=>{
+  const mine=new Set((sg.ant||[]).map(lwr));
+  sg.syn=(sg.syn||[]).filter(x=>!mine.has(lwr(x))&&!antAll.has(lwr(x)));
+ });
 }
 const FAMPOS={n:'noun',v:'verb',adj:'adjective',adv:'adverb'};
 async function familyFree(w){
@@ -1260,7 +1315,7 @@ function studyInner(){
  if($('#rwc'))$('#rwc').onclick=e=>{e.stopPropagation();reworkCard(c.id)};
  if($('#mex'))$('#mex').onclick=async e=>{e.stopPropagation();const btn=$('#mex');btn.disabled=true;btn.textContent='Making more examples…';
   try{const n=await genMoreEx(c);save();const bx=$('#mxex');if(bx)bx.innerHTML=xexHTML(c);btn.textContent='More examples';btn.disabled=false;toast(n+' new examples added ✓',3000)}
-  catch(err){const dup=err&&err.message==='dup';btn.textContent=dup?'Duplicate example':'Not available';btn.disabled=false;toast(dup?'A duplicate example was generated — try again':'Internet needed for more examples',3000)}
+  catch(err){const m=String((err&&err.message)||'');const dup=m==='dup';const down=m==='empty'||/^HTTP/.test(m);btn.textContent=dup?'Duplicate example':'Not available';btn.disabled=false;toast(dup?'A duplicate example was generated — try again':down?'More examples are unavailable right now — try again later':'Internet needed for more examples',3000)}
  };
  document.querySelectorAll('[data-fm]').forEach(b=>b.onclick=e=>{e.stopPropagation();famMake(c,+b.dataset.fm)});
  if($('#ffind'))$('#ffind').onclick=()=>famFind(c);

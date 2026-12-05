@@ -43,10 +43,15 @@ const wikiSenses = async w => {
 const GOLD = [
   { w: 'load', junk: ['wad', 'fodder', 'cumwad', 'carrus', 'charrus', 'fother'],
     synAny: ['workload', 'shipment', 'consignment', 'haul', 'wash', 'pack', 'fill', 'input'],
+    synNever: ['consignment'],
     antAny: ['unload'], nounNeverAnt: ['unload'], distinct: true },
   { w: 'significant', junk: ['kiss'],
     synAny: ['important', 'notable', 'major', 'meaningful', 'considerable'],
+    synNever: ['insignificant', 'unimportant', 'nonsignificant'],
     antAny: ['insignificant', 'unimportant', 'small', 'minor'] },
+  { w: 'challenge', junk: ['gainsay'],
+    synAny: null,
+    antAny: null },
   { w: 'benefit', junk: [],
     synAny: ['advantage', 'profit', 'gain', 'good'],
     antAny: null },
@@ -73,6 +78,17 @@ for (const g of GOLD) {
   if (g.synAny && !senses.some(s => s.syn.some(x => g.synAny.includes(x.toLowerCase())))) fail('no expected synonym; got ' + JSON.stringify(senses.map(s => s.syn))); else if (g.synAny) ok('expected synonym found');
   if (g.antAny === null) ok('antonyms: no rel_ant data expected (checked manually)');
   else if (g.antAny && !senses.some(s => s.ant.some(x => g.antAny.includes(x.toLowerCase())))) fail('no expected antonym; got ' + JSON.stringify(senses.map(s => s.ant))); else if (g.antAny) ok('expected antonym found');
+  if (g.synNever) {
+    const hit = senses.filter(s => s.syn.some(x => g.synNever.includes(x.toLowerCase())));
+    if (hit.length) fail('forbidden synonym present: ' + JSON.stringify(hit.map(s => s.syn))); else ok('no forbidden synonyms (' + g.synNever.join(', ') + ')');
+  }
+  {
+    const both = senses.filter(s => s.syn.some(x => s.ant.some(y => y.toLowerCase() === x.toLowerCase())));
+    if (both.length) fail('word in both syn and ant of the same sense: ' + JSON.stringify(both.map(s => [s.syn, s.ant]))); else ok('syn/ant disjoint per sense');
+    const antAll = new Set(senses.flatMap(s => s.ant.map(x => x.toLowerCase())));
+    const cross = senses.filter(s => s.syn.some(x => antAll.has(x.toLowerCase())));
+    if (cross.length) fail('antonym of the word leaked into a synonym list: ' + JSON.stringify(cross.map(s => s.syn))); else ok('no antonym in any synonym list');
+  }
   if (g.nounNeverAnt) {
     const ns = senses.filter(s => s.pos === 'noun');
     const hit = ns.filter(s => s.ant.some(x => g.nounNeverAnt.includes(x.toLowerCase())));
@@ -82,9 +98,9 @@ for (const g of GOLD) {
     const by = {};
     senses.forEach(s => { (by[s.pos] = by[s.pos] || []).push(s); });
     const same = Object.values(by).some(ix => ix.length >= 2 && ix.every(s => JSON.stringify(s.syn) === JSON.stringify(ix[0].syn)));
-    const sameA = Object.values(by).some(ix => ix.length >= 2 && ix.every(s => s.ant.length && JSON.stringify(s.ant) === JSON.stringify(ix[0].ant)));
+    const sameA = Object.values(by).some(ix => ix.length >= 2 && ix.every(s => s.ant.length > 1 && JSON.stringify(s.ant) === JSON.stringify(ix[0].ant)));
     if (same) fail('identical synonym list repeated across senses of same POS'); else ok('per-sense synonym lists are distinct');
-    if (sameA) fail('identical antonym list repeated across senses of same POS'); else ok('per-sense antonym lists are distinct');
+    if (sameA) fail('identical multi-word antonym list repeated across senses of same POS'); else ok('per-sense antonym lists distinct (single shared antonyms allowed)');
   }
 }
 
