@@ -1,12 +1,12 @@
-run_id: 46999028350
+run_id: 47534867141
 event: workflow_dispatch
-llm_provider: cloudflare
-judge_provider: cloudflare (@cf/meta/llama-3.3-70b-instruct-fp8-fast)
-words: demonstrate challenge benefit advantage significant essential efficient significantly
+llm_provider: gemini
+judge_provider: gemini (gemini-3.8-flash)
+words: reduce gradually
 preflight: success
 steps:
   install:  success
-  diagnose: skipped
+  diagnose: success
   fetch:    success
   generate: success
   reassert: success
@@ -14,35 +14,77 @@ steps:
   copy:     success
   commit:   success
 models_available_to_key:
-  (diagnose did not run or is gemini-only)
+models available to this key: 67
+  models/gemini-2.5-flash-preview-tts
+  models/gemini-2.5-pro-preview-tts
+  models/gemma-4-26b-a4b-it
+  models/gemma-4-31b-it
+  models/gemini-flash-latest
+  models/gemini-flash-lite-latest
+  models/gemini-pro-latest
+  models/gemini-2.5-pro
+  models/gemini-2.5-flash
+  models/gemini-2.5-flash-lite
+  models/gemini-2.5-flash-image
+  models/gemini-3-flash-preview
+  models/gemini-3.1-pro-preview
+  models/gemini-3.1-pro-preview-customtools
+  models/gemini-3.1-flash-lite-preview
+  models/gemini-3.1-flash-lite
+  models/gemini-3-pro-image-preview
+  models/gemini-3-pro-image
+  models/nano-banana-pro-preview
+  models/gemini-3.1-flash-image-preview
+  models/gemini-3.1-flash-image
+  models/gemini-3.1-flash-lite-image
+  models/gemini-nano-banana-2.1
+  models/gemini-3.5-flash
+  models/gemini-3.5-flash-lite
+  models/gemini-omni-flash-preview
+  models/gemini-omni-1.1-flash
+  models/gemini-omni-1.2-flash
+  models/gemini-3.5-transcribe
+  models/gemini-3.6-flash
+  models/gemini-3.7-flash
+  models/gemini-3.8-flash
+  models/gemini-4-argon
+  models/gemini-4-carbon
+  models/gemini-4-hydrogen
+  models/gemini-4-neon
+  models/lyria-3-clip-preview
+  models/lyria-3-pro-preview
+  models/lyria-3.5
+  models/gemini-3.1-flash-tts-preview
+  models/gemini-3.8-flash-tts
+  models/gemini-3.8-flash-lite-tts
+  models/gemini-robotics-er-2-preview
+  models/gemini-2.5-computer-use-preview-10-2025
+  models/antigravity-preview-05-2026
+  models/antigravity-preview-09-2026
+  models/antigravity-preview-latest
+  models/deep-research-max-preview-04-2026
+  models/deep-research-preview-04-2026
+  models/gemini-embedding-001
+  models/gemini-embedding-2-preview
+  models/gemini-embedding-2
+  models/aqa
+  models/gemini-3.5-transcribe-live
+  models/gemini-2.5-flash-native-audio-latest
+  models/gemini-2.5-flash-native-audio-preview-09-2025
+  models/gemini-2.5-flash-native-audio-preview-12-2025
+  models/gemini-3.1-flash-live-preview
+  models/gemini-3.8-live
+  models/gemini-3.8-live-extended-thinking
+  models/gemini-4-live
+  models/genie-4
+  models/gemini-robotics-er-2-streaming-preview
+  models/gemini-3.5-live-translate-preview
+  models/gemini-4-live-translate
+  models/lyria-realtime-exp
+  models/gemini-decision-1
 generate_log_last_30_lines:
-  saved /tmp/batch/significant.json
-== efficient ==
-  reconcile (POS/frequency/duplicate lists)...
-  judge (syn/ant substitution test)...
-  judge failed ('list' object has no attribute 'strip') - keeping generated lists
-  saved /tmp/batch/essential.json
-== significantly ==
-  P1a ok (1 POS groups)
-  P1a ok (1 POS groups)
-  P1b ok (adjective, 3 senses)
-  P3 skipped (P1B already extracts patterns/prepositions)
-  P4 ok (all POS, merged)
-  P5+P6 ok (merged)
-  P1b ok (adverb, 3 senses)
-  P3 skipped (P1B already extracts patterns/prepositions)
-  P4 ok (all POS, merged)
-  P5+P6 ok (merged)
-  P2 ok (all POS, merged)
-  P8 ok (adjective, issues=9)
-  P2 ok (all POS, merged)
-  P8 ok (adverb, issues=8)
-  reconcile (POS/frequency/duplicate lists)...
-  judge (syn/ant substitution test)...
-  reconcile (POS/frequency/duplicate lists)...
-  judge (syn/ant substitution test)...
-  judge failed ('list' object has no attribute 'strip') - keeping generated lists
-  saved /tmp/batch/efficient.json
-  judge failed ('list' object has no attribute 'strip') - keeping generated lists
-  saved /tmp/batch/significantly.json
+skip reduce: card already exists (cards/batch4/reduce.json)
+skip gradually: card already exists (cards/batch4/gradually.json)
+
+2 word(s) skipped (already generated): reduce gradually — delete the card file to force regeneration
 done
