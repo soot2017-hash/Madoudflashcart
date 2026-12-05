@@ -28,7 +28,7 @@ on:
       words:
         description: 'Space-separated headwords (review batch only)'
         required: true
-        default: 'reduce gradually'
+        default: 'load challenge significant'
       judge_model:
         description: 'Gemini model — ONLY used when provider=gemini'
         required: false
@@ -73,7 +73,7 @@ jobs:
           if [ "${{ github.event_name }}" = "push" ]; then
             git fetch origin main --depth 1
             line="$(git show FETCH_HEAD:.github/triggers/card-batch.run 2>/dev/null | head -1 | tr -d '\r' | xargs || true)"
-            [ -n "$line" ] || line="reduce gradually"
+            [ -n "$line" ] || line="load challenge significant"
             echo "words=$line" >> "$GITHUB_OUTPUT"
           else
             echo "words=${{ github.event.inputs.words }}" >> "$GITHUB_OUTPUT"
