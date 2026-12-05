@@ -155,7 +155,7 @@ label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 4px}
  <nav id="nav">
   <button data-t="study">Review</button>
   <button data-t="add">Add</button>
-  <button data-t="spell">املا</button>
+  <button data-t="spell">Dictation</button>
   <button data-t="list">Cards</button>
   <button data-t="grammar">Grammar</button>
  </nav>
@@ -1517,7 +1517,7 @@ async function startSpell(mode){
 function spell(){
  const v=$('#view'),A=$('#act');
  if(!sp){
-  v.innerHTML='<div class="box" style="text-align:center"><h3>املا</h3><div class="mut">Choose a mode</div></div>'+
+  v.innerHTML='<div class="box" style="text-align:center"><h3>Dictation</h3><div class="mut">Choose a mode</div></div>'+
   '<button class="btn" id="m_s" style="width:100%;margin-top:8px">From saved words (with audio)</button>'+
   '<button class="btn" id="m_m" style="width:100%;margin-top:8px">From meaning</button>'+
   '<button class="btn" id="m_o" style="width:100%;margin-top:8px">Suggested words online</button>';
