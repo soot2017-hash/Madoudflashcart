@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <title>English Flashcards</title>
 <style>
-:root{--bg:#faf3e7;--card:#ffffff;--btn:#f1ecdd;--tx:#23222c;--mut:#6b6a58;--ac:#3f51b5;--acx:#fff;--bd:#e6dfc9;--bad:#b3402f;--sf:#e3e7f9;--ok:#2f8f6e}
-@media (prefers-color-scheme:dark){:root{--bg:#161a2e;--card:#1f2540;--btn:#2c3457;--tx:#eeeff7;--mut:#9aa0c0;--ac:#7986cb;--acx:#10142a;--bd:#3a4370;--bad:#e07a68;--sf:#262f55;--ok:#6fbf9b}
+:root{--bg:#faf3e7;--card:#ffffff;--btn:#f1ecdd;--tx:#23222c;--mut:#6b6a58;--ac:#3f51b5;--acx:#fff;--bd:#e6dfc9;--bad:#3f51b5;--sf:#e3e7f9;--ok:#2f8f6e}
+@media (prefers-color-scheme:dark){:root{--bg:#161a2e;--card:#1f2540;--btn:#2c3457;--tx:#eeeff7;--mut:#9aa0c0;--ac:#7986cb;--acx:#10142a;--bd:#3a4370;--bad:#9fa8da;--sf:#262f55;--ok:#6fbf9b}
 .gtable{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .gtable th{background:#3d2f66;color:#fff}
 .gtable td{color:#e6e2f2;border-top-color:#39314f}
 .gtable tr:nth-child(even) td{background:#2a2242}
-.gform{background:linear-gradient(135deg,#2c2344,#251d3a);color:#d9c9f5;border-color:#8b5cc4}
+.gform{background:linear-gradient(135deg,#1f2540,#232a4d);color:#c5cae9;border-color:#7986cb}
 .gbut{background:#3a2f1d;color:#ecd9a8}
 .gnote{background:#1d3325;color:#b9e4c6}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -42,9 +42,9 @@ label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 4px}
 .row>*{flex:1}
 .ib{width:46px;height:46px;border:0;background:var(--sf);border-radius:12px;font-size:1.1rem;cursor:pointer;color:var(--tx);flex:none}
 .hint{font-size:.82rem;color:var(--mut);margin-top:8px}
-.gform{background:linear-gradient(135deg,#f3eefc,#e9e2f7);border:1.5px dashed #8b5cc4;color:#4a2d86;border-radius:12px;padding:10px 14px;margin-top:10px;font-family:ui-monospace,Consolas,monospace;font-weight:700;letter-spacing:.02em;font-size:.95rem;overflow-wrap:anywhere}
-.gtable{width:100%;border-collapse:separate;border-spacing:0;margin-top:10px;font-size:.9rem;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(91,63,174,.14)}
-.gtable th{background:#5b3fae;color:#fff;padding:8px 9px;text-align:left;font-size:.8rem;font-weight:700}
+.gform{background:linear-gradient(135deg,#eef0fa,#e3e7f9);border:1.5px dashed #3f51b5;color:#2c3a8c;border-radius:12px;padding:10px 14px;margin-top:10px;font-family:ui-monospace,Consolas,monospace;font-weight:700;letter-spacing:.02em;font-size:.95rem;overflow-wrap:anywhere}
+.gtable{width:100%;border-collapse:separate;border-spacing:0;margin-top:10px;font-size:.9rem;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(63,81,181,.14)}
+.gtable th{background:#3f51b5;color:#fff;padding:8px 9px;text-align:left;font-size:.8rem;font-weight:700}
 .gtable td{border-top:1px solid #eee6fa;padding:8px 9px;text-align:left;line-height:1.7;vertical-align:top;overflow-wrap:anywhere;word-break:break-word}
 .gtable tr:nth-child(even) td{background:#f8f5fe}
 .gbut{background:#fdf3e3;border-inline-start:4px solid #d99a2b;border-radius:8px;padding:9px 12px;margin-top:8px;color:#7a5410;font-size:.95rem;line-height:1.8;overflow-wrap:anywhere}
@@ -111,7 +111,7 @@ label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 4px}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}.btnrow .btn{flex:1 1 40%;font-size:.9rem;text-align:center}
 .selbar{position:fixed;top:0;left:0;z-index:30;display:flex;gap:6px;align-items:center;padding:6px 10px;border-radius:14px;background:var(--card);border:1px solid var(--bd);box-shadow:0 6px 22px rgba(0,0,0,.5);max-width:94vw}
 .selbar .btn{min-height:34px;padding:3px 10px;font-size:.85rem;flex:none}
-.selmk{height:36px;border-radius:999px;border:none;cursor:pointer;flex:none;padding:0 12px 0 7px;display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#8b5cc4,#5b3fae);box-shadow:0 3px 10px rgba(91,63,174,.4);color:#fff;font-weight:700;font-size:.78rem}
+.selmk{height:36px;border-radius:999px;border:none;cursor:pointer;flex:none;padding:0 12px 0 7px;display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#5c6bc0,#3f51b5);box-shadow:0 3px 10px rgba(63,81,181,.4);color:#fff;font-weight:700;font-size:.78rem}
 .selmk svg{width:22px;height:22px;display:block}
 .selmk:active{transform:scale(.92)}
 [hidden]{display:none!important}
@@ -120,14 +120,14 @@ label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 4px}
 .pb{color:var(--ac);font-weight:800}
 .fm{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px dashed var(--bd)}
 .fm .btn{min-height:40px;padding:2px 12px}
-.fmb{width:40px;height:40px;min-height:40px;border-radius:12px;border:none;background:linear-gradient(135deg,#8b5cc4,#5b3fae);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0;box-shadow:0 2px 6px rgba(91,63,174,.25)}
+.fmb{width:40px;height:40px;min-height:40px;border-radius:12px;border:none;background:linear-gradient(135deg,#5c6bc0,#3f51b5);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0;box-shadow:0 2px 6px rgba(63,81,181,.25)}
 .fmb svg{width:21px;height:21px;display:block}
 .fmb:active{transform:scale(.94)}
 .fmb.wide{width:auto;min-width:116px;padding:0 14px;gap:7px;color:#fff;font:inherit;font-size:.8rem;font-weight:700}
 .fmb.wide svg{width:17px;height:17px}
-.hero{background:linear-gradient(135deg,#5b3fae,#8b5cc4);color:#fff;border:none;border-radius:18px;padding:18px;margin-bottom:12px;text-align:center}
+.hero{background:linear-gradient(135deg,#3f51b5,#5c6bc0);color:#fff;border:none;border-radius:18px;padding:18px;margin-bottom:12px;text-align:center}
 .hero .big{font-size:2.2rem;font-weight:800;margin:4px 0}
-.hero .btn{margin-top:12px;background:#fff;color:#6d4dc4;border:none;width:100%;font-weight:700}
+.hero .btn{margin-top:12px;background:#fff;color:#3f51b5;border:none;width:100%;font-weight:700}
 .hero.empty{background:linear-gradient(135deg,#8a8a80,#6b6a64)}
 .tabs{display:flex;gap:4px;overflow-x:auto;padding:4px 0;margin-bottom:10px}
 .tabs button{padding:8px 14px;border-radius:20px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:.9rem;cursor:pointer;white-space:nowrap;flex:none}
@@ -178,7 +178,7 @@ const NOTE_URL=APP_URL.indexOf('http')===0?APP_URL:WEB_URL;
 const DAY=86400000;
 const POS=[
  ['noun','noun','#3b82c4'],['verb','verb','#7c5cd6'],['adjective','adjective','#d98a1f'],
- ['adverb','adverb','#8b5cc4'],['phrasal verb','phrasal verb','#c4478b'],
+ ['adverb','adverb','#7986cb'],['phrasal verb','phrasal verb','#5c6bc0'],
  ['phrase','phrase','#3a9aa8'],['idiom','idiom','#b0623a'],
  ['preposition','preposition','#6b7a8f'],['conjunction','conjunction','#7a8a3a'],
  ['pronoun','pronoun','#a0522d'],['determiner','determiner','#5f7a95'],
@@ -321,7 +321,7 @@ function fsrsReview(c,q){
  }catch(e){__errCap('fsrs: '+(e&&e.message?e.message:e))}
 }
 function fsrsUngraded(c){flogAdd({t:Date.now(),w:c.w,graded:false})}
-const RB=[['1','#c0392b',0,'Forgot'],['2','#d98a1f',2,'Hard'],['3','#5f7a95',3,'Good'],['4','#7c5cd6',4,'Easy'],['5','#2e8b57',5,'Perfect']];
+const RB=[['1','#5c6bc0',0,'Forgot'],['2','#d98a1f',2,'Hard'],['3','#5f7a95',3,'Good'],['4','#7c5cd6',4,'Easy'],['5','#2e8b57',5,'Perfect']];
 const rbarHTML=()=>'<div class="rbar" id="rbar">'+RB.map(b=>'<button data-b="'+b[2]+'" style="background:'+b[1]+'" class="'+(barPick===b[2]?'on':'')+'" aria-label="'+b[3]+'">'+b[0]+'</button>').join('')+'</div>';
 function commitBar(c){
  if(sessRated[c.id]!==undefined||barPick==null)return;
@@ -550,7 +550,7 @@ function exWire(id,exs){
   const q=exs[st.i];const good=exOk(in0.value,q.key);
   if(good)st.score++;
   in0.disabled=true;chk0.disabled=true;chk0.style.display='none';
-$('#exfb').innerHTML='<div class="sb">'+(good?'<div style="color:#2e7d32;font-weight:700">✓ Correct</div>':'<div style="color:#b3402f;font-weight:700">✗ Incorrect</div>')+'<div class="ex" dir="ltr">Answer: '+esc((q.key||[])[0]||'')+'</div>'+(q.why?'<div class="ex" dir="ltr">'+esc(q.why)+'</div>':'')+'</div><div class="row"><button class="btn p" id="exnx">'+(st.i+1>=exs.length?'See result':'Next →')+'</button></div>';
+$('#exfb').innerHTML='<div class="sb">'+(good?'<div style="color:#2e7d32;font-weight:700">✓ Correct</div>':'<div style="color:#3f51b5;font-weight:700">✗ Incorrect</div>')+'<div class="ex" dir="ltr">Answer: '+esc((q.key||[])[0]||'')+'</div>'+(q.why?'<div class="ex" dir="ltr">'+esc(q.why)+'</div>':'')+'</div><div class="row"><button class="btn p" id="exnx">'+(st.i+1>=exs.length?'See result':'Next →')+'</button></div>';
   $('#exnx').onclick=()=>{st.i++;if(st.i>=exs.length)st.done=true;st.keep=true;topicView(id)};
  };
  chk0.onclick=chk;
@@ -575,7 +575,7 @@ function topicView(id){
     body+='</div>';
    });
   } else p.exp.forEach(x=>{
-   body+='<div class="pg" style="--c:#8b5cc4;margin-top:12px"><div class="ph"><b dir="ltr">'+esc(x.h)+'</b></div>'+
+   body+='<div class="pg" style="--c:#7986cb;margin-top:12px"><div class="ph"><b dir="ltr">'+esc(x.h)+'</b></div>'+
     '<div class="ps" dir="ltr" style="line-height:1.9;text-align:left">'+esc(x.b)+'</div>'+
     x.ex.map(e=>'<div class="sb"><div class="ex" dir="ltr">'+esc(e.e)+'</div></div>').join('')+'</div>';
   });
@@ -603,7 +603,7 @@ function grammarTopic(id){
  const g=gramCustom().find(x=>x.id===id);if(!g)return;
  sheet('<div class="row" style="margin:0 0 10px"><button class="btn" id="gback">← List</button></div>'+
   '<h3 dir="ltr">'+esc(g.t)+'</h3><div class="mut" style="margin-top:-6px">Built with AI · '+esc(g.tf||'')+'</div>'+
-  g.exp.map(x=>'<div class="pg" style="--c:#8b5cc4;margin-top:12px"><div class="ph" dir="ltr"><b>'+esc(x.h)+'</b></div><div class="ps" dir="ltr" style="line-height:1.9">'+esc(x.b)+'</div>'+x.ex.map(e=>'<div class="sb"><div class="ex" dir="ltr">'+esc(e.e)+'</div></div>').join('')+'</div>').join('')+
+  g.exp.map(x=>'<div class="pg" style="--c:#7986cb;margin-top:12px"><div class="ph" dir="ltr"><b>'+esc(x.h)+'</b></div><div class="ps" dir="ltr" style="line-height:1.9">'+esc(x.b)+'</div>'+x.ex.map(e=>'<div class="sb"><div class="ex" dir="ltr">'+esc(e.e)+'</div></div>').join('')+'</div>').join('')+
   (g.tip?'<div class="hint" style="margin-top:12px">'+esc(g.tip)+'</div>':'')+
   '<div class="pg" style="--c:#c46a5b;margin-top:12px"><div class="ph"><b>⚠ Common mistakes</b></div>'+(g.bad||[]).map(x=>'<div class="sb"><div class="ex" dir="ltr" style="opacity:.65;text-decoration:line-through">'+esc(x.b)+'</div><div class="ex" dir="ltr">✓ '+esc(x.g)+'</div></div>').join('')+'</div>'+
   '<div class="row" style="margin-top:10px"><button class="btn" id="gdel">Delete this lesson</button></div>'+
@@ -1072,7 +1072,7 @@ function hideSheet(){const s=$('#sh');s.hidden=true;s.innerHTML=''}
 function close(){if(location.hash==='#sheet')history.back();else hideSheet()}
 function askConfirm(msg){
  return new Promise(res=>{
-  sheet('<div class="pg" style="--c:#8b5cc4"><div class="ph"><b>Confirm</b></div><div class="ps" dir="ltr" style="line-height:1.9">'+esc(String(msg)).replace(/\n/g,'<br>')+'</div></div><div class="row"><button class="btn p" id="acy">Yes, do it</button><button class="btn" id="acn">Cancel</button></div>');
+  sheet('<div class="pg" style="--c:#7986cb"><div class="ph"><b>Confirm</b></div><div class="ps" dir="ltr" style="line-height:1.9">'+esc(String(msg)).replace(/\n/g,'<br>')+'</div></div><div class="row"><button class="btn p" id="acy">Yes, do it</button><button class="btn" id="acn">Cancel</button></div>');
   $('#acy').onclick=()=>{close();res(true)};
   $('#acn').onclick=()=>{close();res(false)};
  });
@@ -1084,10 +1084,10 @@ async function out(text,title){
  $('#io').value=text;$('#io').select();$('#cl').onclick=close;
 }
 
-const FMICON='<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6.2" y="2.6" width="12.6" height="15.4" rx="2.4" fill="#ffffff" opacity=".55" transform="rotate(9 12.5 10.3)"/><rect x="3.6" y="5.2" width="12.6" height="15.4" rx="2.4" fill="#ffffff"/><path d="M9.9 12.9h4.4M12.1 10.7v4.4" stroke="#5b3fae" stroke-width="1.9" stroke-linecap="round"/></svg>';
+const FMICON='<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6.2" y="2.6" width="12.6" height="15.4" rx="2.4" fill="#ffffff" opacity=".55" transform="rotate(9 12.5 10.3)"/><rect x="3.6" y="5.2" width="12.6" height="15.4" rx="2.4" fill="#ffffff"/><path d="M9.9 12.9h4.4M12.1 10.7v4.4" stroke="#3f51b5" stroke-width="1.9" stroke-linecap="round"/></svg>';
 const SPKICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#fff"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const hasCardFn=w=>!!findCard(w);
-const famHTML=c=>{const has=c.fam&&c.fam.length;const head='<div class="ph"><b>Word family</b>'+(has?'<span class="cnt">'+c.fam.length+' words</span>':'<button class="fmb wide" id="ffind" aria-label="Make cards: find family">'+FMICON+'<span>Make cards</span></button>')+'</div>';const body=has?c.fam.map((f,i)=>'<div class="fm"><span dir="ltr"><b>'+esc(f.w)+'</b> <span class="mut">'+esc(f.pos?fa(npos(f.pos))+' · '+f.pos:'')+'</span></span>'+(hasCardFn(f.w)?'<span class="mut">✓ Saved</span>':'<button class="fmb" data-fm="'+i+'" aria-label="Make card '+esc(f.w)+'">'+FMICON+'</button>')+'</div>').join(''):'<div class="fm"><span class="mut">—</span></div>';return '<div class="pg" style="--c:#8b5cc4;margin-top:16px">'+head+body+'</div>';};
+const famHTML=c=>{const has=c.fam&&c.fam.length;const head='<div class="ph"><b>Word family</b>'+(has?'<span class="cnt">'+c.fam.length+' words</span>':'<button class="fmb wide" id="ffind" aria-label="Make cards: find family">'+FMICON+'<span>Make cards</span></button>')+'</div>';const body=has?c.fam.map((f,i)=>'<div class="fm"><span dir="ltr"><b>'+esc(f.w)+'</b> <span class="mut">'+esc(f.pos?fa(npos(f.pos))+' · '+f.pos:'')+'</span></span>'+(hasCardFn(f.w)?'<span class="mut">✓ Saved</span>':'<button class="fmb" data-fm="'+i+'" aria-label="Make card '+esc(f.w)+'">'+FMICON+'</button>')+'</div>').join(''):'<div class="fm"><span class="mut">—</span></div>';return '<div class="pg" style="--c:#7986cb;margin-top:16px">'+head+body+'</div>';};
 async function famFind(c){
  toast('Finding word family…',2500);
  const f=await familyFree(c.w);
@@ -1238,11 +1238,11 @@ function studyInner(){
   } else {
    $('#act').innerHTML=
     '<div class="rates">'+
-     '<button class="btn" data-r="0" style="background:#b3402f">Forgot</button>'+
+     '<button class="btn" data-r="0" style="background:#5c6bc0">Forgot</button>'+
      '<button class="btn" data-r="2" style="background:#d98a1f">Hard</button>'+
      '<button class="btn" data-r="3" style="background:#5f7a95">Good</button>'+
      '<button class="btn" data-r="4" style="background:#7c5cd6">Easy</button>'+
-     '<button class="btn" data-r="5" style="background:#5b3fae">Perfect</button>'+
+     '<button class="btn" data-r="5" style="background:#3f51b5">Perfect</button>'+
     '</div>';
    document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
      const q=+b.dataset.r;
@@ -1900,7 +1900,7 @@ function menu(){
 }
 $('#mn').onclick=menu;
 
-const MKICON='<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.6" y="6.4" width="10.4" height="13.2" rx="2.2" fill="#ffffff" transform="rotate(-6 7.8 13)"/><path d="M9.7 13.9l-1.6-1.9M9.4 10.4l-1.9 1.6" stroke="#5b3fae" stroke-width="1.5" stroke-linecap="round"/><path d="M13.4 11.6l6 6.8" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/><path d="M14.4 2.2l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z" fill="#fde68a"/><path d="M20.4 6.6l.45 1.25 1.25.45-1.25.45-.45 1.25-.45-1.25-1.25-.45 1.25-.45z" fill="#ffffff"/></svg>';
+const MKICON='<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.6" y="6.4" width="10.4" height="13.2" rx="2.2" fill="#ffffff" transform="rotate(-6 7.8 13)"/><path d="M9.7 13.9l-1.6-1.9M9.4 10.4l-1.9 1.6" stroke="#3f51b5" stroke-width="1.5" stroke-linecap="round"/><path d="M13.4 11.6l6 6.8" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/><path d="M14.4 2.2l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z" fill="#fde68a"/><path d="M20.4 6.6l.45 1.25 1.25.45-1.25.45-.45 1.25-.45-1.25-1.25-.45 1.25-.45z" fill="#ffffff"/></svg>';
 (function(){
  const sb=document.createElement('div');sb.id='selbar';sb.hidden=true;document.body.appendChild(sb);
  const hide=()=>{sb.hidden=true};
