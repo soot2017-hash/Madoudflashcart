@@ -1,4 +1,5 @@
 import { lookupWordNetSynAnt } from './wordnetLookup.mjs';
+import { rankAcademicTerms } from './academicRanker.mjs';
 
 function normalizeList(arr, targetWord) {
   if (!Array.isArray(arr)) return [];
@@ -35,30 +36,50 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-function buildIeltsPrompt(word, sense, { needSyn, needAnt, strictJsonReminder = false }) {
-  const def = sense?.definition || sense?.def || '';
+function isPhrasalVerb(word = '') {
+  const clean = String(word || '').trim().toLowerCase();
+  return clean.includes(' ') || clean.includes('_');
+}
+
+function buildIeltsAcademicPrompt(word, sense = {}, { needSyn = true, needAnt = true, strictJsonReminder = false } = {}) {
+  const cleanWord = String(word || '').replace(/_/g, ' ').trim();
   const pos = sense?.pos || sense?.partOfSpeech || '';
+  const def = sense?.definition || sense?.def || '';
   const example = sense?.example || sense?.examples?.[0] || '';
-  const requestedKeys = [];
-  if (needSyn) requestedKeys.push('"syn" (array of up to 5 academic IELTS synonyms)');
-  if (needAnt) requestedKeys.push('"ant" (array of up to 5 academic IELTS antonyms, or [] if none fits naturally)');
+  const phrasal = isPhrasalVerb(cleanWord);
+
+  const outputSpec = [];
+  if (needSyn) {
+    outputSpec.push('"syn": string[] (up to 4 formal academic IELTS synonyms matching the exact sense & POS)');
+  }
+  if (needAnt) {
+    outputSpec.push('"ant": string[] (up to 4 formal academic IELTS antonyms matching the exact sense & POS, or [] if no natural opposite exists)');
+  }
+
   return [
-    'You are an IELTS Academic vocabulary specialist (Band 7-9).',
-    `Target word/phrase: "${word}"`,
+    'You are an IELTS Academic lexicographer (Band 7-9).',
+    `Target expression: "${cleanWord}"`,
     pos ? `Part of speech: ${pos}` : null,
-    def ? `Sense definition: ${def}` : null,
+    def ? `Target sense definition: ${def}` : null,
     example ? `Context example: ${example}` : null,
     '',
-    `Task: Provide formal, academic English for THIS exact sense and part of speech: ${requestedKeys.join(' and ')}.`,
+    'Core Objective:',
+    'Produce precise, formal academic English synonyms and/or antonyms that fit ONLY the target sense definition and part of speech above.',
+    '',
     'Rules:',
-    '- Prefer precise academic words/phrases over basic everyday vocabulary.',
-    '- For phrasal verbs or simple words, include formal academic equivalents when natural.',
-    '- Avoid simple prefix-only antonyms (un-, non-, in-, dis-) when a stronger academic antonym exists.',
-    '- Return ONLY valid JSON with the requested keys. No markdown.',
+    '1. Sense & POS lock: Every item in "syn" and "ant" must match the exact meaning in "Target sense definition" and the exact grammatical role ("Part of speech"). Ignore unrelated senses of the word or phrase.',
+    phrasal
+      ? '2. Phrasal verb rule: Because the target is a multi-word or phrasal expression, provide formal/academic single words or formal multi-word equivalents that convey the exact register and meaning of THIS sense in IELTS Writing/Reading (e.g., for rejecting a proposal/offer, formal synonyms like "decline" or "reject" and antonyms like "accept" or "approve").'
+      : '2. Academic register rule: Prefer formal, precise IELTS Academic vocabulary over basic everyday words.',
+    '3. Antonym quality: Prefer true semantic/academic opposites for this exact sense. Avoid trivial prefix-only forms (un-, non-, in-, dis-) when a stronger academic antonym fits better. If this sense has no natural opposite, return [].',
+    '4. Clean output: Do not repeat the target expression itself, and do not include explanations or extra text.',
+    `5. Format: Return ONLY raw valid JSON with keys: ${outputSpec.join(', ')}.`,
     strictJsonReminder
-      ? 'CRITICAL: Previous output was invalid JSON. Return ONLY raw valid JSON with no extra text.'
-      : null
-  ].filter(Boolean).join('\n');
+      ? 'CRITICAL RETRY NOTICE: Your previous response was not valid JSON. Output ONLY raw valid JSON without markdown fences or commentary.'
+      : null,
+  ]
+    .filter(Boolean)
+    .join('\n');
 }
 
 async function callLlmWithRetry(promptBuilder, callLlmJson, maxRetries = 2, baseDelayMs = 400) {
@@ -101,15 +122,25 @@ export async function enrichSynAnt(word, senses, callLlmJson, options = {}) {
     minSyn = 1,
     minAnt = 1,
     useWordNet = true,
+    awlSet = null,
+    minScore = null,
+    maxItems = 3,
     onError = null
   } = options;
   if (!Array.isArray(senses) || !senses.length) return senses;
   const tasks = senses.map((sense, idx) => async () => {
     let syn = normalizeList(sense.syn, word);
     let ant = normalizeList(sense.ant, word);
+    const normSense = {
+      pos: sense.pos || sense.partOfSpeech || '',
+      definition: sense.definition || sense.def || sense.d || '',
+      example: sense.example || (Array.isArray(sense.examples) && sense.examples[0]) || sense.e || '',
+    };
+    const NON_OPPOSABLE_POS = new Set(['conj', 'conjunction', 'prep', 'preposition', 'det', 'pron', 'interj']);
+    const opposable = !NON_OPPOSABLE_POS.has(String(normSense.pos).toLowerCase());
     if (useWordNet) {
       try {
-        const wn = await lookupWordNetSynAnt(word, sense);
+        const wn = await lookupWordNetSynAnt(word, normSense);
         syn = mergeUnique(syn, wn?.syn, word);
         ant = mergeUnique(ant, wn?.ant, word);
       } catch (err) {
@@ -118,10 +149,10 @@ export async function enrichSynAnt(word, senses, callLlmJson, options = {}) {
     }
     const needSyn = syn.length < minSyn;
     const needAnt = ant.length < minAnt;
-    if ((needSyn || needAnt) && typeof callLlmJson === 'function') {
+    if (opposable && (needSyn || needAnt) && typeof callLlmJson === 'function') {
       try {
         const parsed = await callLlmWithRetry(
-          (strictReminder) => buildIeltsPrompt(word, sense, { needSyn, needAnt, strictJsonReminder }),
+          (strictReminder) => buildIeltsAcademicPrompt(word, normSense, { needSyn, needAnt, strictJsonReminder }),
           callLlmJson,
           maxRetries,
           baseDelayMs
@@ -132,8 +163,8 @@ export async function enrichSynAnt(word, senses, callLlmJson, options = {}) {
         if (typeof onError === 'function') onError({ word, senseIndex: idx, stage: 'llm', sense, error: err });
       }
     }
-    sense.syn = syn;
-    sense.ant = ant;
+    sense.syn = rankAcademicTerms(syn, { awlSet, minScore, maxItems });
+    sense.ant = rankAcademicTerms(ant, { awlSet, minScore, maxItems });
   });
   await runWithConcurrency(tasks, concurrency);
   return senses;
