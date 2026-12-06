@@ -43,28 +43,76 @@ def find_sab(card, pos, sid):
     return None
 
 
+MAX_SYN = 3
+MAX_ANT = 3
+
+
+def _enforce_caps(card):
+    """After merging ALL sources (engine + judge + user-approved): cap every
+    sense at 3 synonyms / 3 antonyms, drop hand-rejected words, remove any
+    Persian leftovers, and keep each synonym word in at most one sense."""
+    rejected = cp and getattr(cp, 'REJECTED_SYNONYMS', set())
+    seen_syn = set()
+    for group in card.get('senses_by_pos', []):
+        for s in group.get('senses', []):
+            for field, cap in (('synonyms', MAX_SYN), ('antonyms', MAX_ANT)):
+                lst = s.get(field)
+                if not isinstance(lst, list):
+                    continue
+                kept = []
+                for x in lst:
+                    w = word_of(x)
+                    if w.lower() in rejected:
+                        continue
+                    # cross-sense uniqueness applies to SYNONYMS only;
+                    # antonyms may repeat across senses (e.g. unload)
+                    if field == 'synonyms':
+                        if w.lower() in seen_syn:
+                            continue
+                        seen_syn.add(w.lower())
+                    if isinstance(x, dict):
+                        x['nuance'] = ''  # no Persian, no legacy notes
+                    kept.append(x)
+                    if len(kept) >= cap:
+                        break
+                s[field] = kept
+    # mirror caps into the SAB layer
+    for e in card.get('synant_by_sense', []):
+        if not isinstance(e, dict):
+            continue
+        for field, cap in (('synonyms', MAX_SYN), ('antonyms', MAX_ANT)):
+            lst = e.get(field)
+            if isinstance(lst, list) and len(lst) > cap:
+                e[field] = lst[:cap]
+
+
 def reassert(card, word, approved):
     restored = []
     for a in approved:
         if a['word'] != word:
             continue
         field = 'synonyms' if a['kind'] == 'syn' else 'antonyms'
+        cap = MAX_SYN if a['kind'] == 'syn' else MAX_ANT
         for obj in (find_sense(card, a['pos'], a['sense_id']),
                     find_sab(card, a['pos'], a['sense_id'])):
             if obj is None:
                 continue
             cur = {word_of(x).lower() for x in items(obj.get(field))}
             for kw in a.get('keep', []):
-                if kw.lower() not in cur:
+                if kw.lower() not in cur and len(items(obj.get(field))) < cap \
+                        and kw.lower() not in (cp.REJECTED_SYNONYMS
+                                               if hasattr(cp, 'REJECTED_SYNONYMS')
+                                               else set()):
                     if a['kind'] == 'syn':
                         obj.setdefault(field, []).append(
-                            {'word': kw, 'nuance': 'تأیید دستی کاربر — جانشین این معنی'})
+                            {'word': kw, 'nuance': 'user-approved'})
                     else:
                         obj.setdefault(field, []).append(kw)
                     restored.append(f"{a['pos']}/{a['sense_id']}:{kw}")
-        if restored:
-            cp.sync_synant(card)
-            cp.publish_synant(card)
+    if restored:
+        _enforce_caps(card)
+        cp.sync_synant(card)
+        cp.publish_synant(card)
     return restored
 
 

@@ -23,6 +23,21 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import card_pipeline as cp  # reuse providers, parser, reconciler, validator
 
+# Synonyms hand-rejected in review (substitution fails / contains headword /
+# wrong register). Never re-introduced by any merge source.
+REJECTED_SYNONYMS = {'insert', 'workload', 'strain', 'freight', 'consignment',
+                     'stow', 'transfer', 'fill'}
+MAX_SYN = 3
+MAX_ANT = 3
+
+# (word, pos, sense_id) -> domain: forced specialized flags (hidden in the
+# app's default view, never deleted).
+SPECIALIZED_OVERRIDES = {
+    ('load', 'noun', 9): 'finance',
+    ('load', 'verb', 7): 'finance',
+    ('challenge', 'noun', 6): 'finance',
+}
+
 
 # ---------------------------------------------------------------- source parse
 def parse_source(text: str, word: str) -> dict:
@@ -122,7 +137,8 @@ def build_prompt(word: str, src: dict) -> str:
 def build_card(word: str, src: dict, out_json: dict) -> dict:
     ex_by_id = {i['id']: i['en'] for s in src['senses'] for i in s['examples']}
     sense_by_key = {(s['pos'], s['num']): s for s in src['senses']}
-    groups, used = {}, set()
+    groups, used, seen_syn = {}, set(), set()
+    audit = []
     for s in out_json.get('senses') or []:
         if not isinstance(s, dict):
             continue
@@ -134,15 +150,56 @@ def build_card(word: str, src: dict, out_json: dict) -> dict:
         src_s = sense_by_key.get((pos, num))
         if not src_s:
             continue  # unknown sense reference — drop silently
+        own_examples = {cp._norm_example(i['en']) for i in src_s['examples']}
         exs = []
         for eid in s.get('examples') or []:
             try:
                 eid = int(eid)
             except (TypeError, ValueError):
                 continue
-            if eid in ex_by_id and eid not in used:
-                exs.append({'en': ex_by_id[eid], 'source': 'dictionary'})
-                used.add(eid)
+            if eid not in ex_by_id or eid in used:
+                continue
+            en = ex_by_id[eid]
+            # VERBATIM GUARD: the sentence must be an exact member of THIS
+            # sense's own Longman examples (normalized equality).
+            if cp._norm_example(en) not in own_examples:
+                audit.append({'path': f'{pos}/{num}.examples',
+                              'problem': f'example {eid} does not belong to '
+                                         f'this sense — dropped'})
+                continue
+            exs.append({'en': en, 'source': 'dictionary'})
+            used.add(eid)
+        syns, ants = [], []
+        for x in (s.get('synonyms') or []):
+            if not isinstance(x, dict) or not x.get('word'):
+                continue
+            w = x['word'].strip()
+            if w.lower() in REJECTED_SYNONYMS or w.lower() in seen_syn:
+                continue
+            if len(syns) >= MAX_SYN:
+                break
+            syns.append({'word': w, 'nuance': x.get('nuance') or ''})
+            seen_syn.add(w.lower())
+        for x in (s.get('antonyms') or []):
+            w = x.get('word') if isinstance(x, dict) else str(x)
+            if not w:
+                continue
+            w = w.strip()
+            # antonyms: cap + rejected filter + disjoint from THIS sense's
+            # synonyms only (cross-sense uniqueness applies to synonyms alone)
+            if w.lower() in REJECTED_SYNONYMS or \
+                    w.lower() in {y['word'].lower() for y in syns}:
+                continue
+            if len(ants) >= MAX_ANT:
+                break
+            ants.append(w)
+        # No example in the Longman entry -> no substitution is possible:
+        # synonyms only from this sense's own SYN/thesaurus box (not captured
+        # per-sense by the parser), so the safe default is empty.
+        note = ''
+        if not exs:
+            syns, ants = [], []
+            note = 'no example in Longman entry'
         sid = len(groups.setdefault(pos, [])) + 1
         groups[pos].append({
             'sense_id': sid,
@@ -154,10 +211,8 @@ def build_card(word: str, src: dict, out_json: dict) -> dict:
             'preposition': s.get('preposition'),
             'usage_note': None,
             'examples': exs,
-            'synonyms': [x for x in (s.get('synonyms') or [])
-                         if isinstance(x, dict) and x.get('word')][:3],
-            'antonyms': [x for x in (s.get('antonyms') or [])
-                         if isinstance(x, (str, dict))][:3],
+            'synonyms': syns,
+            'antonyms': ants,
         })
     card = {'word': word,
             'ipa_uk': f"/{src['pron_uk']}/" if src['pron_uk'] else None,
@@ -168,13 +223,21 @@ def build_card(word: str, src: dict, out_json: dict) -> dict:
             'senses_by_pos': [{'pos': p, 'senses': g} for p, g in groups.items()],
             'synant_by_sense': [], 'patterns_by_sense': [], 'fa_overrides': [],
             'ielts_meta': {}, 'word_family': out_json.get('word_family') or [],
-            'audit_issues': []}
+            'audit_issues': audit}
     # mirror syn/ant into synant_by_sense for the app converter
     for p, g in groups.items():
         for s in g:
             card['synant_by_sense'].append({'sense_id': s['sense_id'], 'pos': p,
                                             'synonyms': s['synonyms'],
-                                            'antonyms': s['antonyms'], 'note': ''})
+                                            'antonyms': s['antonyms'], 'note':
+                                            'no example in Longman entry'
+                                            if not s['examples'] else ''})
+    # forced specialized flags (hidden in app default view, never deleted)
+    for g in card['senses_by_pos']:
+        for s in g['senses']:
+            dom = SPECIALIZED_OVERRIDES.get((word, g['pos'], s['sense_id']))
+            if dom:
+                s['specialized'] = dom
     return card
 
 

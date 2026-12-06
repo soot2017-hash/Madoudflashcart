@@ -38,11 +38,7 @@
      "synonyms": [
       {
        "word": "cargo",
-       "nuance": "refers specifically to goods carried on a ship, aircraft, or large vehicle"
-      },
-      {
-       "word": "freight",
-       "nuance": "refers to commercial goods transported in bulk"
+       "nuance": ""
       }
      ],
      "antonyms": []
@@ -79,12 +75,8 @@
      ],
      "synonyms": [
       {
-       "word": "workload",
-       "nuance": "specifically denotes the scheduled amount of work allocated to a person or system"
-      },
-      {
        "word": "burden",
-       "nuance": "emphasizes that the work is oppressive, exhausting, or difficult to endure"
+       "nuance": ""
       }
      ],
      "antonyms": []
@@ -115,12 +107,7 @@
        "source": "dictionary"
       }
      ],
-     "synonyms": [
-      {
-       "word": "burden",
-       "nuance": "emphasizes emotional strain or difficulty carried over time"
-      }
-     ],
+     "synonyms": [],
      "antonyms": []
     },
     {
@@ -167,11 +154,7 @@
      "synonyms": [
       {
        "word": "weight",
-       "nuance": "denotes the physical heaviness of an object exerting force downward"
-      },
-      {
-       "word": "strain",
-       "nuance": "emphasizes the mechanical force or stress placed on the supporting material"
+       "nuance": ""
       }
      ],
      "antonyms": [],
@@ -225,12 +208,8 @@
      ],
      "synonyms": [
       {
-       "word": "cargo",
-       "nuance": "refers to commercial freight carried by a vehicle or ship"
-      },
-      {
        "word": "shipment",
-       "nuance": "refers to a specific batch of goods sent together"
+       "nuance": ""
       }
      ],
      "antonyms": []
@@ -260,7 +239,7 @@
      "synonyms": [
       {
        "word": "volume",
-       "nuance": "stresses the total quantity or throughput of traffic or tasks"
+       "nuance": ""
       }
      ],
      "antonyms": [],
@@ -294,11 +273,11 @@
      "synonyms": [
       {
        "word": "fee",
-       "nuance": "a standard payment made for professional advice or service"
+       "nuance": ""
       },
       {
        "word": "charge",
-       "nuance": "a generic amount of money demanded for goods or services"
+       "nuance": ""
       }
      ],
      "antonyms": [],
@@ -351,11 +330,7 @@
      "synonyms": [
       {
        "word": "pack",
-       "nuance": "emphasizes arranging items neatly and compactly into a container"
-      },
-      {
-       "word": "fill",
-       "nuance": "focuses on making a space completely full of items"
+       "nuance": ""
       }
      ],
      "antonyms": [
@@ -383,12 +358,7 @@
        "source": "dictionary"
       }
      ],
-     "synonyms": [
-      {
-       "word": "insert",
-       "nuance": "a formal, neutral word for placing an object inside a slot or mechanism"
-      }
-     ],
+     "synonyms": [],
      "antonyms": []
     },
     {
@@ -485,7 +455,7 @@
      "synonyms": [
       {
        "word": "install",
-       "nuance": "refers to setting up software on a device so that it is ready for use"
+       "nuance": ""
       }
      ],
      "antonyms": []
@@ -521,11 +491,7 @@
    "synonyms": [
     {
      "word": "cargo",
-     "nuance": "refers specifically to goods carried on a ship, aircraft, or large vehicle"
-    },
-    {
-     "word": "freight",
-     "nuance": "refers to commercial goods transported in bulk"
+     "nuance": ""
     }
    ],
    "antonyms": [],
@@ -536,12 +502,8 @@
    "pos": "noun",
    "synonyms": [
     {
-     "word": "workload",
-     "nuance": "specifically denotes the scheduled amount of work allocated to a person or system"
-    },
-    {
      "word": "burden",
-     "nuance": "emphasizes that the work is oppressive, exhausting, or difficult to endure"
+     "nuance": ""
     }
    ],
    "antonyms": [],
@@ -550,12 +512,7 @@
   {
    "sense_id": 3,
    "pos": "noun",
-   "synonyms": [
-    {
-     "word": "burden",
-     "nuance": "emphasizes emotional strain or difficulty carried over time"
-    }
-   ],
+   "synonyms": [],
    "antonyms": [],
    "note": ""
   },
@@ -572,11 +529,7 @@
    "synonyms": [
     {
      "word": "weight",
-     "nuance": "denotes the physical heaviness of an object exerting force downward"
-    },
-    {
-     "word": "strain",
-     "nuance": "emphasizes the mechanical force or stress placed on the supporting material"
+     "nuance": ""
     }
    ],
    "antonyms": [],
@@ -587,19 +540,15 @@
    "pos": "noun",
    "synonyms": [],
    "antonyms": [],
-   "note": ""
+   "note": "no example in Longman entry"
   },
   {
    "sense_id": 7,
    "pos": "noun",
    "synonyms": [
     {
-     "word": "cargo",
-     "nuance": "refers to commercial freight carried by a vehicle or ship"
-    },
-    {
      "word": "shipment",
-     "nuance": "refers to a specific batch of goods sent together"
+     "nuance": ""
     }
    ],
    "antonyms": [],
@@ -611,7 +560,7 @@
    "synonyms": [
     {
      "word": "volume",
-     "nuance": "stresses the total quantity or throughput of traffic or tasks"
+     "nuance": ""
     }
    ],
    "antonyms": [],
@@ -623,11 +572,11 @@
    "synonyms": [
     {
      "word": "fee",
-     "nuance": "a standard payment made for professional advice or service"
+     "nuance": ""
     },
     {
      "word": "charge",
-     "nuance": "a generic amount of money demanded for goods or services"
+     "nuance": ""
     }
    ],
    "antonyms": [],
@@ -639,11 +588,7 @@
    "synonyms": [
     {
      "word": "pack",
-     "nuance": "emphasizes arranging items neatly and compactly into a container"
-    },
-    {
-     "word": "fill",
-     "nuance": "focuses on making a space completely full of items"
+     "nuance": ""
     }
    ],
    "antonyms": [
@@ -654,12 +599,7 @@
   {
    "sense_id": 2,
    "pos": "verb",
-   "synonyms": [
-    {
-     "word": "insert",
-     "nuance": "a formal, neutral word for placing an object inside a slot or mechanism"
-    }
-   ],
+   "synonyms": [],
    "antonyms": [],
    "note": ""
   },
@@ -694,7 +634,7 @@
    "synonyms": [
     {
      "word": "install",
-     "nuance": "refers to setting up software on a device so that it is ready for use"
+     "nuance": ""
     }
    ],
    "antonyms": [],

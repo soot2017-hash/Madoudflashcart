@@ -47,7 +47,7 @@
      "synonyms": [
       {
        "word": "test",
-       "nuance": "a demanding situation that shows how strong or capable someone is"
+       "nuance": ""
       }
      ],
      "antonyms": []
@@ -85,7 +85,7 @@
      "synonyms": [
       {
        "word": "opposition",
-       "nuance": "تأیید دستی کاربر — جانشین این معنی"
+       "nuance": ""
       }
      ],
      "antonyms": [],
@@ -147,12 +147,7 @@
      "preposition": null,
      "usage_note": null,
      "examples": [],
-     "synonyms": [
-      {
-       "word": "objection",
-       "nuance": "تأیید دستی کاربر — جانشین این معنی"
-      }
-     ],
+     "synonyms": [],
      "antonyms": []
     },
     {
@@ -168,7 +163,8 @@
      "usage_note": null,
      "examples": [],
      "synonyms": [],
-     "antonyms": []
+     "antonyms": [],
+     "specialized": "finance"
     },
     {
      "sense_id": 7,
@@ -193,16 +189,7 @@
        "source": "dictionary"
       }
      ],
-     "synonyms": [
-      {
-       "word": "obstacle",
-       "nuance": "a problem or condition that makes it difficult to make progress"
-      },
-      {
-       "word": "hurdle",
-       "nuance": "a difficulty that must be overcome before reaching a goal"
-      }
-     ],
+     "synonyms": [],
      "antonyms": []
     },
     {
@@ -246,7 +233,7 @@
      "usage_note": null,
      "examples": [
       {
-       "en": "I challenge Dr. Carver to deny his involvement!",
+       "en": "They went to the High Court to challenge the decision.",
        "source": "dictionary"
       },
       {
@@ -265,15 +252,15 @@
      "synonyms": [
       {
        "word": "dispute",
-       "nuance": "to formally argue that something is not true, valid, or legal"
+       "nuance": ""
       },
       {
        "word": "contest",
-       "nuance": "to formally oppose an official decision, claim, or statement"
+       "nuance": ""
       },
       {
        "word": "question",
-       "nuance": "to express doubts about the validity or truth of something"
+       "nuance": ""
       }
      ],
      "antonyms": [
@@ -331,24 +318,16 @@
      ],
      "synonyms": [
       {
-       "word": "test",
-       "nuance": "to put someone's abilities or qualities through a demanding trial"
-      },
-      {
        "word": "stretch",
-       "nuance": "to require someone to use all of their abilities, intelligence, or effort"
+       "nuance": ""
       },
       {
        "word": "push",
-       "nuance": "تأیید دستی کاربر — جانشین این معنی"
+       "nuance": ""
       },
       {
        "word": "encourage",
-       "nuance": "تأیید دستی کاربر — جانشین این معنی"
-      },
-      {
-       "word": "stimulate",
-       "nuance": "تأیید دستی کاربر — جانشین این معنی"
+       "nuance": ""
       }
      ],
      "antonyms": []
@@ -398,7 +377,7 @@
    "synonyms": [
     {
      "word": "test",
-     "nuance": "a demanding situation that shows how strong or capable someone is"
+     "nuance": ""
     }
    ],
    "antonyms": [],
@@ -410,7 +389,7 @@
    "synonyms": [
     {
      "word": "opposition",
-     "nuance": "تأیید دستی کاربر — جانشین این معنی"
+     "nuance": ""
     }
    ],
    "antonyms": [],
@@ -428,40 +407,26 @@
    "pos": "noun",
    "synonyms": [],
    "antonyms": [],
-   "note": ""
+   "note": "no example in Longman entry"
   },
   {
    "sense_id": 5,
    "pos": "noun",
-   "synonyms": [
-    {
-     "word": "objection",
-     "nuance": "تأیید دستی کاربر — جانشین این معنی"
-    }
-   ],
+   "synonyms": [],
    "antonyms": [],
-   "note": ""
+   "note": "no example in Longman entry"
   },
   {
    "sense_id": 6,
    "pos": "noun",
    "synonyms": [],
    "antonyms": [],
-   "note": ""
+   "note": "no example in Longman entry"
   },
   {
    "sense_id": 7,
    "pos": "noun",
-   "synonyms": [
-    {
-     "word": "obstacle",
-     "nuance": "a problem or condition that makes it difficult to make progress"
-    },
-    {
-     "word": "hurdle",
-     "nuance": "a difficulty that must be overcome before reaching a goal"
-    }
-   ],
+   "synonyms": [],
    "antonyms": [],
    "note": ""
   },
@@ -478,15 +443,15 @@
    "synonyms": [
     {
      "word": "dispute",
-     "nuance": "to formally argue that something is not true, valid, or legal"
+     "nuance": ""
     },
     {
      "word": "contest",
-     "nuance": "to formally oppose an official decision, claim, or statement"
+     "nuance": ""
     },
     {
      "word": "question",
-     "nuance": "to express doubts about the validity or truth of something"
+     "nuance": ""
     }
    ],
    "antonyms": [
@@ -506,24 +471,16 @@
    "pos": "verb",
    "synonyms": [
     {
-     "word": "test",
-     "nuance": "to put someone's abilities or qualities through a demanding trial"
-    },
-    {
      "word": "stretch",
-     "nuance": "to require someone to use all of their abilities, intelligence, or effort"
+     "nuance": ""
     },
     {
      "word": "push",
-     "nuance": "تأیید دستی کاربر — جانشین این معنی"
+     "nuance": ""
     },
     {
      "word": "encourage",
-     "nuance": "تأیید دستی کاربر — جانشین این معنی"
-    },
-    {
-     "word": "stimulate",
-     "nuance": "تأیید دستی کاربر — جانشین این معنی"
+     "nuance": ""
     }
    ],
    "antonyms": [],
@@ -541,7 +498,7 @@
    "pos": "verb",
    "synonyms": [],
    "antonyms": [],
-   "note": ""
+   "note": "no example in Longman entry"
   }
  ],
  "patterns_by_sense": [],
