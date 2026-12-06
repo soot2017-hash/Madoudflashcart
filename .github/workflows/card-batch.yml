@@ -25,6 +25,10 @@ on:
         description: 'LLM provider for generation AND judging (gemini | cloudflare)'
         required: true
         default: 'gemini'
+      engine:
+        description: 'Card engine (fast = 1 LLM call/word, verbatim Longman examples | full = legacy multi-step pipeline)'
+        required: false
+        default: 'fast'
       words:
         description: 'Space-separated headwords (review batch only)'
         required: true
@@ -166,7 +170,13 @@ jobs:
           JUDGE_MODEL: ${{ steps.resolve.outputs.provider == 'gemini' && (github.event.inputs.judge_model || 'gemini-3.8-flash') || '' }}
         run: |
           set -o pipefail
-          python3 tools/card_pipeline.py \
+          if [ "${{ github.event.inputs.engine || 'fast' }}" = "full" ]; then
+            ENGINE=tools/card_pipeline.py
+          else
+            ENGINE=tools/card_fast.py
+          fi
+          echo "engine: $ENGINE"
+          python3 $ENGINE \
             --words $WORDS \
             --skip-existing \
             --source-dir /tmp/sources --out /tmp/batch 2>&1 | tee /tmp/generate.log
