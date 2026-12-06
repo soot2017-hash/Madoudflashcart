@@ -820,5 +820,6 @@
    "problem": "Not a full-sentence translation",
    "fix": "Translate the whole definition into a full sentence in Persian"
   }
- ]
+ ],
+ "disabled": true
 }

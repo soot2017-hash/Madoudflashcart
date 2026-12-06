@@ -375,5 +375,6 @@
    "problem": "Example not in source",
    "fix": "Remove or mark as 'generated'"
   }
- ]
+ ],
+ "disabled": true
 }
