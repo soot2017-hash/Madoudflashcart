@@ -1,4 +1,4 @@
-run_id: 47659852049
+run_id: 47660598084
 event: push
 llm_provider: gemini
 judge_provider: gemini (gemini-3.8-flash)
@@ -8,11 +8,11 @@ steps:
   install:  success
   diagnose: success
   fetch:    success
-  generate: success
-  reassert: success
-  validate: success
-  copy:     success
-  commit:   success
+  generate: failure
+  reassert: skipped
+  validate: skipped
+  copy:     skipped
+  commit:   skipped
 models_available_to_key:
 models available to this key: 67
   models/gemini-2.5-flash-preview-tts
@@ -83,7 +83,26 @@ models available to this key: 67
   models/lyria-realtime-exp
   models/gemini-decision-1
 generate_log_last_30_lines:
-skip benefit: card already exists (cards/batch4/benefit.json)
-skip reduce: card already exists (cards/batch4/reduce.json)
-
-2 word(s) skipped: benefit reduce
+== benefit == source: 9 senses, 20 longman examples
+  gen | ? | gemini-3.8-flash | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 1/4 will_retry=True
+  gen | ? | gemini-3.8-flash | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 2/4 will_retry=True
+  gen | ? | gemini-3.8-flash | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 3/4 will_retry=True
+  gen | ? | gemini-3.8-flash | TimeoutError HTTP | attempt 4/4 will_retry=False
+  gen | ? | gemini-3.8-flash | giving up after 4 attempts
+  gen | ? | gemini-flash-latest | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 1/4 will_retry=True
+  gen | ? | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 2/4 will_retry=True
+  gen | ? | gemini-flash-latest | TimeoutError HTTP | attempt 3/4 will_retry=True
+  gen | ? | gemini-flash-latest | TimeoutError HTTP | attempt 4/4 will_retry=False
+  gen | ? | gemini-flash-latest | giving up after 4 attempts
+Traceback (most recent call last):
+  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_fast.py", line 347, in <module>
+    main()
+  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_fast.py", line 302, in main
+    out = jparse_safe(llm(build_prompt(word, src)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 797, in <lambda>
+    return lambda prompt, retries=4: call_gemini(key, prompt, retries)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 437, in call_gemini
+    raise RuntimeError(
+RuntimeError: gemini gen failed for word '?' on all models (fails=8, last: TimeoutError HTTP)
