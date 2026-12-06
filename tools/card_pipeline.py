@@ -69,7 +69,7 @@ STRICT RULES:
 2. Output ONE valid JSON object only: the senses for the part of speech "{pos}" ONLY.
 
 For each sense of "{word}" as "{pos}", tag it with:
-"sense_id" (int, starting at 1 for this POS), "definition_en" (faithful to source, lightly simplified without altering meaning), "ielts_priority" ("core"|"secondary"|"peripheral"), "ielts_skills" (subset of ["writing","speaking","reading","listening"]), "register" ("formal"|"informal"|"academic"|"neutral"|null), "grammar_pattern" (from source or null), "preposition" (or null), "usage_note" (or null), "examples" (array of {{"en","source":"dictionary"|"generated"}} - source examples first; EVERY sense MUST end up with at least one example; if the source has no example for this sense, generate exactly ONE natural B2-level example with "source":"generated"), "synonyms" (array of {{"word","nuance"}} - ONLY words that substitute for THIS exact sense, with the SAME part of speech as the sense, common modern words only (roughly B2 and above; NEVER rare, archaic, dialectal, vulgar, legal or technical-jargon words), each one you know from Longman Thesaurus, Cambridge, or Collins. SUBSTITUTION TEST (mandatory for every candidate): can this word replace the headword in the example sentence of THIS sense without changing the meaning? If not, remove it. [] if none truly fit - never guess and never reuse another sense's list), "antonyms" (array of strings - include a word ONLY if a standard thesaurus lists it as a real opposite of THIS exact sense; same POS and register/strength as the sense; NEVER invent an antonym to fill the field; [] if none).
+"sense_id" (int, starting at 1 for this POS), "definition_en" (faithful to source, lightly simplified without altering meaning), "ielts_priority" ("core"|"secondary"|"peripheral"), "ielts_skills" (subset of ["writing","speaking","reading","listening"]), "register" ("formal"|"informal"|"academic"|"neutral"|null), "grammar_pattern" (from source or null), "preposition" (or null), "usage_note" (or null), "examples" (array of {{"en","source":"dictionary"}} - copy the example sentences of THIS sense VERBATIM from the SOURCE's "example:" lines; NEVER write, translate, complete or modify an example yourself; if the SOURCE has no example for this sense, return [] - an empty list is better than a wrong one), "synonyms" (array of {{"word","nuance"}} - ONLY words that substitute for THIS exact sense, with the SAME part of speech as the sense, common modern words only (roughly B2 and above; NEVER rare, archaic, dialectal, vulgar, legal or technical-jargon words), each one you know from Longman Thesaurus, Cambridge, or Collins. SUBSTITUTION TEST (mandatory for every candidate): can this word replace the headword in the example sentence of THIS sense without changing the meaning? If not, remove it. [] if none truly fit - never guess and never reuse another sense's list), "antonyms" (array of strings - include a word ONLY if a standard thesaurus lists it as a real opposite of THIS exact sense; same POS and register/strength as the sense; NEVER invent an antonym to fill the field; [] if none).
 
 Return valid JSON only:
 {{ "pos": "{pos}", "senses": [ ... ] }}
@@ -110,8 +110,8 @@ SOURCE:
 {source}"""
 
 P4 = """For each sense of "{word}" with part of speech "{pos}" in the SOURCE below:
-1. Keep every existing dictionary example unchanged in "en" and set "source": "dictionary".
-2. If a sense has NO example in the source, write ONE natural B2-level example sentence and set "source": "generated".
+1. Copy the example sentences of each sense VERBATIM from the SOURCE's "example:" lines, set "source": "dictionary". Never write or modify an example yourself.
+2. If a sense has NO example in the source, return [] - do NOT generate an example.
 
 Return valid JSON only:
 {{ "results": [ {{"sense_id": 1, "examples": [{{"en": "...", "source": "dictionary"}}]}} ] }}
@@ -120,8 +120,8 @@ SOURCE:
 {source}"""
 
 P4ALL = """For EVERY sense of "{word}" (all parts of speech) in the SOURCE below:
-1. Keep every existing dictionary example unchanged in "en" and set "source": "dictionary".
-2. EVERY sense MUST end up with at least one example. If a sense has NO example in the source, write ONE natural B2-level example sentence and set "source": "generated".
+1. Copy the example sentences of each sense VERBATIM from the SOURCE's "example:" lines, set "source": "dictionary". Never write or modify an example yourself.
+2. If a sense has NO example in the source, return [] - do NOT generate an example.
 3. Number the senses with "sense_id" in source order, continuing across parts of speech.
 
 Return valid JSON only:
