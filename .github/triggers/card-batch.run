@@ -1,2 +1,2 @@
 benefit reduce
-batch run (user-approved): benefit reduce — provider=gemini, judge_on=0
+batch run (user-approved): regenerate disabled benefit reduce — provider=gemini, judge_on=0
