@@ -214,6 +214,12 @@ def load_key() -> str:
         open('/tmp/gemini_key.txt').read().strip() if os.path.exists('/tmp/gemini_key.txt') else '')
 
 
+def load_grok_key() -> str:
+    return os.environ.get('GROK_API_KEY') or (
+        open('/tmp/grok_key.txt').read().strip()
+        if os.path.exists('/tmp/grok_key.txt') else '')
+
+
 def load_pollinations_key() -> str:
     return os.environ.get('POLLINATIONS_KEY') or (
         open('/tmp/pollinations_key.txt').read().strip()
@@ -310,6 +316,11 @@ def call_cloudflare(prompt: str, retries: int = 4, model: str = None) -> str:
 GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/'
 GEMINI_MODEL_FALLBACK = os.environ.get('GEMINI_MODEL_FALLBACK', 'gemini-flash-latest')
 
+# ---- Grok (xAI) provider: OpenAI-compatible endpoint, Bearer key ----
+GROK_API_BASE = 'https://api.x.ai/v1'
+GROK_MODEL = os.environ.get('GROK_MODEL', 'grok-4.3')
+GROK_MODEL_FALLBACK = os.environ.get('GROK_MODEL_FALLBACK', 'grok-4.5')
+
 # log context: which step and which word a gemini call belongs to
 # ---- concurrency / backoff configuration (env-tunable) ----
 # LLM_CONCURRENCY: max simultaneous LLM API calls inside one word pipeline.
@@ -371,6 +382,77 @@ def _err_short(e) -> str:
     except Exception:
         pass
     return f'{type(e).__name__} HTTP {code} {body}'.strip()
+
+
+def _grok_models(primary: str) -> list:
+    """Primary model first, then fallback (deduped, no empties)."""
+    return [m for m in dict.fromkeys([primary, GROK_MODEL_FALLBACK]) if m]
+
+
+def _grok_post(key: str, model: str, body: bytes, timeout: int):
+    """One xAI chat.completions POST. Key ONLY via Authorization header,
+    never in the URL."""
+    url = GROK_API_BASE + '/chat/completions'
+    req = urllib.request.Request(url, data=body, headers={
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + key})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.load(r)
+
+
+def call_grok(key: str, prompt: str, retries: int = 4) -> str:
+    """Grok generation, strict JSON output (response_format json_object).
+
+    Retry policy mirrors call_gemini: per model up to `retries` attempts on
+    429/500/503 and timeouts; then one fallback model (GROK_MODEL_FALLBACK).
+    Logs one explicit line per failed call: step | word | model | HTTP status |
+    short error (no key, no full URL).
+    """
+    CALL_CTX.step = 'gen'
+    body = json.dumps({'model': GROK_MODEL,
+                       'messages': [{'role': 'system',
+                                     'content': 'You are an expert lexicographer. '
+                                                'Return ONLY valid JSON, no commentary.'},
+                                    {'role': 'user', 'content': prompt}],
+                       'temperature': 0.2,
+                       'response_format': {'type': 'json_object'}}).encode()
+    fails = 0
+    last = ''
+    for model in _grok_models(GROK_MODEL):
+        attempts_used = 0
+        for attempt in range(retries):
+            attempts_used += 1
+            try:
+                d = _grok_post(key, model, body, timeout=120)
+                content = d['choices'][0]['message']['content']
+                print(f"  {_ctx_step()} | {_ctx_word()} | {model} | OK "
+                      f"(attempt {attempt + 1}, fails_so_far={fails})", flush=True)
+                return content
+            except urllib.error.HTTPError as e:
+                fails += 1
+                last = _err_short(e)
+                retryable = e.code in (429, 500, 503) and attempt < retries - 1
+                print(f"  {_ctx_step()} | {_ctx_word()} | {model} | "
+                      f"{last} | attempt {attempt + 1}/{retries} "
+                      f"will_retry={retryable}", flush=True)
+                if not retryable:
+                    break
+                time.sleep(_backoff(attempt, getattr(e, 'headers', None)))
+            except (urllib.error.URLError, TimeoutError) as e:
+                fails += 1
+                last = _err_short(e)
+                retryable = attempt < retries - 1
+                print(f"  {_ctx_step()} | {_ctx_word()} | {model} | "
+                      f"{last} | attempt {attempt + 1}/{retries} "
+                      f"will_retry={retryable}", flush=True)
+                if not retryable:
+                    break
+                time.sleep(_backoff(attempt))
+        print(f"  {_ctx_step()} | {_ctx_word()} | {model} | "
+              f"giving up after {attempts_used} attempts", flush=True)
+    raise RuntimeError(
+        f"grok {_ctx_step()} failed for word '{_ctx_word()}' "
+        f"on all models (fails={fails}, last: {last})")
 
 
 def _gemini_models(primary: str) -> list:
@@ -795,8 +877,13 @@ def make_llm():
         if not key:
             sys.exit('ERROR: provider=gemini but no key (set GEMINI_KEY)')
         return lambda prompt, retries=4: call_gemini(key, prompt, retries)
+    if provider == 'grok':
+        key = load_grok_key()
+        if not key:
+            sys.exit('ERROR: provider=grok but no key (set GROK_API_KEY)')
+        return lambda prompt, retries=4: call_grok(key, prompt, retries)
     sys.exit(f'ERROR: unknown LLM_PROVIDER {provider!r} '
-             '(cloudflare | pollinations | gemini)')
+             '(cloudflare | pollinations | gemini | grok)')
 
 
 def run_word(word: str, source: str, out_dir: str) -> dict:
@@ -837,7 +924,7 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
     print(f'== {word} ==', flush=True)
     provider = load_provider()
     # pollinations needs polite pacing; gemini is throttled by the semaphore only
-    pause = 0 if provider == 'gemini' else 8
+    pause = 0 if provider in ('gemini', 'grok') else 8
     time.sleep(pause)
     skeleton = step('p1a', lambda: jparse(llm(P1A.format(source=source), retries)))
     card = {k: v for k, v in skeleton.items() if k != 'pos_groups'}

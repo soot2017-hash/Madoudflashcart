@@ -190,6 +190,28 @@ for w in ('load', 'challenge', 'significant'):
                   for wrd in (syn_words + ant_words) for ch in wrd))
     check(f'{w}: synonym unique across senses', len(syn_words) == len(set(syn_words)))
 
+# ---- provider plumbing (offline, no network) ----
+_os = dict(os.environ)
+try:
+    os.environ['LLM_PROVIDER'] = 'grok'
+    os.environ.pop('GROK_API_KEY', None)
+    try:
+        cp.make_llm()
+        check('grok: no key -> clean exit', False)
+    except SystemExit as ex:
+        check('grok: no key -> clean exit', 'GROK_API_KEY' in str(ex))
+finally:
+    os.environ.clear()
+    os.environ.update(_os)
+check('grok: model default', cp.GROK_MODEL == 'grok-4.3')
+check('grok: fallback model default', cp.GROK_MODEL_FALLBACK == 'grok-4.5')
+check('grok: model list deduped',
+      cp._grok_models('grok-4.3') == ['grok-4.3', 'grok-4.5'])
+check('grok: key loader reads env',
+      (lambda: (os.environ.__setitem__('GROK_API_KEY', 'x'),
+                cp.load_grok_key() == 'x')[-1])())
+os.environ.pop('GROK_API_KEY', None)
+
 print()
 if FAIL:
     print('FAILED:', len(FAIL), '->', FAIL)
