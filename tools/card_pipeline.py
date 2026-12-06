@@ -188,15 +188,15 @@ P8 = """Audit the flashcard JSON below against the SOURCE text and all quality r
 CHECKLIST:
 1. Are synonym or antonym lists copied blindly across different senses?
 2. Does every synonym and antonym match the exact sense meaning and part of speech?
-3. Are all definitions, patterns, and "dictionary" examples faithful to the source, and are any non-source examples clearly marked "source": "generated"?
+3. Are all definitions, patterns, and "dictionary" examples faithful to the source, and are any non-source examples clearly marked "source": "generated"? If an example of a sense is NOT verbatim in the SOURCE (fabricated or taken from another sense/dictionary), put the correct VERBATIM example sentence for that same sense from the SOURCE into "example_fixes" — never paraphrase it.
 4. Are grammar patterns and prepositions accurately extracted where present in the source?
 6. Are missing values properly set to null or [] rather than guessed or left as empty strings?
 7. Are "cefr_level", "ielts_useful", and "academic_word_list" consistent and non-guessed?
 6. SUBSTITUTION TEST: for every synonym and antonym, can it replace the headword in the example sentence of THIS sense without changing the meaning? Flag any word that fails, has the wrong part of speech, or is rare/archaic/legal (not roughly B2+). Also flag: more than 3 synonyms per sense, and any antonym that is not a real opposite of this sense listed in a standard thesaurus (invented to fill the field).
 
 Return valid JSON only:
-{{"passed": true, "issues": [{{"path": "...", "problem": "...", "fix": "..."}}]}}
-Do NOT return the full corrected JSON (keep the response short).
+{{"passed": true, "issues": [{{"path": "...", "problem": "...", "fix": "..."}}], "example_fixes": [{{"pos": "...", "sense_id": 1, "example_en": "<verbatim sentence copied from SOURCE>"}}]}}
+"example_fixes" must contain one entry per sense whose example is not verbatim in the SOURCE (empty array if none). Do NOT return the full corrected JSON (keep the response short).
 
 SOURCE TEXT:
 {source}
@@ -995,6 +995,13 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
         card['phrase_details'] = r7
         print('  P7 ok', flush=True)
 
+    # Enforce verbatim source examples BEFORE the audit: any 'dictionary'
+    # example that does not appear in the SOURCE text is downgraded to
+    # 'generated' so P8 replaces it with the real Longman sentence.
+    ndg = enforce_source_examples(card, source)
+    if ndg:
+        print(f'  example check: {ndg} misattributed example(s) downgraded', flush=True)
+
     # ---- Stage C (parallel, after P1b): P2 || P8 ----
     # P2 needs the senses produced by P1b; P8 audits those same groups.
     # They are independent of each other, so they run concurrently.
@@ -1023,6 +1030,7 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
         print('  P2 ok (all POS, merged)', flush=True)
 
     issues = []
+    example_fixes = []
     for group in card['senses_by_pos']:
         pos = group.get('pos')
         res = c.get('p8_' + pos)
@@ -1030,7 +1038,12 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
             raise res
         if not res.get('passed', True):
             issues.extend(res.get('issues', []))
+        if isinstance(res.get('example_fixes'), list):
+            example_fixes.extend(res['example_fixes'])
         print(f"  P8 ok ({pos}, issues={len(res.get('issues', []))})", flush=True)
+    if example_fixes:
+        n = apply_example_fixes(card, example_fixes, source)
+        print(f'  examples fixed with verbatim SOURCE sentences: {n}', flush=True)
     audit = {'passed': not issues, 'issues': issues}
     if issues:
         card['audit_issues'] = issues
@@ -1052,7 +1065,7 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
                   f"model={jr.get('judge_model')}, usage={JUDGE_USAGE.get(word)})", flush=True)
         except Exception as ex:
             print(f'  judge failed ({ex}) - keeping generated lists', flush=True)
-    for warn in validate_card_local(card):
+    for warn in validate_card_local(card, source):
         print('  WARN:', warn, flush=True)
     path = os.path.join(out_dir, word.strip().replace('/', '_').replace(' ', '_') + '.json')
     with open(path, 'w', encoding='utf-8') as f:
@@ -1060,6 +1073,59 @@ def run_word(word: str, source: str, out_dir: str) -> dict:
     os.remove(ck_path)
     print('  saved', path, flush=True)
     return card
+
+
+def _norm_example(text: str) -> str:
+    """Normalize for verbatim matching: lowercase, strip punctuation/quotes,
+    collapse whitespace (curly and straight apostrophes are treated alike)."""
+    t = re.sub(r'[\u2018\u2019\u02bc]', "'", str(text or ''))
+    t = re.sub(r'[^\w\s]', ' ', t, flags=re.UNICODE)
+    return ' '.join(t.lower().split())
+
+
+def enforce_source_examples(card: dict, source: str) -> int:
+    """Downgrade any 'dictionary'-source example that is NOT verbatim in the
+    SOURCE text (misattributed or fabricated) to 'generated', so P8 can
+    replace it with a real Longman example."""
+    if not source:
+        return 0
+    nsrc = _norm_example(source)
+    downgraded = 0
+    for group in card.get('senses_by_pos', []):
+        for s in group.get('senses', []):
+            for e in s.get('examples') or []:
+                if isinstance(e, dict) and e.get('source') == 'dictionary' \
+                        and _norm_example(e.get('en')) not in nsrc:
+                    e['source'] = 'generated'
+                    downgraded += 1
+    return downgraded
+
+
+def apply_example_fixes(card: dict, fixes, source: str) -> int:
+    """Apply P8's example fixes. Only examples that appear VERBATIM in the
+    SOURCE text are accepted — the fix must be the real Longman sentence."""
+    if not source or not isinstance(fixes, list):
+        return 0
+    nsrc = _norm_example(source)
+    applied = 0
+    for fx in fixes:
+        if not isinstance(fx, dict):
+            continue
+        ex = str(fx.get('example_en') or '').strip()
+        if not ex or _norm_example(ex) not in nsrc:
+            continue
+        pos, sid = fx.get('pos'), fx.get('sense_id')
+        for g in card.get('senses_by_pos', []):
+            if (g.get('pos') or '') != (pos or ''):
+                continue
+            for s in g.get('senses', []):
+                if s.get('sense_id') != sid:
+                    continue
+                exs = s.get('examples')
+                if exs and isinstance(exs[0], dict):
+                    exs[0] = {'en': ex, 'source': 'dictionary'}
+                    applied += 1
+    return applied
 
 
 POS_FA = {'noun': 'اسم', 'verb': 'فعل', 'adjective': 'صفت', 'adverb': 'قید',
@@ -1198,9 +1264,19 @@ def reconcile_card(card: dict):
             seen_syn.setdefault(key, set()).add(owner)
 
 
-def validate_card_local(card: dict):
+def validate_card_local(card: dict, source: str = ''):
     """Deterministic quality checks; returns a list of warning strings."""
     warns = []
+    if source:
+        nsrc = _norm_example(source)
+        for group in card.get('senses_by_pos', []):
+            pos = group.get('pos', '?')
+            for s in group.get('senses', []):
+                for e in s.get('examples') or []:
+                    if isinstance(e, dict) and e.get('source') == 'dictionary' \
+                            and _norm_example(e.get('en')) not in nsrc:
+                        warns.append(f"{pos}/{s.get('sense_id')}: "
+                                     f"'dictionary' example not verbatim in SOURCE")
 
     def key_of(lst):
         return tuple(sorted(w.lower() for w in _syn_words(lst)))
