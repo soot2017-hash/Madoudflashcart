@@ -1287,6 +1287,16 @@ def to_app_schema(card: dict) -> dict:
     return {'w': card.get('word', ''), 'ipa': ipa, 'senses': senses}
 
 
+def _card_active(path: str) -> bool:
+    """A card with "disabled": true counts as NOT existing for --skip-existing,
+    so the next run regenerates it in place (the old file is never deleted)."""
+    try:
+        with open(path, encoding='utf-8') as f:
+            return not json.load(f).get('disabled')
+    except Exception:
+        return True  # unreadable file: treat as existing (safe default)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--words', nargs='+', default=[])
@@ -1317,7 +1327,8 @@ def main():
         fname = word.strip().replace('/', '_').replace(' ', '_') + '.json'
         if args.skip_existing:
             hit = next((os.path.join(d, fname) for d in (args.out, args.existing_dir)
-                        if d and os.path.exists(os.path.join(d, fname))), None)
+                        if d and os.path.exists(os.path.join(d, fname))
+                        and _card_active(os.path.join(d, fname))), None)
             if hit:
                 # keep the finished card visible to downstream steps
                 # (reassert/validate/copy all read --out)
@@ -1335,7 +1346,8 @@ def main():
         pairs.append((word, open(src_path, encoding='utf-8').read()))
     if skipped:
         print(f'\n{len(skipped)} word(s) skipped (already generated): '
-              f'{" ".join(skipped)} — delete the card file to force regeneration', flush=True)
+              f'{" ".join(skipped)} — delete the card file, or set "disabled": true '
+              'in it, to force regeneration', flush=True)
 
     if pairs:
         make_llm()  # validates provider/key — skipped only when everything is done
