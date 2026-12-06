@@ -2,9 +2,9 @@
  "word": "challenge",
  "ipa_uk": "/ˈtʃæləndʒ/",
  "ipa_us": null,
- "cefr_level": "B2",
+ "cefr_level": "B1",
  "ielts_useful": true,
- "academic_word_list": "unsure",
+ "academic_word_list": true,
  "senses_by_pos": [
   {
    "pos": "noun",
@@ -12,208 +12,141 @@
     {
      "sense_id": 1,
      "definition_en": "something that tests strength, skill, or ability, especially in a way that is interesting",
-     "definition_fa": "چیزی که قدرت، مهارت یا توانایی را تست می‌کند، به ویژه به یک روش که جذاب باشد",
      "ielts_priority": "core",
      "ielts_skills": [
       "writing",
-      "speaking",
       "reading",
-      "listening"
+      "speaking"
      ],
-     "register": "neutral",
-     "grammar_pattern": "[ countable, uncountable ]",
+     "register": null,
+     "grammar_pattern": "[countable, uncountable]",
      "preposition": null,
      "usage_note": null,
      "examples": [
       {
        "en": "The company is ready to meet the challenges of the next few years.",
-       "fa": "شرکت آماده است تا با چالش‌های سال‌های آینده روبرو شود.",
        "source": "dictionary"
       },
       {
        "en": "I relish the challenge of rebuilding the club.",
-       "fa": "من از چالش بازسازی باشگاه لذت می‌برم.",
        "source": "dictionary"
       },
       {
        "en": "Martins now faces the biggest challenge of his career.",
-       "fa": "مارتینز حالا با بزرگ‌ترین چالش حرفه‌ای خود روبرو است.",
        "source": "dictionary"
       },
       {
        "en": "a new and vibrant initiative to meet the challenge of the 21st century",
-       "fa": "یک اقدام جدید و پر جنب و جوش برای پاسخگویی به چالش قرن بیست و یکم",
        "source": "dictionary"
       },
       {
        "en": "the intellectual challenge of postgraduate research",
-       "fa": "چالش فکری پژوهش‌های پسادکترا",
        "source": "dictionary"
       }
      ],
      "synonyms": [
       {
        "word": "test",
-       "nuance": "a task or situation that assesses someone's abilities or knowledge"
-      },
-      {
-       "word": "trial",
-       "nuance": "a difficult or painful experience that tests someone's endurance or patience"
+       "nuance": "a demanding situation that shows how strong or capable someone is"
       }
      ],
-     "antonyms": [
-      "easy task",
-      "simple job"
-     ]
+     "antonyms": []
     },
     {
      "sense_id": 2,
-     "definition_en": "when someone refuses to accept that someone or something is right and legal",
-     "definition_fa": "وقتی کسی قبول نمی‌کند که کسی یا چیزی درست و قانونی باشد",
-     "ielts_priority": "secondary",
+     "definition_en": "a refusal to accept that someone or something is right, legal, or authoritative",
+     "ielts_priority": "core",
      "ielts_skills": [
       "writing",
-      "speaking",
-      "reading",
-      "listening"
+      "reading"
      ],
-     "register": "neutral",
-     "grammar_pattern": "[ countable ]",
-     "preposition": null,
+     "register": null,
+     "grammar_pattern": "[countable]",
+     "preposition": "to",
      "usage_note": null,
      "examples": [
       {
        "en": "a direct challenge to the Governor’s authority",
-       "fa": "یک چالش مستقیم به قدرت فرماندار",
        "source": "dictionary"
       },
       {
        "en": "The president faces a strong challenge from nationalists.",
-       "fa": "رئیس‌جمهور با یک چالش قوی از ملی‌گرایان روبرو است.",
        "source": "dictionary"
       },
       {
        "en": "The strike represented a serious challenge to the government.",
-       "fa": "اعتصاب یک چالش جدی برای دولت نشان داد.",
        "source": "dictionary"
       },
       {
        "en": "They decided to mount a legal challenge to the decision.",
-       "fa": "آنها تصمیم گرفتند تا یک چالش قانونی به تصمیم بدهند.",
        "source": "dictionary"
       }
      ],
      "synonyms": [
-      {
-       "word": "dispute",
-       "nuance": "a disagreement or argument about something important"
-      },
-      {
-       "word": "contest",
-       "nuance": "a situation in which people or groups compete for something"
-      },
       {
        "word": "opposition",
        "nuance": "تأیید دستی کاربر — جانشین این معنی"
       }
      ],
-     "antonyms": [
-      "acceptance",
-      "approval"
-     ],
+     "antonyms": [],
      "specialized": "law"
     },
     {
      "sense_id": 3,
-     "definition_en": "when someone tries to win something or invites someone to try to beat them in a fight, competition etc",
-     "definition_fa": "وقتی کسی سعی می‌کند چیزی را ببرد یا کسی را دعوت می‌کند تا در یک مبارزه، رقابت و غیره او را شکست دهد",
+     "definition_en": "an attempt to win something or an invitation to compete in a contest or fight",
      "ielts_priority": "secondary",
      "ielts_skills": [
-      "writing",
-      "speaking",
       "reading",
-      "listening"
+      "speaking"
      ],
-     "register": "neutral",
-     "grammar_pattern": "[ countable ]",
-     "preposition": null,
+     "register": null,
+     "grammar_pattern": "[countable]",
+     "preposition": "for",
      "usage_note": null,
      "examples": [
       {
        "en": "They are ready to mount a challenge for the championship.",
-       "fa": "آنها آماده هستند تا برای قهرمانی چالش بدهند.",
        "source": "dictionary"
       },
       {
        "en": "They threw down the challenge that he couldn’t wash 40 cars in one hour (= invited him to try to do it ).",
-       "fa": "آنها چالش دادند که او نمی‌تواند 40 ماشین در یک ساعت شستشو دهد (= او را دعوت کردند تا سعی کند)",
        "source": "dictionary"
       },
       {
        "en": "The prime minister narrowly avoided a leadership challenge last year.",
-       "fa": "رئیس‌وزیر سال گذشته با دشواری از یک چالش رهبری گریخت.",
        "source": "dictionary"
-      },
-      {
-       "en": "The team is ready to accept the challenge of playing against the best in the league.",
-       "fa": "تیم آماده است تا چالش بازی با بهترین‌های لیگ را بپذیرد.",
-       "source": "generated"
-      }
-     ],
-     "synonyms": [
-      {
-       "word": "competition",
-       "nuance": "a situation in which people or groups try to be more successful than others"
-      }
-     ],
-     "antonyms": [
-      "surrender",
-      "yield"
-     ]
-    },
-    {
-     "sense_id": 4,
-     "definition_en": "a demand from someone such as a guard to stop and give proof of who you are, and an explanation of what you are doing",
-     "definition_fa": "یک درخواست از کسی مانند یک نگهبان که متوقف شود و اثبات کند که کیست و توضیح دهد که چه کاری می‌کند",
-     "ielts_priority": "peripheral",
-     "ielts_skills": [
-      "speaking",
-      "listening"
-     ],
-     "register": "neutral",
-     "grammar_pattern": "[ countable ]",
-     "preposition": null,
-     "usage_note": null,
-     "examples": [
-      {
-       "en": "We were challenged by the security guard at the gate.",
-       "fa": "ما توسط نگهبان امنیتی در دروازه چالش داده شدیم.",
-       "source": "generated"
       }
      ],
      "synonyms": [],
      "antonyms": []
     },
     {
-     "sense_id": 5,
-     "definition_en": "a statement made before the start of a court case that a juror is not acceptable",
-     "definition_fa": "یک بیان که قبل از شروع یک پرونده دادگاه می‌شود که یک هیئت منصفه قابل قبول نیست",
-     "ielts_priority": "peripheral",
+     "sense_id": 4,
+     "definition_en": "a demand from a guard to stop and provide proof of identity and purpose",
+     "ielts_priority": "supplementary",
      "ielts_skills": [
-      "reading",
-      "listening"
+      "reading"
      ],
-     "register": "formal",
-     "grammar_pattern": "[ countable ]",
+     "register": null,
+     "grammar_pattern": "[ countable",
      "preposition": null,
      "usage_note": null,
-     "examples": [
-      {
-       "en": "The lawyer made a challenge to one of the jurors.",
-       "fa": "وکیل یک چالش به یکی از هیئت منصفه داد.",
-       "source": "generated"
-      }
+     "examples": [],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 5,
+     "definition_en": "a formal objection made before a trial that a juror is not acceptable",
+     "ielts_priority": "supplementary",
+     "ielts_skills": [
+      "reading"
      ],
+     "register": null,
+     "grammar_pattern": "[ countable",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [],
      "synonyms": [
       {
        "word": "objection",
@@ -224,74 +157,74 @@
     },
     {
      "sense_id": 6,
-     "definition_en": "something difficult that you feel determined to solve or achieve",
-     "definition_fa": "چیزی که دشوار است و شما تصمیم گرفته‌اید آن را حل یا به دست آورید",
+     "definition_en": "a careful audit of cash and assets held by company employees to uncover potential dishonesty",
+     "ielts_priority": "supplementary",
+     "ielts_skills": [
+      "reading"
+     ],
+     "register": null,
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 7,
+     "definition_en": "a difficult task or problem that you are determined to solve or achieve",
      "ielts_priority": "core",
      "ielts_skills": [
       "writing",
-      "speaking",
       "reading",
-      "listening"
+      "speaking"
      ],
-     "register": "neutral",
+     "register": null,
      "grammar_pattern": null,
      "preposition": null,
      "usage_note": null,
      "examples": [
       {
        "en": "Now the company’s challenge is to work out a plan to settle its $1.5 billion in debts.",
-       "fa": "حالا چالش شرکت این است که یک برنامه برای تسویه بدهی‌های 1.5 میلیارد دلاری خود طراحی کند.",
        "source": "dictionary"
       },
       {
        "en": "Population growth is the most formidable challenge facing the nation.",
-       "fa": "روستایی شدن جمعیت بزرگ‌ترین چالش است که کشور با آن روبرو است.",
        "source": "dictionary"
-      },
-      {
-       "en": "The biggest challenge for the team is to finish the project on time.",
-       "fa": "بزرگ‌ترین چالش برای تیم این است که پروژه را در زمان مشخص به پایان برسانند.",
-       "source": "generated"
       }
      ],
      "synonyms": [
       {
-       "word": "problem",
-       "nuance": "a situation, person, or thing that is difficult to deal with or to understand"
+       "word": "obstacle",
+       "nuance": "a problem or condition that makes it difficult to make progress"
       },
       {
-       "word": "obstacle",
-       "nuance": "something that makes it difficult to achieve something"
+       "word": "hurdle",
+       "nuance": "a difficulty that must be overcome before reaching a goal"
       }
      ],
-     "antonyms": [
-      "easy task",
-      "simple job"
-     ]
+     "antonyms": []
     },
     {
-     "sense_id": 7,
-     "definition_en": "a careful check of the cash and shares etc held by the employees of a company, as part of an official check to discover if there has been any dishonesty",
-     "definition_fa": "یک بررسی دقیق از پول نقد و سهام و غیره که توسط کارمندان یک شرکت در اختیار دارند، به عنوان بخشی از یک بررسی رسمی برای کشف اینکه آیا هرگونه بی‌اعتمادی وجود داشته است",
-     "ielts_priority": "peripheral",
+     "sense_id": 8,
+     "definition_en": "a formal refusal to accept that a law or decision is right or valid",
+     "ielts_priority": "secondary",
      "ielts_skills": [
-      "reading",
-      "listening"
+      "writing",
+      "reading"
      ],
-     "register": "formal",
-     "grammar_pattern": "[ countable ]",
-     "preposition": null,
+     "register": null,
+     "grammar_pattern": null,
+     "preposition": "to",
      "usage_note": null,
      "examples": [
       {
-       "en": "The company conducted a challenge to ensure all financial records were accurate.",
-       "fa": "شرکت یک چالش انجام داد تا اطمینان حاصل کند که تمامی رکوردهای مالی دقیق هستند.",
-       "source": "generated"
+       "en": "The suit is a major challenge to Georgia’s election laws.",
+       "source": "dictionary"
       }
      ],
      "synonyms": [],
-     "antonyms": [],
-     "specialized": "finance"
+     "antonyms": []
     }
    ]
   },
@@ -301,120 +234,109 @@
     {
      "sense_id": 1,
      "definition_en": "to refuse to accept that something is right, fair, or legal",
-     "definition_fa": "از قبول اینکه چیزی درست، عادلانه یا قانونی است، امتناع کرد",
      "ielts_priority": "core",
      "ielts_skills": [
       "writing",
+      "reading",
       "speaking"
      ],
-     "register": "neutral",
+     "register": null,
      "grammar_pattern": null,
      "preposition": null,
      "usage_note": null,
      "examples": [
       {
        "en": "I challenge Dr. Carver to deny his involvement!",
-       "fa": "من دکتر کارور را به انکار مشارکتش دعوت می‌کنم!",
+       "source": "dictionary"
+      },
+      {
+       "en": "a boy with a reputation for challenging the authority of his teachers",
        "source": "dictionary"
       },
       {
        "en": "Viewpoints such as these are strongly challenged by environmentalists.",
-       "fa": "نظریه‌های مانند این‌ها به شدت توسط محیط زیست‌شناسان مورد چالش قرار می‌گیرند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "They went to the High Court to challenge the decision.",
        "source": "dictionary"
       }
      ],
      "synonyms": [
       {
        "word": "dispute",
-       "nuance": "to question the truth or validity of something"
+       "nuance": "to formally argue that something is not true, valid, or legal"
       },
       {
        "word": "contest",
-       "nuance": "to challenge the validity or truth of something"
+       "nuance": "to formally oppose an official decision, claim, or statement"
       },
       {
        "word": "question",
-       "nuance": "to express doubt about the truth or validity of something"
+       "nuance": "to express doubts about the validity or truth of something"
       }
      ],
      "antonyms": [
-      "accept",
-      "endorse"
+      "accept"
      ],
      "specialized": "law"
     },
     {
      "sense_id": 2,
-     "definition_en": "to invite someone to compete or fight against you, or to try to win something",
-     "definition_fa": "به کسی دعوت کرد تا با شما رقابت کند یا تلاش کند چیزی را ببرد",
+     "definition_en": "to invite someone to compete against you, or to try to win something",
      "ielts_priority": "secondary",
      "ielts_skills": [
+      "reading",
       "speaking"
      ],
-     "register": "neutral",
+     "register": null,
      "grammar_pattern": null,
-     "preposition": null,
+     "preposition": "to",
      "usage_note": null,
      "examples": [
       {
        "en": "After lunch, Carey challenged me to a game of tennis.",
-       "fa": "پس از ناهار، کری به من دعوت کرد تا یک بازی تنیس بزنیم.",
        "source": "dictionary"
       },
       {
        "en": "Liverpool are challenging for the title (= in a position where they could win ).",
-       "fa": "لیورپول در حال رقابت برای قهرمانی هستند (= در موقعیتی که می‌توانند برنده شوند ).",
        "source": "dictionary"
       }
      ],
-     "synonyms": [
-      {
-       "word": "defy",
-       "nuance": "to invite someone to compete or fight against you"
-      },
-      {
-       "word": "dare",
-       "nuance": "to invite someone to do something risky or difficult"
-      }
-     ],
-     "antonyms": [
-      "yield",
-      "retreat"
-     ]
+     "synonyms": [],
+     "antonyms": []
     },
     {
      "sense_id": 3,
-     "definition_en": "to test the skills or abilities of someone or something",
-     "definition_fa": "مهارتی یا توانایی کسی یا چیزی را آزمود",
-     "ielts_priority": "secondary",
+     "definition_en": "to test someone's skills, abilities, or thinking",
+     "ielts_priority": "core",
      "ielts_skills": [
       "writing",
-      "speaking"
+      "speaking",
+      "reading"
      ],
-     "register": "neutral",
+     "register": null,
      "grammar_pattern": null,
      "preposition": null,
      "usage_note": null,
      "examples": [
       {
        "en": "Every teacher ought to be challenging kids to think about current issues.",
-       "fa": "هر معلم باید کودکان را به فکر مسائل جاری وادار کند.",
        "source": "dictionary"
       },
       {
        "en": "I’m really at my best when I’m challenged.",
-       "fa": "من در بهترین حالت خود هستم وقتی چالش می‌خورم.",
        "source": "dictionary"
       }
      ],
      "synonyms": [
       {
        "word": "test",
-       "nuance": "to evaluate the abilities or skills of someone or something"
+       "nuance": "to put someone's abilities or qualities through a demanding trial"
       },
       {
-       "word": "try",
-       "nuance": "to assess the capabilities of someone or something"
+       "word": "stretch",
+       "nuance": "to require someone to use all of their abilities, intelligence, or effort"
       },
       {
        "word": "push",
@@ -429,65 +351,42 @@
        "nuance": "تأیید دستی کاربر — جانشین این معنی"
       }
      ],
-     "antonyms": [
-      "ease",
-      "simplify"
-     ]
+     "antonyms": []
     },
     {
      "sense_id": 4,
-     "definition_en": "to stop someone and demand proof of who they are, and an explanation of what they are doing",
-     "definition_fa": "کسی را متوقف کرد و از او خواست تا هویت خود را ثابت کند و توضیح دهد که چه کاری می‌کند",
-     "ielts_priority": "peripheral",
+     "definition_en": "to stop someone and demand proof of identity and an explanation of their presence",
+     "ielts_priority": "supplementary",
      "ielts_skills": [
-      "listening"
+      "reading"
      ],
-     "register": "neutral",
+     "register": null,
      "grammar_pattern": null,
      "preposition": null,
      "usage_note": null,
      "examples": [
       {
        "en": "We were challenged by the security guard at the gate.",
-       "fa": "ما توسط نگهبان امنیتی در دروازه متوقف شدیم.",
        "source": "dictionary"
-      },
-      {
-       "en": "The officer challenged the driver to show his license.",
-       "fa": "افسر راننده را متوقف کرد تا گواهی‌نامه خود را نشان دهد.",
-       "source": "generated"
       }
      ],
      "synonyms": [],
-     "antonyms": [
-      "ignore",
-      "overlook"
-     ]
+     "antonyms": []
     },
     {
      "sense_id": 5,
-     "definition_en": "to state before the start of a court case that a juror is not acceptable",
-     "definition_fa": "در آغاز یک پرونده قضایی اعلام کرد که یک داوری قابل قبول نیست",
-     "ielts_priority": "peripheral",
+     "definition_en": "to formally object before a trial that a juror should not serve",
+     "ielts_priority": "supplementary",
      "ielts_skills": [
       "reading"
      ],
-     "register": "formal",
+     "register": null,
      "grammar_pattern": null,
      "preposition": null,
      "usage_note": null,
-     "examples": [
-      {
-       "en": "The lawyer challenged the juror's impartiality.",
-       "fa": "وکیل بی‌طرفی داوری را زیر سؤال برد.",
-       "source": "generated"
-      }
-     ],
+     "examples": [],
      "synonyms": [],
-     "antonyms": [
-      "approve",
-      "accept"
-     ]
+     "antonyms": []
     }
    ]
   }
@@ -499,56 +398,30 @@
    "synonyms": [
     {
      "word": "test",
-     "nuance": "a task or situation that assesses someone's abilities or knowledge"
-    },
-    {
-     "word": "trial",
-     "nuance": "a difficult or painful experience that tests someone's endurance or patience"
+     "nuance": "a demanding situation that shows how strong or capable someone is"
     }
    ],
-   "antonyms": [
-    "easy task",
-    "simple job"
-   ],
-   "note": "Avoid 'task' as it is too general and can be used in many contexts that are not a challenge."
+   "antonyms": [],
+   "note": ""
   },
   {
    "sense_id": 2,
    "pos": "noun",
    "synonyms": [
     {
-     "word": "dispute",
-     "nuance": "a disagreement or argument about something important"
-    },
-    {
-     "word": "contest",
-     "nuance": "a situation in which people or groups compete for something"
-    },
-    {
      "word": "opposition",
      "nuance": "تأیید دستی کاربر — جانشین این معنی"
     }
    ],
-   "antonyms": [
-    "acceptance",
-    "approval"
-   ],
-   "note": "Avoid 'objection' as it is too specific and formal for general use."
+   "antonyms": [],
+   "note": ""
   },
   {
    "sense_id": 3,
    "pos": "noun",
-   "synonyms": [
-    {
-     "word": "competition",
-     "nuance": "a situation in which people or groups try to be more successful than others"
-    }
-   ],
-   "antonyms": [
-    "surrender",
-    "yield"
-   ],
-   "note": "Avoid 'contest' as it is too similar to 'challenge' in this context."
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
   },
   {
    "sense_id": 4,
@@ -572,24 +445,28 @@
   {
    "sense_id": 6,
    "pos": "noun",
-   "synonyms": [
-    {
-     "word": "problem",
-     "nuance": "a situation, person, or thing that is difficult to deal with or to understand"
-    },
-    {
-     "word": "obstacle",
-     "nuance": "something that makes it difficult to achieve something"
-    }
-   ],
-   "antonyms": [
-    "easy task",
-    "simple job"
-   ],
-   "note": "Avoid 'task' as it is too general and can be used in many contexts that are not a challenge."
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
   },
   {
    "sense_id": 7,
+   "pos": "noun",
+   "synonyms": [
+    {
+     "word": "obstacle",
+     "nuance": "a problem or condition that makes it difficult to make progress"
+    },
+    {
+     "word": "hurdle",
+     "nuance": "a difficulty that must be overcome before reaching a goal"
+    }
+   ],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 8,
    "pos": "noun",
    "synonyms": [],
    "antonyms": [],
@@ -601,41 +478,28 @@
    "synonyms": [
     {
      "word": "dispute",
-     "nuance": "to question the truth or validity of something"
+     "nuance": "to formally argue that something is not true, valid, or legal"
     },
     {
      "word": "contest",
-     "nuance": "to challenge the validity or truth of something"
+     "nuance": "to formally oppose an official decision, claim, or statement"
     },
     {
      "word": "question",
-     "nuance": "to express doubt about the truth or validity of something"
+     "nuance": "to express doubts about the validity or truth of something"
     }
    ],
    "antonyms": [
-    "accept",
-    "endorse"
+    "accept"
    ],
-   "note": "neutral register"
+   "note": ""
   },
   {
    "sense_id": 2,
    "pos": "verb",
-   "synonyms": [
-    {
-     "word": "defy",
-     "nuance": "to invite someone to compete or fight against you"
-    },
-    {
-     "word": "dare",
-     "nuance": "to invite someone to do something risky or difficult"
-    }
-   ],
-   "antonyms": [
-    "yield",
-    "retreat"
-   ],
-   "note": "neutral register"
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
   },
   {
    "sense_id": 3,
@@ -643,11 +507,11 @@
    "synonyms": [
     {
      "word": "test",
-     "nuance": "to evaluate the abilities or skills of someone or something"
+     "nuance": "to put someone's abilities or qualities through a demanding trial"
     },
     {
-     "word": "try",
-     "nuance": "to assess the capabilities of someone or something"
+     "word": "stretch",
+     "nuance": "to require someone to use all of their abilities, intelligence, or effort"
     },
     {
      "word": "push",
@@ -662,520 +526,48 @@
      "nuance": "تأیید دستی کاربر — جانشین این معنی"
     }
    ],
-   "antonyms": [
-    "ease",
-    "simplify"
-   ],
-   "note": "neutral register"
+   "antonyms": [],
+   "note": ""
   },
   {
    "sense_id": 4,
    "pos": "verb",
    "synonyms": [],
-   "antonyms": [
-    "ignore",
-    "overlook"
-   ],
-   "note": "neutral register"
+   "antonyms": [],
+   "note": ""
   },
   {
    "sense_id": 5,
    "pos": "verb",
    "synonyms": [],
-   "antonyms": [
-    "approve",
-    "accept"
-   ],
-   "note": "formal register"
+   "antonyms": [],
+   "note": ""
   }
  ],
  "patterns_by_sense": [],
- "fa_overrides": [
-  {
-   "sense_id": 1,
-   "definition_fa": "چیز یا کاری که قدرت، مهارت یا توانایی شما را به آزمون می‌داند، به ویژه به یک روش که جذاب باشد.",
-   "examples": [
-    {
-     "en": "The company is ready to meet the challenges of the next few years.",
-     "fa": "شرکت آماده است تا با چالش‌های چند سال آینده روبرو شود.",
-     "source": "dictionary"
-    },
-    {
-     "en": "I relish the challenge of rebuilding the club.",
-     "fa": "من از چالش بازسازی باشگاه لذت می‌برم.",
-     "source": "dictionary"
-    },
-    {
-     "en": "Martins now faces the biggest challenge of his career.",
-     "fa": "مارتینز اکنون با بزرگ‌ترین چالش حرفه‌ای خود روبرو است.",
-     "source": "dictionary"
-    },
-    {
-     "en": "A new and vibrant initiative to meet the challenge of the 21st century.",
-     "fa": "یک طرح نو و پرانرژی برای مواجهه با چالش‌های قرن بیست و یکم.",
-     "source": "dictionary"
-    },
-    {
-     "en": "The intellectual challenge of postgraduate research.",
-     "fa": "چالش فکری پژوهش‌های پسادکتری.",
-     "source": "dictionary"
-    }
-   ]
-  },
-  {
-   "sense_id": 2,
-   "definition_fa": "وقتی کسی قبول نمی‌کند که چیزی یا کسی درست و قانونی باشد.",
-   "examples": [
-    {
-     "en": "A direct challenge to the Governor’s authority.",
-     "fa": "یک چالش مستقیم به قدرت فرماندار.",
-     "source": "dictionary"
-    },
-    {
-     "en": "The president faces a strong challenge from nationalists.",
-     "fa": "رئیس‌جمهور با یک چالش قوی از ملی‌گرایان روبرو است.",
-     "source": "dictionary"
-    },
-    {
-     "en": "The strike represented a serious challenge to the government.",
-     "fa": "اعتصاب یک چالش جدی برای دولت نشان می‌داد.",
-     "source": "dictionary"
-    },
-    {
-     "en": "They decided to mount a legal challenge to the decision.",
-     "fa": "آن‌ها تصمیم گرفتند تا یک چالش قانونی به تصمیم بدهند.",
-     "source": "dictionary"
-    },
-    {
-     "en": "The opposition party is challenging the election results.",
-     "fa": "حزب مخالف نتایج انتخابات را چالش می‌کند.",
-     "source": "generated"
-    }
-   ]
-  },
-  {
-   "sense_id": 3,
-   "definition_fa": "وقتی کسی سعی می‌کند چیزی را ببرد یا کسی را به مبارزه، رقابت و غیره دعوت می‌کند.",
-   "examples": [
-    {
-     "en": "They are ready to mount a challenge for the championship.",
-     "fa": "آن‌ها آماده‌اند تا برای قهرمانی چالش بیاورند.",
-     "source": "dictionary"
-    },
-    {
-     "en": "They threw down the challenge that he couldn’t wash 40 cars in one hour.",
-     "fa": "آن‌ها چالش دادند که او نمی‌تواند 40 ماشین در یک ساعت شست.",
-     "source": "dictionary"
-    },
-    {
-     "en": "The prime minister narrowly avoided a leadership challenge last year.",
-     "fa": "نخست‌وزیر سال گذشته با مشکل کمی از چالش رهبری گریخت.",
-     "source": "dictionary"
-    },
-    {
-     "en": "The new team is challenging for the league title.",
-     "fa": "تیم جدید برای قهرمانی لیگ رقابت می‌کند.",
-     "source": "generated"
-    }
-   ]
-  },
-  {
-   "sense_id": 4,
-   "definition_fa": "درخواستی از کسی مانند نگهبان که توقف کند و ثابت کند که کیست و در حال انجام کاری است.",
-   "examples": [
-    {
-     "en": "The guard challenged the stranger to identify himself.",
-     "fa": "نگهبان به فرد ناشناس چالش داد تا خود را شناسایی کند.",
-     "source": "generated"
-    }
-   ]
-  },
-  {
-   "sense_id": 5,
-   "definition_fa": "یک بیان قبل از شروع یک دادگاه که یک هیئت منصفه قابل قبول نیست.",
-   "examples": [
-    {
-     "en": "The lawyer challenged the juror's impartiality.",
-     "fa": "وکیل بی‌طرفی هیئت منصفه را چالش کرد.",
-     "source": "generated"
-    }
-   ]
-  },
-  {
-   "sense_id": 6,
-   "definition_fa": "یک بررسی دقیق از پول و سهام و غیره که کارمندان یک شرکت دارند، به عنوان بخشی از یک بررسی رسمی برای کشف اینکه آیا دزدی شده است.",
-   "examples": [
-    {
-     "en": "The company conducted a challenge to ensure all assets were accounted for.",
-     "fa": "شرکت یک چالش انجام داد تا اطمینان حاصل کند که تمامی دارایی‌ها حساب شده‌اند.",
-     "source": "generated"
-    }
-   ]
-  },
-  {
-   "sense_id": 7,
-   "definition_fa": "چیز یا کاری که سخت است و شما تصمیم گرفته‌اید آن را حل یا به دست آورید.",
-   "examples": [
-    {
-     "en": "Now the company’s challenge is to work out a plan to settle its $1.5 billion in debts.",
-     "fa": "اکنون چالش شرکت این است که یک برنامه برای تسویه بدهی‌های 1.5 میلیارد دلاری خود طراحی کند.",
-     "source": "dictionary"
-    },
-    {
-     "en": "Population growth is the most formidable challenge facing the nation.",
-     "fa": "روستایی شدن جمعیت بزرگ‌ترین چالشی است که کشور با آن روبرو است.",
-     "source": "dictionary"
-    },
-    {
-     "en": "The student accepted the challenge of learning a new language.",
-     "fa": "دانش‌آموز چالش یادگیری زبان جدید را پذیرفت.",
-     "source": "generated"
-    }
-   ]
-  },
-  {
-   "sense_id": 8,
-   "definition_fa": "عدم قبول کردن اینکه چیزی درست و قانونی باشد.",
-   "examples": [
-    {
-     "en": "The suit is a major challenge to Georgia’s election laws.",
-     "fa": "پرونده یک چالش بزرگ برای قوانین انتخاباتی جورجیا است.",
-     "source": "dictionary"
-    },
-    {
-     "en": "The activist challenged the constitutionality of the new law.",
-     "fa": "فعال اجتماعی قانون اساسی بودن قانون جدید را چالش کرد.",
-     "source": "generated"
-    }
-   ]
-  },
-  {
-   "sense_id": 9,
-   "definition_fa": "عدم قبول کردن اینکه چیزی درست، عادلانه یا قانونی باشد.",
-   "examples": [
-    {
-     "en": "I challenge Dr. Carver to deny his involvement!",
-     "fa": "من دکتر کارور را به انکار مشارکتش در این کار دعوت می‌کنم!",
-     "source": "dictionary"
-    },
-    {
-     "en": "A boy with a reputation for challenging the authority of his teachers.",
-     "fa": "یک پسر با شهرت چالش کردن قدرت معلمانش.",
-     "source": "dictionary"
-    },
-    {
-     "en": "Viewpoints such as these are strongly challenged by environmentalists.",
-     "fa": "نظریه‌های مانند این توسط محیط‌بانیان با قوی چالش می‌شوند.",
-     "source": "dictionary"
-    },
-    {
-     "en": "They went to the High Court to challenge the decision.",
-     "fa": "آن‌ها به دادگاه عالی رفتند تا تصمیم را چالش کنند.",
-     "source": "dictionary"
-    },
-    {
-     "en": "The student challenged the teacher's grading method.",
-     "fa": "دانش‌آموز روش نمره‌دهی معلم را چالش کرد.",
-     "source": "generated"
-    }
-   ]
-  },
-  {
-   "sense_id": 10,
-   "definition_fa": "کسی را به رقابت یا مبارزه با شما دعوت کرد، یا سعی کرد چیزی را ببرد.",
-   "examples": [
-    {
-     "en": "After lunch, Carey challenged me to a game of tennis.",
-     "fa": "بعد از ناهار، کری به من برای بازی تنیس چالش داد.",
-     "source": "dictionary"
-    },
-    {
-     "en": "Liverpool are challenging for the title.",
-     "fa": "لیورپول برای قهرمانی رقابت می‌کنند.",
-     "source": "dictionary"
-    },
-    {
-     "en": "The new company is challenging the market leader.",
-     "fa": "شرکت جدید به رهبر بازار چالش می‌دهد.",
-     "source": "generated"
-    }
-   ]
-  },
-  {
-   "sense_id": 11,
-   "definition_fa": "مهارت یا توانایی کسی یا چیزی را به آزمون بیاورد.",
-   "examples": [
-    {
-     "en": "Every teacher ought to be challenging kids to think about current issues.",
-     "fa": "هر معلم باید کودکان را به فکر مسائل جاری بیاورد.",
-     "source": "dictionary"
-    },
-    {
-     "en": "I’m really at my best when I’m challenged.",
-     "fa": "من در بهترین حالت خود هستم وقتی چالش می‌کنم.",
-     "source": "dictionary"
-    },
-    {
-     "en": "The coach challenged the team to improve their performance.",
-     "fa": "مربی تیم را به بهبود عملکردش چالش داد.",
-     "source": "generated"
-    }
-   ]
-  },
-  {
-   "sense_id": 12,
-   "definition_fa": "کسی را متوقف کرد و از او خواست تا ثابت کند که کیست و در حال انجام کاری است.",
-   "examples": [
-    {
-     "en": "We were challenged by the security guard at the gate.",
-     "fa": "ما توسط نگهبان امنیتی در دروازه چالش داده شدیم.",
-     "source": "dictionary"
-    },
-    {
-     "en": "The police challenged the suspicious individual.",
-     "fa": "پلیس فرد مشکوک را چالش داد.",
-     "source": "generated"
-    }
-   ]
-  },
-  {
-   "sense_id": 13,
-   "definition_fa": "قبل از شروع یک دادگاه بیان کرد که یک هیئت منصفه قابل قبول نیست.",
-   "examples": [
-    {
-     "en": "The lawyer challenged the juror before the trial began.",
-     "fa": "وکیل قبل از شروع دادگاه هیئت منصفه را چالش کرد.",
-     "source": "generated"
-    }
-   ]
-  }
- ],
- "ielts_meta": {
-  "word": "challenge",
-  "cefr_level": "unknown",
-  "ielts_useful": true,
-  "academic_word_list": "unsure",
-  "top_senses": [
-   {
-    "sense_id": 1,
-    "reason_fa": "به طور کلی در زبان روزمره و در نوشتارهای آکادمیک به کار می‌رود."
-   },
-   {
-    "sense_id": 2,
-    "reason_fa": "در نوشتارهای رسمی و حقوقی به کار می‌رود."
-   }
-  ],
-  "collocations": [
-   {
-    "phrase": "face a challenge",
-    "fa": "مواجهه با یک چالش",
-    "ielts_context": "writing"
-   },
-   {
-    "phrase": "meet a challenge",
-    "fa": "پاسخ دادن به یک چالش",
-    "ielts_context": "writing"
-   },
-   {
-    "phrase": "challenge a view",
-    "fa": "چالش زدن به یک نظر",
-    "ielts_context": "writing"
-   }
-  ]
- },
+ "fa_overrides": [],
+ "ielts_meta": {},
  "word_family": [
   {
    "word": "challenge",
-   "pos": "noun",
-   "fa": "چالش"
+   "pos": "noun"
   },
   {
    "word": "challenge",
-   "pos": "verb",
-   "fa": "چالش زدن"
+   "pos": "verb"
+  },
+  {
+   "word": "challenger",
+   "pos": "noun"
   },
   {
    "word": "challenging",
-   "pos": "adjective",
-   "fa": "چالش برانگیز"
+   "pos": "adjective"
   },
   {
    "word": "unchallenged",
-   "pos": "adjective",
-   "fa": "بدون چالش"
+   "pos": "adjective"
   }
  ],
- "audit_issues": [
-  {
-   "path": "senses[0].synonyms[1]",
-   "problem": "wrong part of speech",
-   "fix": "remove 'trial'"
-  },
-  {
-   "path": "senses[0].synonyms[2]",
-   "problem": "wrong part of speech",
-   "fix": "remove 'task'"
-  },
-  {
-   "path": "senses[0].antonyms[0]",
-   "problem": "not a real opposite",
-   "fix": "remove 'easy task'"
-  },
-  {
-   "path": "senses[0].antonyms[1]",
-   "problem": "not a real opposite",
-   "fix": "remove 'simple job'"
-  },
-  {
-   "path": "senses[0].examples[3]",
-   "problem": "missing 'source': 'dictionary'",
-   "fix": "add 'source': 'dictionary'"
-  },
-  {
-   "path": "senses[0].examples[4]",
-   "problem": "missing 'source': 'dictionary'",
-   "fix": "add 'source': 'dictionary'"
-  },
-  {
-   "path": "senses[1].synonyms[2]",
-   "problem": "wrong part of speech",
-   "fix": "remove 'objection'"
-  },
-  {
-   "path": "senses[1].antonyms[0]",
-   "problem": "not a real opposite",
-   "fix": "remove 'acceptance'"
-  },
-  {
-   "path": "senses[1].antonyms[1]",
-   "problem": "not a real opposite",
-   "fix": "remove 'approval'"
-  },
-  {
-   "path": "senses[2].synonyms[0]",
-   "problem": "wrong part of speech",
-   "fix": "remove 'competition'"
-  },
-  {
-   "path": "senses[2].synonyms[1]",
-   "problem": "synonym copied from sense 2",
-   "fix": "remove 'contest'"
-  },
-  {
-   "path": "senses[2].antonyms[0]",
-   "problem": "not a real opposite",
-   "fix": "remove 'surrender'"
-  },
-  {
-   "path": "senses[2].antonyms[1]",
-   "problem": "not a real opposite",
-   "fix": "remove 'yield'"
-  },
-  {
-   "path": "senses[2].examples[3]",
-   "problem": "missing 'source': 'generated'",
-   "fix": "add 'source': 'generated'"
-  },
-  {
-   "path": "senses[3].examples[0]",
-   "problem": "missing 'source': 'dictionary'",
-   "fix": "add 'source': 'dictionary'"
-  },
-  {
-   "path": "senses[4].examples[0]",
-   "problem": "missing 'source': 'dictionary'",
-   "fix": "add 'source': 'dictionary'"
-  },
-  {
-   "path": "senses[5].examples[2]",
-   "problem": "missing 'source': 'generated'",
-   "fix": "add 'source': 'generated'"
-  },
-  {
-   "path": "senses[6].examples[0]",
-   "problem": "missing 'source': 'generated'",
-   "fix": "add 'source': 'generated'"
-  },
-  {
-   "path": "senses[0].definition_fa",
-   "problem": "not a full-sentence translation",
-   "fix": "translate the whole definition"
-  },
-  {
-   "path": "senses[1].definition_fa",
-   "problem": "not a full-sentence translation",
-   "fix": "translate the whole definition"
-  },
-  {
-   "path": "senses[2].definition_fa",
-   "problem": "not a full-sentence translation",
-   "fix": "translate the whole definition"
-  },
-  {
-   "path": "senses[3].definition_fa",
-   "problem": "not a full-sentence translation",
-   "fix": "translate the whole definition"
-  },
-  {
-   "path": "senses[4].definition_fa",
-   "problem": "not a full-sentence translation",
-   "fix": "translate the whole definition"
-  },
-  {
-   "path": "senses[5].definition_fa",
-   "problem": "not a full-sentence translation",
-   "fix": "translate the whole definition"
-  },
-  {
-   "path": "senses[6].definition_fa",
-   "problem": "not a full-sentence translation",
-   "fix": "translate the whole definition"
-  },
-  {
-   "path": "senses[0].antonyms",
-   "problem": "Antonym 'endorse' is not a real opposite of this sense listed in a standard thesaurus.",
-   "fix": "Remove 'endorse'."
-  },
-  {
-   "path": "senses[0].synonyms",
-   "problem": "More than 3 synonyms per sense.",
-   "fix": "Remove one synonym."
-  },
-  {
-   "path": "senses[1].antonyms",
-   "problem": "Antonym 'retreat' is not a real opposite of this sense listed in a standard thesaurus.",
-   "fix": "Remove 'retreat'."
-  },
-  {
-   "path": "senses[1].synonyms",
-   "problem": "Synonym 'defy' is not a real opposite of this sense listed in a standard thesaurus.",
-   "fix": "Remove 'defy'."
-  },
-  {
-   "path": "senses[2].antonyms",
-   "problem": "Antonym 'simplify' is not a real opposite of this sense listed in a standard thesaurus.",
-   "fix": "Remove 'simplify'."
-  },
-  {
-   "path": "senses[2].synonyms",
-   "problem": "More than 3 synonyms per sense.",
-   "fix": "Remove one synonym."
-  },
-  {
-   "path": "senses[3].examples[1]",
-   "problem": "Example is not from the source.",
-   "fix": "Mark as 'source': 'generated'."
-  },
-  {
-   "path": "senses[4].examples[0]",
-   "problem": "Example is not from the source.",
-   "fix": "Mark as 'source': 'generated'."
-  },
-  {
-   "path": "senses[4].antonyms",
-   "problem": "Antonym 'approve' is not a real opposite of this sense listed in a standard thesaurus.",
-   "fix": "Remove 'approve'."
-  }
- ],
- "disabled": true
+ "audit_issues": []
 }
