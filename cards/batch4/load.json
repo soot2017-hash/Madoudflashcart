@@ -1126,5 +1126,6 @@
    "problem": "'insert' fails the substitution test in the example 'Did you load it with 200 or 400 film?'. 'Load' in this sense allows the device/container as the direct object with a 'with' phrase, whereas 'insert' only takes the inserted item as the direct object and cannot govern 'with [item]' (*'insert it with film').",
    "fix": "Remove 'insert' from synonyms and set 'synonyms' to []."
   }
- ]
+ ],
+ "disabled": true
 }

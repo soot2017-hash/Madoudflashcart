@@ -370,5 +370,6 @@
    "problem": "Awkward literal phrasing",
    "fix": "Use natural Persian phrasing"
   }
- ]
+ ],
+ "disabled": true
 }
