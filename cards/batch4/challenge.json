@@ -1176,5 +1176,6 @@
    "problem": "Antonym 'approve' is not a real opposite of this sense listed in a standard thesaurus.",
    "fix": "Remove 'approve'."
   }
- ]
+ ],
+ "disabled": true
 }
