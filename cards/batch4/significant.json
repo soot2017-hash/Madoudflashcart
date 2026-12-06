@@ -42,10 +42,6 @@
      ],
      "synonyms": [
       {
-       "word": "major",
-       "nuance": ""
-      },
-      {
        "word": "crucial",
        "nuance": ""
       }
@@ -139,10 +135,6 @@
    "sense_id": 1,
    "pos": "adjective",
    "synonyms": [
-    {
-     "word": "major",
-     "nuance": ""
-    },
     {
      "word": "crucial",
      "nuance": ""
