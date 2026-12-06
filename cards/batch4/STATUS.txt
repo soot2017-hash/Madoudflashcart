@@ -1,5 +1,5 @@
-run_id: 47627644575
-event: workflow_dispatch
+run_id: 47638161203
+event: push
 llm_provider: gemini
 judge_provider: gemini (gemini-3.8-flash)
 words: load challenge significant
@@ -8,11 +8,11 @@ steps:
   install:  success
   diagnose: success
   fetch:    success
-  generate: success
-  reassert: success
-  validate: success
-  copy:     success
-  commit:   success
+  generate: failure
+  reassert: skipped
+  validate: skipped
+  copy:     skipped
+  commit:   skipped
 models_available_to_key:
 models available to this key: 67
   models/gemini-2.5-flash-preview-tts
@@ -83,31 +83,26 @@ models available to this key: 67
   models/lyria-realtime-exp
   models/gemini-decision-1
 generate_log_last_30_lines:
-skip challenge: card already exists (cards/batch4/challenge.json)
-skip significant: card already exists (cards/batch4/significant.json)
-
-2 word(s) skipped (already generated): challenge significant — delete the card file to force regeneration
-== load ==
-  gen | load | gemini-3.8-flash | OK (attempt 1, fails_so_far=0)
-  P1a ok (2 POS groups)
-  gen | load | gemini-3.8-flash | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 1/6 will_retry=True
-  gen | load | gemini-3.8-flash | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 1/6 will_retry=True
-  gen | load | gemini-3.8-flash | OK (attempt 1, fails_so_far=0)
-  gen | load | gemini-3.8-flash | OK (attempt 2, fails_so_far=1)
-  gen | load | gemini-3.8-flash | OK (attempt 2, fails_so_far=1)
-  gen | load | gemini-3.8-flash | OK (attempt 1, fails_so_far=0)
-  P1b ok (noun, 9 senses)
-  P1b ok (verb, 7 senses)
-  P3 skipped (P1B already extracts patterns/prepositions)
-  P4 ok (all POS, merged)
-  P5+P6 ok (merged)
-  gen | load | gemini-3.8-flash | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 1/6 will_retry=True
-  gen | load | gemini-3.8-flash | OK (attempt 1, fails_so_far=0)
-  gen | load | gemini-3.8-flash | OK (attempt 2, fails_so_far=1)
-  gen | load | gemini-3.8-flash | OK (attempt 1, fails_so_far=0)
-  P2 ok (all POS, merged)
-  P8 ok (noun, issues=3)
-  P8 ok (verb, issues=1)
-  reconcile (POS/frequency/duplicate lists)...
-  saved /tmp/batch/load.json
-done
+== load == source: 16 senses, 37 longman examples
+  gen | ? | gemini-3.8-flash | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 1/4 will_retry=True
+  gen | ? | gemini-3.8-flash | TimeoutError HTTP | attempt 2/4 will_retry=True
+  gen | ? | gemini-3.8-flash | TimeoutError HTTP | attempt 3/4 will_retry=True
+  gen | ? | gemini-3.8-flash | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 4/4 will_retry=False
+  gen | ? | gemini-3.8-flash | giving up after 4 attempts
+  gen | ? | gemini-flash-latest | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 1/4 will_retry=True
+  gen | ? | gemini-flash-latest | TimeoutError HTTP | attempt 2/4 will_retry=True
+  gen | ? | gemini-flash-latest | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 3/4 will_retry=True
+  gen | ? | gemini-flash-latest | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 4/4 will_retry=False
+  gen | ? | gemini-flash-latest | giving up after 4 attempts
+Traceback (most recent call last):
+  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_fast.py", line 264, in <module>
+    main()
+  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_fast.py", line 219, in main
+    out = jparse_safe(llm(build_prompt(word, src)))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 797, in <lambda>
+    return lambda prompt, retries=4: call_gemini(key, prompt, retries)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Madoudflashcart/Madoudflashcart/tools/card_pipeline.py", line 437, in call_gemini
+    raise RuntimeError(
+RuntimeError: gemini gen failed for word '?' on all models (fails=8, last: HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later)
