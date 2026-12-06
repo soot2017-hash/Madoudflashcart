@@ -1,8 +1,8 @@
-run_id: 47535972904
+run_id: 47627644575
 event: workflow_dispatch
 llm_provider: gemini
 judge_provider: gemini (gemini-3.8-flash)
-words: reduce gradually
+words: load challenge significant
 preflight: success
 steps:
   install:  success
@@ -83,8 +83,31 @@ models available to this key: 67
   models/lyria-realtime-exp
   models/gemini-decision-1
 generate_log_last_30_lines:
-skip reduce: card already exists (cards/batch4/reduce.json)
-skip gradually: card already exists (cards/batch4/gradually.json)
+skip challenge: card already exists (cards/batch4/challenge.json)
+skip significant: card already exists (cards/batch4/significant.json)
 
-2 word(s) skipped (already generated): reduce gradually — delete the card file to force regeneration
+2 word(s) skipped (already generated): challenge significant — delete the card file to force regeneration
+== load ==
+  gen | load | gemini-3.8-flash | OK (attempt 1, fails_so_far=0)
+  P1a ok (2 POS groups)
+  gen | load | gemini-3.8-flash | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 1/6 will_retry=True
+  gen | load | gemini-3.8-flash | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 1/6 will_retry=True
+  gen | load | gemini-3.8-flash | OK (attempt 1, fails_so_far=0)
+  gen | load | gemini-3.8-flash | OK (attempt 2, fails_so_far=1)
+  gen | load | gemini-3.8-flash | OK (attempt 2, fails_so_far=1)
+  gen | load | gemini-3.8-flash | OK (attempt 1, fails_so_far=0)
+  P1b ok (noun, 9 senses)
+  P1b ok (verb, 7 senses)
+  P3 skipped (P1B already extracts patterns/prepositions)
+  P4 ok (all POS, merged)
+  P5+P6 ok (merged)
+  gen | load | gemini-3.8-flash | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 1/6 will_retry=True
+  gen | load | gemini-3.8-flash | OK (attempt 1, fails_so_far=0)
+  gen | load | gemini-3.8-flash | OK (attempt 2, fails_so_far=1)
+  gen | load | gemini-3.8-flash | OK (attempt 1, fails_so_far=0)
+  P2 ok (all POS, merged)
+  P8 ok (noun, issues=3)
+  P8 ok (verb, issues=1)
+  reconcile (POS/frequency/duplicate lists)...
+  saved /tmp/batch/load.json
 done
