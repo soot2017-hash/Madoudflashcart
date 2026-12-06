@@ -49,9 +49,15 @@
       {
        "word": "contrast",
        "nuance": "emphasize differences"
+      },
+      {
+       "word": "analyze",
+       "nuance": "examine in detail"
       }
      ],
-     "antonyms": []
+     "antonyms": [
+      "ignore"
+     ]
     },
     {
      "sense_id": 2,
@@ -83,20 +89,7 @@
        "source": "dictionary"
       }
      ],
-     "synonyms": [
-      {
-       "word": "measure up",
-       "nuance": "be equal or superior to"
-      },
-      {
-       "word": "match",
-       "nuance": "be equal to"
-      },
-      {
-       "word": "rival",
-       "nuance": "be equal or superior to"
-      }
-     ],
+     "synonyms": [],
      "antonyms": []
     }
    ]
@@ -143,9 +136,25 @@
     {
      "word": "contrast",
      "nuance": "emphasize differences"
+    },
+    {
+     "word": "analyze",
+     "nuance": "examine in detail"
+    },
+    {
+     "word": "examine",
+     "nuance": null
+    },
+    {
+     "word": "evaluate",
+     "nuance": "assess the value or quality"
     }
    ],
-   "antonyms": [],
+   "antonyms": [
+    "ignore",
+    "overlook",
+    "disregard"
+   ],
    "note": "In formal contexts, 'compare' can also mean 'to be similar to' (e.g., 'Her work compares favorably with that of her peers.')."
   },
   {
@@ -161,11 +170,18 @@
      "nuance": "be equal to"
     },
     {
+     "word": "stand up to",
+     "nuance": "be equal or superior to"
+    },
+    {
      "word": "rival",
      "nuance": "be equal or superior to"
     }
    ],
-   "antonyms": [],
+   "antonyms": [
+    "differ",
+    "dissimilar"
+   ],
    "note": "This sense is often used with 'with' or 'to'."
   },
   {
@@ -175,6 +191,14 @@
     {
      "word": "comparison",
      "nuance": null
+    },
+    {
+     "word": "analysis",
+     "nuance": "detailed examination"
+    },
+    {
+     "word": "evaluation",
+     "nuance": "assessment of value or quality"
     }
    ],
    "antonyms": [],

@@ -1,30 +1,59 @@
 # Card batch: generate + judge + validate, then commit ONLY to the PR #5
 # branch (cards/batch4/). Never touches main content.
 #
+# Provider: workflow_dispatch input "provider" (gemini | cloudflare, default
+# gemini). The chosen provider is used for BOTH generation and judging.
+# Preflight fails LOUDLY (exit 1) if the chosen provider's secrets are empty —
+# the provider is never switched silently. Providers used are logged in
+# STATUS.txt (llm_provider / judge_provider).
+#
+# Cloudflare secrets read (with fallbacks): CF_TOKEN || CLOUDFLARE_API_TOKEN
+# and CF_ACCOUNT || CLOUDFLARE_ACCOUNT_ID. Gemini: GEMINI_API_KEY || GEMINI_KEY.
+#
 # Triggers:
-#   - workflow_dispatch (manual, inputs as before)
+#   - workflow_dispatch (manual, inputs below)
 #   - push to main touching ONLY .github/triggers/card-batch.run
 #     (first line of that file = words; default "reduce gradually")
-# Nothing else may trigger it. Key only via x-goog-api-key header, never
-# printed; STATUS.txt is secret-safe (no keys, no full URLs).
+# Nothing else may trigger it. Keys never printed; STATUS.txt is secret-safe.
 
 name: card-batch (generate + judge + validate)
 
 on:
   workflow_dispatch:
     inputs:
+      provider:
+        description: 'LLM provider for generation AND judging (gemini | cloudflare)'
+        required: true
+        default: 'gemini'
+      engine:
+        description: 'Card engine (fast = 1 LLM call/word, verbatim Longman examples | full = legacy multi-step pipeline)'
+        required: false
+        default: 'fast'
       words:
         description: 'Space-separated headwords (review batch only)'
         required: true
-        default: 'reduce demonstrate challenge benefit advantage significant essential efficient significantly gradually'
+        default: 'load challenge significant'
+      judge_on:
+        description: 'Run the syn/ant judge (1 = on, 0 = off)'
+        required: false
+        default: '0'
       judge_model:
-        description: 'Primary Gemini model (fallback: gemini-flash-latest)'
-        required: true
+        description: 'Gemini model — ONLY used when provider=gemini'
+        required: false
         default: 'gemini-3.8-flash'
+      cf_model:
+        description: 'Cloudflare model for generation — ONLY when provider=cloudflare'
+        required: false
+        default: '@cf/mistralai/mistral-small-3.1-24b-instruct'
+      cf_judge_model:
+        description: 'Cloudflare model for judging — ONLY when provider=cloudflare'
+        required: false
+        default: '@cf/meta/llama-3.3-70b-instruct-fp8-fast'
       diagnose_models:
-        description: 'List Gemini models available to this key (before the batch)'
+        description: 'List Gemini models available to this key (gemini only)'
         required: false
         default: 'true'
+
   push:
     branches: [main]
     paths: ['.github/triggers/card-batch.run']
@@ -52,11 +81,20 @@ jobs:
           if [ "${{ github.event_name }}" = "push" ]; then
             git fetch origin main --depth 1
             line="$(git show FETCH_HEAD:.github/triggers/card-batch.run 2>/dev/null | head -1 | tr -d '\r' | xargs || true)"
-            [ -n "$line" ] || line="reduce gradually"
+            [ -n "$line" ] || line="load challenge significant"
             echo "words=$line" >> "$GITHUB_OUTPUT"
           else
             echo "words=${{ github.event.inputs.words }}" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Resolve provider (fail loudly on unknown value)
+        id: resolve
+        run: |
+          p="${{ github.event.inputs.provider || 'gemini' }}"
+          case "$p" in
+            gemini|cloudflare) echo "provider=$p" >> "$GITHUB_OUTPUT" ;;
+            *) echo "FATAL: unknown provider '$p' (allowed: gemini | cloudflare)"; exit 1 ;;
+          esac
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -67,9 +105,27 @@ jobs:
         id: install
         run: pip install -r tools/requirements.txt
 
-      - name: Diagnose - list Gemini models available to this key
+      - name: Preflight (chosen provider's secrets must exist — fail loud)
+        id: preflight
+        env:
+          P: ${{ steps.resolve.outputs.provider }}
+          GEMINI_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_KEY }}
+          CF_TOKEN: ${{ secrets.CF_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CF_ACCOUNT || secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          case "$P" in
+            gemini)
+              [ -n "$GEMINI_KEY" ] || { echo 'FATAL: provider=gemini but GEMINI secret is empty'; exit 1; }
+              echo "preflight: gemini key present" ;;
+            cloudflare)
+              [ -n "$CF_TOKEN" ]   || { echo 'FATAL: provider=cloudflare but CF_TOKEN is empty'; exit 1; }
+              [ -n "$CF_ACCOUNT" ] || { echo 'FATAL: provider=cloudflare but CF_ACCOUNT is empty'; exit 1; }
+              echo "preflight: cloudflare creds present" ;;
+          esac
+
+      - name: Diagnose - list Gemini models available to this key (gemini only)
         id: diagnose
-        if: ${{ github.event.inputs.diagnose_models != 'false' }}
+        if: ${{ steps.resolve.outputs.provider == 'gemini' && github.event.inputs.diagnose_models != 'false' }}
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_KEY }}
         run: |
@@ -99,18 +155,30 @@ jobs:
       - name: Generate + judge cards
         id: generate
         env:
+          P: ${{ steps.resolve.outputs.provider }}
           GEMINI_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_KEY }}
-          LLM_PROVIDER: 'gemini'
+          CF_TOKEN: ${{ secrets.CF_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CF_ACCOUNT || secrets.CLOUDFLARE_ACCOUNT_ID }}
+          LLM_PROVIDER: ${{ steps.resolve.outputs.provider }}
           WORDS: ${{ steps.trig.outputs.words }}
           GEMINI_MODEL: ${{ github.event.inputs.judge_model || 'gemini-3.8-flash' }}
           GEMINI_MODEL_FALLBACK: 'gemini-flash-latest'
-          JUDGE_ON: '1'
-          JUDGE_PROVIDER: 'gemini'
-          JUDGE_MODEL: ${{ github.event.inputs.judge_model || 'gemini-3.8-flash' }}
+          CF_MODEL: ${{ github.event.inputs.cf_model || '@cf/mistralai/mistral-small-3.1-24b-instruct' }}
+          CF_MODEL_JUDGE: ${{ github.event.inputs.cf_judge_model || '@cf/meta/llama-3.3-70b-instruct-fp8-fast' }}
+          JUDGE_ON: ${{ github.event.inputs.judge_on || '0' }}
+          JUDGE_PROVIDER: ${{ steps.resolve.outputs.provider }}
+          JUDGE_MODEL: ${{ steps.resolve.outputs.provider == 'gemini' && (github.event.inputs.judge_model || 'gemini-3.8-flash') || '' }}
         run: |
           set -o pipefail
-          python3 tools/card_pipeline.py \
+          if [ "${{ github.event.inputs.engine || 'fast' }}" = "full" ]; then
+            ENGINE=tools/card_pipeline.py
+          else
+            ENGINE=tools/card_fast.py
+          fi
+          echo "engine: $ENGINE"
+          python3 $ENGINE \
             --words $WORDS \
+            --skip-existing \
             --source-dir /tmp/sources --out /tmp/batch 2>&1 | tee /tmp/generate.log
 
       - name: Reassert user-approved syn/ant
@@ -133,11 +201,13 @@ jobs:
 
       - name: Commit batch to PR branch only
         id: commit
+        env:
+          P: ${{ steps.resolve.outputs.provider }}
         run: |
           git config user.name "card-bot"
           git config user.email "actions@users.noreply.github.com"
           git add cards/batch4
-          git commit -m "batch4 cards (judge=gemini/${{ github.event.inputs.judge_model || 'gemini-3.8-flash' }}): ${{ steps.trig.outputs.words }}" || echo "nothing to commit"
+          git commit -m "batch4 cards (provider=$P): ${{ steps.trig.outputs.words }}" || echo "nothing to commit"
           git checkout -B vibe/card-quality-fix-015372
           git pull --rebase origin vibe/card-quality-fix-015372
           git push origin HEAD:vibe/card-quality-fix-015372
@@ -147,11 +217,17 @@ jobs:
         if: always()
         env:
           RUN_ID: ${{ github.run_id }}
+          P: ${{ steps.resolve.outputs.provider }}
+          CFJ: ${{ github.event.inputs.cf_judge_model || '@cf/meta/llama-3.3-70b-instruct-fp8-fast' }}
+          GJ: ${{ github.event.inputs.judge_model || 'gemini-3.8-flash' }}
         run: |
           {
             echo "run_id: $RUN_ID"
             echo "event: ${{ github.event_name }}"
+            echo "llm_provider: $P"
+            echo "judge_provider: $P ($([ "$P" = 'cloudflare' ] && echo "$CFJ" || echo "$GJ"))"
             echo "words: ${{ steps.trig.outputs.words }}"
+            echo "preflight: ${{ steps.preflight.conclusion }}"
             echo "steps:"
             echo "  install:  ${{ steps.install.conclusion }}"
             echo "  diagnose: ${{ steps.diagnose.conclusion }}"
@@ -162,7 +238,7 @@ jobs:
             echo "  copy:     ${{ steps.copy.conclusion }}"
             echo "  commit:   ${{ steps.commit.conclusion }}"
             echo "models_available_to_key:"
-            if [ -f /tmp/diagnose_models.txt ]; then cat /tmp/diagnose_models.txt; else echo "  (diagnose did not run or failed)"; fi
+            if [ -f /tmp/diagnose_models.txt ]; then cat /tmp/diagnose_models.txt; else echo "  (diagnose did not run or is gemini-only)"; fi
             echo "generate_log_last_30_lines:"
             if [ -f /tmp/generate.log ]; then tail -30 /tmp/generate.log; else echo "  (no generate log)"; fi
           } > /tmp/STATUS.txt
