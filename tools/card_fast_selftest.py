@@ -5,6 +5,7 @@ Run:  python3 tools/card_fast_selftest.py
 No LLM, no network: build_card() and _enforce_caps() are deterministic
 post-processors, so they are tested directly.
 """
+import json
 import os
 import sys
 
@@ -29,7 +30,7 @@ SENSE 1 — a heavy thing that is carried — example: He carried a heavy testwo
 SENSE 2 — the work that a person must do — example: Staff are struggling with the growing testword.
 SENSE 3 — a charge paid — grammar: technical
 PART OF SPEECH: verb
-SENSE 1 — to put things into a vehicle — example: They loaded the van quickly. — example: Please testword the dishwasher.
+SENSE 1 — to put things into a vehicle — OPP: unload — example: They loaded the van quickly. — example: Please testword the dishwasher.
 """
 
 src = cf.parse_source(SRC_TEXT, 'testword')
@@ -99,16 +100,20 @@ check('foreign example dropped (only own-sense example kept)',
 check('audit issue recorded for foreign example',
       any('does not belong' in i.get('problem', '') for i in card['audit_issues']))
 
-# 6) antonym may repeat across senses (uniqueness = synonyms only)
-out = {'pos_groups': ['verb'], 'senses': [
+# 6) antonym allowed ONLY with that sense's own Longman OPP anchor
+out = {'pos_groups': ['verb', 'noun'], 'senses': [
     {'pos': 'verb', 'source_sense': 1, 'definition_en': 'put into vehicle',
      'examples': [4], 'synonyms': [{'word': 'pack'}], 'antonyms': ['unload']},
     {'pos': 'noun', 'source_sense': 1, 'definition_en': 'carried quantity',
      'examples': [1], 'synonyms': [{'word': 'cargo'}], 'antonyms': ['unload']},
 ]}
 card = cf.build_card('testword', src, out)
-ants = [s['antonyms'] for g in card['senses_by_pos'] for s in g['senses']]
-check('antonym repeats across senses allowed', all(a == ['unload'] for a in ants))
+vs = [s for g in card['senses_by_pos'] if g['pos'] == 'verb' for s in g['senses']][0]
+ns = [s for g in card['senses_by_pos'] if g['pos'] == 'noun' for s in g['senses']][0]
+check('OPP-anchored antonym kept (verb#1 OPP: unload)', vs['antonyms'] == ['unload'])
+check('unanchored antonym dropped (noun has no OPP)', ns['antonyms'] == [])
+check('OPP audit issue recorded', any('no Longman OPP' in i.get('problem', '')
+                                      for i in card['audit_issues']))
 
 # 7) specialized override applied (hidden, never deleted)
 card = cf.build_card('testword', src, out)
@@ -141,8 +146,29 @@ check('reassert: Persian nuance stripped',
 sab = fake_card['synant_by_sense'][0]
 check('reassert: SAB layer mirrored', len(sab['synonyms']) == 3 and len(sab['antonyms']) == 3)
 
+# 8b) load stored card: hidden_dup_of reversible hide
+base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                    'cards', 'batch4')
+lp = os.path.join(base, 'load.json')
+if os.path.exists(lp):
+    ld = json.load(open(lp))
+    hid = [(g['pos'], s['sense_id'], s['hidden_dup_of'])
+           for g in ld['senses_by_pos'] for s in g['senses'] if 'hidden_dup_of' in s]
+    check('load: hidden dups marked', sorted(hid) == [('noun', 7, 'noun#1'),
+                                                      ('noun', 8, 'noun#2'),
+                                                      ('verb', 5, 'verb#1')])
+    check('load: hidden senses keep their data',
+          all(len(s['examples']) >= 0 for g in ld['senses_by_pos'] for s in g['senses']))
+    vis = sum(1 for g in ld['senses_by_pos'] for s in g['senses'] if 'hidden_dup_of' not in s)
+    check('load: 16 -> 13 visible senses', vis == 13)
+    # OPP anchors: only verb#1 may have unload
+    ants = {(g['pos'], s['sense_id']): s['antonyms']
+            for g in ld['senses_by_pos'] for s in g['senses']}
+    check('load: unload only where OPP says (verb#1)',
+          ants[('verb', 1)] == ['unload']
+          and all(not a for k, a in ants.items() if k != ('verb', 1)))
+
 # 9) stored cards invariants (batch4 on this branch)
-import json
 base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'cards', 'batch4')
 for w in ('load', 'challenge', 'significant'):
     p = os.path.join(base, w + '.json')

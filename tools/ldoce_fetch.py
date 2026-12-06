@@ -75,6 +75,11 @@ def extract(html: str, word: str) -> str:
             defn = sense.select_one(".DEF")
             if defn:
                 parts.append(clean(defn))
+            for opp in sense.select(".OPP"):
+                t = clean(opp).replace("\u200f", "")
+                t = re.sub(r'^OPP\s*', '', t).strip()
+                if t:
+                    parts.append(f"OPP: {t}")
             gram = sense.select_one(".GRAM")
             if gram:
                 parts.append(f"[grammar: {clean(gram)}]")

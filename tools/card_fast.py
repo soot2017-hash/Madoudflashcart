@@ -38,6 +38,14 @@ SPECIALIZED_OVERRIDES = {
     ('challenge', 'noun', 6): 'finance',
 }
 
+# (word, pos, sense_id) -> 'pos#id' of the kept sense: near-duplicate senses
+# hidden from the app view (reversible — remove the field to restore).
+HIDDEN_DUP_OVERRIDES = {
+    ('load', 'noun', 7): 'noun#1',
+    ('load', 'noun', 8): 'noun#2',
+    ('load', 'verb', 5): 'verb#1',
+}
+
 
 # ---------------------------------------------------------------- source parse
 def parse_source(text: str, word: str) -> dict:
@@ -78,20 +86,23 @@ def parse_source(text: str, word: str) -> dict:
             parts = [p.strip() for p in rest.split(' — ')]
             definition = ''
             grammar = None
-            examples, collos = [], []
+            examples, collos, opps = [], [], []
             for p in parts:
                 if p.startswith('example: '):
                     ex_n += 1
                     examples.append({'id': ex_n, 'en': p[len('example: '):].strip()})
                 elif p.startswith('collocation: '):
                     collos.append(p[len('collocation: '):].strip())
+                elif p.startswith('OPP: '):
+                    opps.append(p[len('OPP: '):].strip())
                 elif p.startswith('[grammar:'):
                     grammar = p.strip('[]').replace('grammar:', '').strip()
                 elif not definition:
                     definition = p
             d['senses'].append({'pos': cur_pos or '?', 'num': num,
                                 'definition': definition, 'grammar': grammar,
-                                'examples': examples, 'collocations': collos})
+                                'examples': examples, 'collocations': collos,
+                                'opps': opps})
     return d
 
 
@@ -185,8 +196,14 @@ def build_card(word: str, src: dict, out_json: dict) -> dict:
             if not w:
                 continue
             w = w.strip()
-            # antonyms: cap + rejected filter + disjoint from THIS sense's
-            # synonyms only (cross-sense uniqueness applies to synonyms alone)
+            # antonyms: ONLY where the Longman OPP of THIS sense says so
+            # (OPP anchor required; cap 3; disjoint from this sense's synonyms)
+            opp_ok = {o.lower() for o in (src_s.get('opps') or [])}
+            if w.lower() not in opp_ok:
+                audit.append({'path': f'{pos}/{num}.antonyms',
+                              'problem': f'antonym {w!r} has no Longman OPP '
+                                         f'anchor for this sense \u2014 dropped'})
+                continue
             if w.lower() in REJECTED_SYNONYMS or \
                     w.lower() in {y['word'].lower() for y in syns}:
                 continue
@@ -238,6 +255,9 @@ def build_card(word: str, src: dict, out_json: dict) -> dict:
             dom = SPECIALIZED_OVERRIDES.get((word, g['pos'], s['sense_id']))
             if dom:
                 s['specialized'] = dom
+            dup = HIDDEN_DUP_OVERRIDES.get((word, g['pos'], s['sense_id']))
+            if dup:
+                s['hidden_dup_of'] = dup  # reversible hide, never deleted
     return card
 
 

@@ -212,7 +212,8 @@
        "nuance": ""
       }
      ],
-     "antonyms": []
+     "antonyms": [],
+     "hidden_dup_of": "noun#1"
     },
     {
      "sense_id": 8,
@@ -243,7 +244,8 @@
       }
      ],
      "antonyms": [],
-     "specialized": "technical"
+     "specialized": "technical",
+     "hidden_dup_of": "noun#2"
     },
     {
      "sense_id": 9,
@@ -408,9 +410,7 @@
       }
      ],
      "synonyms": [],
-     "antonyms": [
-      "unload"
-     ]
+     "antonyms": []
     },
     {
      "sense_id": 5,
@@ -431,9 +431,8 @@
       }
      ],
      "synonyms": [],
-     "antonyms": [
-      "unload"
-     ]
+     "antonyms": [],
+     "hidden_dup_of": "verb#1"
     },
     {
      "sense_id": 6,
@@ -614,18 +613,14 @@
    "sense_id": 4,
    "pos": "verb",
    "synonyms": [],
-   "antonyms": [
-    "unload"
-   ],
+   "antonyms": [],
    "note": ""
   },
   {
    "sense_id": 5,
    "pos": "verb",
    "synonyms": [],
-   "antonyms": [
-    "unload"
-   ],
+   "antonyms": [],
    "note": ""
   },
   {
