@@ -1,8 +1,8 @@
-run_id: 47650165482
+run_id: 47659852049
 event: push
 llm_provider: gemini
 judge_provider: gemini (gemini-3.8-flash)
-words: load challenge significant
+words: benefit reduce
 preflight: success
 steps:
   install:  success
@@ -83,25 +83,7 @@ models available to this key: 67
   models/lyria-realtime-exp
   models/gemini-decision-1
 generate_log_last_30_lines:
-== load == source: 16 senses, 37 longman examples
-  gen | ? | gemini-3.8-flash | OK (attempt 1, fails_so_far=0)
-  WARN: noun/6: no example
-  saved /tmp/batch/load.json (2 POS, 37 verbatim longman examples)
-== challenge == source: 13 senses, 24 longman examples
-  gen | ? | gemini-3.8-flash | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 1/4 will_retry=True
-  gen | ? | gemini-3.8-flash | TimeoutError HTTP | attempt 2/4 will_retry=True
-  gen | ? | gemini-3.8-flash | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 3/4 will_retry=True
-  gen | ? | gemini-3.8-flash | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 4/4 will_retry=False
-  gen | ? | gemini-3.8-flash | giving up after 4 attempts
-  gen | ? | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 1/4 will_retry=True
-  gen | ? | gemini-flash-latest | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 2/4 will_retry=True
-  gen | ? | gemini-flash-latest | OK (attempt 3, fails_so_far=6)
-  WARN: noun/4: no example
-  WARN: noun/5: no example
-  WARN: noun/6: no example
-  WARN: verb/5: no example
-  saved /tmp/batch/challenge.json (2 POS, 24 verbatim longman examples)
-== significant == source: 3 senses, 9 longman examples
-  gen | ? | gemini-3.8-flash | HTTPError HTTP 429 {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, | attempt 1/4 will_retry=True
-  gen | ? | gemini-3.8-flash | OK (attempt 2, fails_so_far=1)
-  saved /tmp/batch/significant.json (1 POS, 9 verbatim longman examples)
+skip benefit: card already exists (cards/batch4/benefit.json)
+skip reduce: card already exists (cards/batch4/reduce.json)
+
+2 word(s) skipped: benefit reduce
