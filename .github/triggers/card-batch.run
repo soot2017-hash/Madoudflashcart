@@ -1,2 +1,2 @@
 load challenge significant
-v11 (full 10 cards, skip-existing — quota reset run)
+retry run (after Gemini 503 saturation) — words: load challenge significant
