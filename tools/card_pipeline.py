@@ -1351,6 +1351,8 @@ def to_app_schema(card: dict) -> dict:
                 if not isinstance(prep, list):
                     prep = [p.strip() for p in str(prep).split(',') if p.strip()]
                 sense['prep'] = prep
+            if s.get('hidden_dup_of'):
+                continue  # reversible hide: sense stays in the source JSON
             if s.get('specialized'):
                 sense['sp'] = s['specialized']
                 specialized.append(sense)

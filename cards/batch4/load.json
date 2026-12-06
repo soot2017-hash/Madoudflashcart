@@ -23,26 +23,22 @@
      "usage_note": null,
      "examples": [
       {
+       "en": "The plane was carrying a full load of fuel.",
+       "source": "dictionary"
+      },
+      {
        "en": "a load of wood",
        "source": "dictionary"
       },
       {
        "en": "The lorry had shed its load (= the load had fallen off ).",
        "source": "dictionary"
-      },
-      {
-       "en": "The plane was carrying a full load of fuel.",
-       "source": "dictionary"
       }
      ],
      "synonyms": [
       {
        "word": "cargo",
-       "nuance": "refers specifically to goods carried on a ship, aircraft, or large vehicle"
-      },
-      {
-       "word": "freight",
-       "nuance": "refers to commercial goods transported in bulk"
+       "nuance": ""
       }
      ],
      "antonyms": []
@@ -61,11 +57,11 @@
      "usage_note": null,
      "examples": [
       {
-       "en": "The computer couldn’t handle the load and crashed.",
+       "en": "Hans has a heavy teaching load this semester.",
        "source": "dictionary"
       },
       {
-       "en": "Hans has a heavy teaching load this semester.",
+       "en": "The computer couldn’t handle the load and crashed.",
        "source": "dictionary"
       },
       {
@@ -79,12 +75,8 @@
      ],
      "synonyms": [
       {
-       "word": "workload",
-       "nuance": "specifically denotes the scheduled amount of work allocated to a person or system"
-      },
-      {
        "word": "burden",
-       "nuance": "emphasizes that the work is oppressive, exhausting, or difficult to endure"
+       "nuance": ""
       }
      ],
      "antonyms": []
@@ -115,12 +107,7 @@
        "source": "dictionary"
       }
      ],
-     "synonyms": [
-      {
-       "word": "burden",
-       "nuance": "emphasizes emotional strain or difficulty carried over time"
-      }
-     ],
+     "synonyms": [],
      "antonyms": []
     },
     {
@@ -156,24 +143,15 @@
      "usage_note": null,
      "examples": [
       {
-       "en": "a load-bearing wall",
-       "source": "dictionary"
-      },
-      {
        "en": "It increased the load on the wheels.",
        "source": "dictionary"
-      }
-     ],
-     "synonyms": [
-      {
-       "word": "weight",
-       "nuance": "denotes the physical heaviness of an object exerting force downward"
       },
       {
-       "word": "strain",
-       "nuance": "emphasizes the mechanical force or stress placed on the supporting material"
+       "en": "a load-bearing wall",
+       "source": "dictionary"
       }
      ],
+     "synonyms": [],
      "antonyms": [],
      "specialized": "technical"
     },
@@ -225,15 +203,12 @@
      ],
      "synonyms": [
       {
-       "word": "cargo",
-       "nuance": "refers to commercial freight carried by a vehicle or ship"
-      },
-      {
        "word": "shipment",
-       "nuance": "refers to a specific batch of goods sent together"
+       "nuance": ""
       }
      ],
-     "antonyms": []
+     "antonyms": [],
+     "hidden_dup_of": "noun#1"
     },
     {
      "sense_id": 8,
@@ -260,11 +235,12 @@
      "synonyms": [
       {
        "word": "volume",
-       "nuance": "stresses the total quantity or throughput of traffic or tasks"
+       "nuance": ""
       }
      ],
      "antonyms": [],
-     "specialized": "technical"
+     "specialized": "technical",
+     "hidden_dup_of": "noun#2"
     },
     {
      "sense_id": 9,
@@ -294,11 +270,11 @@
      "synonyms": [
       {
        "word": "fee",
-       "nuance": "a standard payment made for professional advice or service"
+       "nuance": ""
       },
       {
        "word": "charge",
-       "nuance": "a generic amount of money demanded for goods or services"
+       "nuance": ""
       }
      ],
      "antonyms": [],
@@ -351,11 +327,7 @@
      "synonyms": [
       {
        "word": "pack",
-       "nuance": "emphasizes arranging items neatly and compactly into a container"
-      },
-      {
-       "word": "fill",
-       "nuance": "focuses on making a space completely full of items"
+       "nuance": ""
       }
      ],
      "antonyms": [
@@ -383,12 +355,7 @@
        "source": "dictionary"
       }
      ],
-     "synonyms": [
-      {
-       "word": "insert",
-       "nuance": "a formal, neutral word for placing an object inside a slot or mechanism"
-      }
-     ],
+     "synonyms": [],
      "antonyms": []
     },
     {
@@ -438,9 +405,7 @@
       }
      ],
      "synonyms": [],
-     "antonyms": [
-      "unload"
-     ]
+     "antonyms": []
     },
     {
      "sense_id": 5,
@@ -461,9 +426,8 @@
       }
      ],
      "synonyms": [],
-     "antonyms": [
-      "unload"
-     ]
+     "antonyms": [],
+     "hidden_dup_of": "verb#1"
     },
     {
      "sense_id": 6,
@@ -485,7 +449,7 @@
      "synonyms": [
       {
        "word": "install",
-       "nuance": "refers to setting up software on a device so that it is ready for use"
+       "nuance": ""
       }
      ],
      "antonyms": []
@@ -521,11 +485,7 @@
    "synonyms": [
     {
      "word": "cargo",
-     "nuance": "refers specifically to goods carried on a ship, aircraft, or large vehicle"
-    },
-    {
-     "word": "freight",
-     "nuance": "refers to commercial goods transported in bulk"
+     "nuance": ""
     }
    ],
    "antonyms": [],
@@ -536,12 +496,8 @@
    "pos": "noun",
    "synonyms": [
     {
-     "word": "workload",
-     "nuance": "specifically denotes the scheduled amount of work allocated to a person or system"
-    },
-    {
      "word": "burden",
-     "nuance": "emphasizes that the work is oppressive, exhausting, or difficult to endure"
+     "nuance": ""
     }
    ],
    "antonyms": [],
@@ -550,12 +506,7 @@
   {
    "sense_id": 3,
    "pos": "noun",
-   "synonyms": [
-    {
-     "word": "burden",
-     "nuance": "emphasizes emotional strain or difficulty carried over time"
-    }
-   ],
+   "synonyms": [],
    "antonyms": [],
    "note": ""
   },
@@ -569,16 +520,7 @@
   {
    "sense_id": 5,
    "pos": "noun",
-   "synonyms": [
-    {
-     "word": "weight",
-     "nuance": "denotes the physical heaviness of an object exerting force downward"
-    },
-    {
-     "word": "strain",
-     "nuance": "emphasizes the mechanical force or stress placed on the supporting material"
-    }
-   ],
+   "synonyms": [],
    "antonyms": [],
    "note": ""
   },
@@ -587,19 +529,15 @@
    "pos": "noun",
    "synonyms": [],
    "antonyms": [],
-   "note": ""
+   "note": "no example in Longman entry"
   },
   {
    "sense_id": 7,
    "pos": "noun",
    "synonyms": [
     {
-     "word": "cargo",
-     "nuance": "refers to commercial freight carried by a vehicle or ship"
-    },
-    {
      "word": "shipment",
-     "nuance": "refers to a specific batch of goods sent together"
+     "nuance": ""
     }
    ],
    "antonyms": [],
@@ -611,7 +549,7 @@
    "synonyms": [
     {
      "word": "volume",
-     "nuance": "stresses the total quantity or throughput of traffic or tasks"
+     "nuance": ""
     }
    ],
    "antonyms": [],
@@ -623,11 +561,11 @@
    "synonyms": [
     {
      "word": "fee",
-     "nuance": "a standard payment made for professional advice or service"
+     "nuance": ""
     },
     {
      "word": "charge",
-     "nuance": "a generic amount of money demanded for goods or services"
+     "nuance": ""
     }
    ],
    "antonyms": [],
@@ -639,11 +577,7 @@
    "synonyms": [
     {
      "word": "pack",
-     "nuance": "emphasizes arranging items neatly and compactly into a container"
-    },
-    {
-     "word": "fill",
-     "nuance": "focuses on making a space completely full of items"
+     "nuance": ""
     }
    ],
    "antonyms": [
@@ -654,12 +588,7 @@
   {
    "sense_id": 2,
    "pos": "verb",
-   "synonyms": [
-    {
-     "word": "insert",
-     "nuance": "a formal, neutral word for placing an object inside a slot or mechanism"
-    }
-   ],
+   "synonyms": [],
    "antonyms": [],
    "note": ""
   },
@@ -674,18 +603,14 @@
    "sense_id": 4,
    "pos": "verb",
    "synonyms": [],
-   "antonyms": [
-    "unload"
-   ],
+   "antonyms": [],
    "note": ""
   },
   {
    "sense_id": 5,
    "pos": "verb",
    "synonyms": [],
-   "antonyms": [
-    "unload"
-   ],
+   "antonyms": [],
    "note": ""
   },
   {
@@ -694,7 +619,7 @@
    "synonyms": [
     {
      "word": "install",
-     "nuance": "refers to setting up software on a device so that it is ready for use"
+     "nuance": ""
     }
    ],
    "antonyms": [],

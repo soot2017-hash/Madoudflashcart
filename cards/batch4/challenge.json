@@ -24,11 +24,11 @@
      "usage_note": null,
      "examples": [
       {
-       "en": "The company is ready to meet the challenges of the next few years.",
+       "en": "I relish the challenge of rebuilding the club.",
        "source": "dictionary"
       },
       {
-       "en": "I relish the challenge of rebuilding the club.",
+       "en": "The company is ready to meet the challenges of the next few years.",
        "source": "dictionary"
       },
       {
@@ -44,12 +44,7 @@
        "source": "dictionary"
       }
      ],
-     "synonyms": [
-      {
-       "word": "test",
-       "nuance": "a demanding situation that shows how strong or capable someone is"
-      }
-     ],
+     "synonyms": [],
      "antonyms": []
     },
     {
@@ -66,6 +61,10 @@
      "usage_note": null,
      "examples": [
       {
+       "en": "The strike represented a serious challenge to the government.",
+       "source": "dictionary"
+      },
+      {
        "en": "a direct challenge to the Governor’s authority",
        "source": "dictionary"
       },
@@ -74,22 +73,12 @@
        "source": "dictionary"
       },
       {
-       "en": "The strike represented a serious challenge to the government.",
-       "source": "dictionary"
-      },
-      {
        "en": "They decided to mount a legal challenge to the decision.",
        "source": "dictionary"
       }
      ],
-     "synonyms": [
-      {
-       "word": "opposition",
-       "nuance": "تأیید دستی کاربر — جانشین این معنی"
-      }
-     ],
-     "antonyms": [],
-     "specialized": "law"
+     "synonyms": [],
+     "antonyms": []
     },
     {
      "sense_id": 3,
@@ -147,12 +136,7 @@
      "preposition": null,
      "usage_note": null,
      "examples": [],
-     "synonyms": [
-      {
-       "word": "objection",
-       "nuance": "تأیید دستی کاربر — جانشین این معنی"
-      }
-     ],
+     "synonyms": [],
      "antonyms": []
     },
     {
@@ -168,7 +152,8 @@
      "usage_note": null,
      "examples": [],
      "synonyms": [],
-     "antonyms": []
+     "antonyms": [],
+     "specialized": "finance"
     },
     {
      "sense_id": 7,
@@ -193,16 +178,7 @@
        "source": "dictionary"
       }
      ],
-     "synonyms": [
-      {
-       "word": "obstacle",
-       "nuance": "a problem or condition that makes it difficult to make progress"
-      },
-      {
-       "word": "hurdle",
-       "nuance": "a difficulty that must be overcome before reaching a goal"
-      }
-     ],
+     "synonyms": [],
      "antonyms": []
     },
     {
@@ -246,7 +222,7 @@
      "usage_note": null,
      "examples": [
       {
-       "en": "I challenge Dr. Carver to deny his involvement!",
+       "en": "They went to the High Court to challenge the decision.",
        "source": "dictionary"
       },
       {
@@ -256,29 +232,19 @@
       {
        "en": "Viewpoints such as these are strongly challenged by environmentalists.",
        "source": "dictionary"
-      },
-      {
-       "en": "They went to the High Court to challenge the decision.",
-       "source": "dictionary"
       }
      ],
      "synonyms": [
       {
        "word": "dispute",
-       "nuance": "to formally argue that something is not true, valid, or legal"
+       "nuance": ""
       },
       {
        "word": "contest",
-       "nuance": "to formally oppose an official decision, claim, or statement"
-      },
-      {
-       "word": "question",
-       "nuance": "to express doubts about the validity or truth of something"
+       "nuance": ""
       }
      ],
-     "antonyms": [
-      "accept"
-     ],
+     "antonyms": [],
      "specialized": "law"
     },
     {
@@ -321,34 +287,18 @@
      "usage_note": null,
      "examples": [
       {
-       "en": "Every teacher ought to be challenging kids to think about current issues.",
+       "en": "I’m really at my best when I’m challenged.",
        "source": "dictionary"
       },
       {
-       "en": "I’m really at my best when I’m challenged.",
+       "en": "Every teacher ought to be challenging kids to think about current issues.",
        "source": "dictionary"
       }
      ],
      "synonyms": [
       {
-       "word": "test",
-       "nuance": "to put someone's abilities or qualities through a demanding trial"
-      },
-      {
        "word": "stretch",
-       "nuance": "to require someone to use all of their abilities, intelligence, or effort"
-      },
-      {
-       "word": "push",
-       "nuance": "تأیید دستی کاربر — جانشین این معنی"
-      },
-      {
-       "word": "encourage",
-       "nuance": "تأیید دستی کاربر — جانشین این معنی"
-      },
-      {
-       "word": "stimulate",
-       "nuance": "تأیید دستی کاربر — جانشین این معنی"
+       "nuance": ""
       }
      ],
      "antonyms": []
@@ -395,24 +345,14 @@
   {
    "sense_id": 1,
    "pos": "noun",
-   "synonyms": [
-    {
-     "word": "test",
-     "nuance": "a demanding situation that shows how strong or capable someone is"
-    }
-   ],
+   "synonyms": [],
    "antonyms": [],
    "note": ""
   },
   {
    "sense_id": 2,
    "pos": "noun",
-   "synonyms": [
-    {
-     "word": "opposition",
-     "nuance": "تأیید دستی کاربر — جانشین این معنی"
-    }
-   ],
+   "synonyms": [],
    "antonyms": [],
    "note": ""
   },
@@ -428,40 +368,26 @@
    "pos": "noun",
    "synonyms": [],
    "antonyms": [],
-   "note": ""
+   "note": "no example in Longman entry"
   },
   {
    "sense_id": 5,
    "pos": "noun",
-   "synonyms": [
-    {
-     "word": "objection",
-     "nuance": "تأیید دستی کاربر — جانشین این معنی"
-    }
-   ],
+   "synonyms": [],
    "antonyms": [],
-   "note": ""
+   "note": "no example in Longman entry"
   },
   {
    "sense_id": 6,
    "pos": "noun",
    "synonyms": [],
    "antonyms": [],
-   "note": ""
+   "note": "no example in Longman entry"
   },
   {
    "sense_id": 7,
    "pos": "noun",
-   "synonyms": [
-    {
-     "word": "obstacle",
-     "nuance": "a problem or condition that makes it difficult to make progress"
-    },
-    {
-     "word": "hurdle",
-     "nuance": "a difficulty that must be overcome before reaching a goal"
-    }
-   ],
+   "synonyms": [],
    "antonyms": [],
    "note": ""
   },
@@ -478,20 +404,14 @@
    "synonyms": [
     {
      "word": "dispute",
-     "nuance": "to formally argue that something is not true, valid, or legal"
+     "nuance": ""
     },
     {
      "word": "contest",
-     "nuance": "to formally oppose an official decision, claim, or statement"
-    },
-    {
-     "word": "question",
-     "nuance": "to express doubts about the validity or truth of something"
+     "nuance": ""
     }
    ],
-   "antonyms": [
-    "accept"
-   ],
+   "antonyms": [],
    "note": ""
   },
   {
@@ -506,24 +426,8 @@
    "pos": "verb",
    "synonyms": [
     {
-     "word": "test",
-     "nuance": "to put someone's abilities or qualities through a demanding trial"
-    },
-    {
      "word": "stretch",
-     "nuance": "to require someone to use all of their abilities, intelligence, or effort"
-    },
-    {
-     "word": "push",
-     "nuance": "تأیید دستی کاربر — جانشین این معنی"
-    },
-    {
-     "word": "encourage",
-     "nuance": "تأیید دستی کاربر — جانشین این معنی"
-    },
-    {
-     "word": "stimulate",
-     "nuance": "تأیید دستی کاربر — جانشین این معنی"
+     "nuance": ""
     }
    ],
    "antonyms": [],
@@ -541,7 +445,7 @@
    "pos": "verb",
    "synonyms": [],
    "antonyms": [],
-   "note": ""
+   "note": "no example in Longman entry"
   }
  ],
  "patterns_by_sense": [],

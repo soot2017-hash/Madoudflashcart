@@ -40,20 +40,9 @@
        "source": "dictionary"
       }
      ],
-     "synonyms": [
-      {
-       "word": "major",
-       "nuance": "emphasizes being very large or important in comparison with others"
-      },
-      {
-       "word": "crucial",
-       "nuance": "stresses that something is decisively important to the success or outcome"
-      }
-     ],
+     "synonyms": [],
      "antonyms": [
-      "insignificant",
-      "minor",
-      "unimportant"
+      "insignificant"
      ]
     },
     {
@@ -89,21 +78,15 @@
      "synonyms": [
       {
        "word": "considerable",
-       "nuance": "focuses on being large in amount, extent, or degree"
+       "nuance": ""
       },
       {
        "word": "substantial",
-       "nuance": "emphasizes large size, quantity, or value that carries real substance"
-      },
-      {
-       "word": "noticeable",
-       "nuance": "focuses on being easily observed or detected"
+       "nuance": ""
       }
      ],
      "antonyms": [
-      "negligible",
-      "insignificant",
-      "marginal"
+      "insignificant"
      ]
     },
     {
@@ -126,7 +109,7 @@
      "synonyms": [
       {
        "word": "meaningful",
-       "nuance": "communicates an unspoken, shared feeling or intention through facial expressions"
+       "nuance": ""
       }
      ],
      "antonyms": []
@@ -138,20 +121,9 @@
   {
    "sense_id": 1,
    "pos": "adjective",
-   "synonyms": [
-    {
-     "word": "major",
-     "nuance": "emphasizes being very large or important in comparison with others"
-    },
-    {
-     "word": "crucial",
-     "nuance": "stresses that something is decisively important to the success or outcome"
-    }
-   ],
+   "synonyms": [],
    "antonyms": [
-    "insignificant",
-    "minor",
-    "unimportant"
+    "insignificant"
    ],
    "note": ""
   },
@@ -161,21 +133,15 @@
    "synonyms": [
     {
      "word": "considerable",
-     "nuance": "focuses on being large in amount, extent, or degree"
+     "nuance": ""
     },
     {
      "word": "substantial",
-     "nuance": "emphasizes large size, quantity, or value that carries real substance"
-    },
-    {
-     "word": "noticeable",
-     "nuance": "focuses on being easily observed or detected"
+     "nuance": ""
     }
    ],
    "antonyms": [
-    "negligible",
-    "insignificant",
-    "marginal"
+    "insignificant"
    ],
    "note": ""
   },
@@ -185,7 +151,7 @@
    "synonyms": [
     {
      "word": "meaningful",
-     "nuance": "communicates an unspoken, shared feeling or intention through facial expressions"
+     "nuance": ""
     }
    ],
    "antonyms": [],
