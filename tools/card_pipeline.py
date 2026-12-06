@@ -5,7 +5,7 @@ Pipeline per word:
   P1 main lexicographer (word + SOURCE TEXT -> full JSON, senses grouped by POS)
   P2 synonyms/antonyms per sense (substitution test, no blind copying)
   P3 preposition & grammar pattern extraction (source-only)
-  P4 examples + natural Persian translation
+  P4 examples (English only)
   P5 IELTS level, priority & collocations
   P6 word family
   P7 phrasal verbs / phrases (when applicable)
@@ -42,7 +42,7 @@ from concurrent.futures import ThreadPoolExecutor
 GEMINI_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.5-flash-lite')
 POLLINATIONS_API = 'https://text.pollinations.ai/openai'
 
-P1A = """You are an expert lexicographer and IELTS vocabulary specialist building flashcards for a Persian-speaking IELTS learner.
+P1A = """You are an expert lexicographer and IELTS vocabulary specialist building English-only flashcards for an IELTS learner.
 
 STRICT RULES:
 1. Rely ONLY on the provided SOURCE TEXT (primarily Longman / LDOCE, plus optional Cambridge, Oxford, or Collocations data). Never invent definitions, grammar patterns, prepositions, or IPA pronunciations. If a source field is missing, return null (or [] for arrays)-never guess.
@@ -62,14 +62,14 @@ STEP A - return ONLY the word-level skeleton:
 SOURCE TEXT:
 {source}"""
 
-P1B = """You are an expert lexicographer and IELTS vocabulary specialist building flashcards for a Persian-speaking IELTS learner.
+P1B = """You are an expert lexicographer and IELTS vocabulary specialist building English-only flashcards for an IELTS learner.
 
 STRICT RULES:
 1. Rely ONLY on the provided SOURCE TEXT. Never invent definitions, grammar patterns, prepositions, or IPA pronunciations. If a source field is missing, return null (or [] for arrays)-never guess.
 2. Output ONE valid JSON object only: the senses for the part of speech "{pos}" ONLY.
 
 For each sense of "{word}" as "{pos}", tag it with:
-"sense_id" (int, starting at 1 for this POS), "definition_en" (faithful to source, lightly simplified without altering meaning), "definition_fa" (natural Persian that translates the WHOLE definition - never a single word like a bare noun; must convey every part of the definition), "ielts_priority" ("core"|"secondary"|"peripheral"), "ielts_skills" (subset of ["writing","speaking","reading","listening"]), "register" ("formal"|"informal"|"academic"|"neutral"|null), "grammar_pattern" (from source or null), "preposition" (or null), "usage_note" (or null), "examples" (array of {{"en","fa","source":"dictionary"|"generated"}} - source examples first; EVERY sense MUST end up with at least one example and EVERY example MUST have a Persian "fa" translation; if the source has no example for this sense, generate exactly ONE natural B2-level example with "source":"generated"), "synonyms" (array of {{"word","nuance"}} - ONLY words that substitute for THIS exact sense, with the SAME part of speech as the sense, common modern words only (roughly B2 and above; NEVER rare, archaic, dialectal, vulgar, legal or technical-jargon words), each one you know from Longman Thesaurus, Cambridge, or Collins. SUBSTITUTION TEST (mandatory for every candidate): can this word replace the headword in the example sentence of THIS sense without changing the meaning? If not, remove it. [] if none truly fit - never guess and never reuse another sense's list), "antonyms" (array of strings - include a word ONLY if a standard thesaurus lists it as a real opposite of THIS exact sense; same POS and register/strength as the sense; NEVER invent an antonym to fill the field; [] if none).
+"sense_id" (int, starting at 1 for this POS), "definition_en" (faithful to source, lightly simplified without altering meaning), "ielts_priority" ("core"|"secondary"|"peripheral"), "ielts_skills" (subset of ["writing","speaking","reading","listening"]), "register" ("formal"|"informal"|"academic"|"neutral"|null), "grammar_pattern" (from source or null), "preposition" (or null), "usage_note" (or null), "examples" (array of {{"en","source":"dictionary"|"generated"}} - source examples first; EVERY sense MUST end up with at least one example; if the source has no example for this sense, generate exactly ONE natural B2-level example with "source":"generated"), "synonyms" (array of {{"word","nuance"}} - ONLY words that substitute for THIS exact sense, with the SAME part of speech as the sense, common modern words only (roughly B2 and above; NEVER rare, archaic, dialectal, vulgar, legal or technical-jargon words), each one you know from Longman Thesaurus, Cambridge, or Collins. SUBSTITUTION TEST (mandatory for every candidate): can this word replace the headword in the example sentence of THIS sense without changing the meaning? If not, remove it. [] if none truly fit - never guess and never reuse another sense's list), "antonyms" (array of strings - include a word ONLY if a standard thesaurus lists it as a real opposite of THIS exact sense; same POS and register/strength as the sense; NEVER invent an antonym to fill the field; [] if none).
 
 Return valid JSON only:
 {{ "pos": "{pos}", "senses": [ ... ] }}
@@ -112,22 +112,20 @@ SOURCE:
 P4 = """For each sense of "{word}" with part of speech "{pos}" in the SOURCE below:
 1. Keep every existing dictionary example unchanged in "en" and set "source": "dictionary".
 2. If a sense has NO example in the source, write ONE natural B2-level example sentence and set "source": "generated".
-3. Persian rule: write the Persian translation as a full-sentence translation of the WHOLE definition or example - never a single word. Fluent, natural Persian capturing the exact meaning in context; never word-for-word. Avoid mixed RTL/LTR punctuation glitches.
 
 Return valid JSON only:
-{{ "results": [ {{"sense_id": 1, "definition_fa": "...", "examples": [{{"en": "...", "fa": "...", "source": "dictionary"}}]}} ] }}
+{{ "results": [ {{"sense_id": 1, "examples": [{{"en": "...", "source": "dictionary"}}]}} ] }}
 
 SOURCE:
 {source}"""
 
 P4ALL = """For EVERY sense of "{word}" (all parts of speech) in the SOURCE below:
 1. Keep every existing dictionary example unchanged in "en" and set "source": "dictionary".
-2. EVERY sense MUST end up with at least one example and EVERY example MUST have a Persian "fa" translation. If a sense has NO example in the source, write ONE natural B2-level example sentence and set "source": "generated".
-3. Persian rule: "definition_fa" must be a full-sentence translation of the WHOLE definition - never a single word (e.g. for "load" the noun sense is never just "بار"). Fluent, natural Persian capturing the exact meaning in context; never word-for-word. Avoid mixed RTL/LTR punctuation glitches.
-4. Number the senses with "sense_id" in source order, continuing across parts of speech.
+2. EVERY sense MUST end up with at least one example. If a sense has NO example in the source, write ONE natural B2-level example sentence and set "source": "generated".
+3. Number the senses with "sense_id" in source order, continuing across parts of speech.
 
 Return valid JSON only:
-{{ "results": [ {{"sense_id": 1, "definition_fa": "...", "examples": [{{"en": "...", "fa": "...", "source": "dictionary"}}]}} ] }}
+{{ "results": [ {{"sense_id": 1, "examples": [{{"en": "...", "source": "dictionary"}}]}} ] }}
 
 SOURCE:
 {source}"""
@@ -136,13 +134,13 @@ P5 = """Given "{word}" and its senses/source below, determine IELTS metadata wit
 - "cefr_level": dictionary/CEFR evidence if present, otherwise "unknown".
 - "ielts_useful": true only if common/useful in IELTS; otherwise false.
 - "academic_word_list": true only if confirmed in Coxhead's AWL, false if not, "unsure" if uncertain.
-- "top_senses": the 1 to 2 sense_ids most worth studying first, with a brief reason in Persian.
+- "top_senses": the 1 to 2 sense_ids most worth studying first, with a brief reason in English.
 - "collocations": up to 3 high-value collocations grounded in the source when available.
 
 Return valid JSON only:
 {{"word": "{word}", "cefr_level": "unknown", "ielts_useful": true, "academic_word_list": "unsure",
-  "top_senses": [{{"sense_id": 1, "reason_fa": "..."}}],
-  "collocations": [{{"phrase": "...", "fa": "...", "ielts_context": "writing"}}]}}
+  "top_senses": [{{"sense_id": 1, "reason": "..."}}],
+  "collocations": [{{"phrase": "...", "ielts_context": "writing"}}]}}
 
 SOURCE:
 {source}"""
@@ -151,24 +149,23 @@ P6 = """Provide the common, real-world word family of "{word}" (noun, verb, adje
 
 RULES:
 - Include only real, usable words—avoid obscure or archaic forms.
-- Keep each Persian gloss concise and natural.
 
 Return valid JSON only:
-{{ "word_family": [ {{"word": "...", "pos": "...", "fa": "..."}} ] }}"""
+{{ "word_family": [ {{"word": "...", "pos": "..."}} ] }}"""
 
 P56 = """Given "{word}" and its senses/source below, return BOTH the IELTS metadata and the word family without guessing:
 - "cefr_level": dictionary/CEFR evidence if present, otherwise "unknown".
 - "ielts_useful": true only if common/useful in IELTS; otherwise false.
 - "academic_word_list": true only if confirmed in Coxhead's AWL, false if not, "unsure" if uncertain.
-- "top_senses": the 1 to 2 sense_ids most worth studying first, with a brief reason in Persian.
+- "top_senses": the 1 to 2 sense_ids most worth studying first, with a brief reason in English.
 - "collocations": up to 3 high-value collocations grounded in the source when available.
-- "word_family": common, real-world family words (noun, verb, adjective, adverb, and common negative/prefixed forms); include only real, usable words—avoid obscure or archaic forms; keep each Persian gloss concise and natural.
+- "word_family": common, real-world family words (noun, verb, adjective, adverb, and common negative/prefixed forms); include only real, usable words—avoid obscure or archaic forms.
 
 Return valid JSON only:
 {{"word": "{word}", "cefr_level": "unknown", "ielts_useful": true, "academic_word_list": "unsure",
-  "top_senses": [{{"sense_id": 1, "reason_fa": "..."}}],
-  "collocations": [{{"phrase": "...", "fa": "...", "ielts_context": "writing"}}],
-  "word_family": [{{"word": "...", "pos": "...", "fa": "..."}}]}}
+  "top_senses": [{{"sense_id": 1, "reason": "..."}}],
+  "collocations": [{{"phrase": "...", "ielts_context": "writing"}}],
+  "word_family": [{{"word": "...", "pos": "..."}}]}}
 
 SOURCE:
 {source}"""
@@ -178,7 +175,7 @@ P7 = """"{word}" is a phrase or phrasal verb. Using ONLY the SOURCE below, retur
 RULES:
 - Include "type": "phrasal_verb"|"phrase", "word": "{word}", "ipa_uk", "ipa_us", "register", and "senses".
 - For phrasal verbs, specify "separability": "separable"|"inseparable"|"always_separated"|"not_applicable"|"unknown" based on the source.
-- Include grammar pattern, one example per sense with natural Persian translation ("source": "dictionary" or "generated" only if missing). Persian rule: write each Persian translation as a full-sentence translation of the WHOLE definition or example - never a single word.
+- Include grammar pattern and one example per sense ("source": "dictionary" or "generated" only if missing).
 - Do not invent facts missing from the source; use null or [] when absent.
 
 Return valid JSON only.
@@ -193,11 +190,9 @@ CHECKLIST:
 2. Does every synonym and antonym match the exact sense meaning and part of speech?
 3. Are all definitions, patterns, and "dictionary" examples faithful to the source, and are any non-source examples clearly marked "source": "generated"?
 4. Are grammar patterns and prepositions accurately extracted where present in the source?
-5. Is all Persian natural, accurate for the sense, and free of awkward literal phrasing or broken punctuation?
 6. Are missing values properly set to null or [] rather than guessed or left as empty strings?
 7. Are "cefr_level", "ielts_useful", and "academic_word_list" consistent and non-guessed?
-8. SUBSTITUTION TEST: for every synonym and antonym, can it replace the headword in the example sentence of THIS sense without changing the meaning? Flag any word that fails, has the wrong part of speech, or is rare/archaic/legal (not roughly B2+). Also flag: more than 3 synonyms per sense, and any antonym that is not a real opposite of this sense listed in a standard thesaurus (invented to fill the field).
-9. Is every "definition_fa" and example "fa" a full-sentence translation of the WHOLE definition/example, never a single word?
+6. SUBSTITUTION TEST: for every synonym and antonym, can it replace the headword in the example sentence of THIS sense without changing the meaning? Flag any word that fails, has the wrong part of speech, or is rare/archaic/legal (not roughly B2+). Also flag: more than 3 synonyms per sense, and any antonym that is not a real opposite of this sense listed in a standard thesaurus (invented to fill the field).
 
 Return valid JSON only:
 {{"passed": true, "issues": [{{"path": "...", "problem": "...", "fix": "..."}}]}}
@@ -1220,9 +1215,6 @@ def validate_card_local(card: dict):
                 warns.append(f'{pos}/{sid}: definition_fa is a single word (must translate the whole definition): {fa}')
             if not s.get('examples'):
                 warns.append(f'{pos}/{sid}: no example')
-            for ex in s.get('examples') or []:
-                if isinstance(ex, dict) and not str(ex.get('fa') or '').strip():
-                    warns.append(f'{pos}/{sid}: example without Persian translation')
             key = key_of(s.get('synonyms'))
             if key:
                 others = [f'{p}/{i}' for (p, i) in seen_syn.get(key, set())
