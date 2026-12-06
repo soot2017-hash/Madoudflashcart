@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Validate rich-card JSON files against the card-quality rules.
 
-Local checks (always): every sense has an example with a Persian
-translation, definition_fa translates the whole definition (not one word),
-no two senses share an identical synonym list, synonyms are unique.
+Local checks (always): every sense has an English example, no two
+senses share an identical synonym list, synonyms are unique. Persian
+fields (definition_fa, example fa) are legacy: checked only when present.
 
 Online checks (--online, via Datamuse): each synonym/antonym must carry a
 part-of-speech tag matching the sense and a frequency consistent with a
@@ -144,13 +144,8 @@ def check_card(card, online=False, source_text=None):
             if fa and len(fa.split()) < 2:
                 errors.append(f'{sid}: definition_fa a single word ("{fa}") - '
                               'must translate the whole definition')
-            if not fa:
-                errors.append(f'{sid}: definition_fa empty')
             if not s.get('examples'):
                 errors.append(f'{sid}: no example')
-            for ex in s.get('examples') or []:
-                if not str(ex.get('fa') or '').strip():
-                    errors.append(f'{sid}: example without Persian translation')
             if source_text is not None:
                 de = str(s.get('definition_en') or '').strip()
                 if de and not source_faithful(source_text, de):
