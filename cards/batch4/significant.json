@@ -40,12 +40,7 @@
        "source": "dictionary"
       }
      ],
-     "synonyms": [
-      {
-       "word": "crucial",
-       "nuance": ""
-      }
-     ],
+     "synonyms": [],
      "antonyms": [
       "insignificant"
      ]
@@ -88,10 +83,6 @@
       {
        "word": "substantial",
        "nuance": ""
-      },
-      {
-       "word": "noticeable",
-       "nuance": ""
       }
      ],
      "antonyms": [
@@ -130,16 +121,9 @@
   {
    "sense_id": 1,
    "pos": "adjective",
-   "synonyms": [
-    {
-     "word": "crucial",
-     "nuance": ""
-    }
-   ],
+   "synonyms": [],
    "antonyms": [
-    "insignificant",
-    "minor",
-    "unimportant"
+    "insignificant"
    ],
    "note": ""
   },
@@ -154,16 +138,10 @@
     {
      "word": "substantial",
      "nuance": ""
-    },
-    {
-     "word": "noticeable",
-     "nuance": ""
     }
    ],
    "antonyms": [
-    "negligible",
-    "insignificant",
-    "marginal"
+    "insignificant"
    ],
    "note": ""
   },

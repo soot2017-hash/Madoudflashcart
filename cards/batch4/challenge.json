@@ -24,11 +24,11 @@
      "usage_note": null,
      "examples": [
       {
-       "en": "The company is ready to meet the challenges of the next few years.",
+       "en": "I relish the challenge of rebuilding the club.",
        "source": "dictionary"
       },
       {
-       "en": "I relish the challenge of rebuilding the club.",
+       "en": "The company is ready to meet the challenges of the next few years.",
        "source": "dictionary"
       },
       {
@@ -44,12 +44,7 @@
        "source": "dictionary"
       }
      ],
-     "synonyms": [
-      {
-       "word": "test",
-       "nuance": ""
-      }
-     ],
+     "synonyms": [],
      "antonyms": []
     },
     {
@@ -66,6 +61,10 @@
      "usage_note": null,
      "examples": [
       {
+       "en": "The strike represented a serious challenge to the government.",
+       "source": "dictionary"
+      },
+      {
        "en": "a direct challenge to the Governor’s authority",
        "source": "dictionary"
       },
@@ -74,22 +73,12 @@
        "source": "dictionary"
       },
       {
-       "en": "The strike represented a serious challenge to the government.",
-       "source": "dictionary"
-      },
-      {
        "en": "They decided to mount a legal challenge to the decision.",
        "source": "dictionary"
       }
      ],
-     "synonyms": [
-      {
-       "word": "opposition",
-       "nuance": ""
-      }
-     ],
-     "antonyms": [],
-     "specialized": "law"
+     "synonyms": [],
+     "antonyms": []
     },
     {
      "sense_id": 3,
@@ -253,10 +242,6 @@
       {
        "word": "contest",
        "nuance": ""
-      },
-      {
-       "word": "question",
-       "nuance": ""
       }
      ],
      "antonyms": [],
@@ -302,21 +287,17 @@
      "usage_note": null,
      "examples": [
       {
-       "en": "Every teacher ought to be challenging kids to think about current issues.",
+       "en": "I’m really at my best when I’m challenged.",
        "source": "dictionary"
       },
       {
-       "en": "I’m really at my best when I’m challenged.",
+       "en": "Every teacher ought to be challenging kids to think about current issues.",
        "source": "dictionary"
       }
      ],
      "synonyms": [
       {
        "word": "stretch",
-       "nuance": ""
-      },
-      {
-       "word": "push",
        "nuance": ""
       }
      ],
@@ -364,24 +345,14 @@
   {
    "sense_id": 1,
    "pos": "noun",
-   "synonyms": [
-    {
-     "word": "test",
-     "nuance": ""
-    }
-   ],
+   "synonyms": [],
    "antonyms": [],
    "note": ""
   },
   {
    "sense_id": 2,
    "pos": "noun",
-   "synonyms": [
-    {
-     "word": "opposition",
-     "nuance": ""
-    }
-   ],
+   "synonyms": [],
    "antonyms": [],
    "note": ""
   },
@@ -438,15 +409,9 @@
     {
      "word": "contest",
      "nuance": ""
-    },
-    {
-     "word": "question",
-     "nuance": ""
     }
    ],
-   "antonyms": [
-    "accept"
-   ],
+   "antonyms": [],
    "note": ""
   },
   {
@@ -462,10 +427,6 @@
    "synonyms": [
     {
      "word": "stretch",
-     "nuance": ""
-    },
-    {
-     "word": "push",
      "nuance": ""
     }
    ],

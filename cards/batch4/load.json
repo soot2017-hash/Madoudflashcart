@@ -23,15 +23,15 @@
      "usage_note": null,
      "examples": [
       {
+       "en": "The plane was carrying a full load of fuel.",
+       "source": "dictionary"
+      },
+      {
        "en": "a load of wood",
        "source": "dictionary"
       },
       {
        "en": "The lorry had shed its load (= the load had fallen off ).",
-       "source": "dictionary"
-      },
-      {
-       "en": "The plane was carrying a full load of fuel.",
        "source": "dictionary"
       }
      ],
@@ -57,11 +57,11 @@
      "usage_note": null,
      "examples": [
       {
-       "en": "The computer couldn’t handle the load and crashed.",
+       "en": "Hans has a heavy teaching load this semester.",
        "source": "dictionary"
       },
       {
-       "en": "Hans has a heavy teaching load this semester.",
+       "en": "The computer couldn’t handle the load and crashed.",
        "source": "dictionary"
       },
       {
@@ -143,20 +143,15 @@
      "usage_note": null,
      "examples": [
       {
-       "en": "a load-bearing wall",
+       "en": "It increased the load on the wheels.",
        "source": "dictionary"
       },
       {
-       "en": "It increased the load on the wheels.",
+       "en": "a load-bearing wall",
        "source": "dictionary"
       }
      ],
-     "synonyms": [
-      {
-       "word": "weight",
-       "nuance": ""
-      }
-     ],
+     "synonyms": [],
      "antonyms": [],
      "specialized": "technical"
     },
@@ -525,12 +520,7 @@
   {
    "sense_id": 5,
    "pos": "noun",
-   "synonyms": [
-    {
-     "word": "weight",
-     "nuance": ""
-    }
-   ],
+   "synonyms": [],
    "antonyms": [],
    "note": ""
   },
