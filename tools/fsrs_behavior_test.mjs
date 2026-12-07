@@ -186,6 +186,9 @@ const V = w.eval.bind(w);
   const sw = readFileSync(process.env.SW_PATH || join(HERE, '..', 'app', 'sw.js'), 'utf8');
   check('s2 sw.js lists vendor/ts-fsrs in cache precache', /vendor\/ts-fsrs/.test(sw), 'sw.js=' + JSON.stringify(sw.slice(0, 80)));
   check('s2b sw.js has a fetch handler (offline works)', /addEventListener\('fetch'/.test(sw));
+  check('s2c sw.js guard: VER defined + SHELL includes vendor + sane length',
+    /const VER='fc-v\d+'/.test(sw) && /SHELL=\[/.test(sw) && /\.\/vendor\/ts-fsrs/.test(sw) && sw.length >= 600,
+    `sw.js=${sw.length}B, VER=${(sw.match(/VER='([^']+)'/) || [])[1]}`);
   const vend = readFileSync(VENDOR, 'utf8');
   check('s3 vendor file: no fetch/XHR/eval/dynamic import',
     !/fetch\(|XMLHttpRequest|\beval\(|import\(/.test(vend));
