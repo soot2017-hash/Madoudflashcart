@@ -16,10 +16,10 @@
 :root{--bg:#faf3e7;--card:#ffffff;--btn:#f1ecdd;--tx:#23222c;--mut:#6b6a58;--ac:#3f51b5;--acx:#fff;--bd:#e6dfc9;--bad:#3f51b5;--sf:#e6effb;--ok:#2f8f6e}
 @media (prefers-color-scheme:dark){:root{--bg:#161a2e;--card:#1f2540;--btn:#2c3457;--tx:#eeeff7;--mut:#9aa0c0;--ac:#7986cb;--acx:#10142a;--bd:#3a4370;--bad:#9fa8da;--sf:#24335e;--ok:#6fbf9b}
 .gtable{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.4)}
-.gtable th{background:#3d2f66;color:#fff}
-.gtable td{color:#e6e2f2;border-top-color:#39314f}
-.gtable tr:nth-child(even) td{background:#2a2242}
-.gform{background:linear-gradient(135deg,#1f2540,#232a4d);color:#c5cae9;border-color:#7986cb}
+.gtable th{background:#2c3457;color:#fff}
+.gtable td{color:#9fa8da;border-top-color:#3a4370}
+.gtable tr:nth-child(even) td{background:#24335e}
+.gform{background:linear-gradient(135deg,#1f2540,#24335e);color:#c5cae9;border-color:#7986cb}
 .gbut{background:#3a2f1d;color:#ecd9a8}
 .gnote{background:#1d3325;color:#b9e4c6}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -45,8 +45,8 @@ label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 4px}
 .gform{background:linear-gradient(135deg,#eef0fa,#e3e7f9);border:1.5px dashed #3f51b5;color:#2c3a8c;border-radius:12px;padding:10px 14px;margin-top:10px;font-family:ui-monospace,Consolas,monospace;font-weight:700;letter-spacing:.02em;font-size:.95rem;overflow-wrap:anywhere}
 .gtable{width:100%;border-collapse:separate;border-spacing:0;margin-top:10px;font-size:.9rem;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(63,81,181,.14)}
 .gtable th{background:#3f51b5;color:#fff;padding:8px 9px;text-align:left;font-size:.8rem;font-weight:700}
-.gtable td{border-top:1px solid #eee6fa;padding:8px 9px;text-align:left;line-height:1.7;vertical-align:top;overflow-wrap:anywhere;word-break:break-word}
-.gtable tr:nth-child(even) td{background:#f8f5fe}
+.gtable td{border-top:1px solid #c7d4f2;padding:8px 9px;text-align:left;line-height:1.7;vertical-align:top;overflow-wrap:anywhere;word-break:break-word}
+.gtable tr:nth-child(even) td{background:#eef2fb}
 .gbut{background:#fdf3e3;border-inline-start:4px solid #d99a2b;border-radius:8px;padding:9px 12px;margin-top:8px;color:#7a5410;font-size:.95rem;line-height:1.8;overflow-wrap:anywhere}
 .gnote{background:#eef7f0;border-inline-start:4px solid #2e7d32;border-radius:8px;padding:9px 12px;margin-top:8px;color:#1f4d24;font-size:.95rem;line-height:1.8;overflow-wrap:anywhere}
 .gtable .fah{font-weight:400;font-size:.72rem;opacity:.9}
@@ -179,9 +179,9 @@ const WEB_URL='https://soot2017-hash.github.io/Madoudflashcart/app/';
 const NOTE_URL=APP_URL.indexOf('http')===0?APP_URL:WEB_URL;
 const DAY=86400000;
 const POS=[
- ['noun','noun','#3b82c4'],['verb','verb','#7c5cd6'],['adjective','adjective','#d98a1f'],
+ ['noun','noun','#3b82c4'],['verb','verb','#7986cb'],['adjective','adjective','#d98a1f'],
  ['adverb','adverb','#7986cb'],['phrasal verb','phrasal verb','#5c6bc0'],
- ['phrase','phrase','#3a9aa8'],['idiom','idiom','#b0623a'],
+ ['phrase','phrase','#3a9aa8'],['idiom','idiom','#5f7a95'],
  ['preposition','preposition','#6b7a8f'],['conjunction','conjunction','#7a8a3a'],
  ['pronoun','pronoun','#6d8bc4'],['determiner','determiner','#5f7a95'],
  ['exclamation','exclamation','#c9a227'],['other','other','#888888']
@@ -323,7 +323,7 @@ function fsrsReview(c,q){
  }catch(e){__errCap('fsrs: '+(e&&e.message?e.message:e))}
 }
 function fsrsUngraded(c){flogAdd({t:Date.now(),w:c.w,graded:false})}
-const RBL=[[1,'Forgot','#5c6bc0'],[2,'Hard','#d98a1f'],[3,'Good','#5f7a95'],[4,'Easy','#7c5cd6']];
+const RBL=[[1,'Forgot','#5c6bc0'],[2,'Hard','#d98a1f'],[3,'Good','#5f7a95'],[4,'Easy','#7986cb']];
 const QMAP={1:0,2:2,3:3,4:5};
 function fsrsCardObj(c,now){const st=fSt(c);return st&&st.due?{due:new Date(st.due),stability:st.stability,difficulty:st.difficulty,elapsed_days:st.elapsed_days||0,scheduled_days:st.scheduled_days||0,reps:st.reps||0,lapses:st.lapses||0,state:st.state!=null?st.state:2,last_review:st.last_review?new Date(st.last_review):undefined,learning_steps:st.learning_steps||0}:window.FSRS.createEmptyCard(now)}
 function fsrsPreviewDays(c,r){const lib=fsrsLib();if(!lib)return null;try{const now=new Date();const rr=lib.next(fsrsCardObj(c,now),now,r);return Math.max(1,Math.ceil((new Date(rr.card.due)-today0())/DAY))}catch(e){return null}}
@@ -341,7 +341,7 @@ function leaveCard(c){ /* رفتن به کارت بعدی: نمره‌ی انت�
 }
 
 function askInitDifficulty(c){
- const opts=[[0,'Very hard','#5c6bc0'],[2,'Hard','#d98a1f'],[3,'Normal','#5f7a95'],[4,'Easy','#7c5cd6'],[5,'Very easy','#3f51b5']];
+ const opts=[[0,'Very hard','#5c6bc0'],[2,'Hard','#d98a1f'],[3,'Normal','#5f7a95'],[4,'Easy','#7986cb'],[5,'Very easy','#3f51b5']];
  sheet('<h3 style="margin-top:0">How hard is this word?</h3><div class="ps" dir="ltr" style="line-height:1.7">Pick once — it sets the word\'s place in the review pool. Skipped words stay out of the pool.</div><div class="btnrow">'+opts.map(o=>'<button class="btn" data-d="'+o[0]+'" style="background:'+o[2]+';color:#fff;border:none">'+o[1]+'</button>').join('')+'</div><button class="btn" id="dsk" style="width:100%;margin-top:8px">Skip — keep out of review pool</button>');
  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const q=+b.dataset.d;c.d0=q;c.rv=1;applySM2(c,q);fsrsReview(c,q);save();close();toast('Added to review pool ✓',2600);render()});
  $('#dsk').onclick=close;
