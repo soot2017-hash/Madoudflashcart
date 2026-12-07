@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Madoudflashcart — Palette Preview (NOT deployed)</title>
+<style>
+:root{--ink:#23222c;--mut:#6b6a58}
+body{font-family:system-ui,Tahoma,sans-serif;background:#faf3e7;color:var(--ink);margin:20px}
+h1{font-size:1.3rem}h2{font-size:1.05rem;margin-top:28px;border-bottom:2px solid #3f51b5;padding-bottom:4px}
+.grid{display:flex;flex-wrap:wrap;gap:10px}
+.sw{width:170px;border-radius:10px;overflow:hidden;border:1px solid #e6dfc9;background:#fff}
+.chip{height:64px}
+.lb{padding:6px 8px;font-size:.75rem;line-height:1.45}
+.lb b{display:block;font-size:.78rem}
+.dim{color:var(--mut)}
+.note{background:#e6effb;border-radius:10px;padding:10px 14px;font-size:.9rem}
+.sec{background:#fff;border:1px solid #e6dfc9;border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.darksec{background:#161a2e;border:1px solid #3a4370;border-radius:12px;padding:12px 16px;margin-bottom:14px;color:#eeeff7}
+.darksec .sw{background:#1f2540;border-color:#3a4370}
+.darksec .lb{color:#eeeff7}
+.darksec .dim{color:#9aa0c0}
+table{border-collapse:collapse;font-size:.85rem}
+td,th{border:1px solid #e6dfc9;padding:4px 10px;text-align:left}
+</style>
+</head>
+<body>
+<h1>Palette Preview — PR #32 changes (light + dark)</h1>
+<p class="note">This file lives in <code>docs/</code> on the PR branch only — outside <code>app/</code>, never deployed by Pages (Pages builds <code>./app</code> from <code>main</code>). View with htmlpreview.github.io or any browser.</p>
+
+<h2>1. Unchanged base palette (approved)</h2>
+<div class="sec">
+<div class="grid">
+<div class="sw"><div class="chip" style="background:#faf3e7"></div><div class="lb"><b>#faf3e7</b>page bg (cream) <span class="dim">unchanged</span></div></div>
+<div class="sw"><div class="chip" style="background:#ffffff"></div><div class="lb"><b>#ffffff</b>card <span class="dim">unchanged</span></div></div>
+<div class="sw"><div class="chip" style="background:#3f51b5"></div><div class="lb"><b>#3f51b5</b>indigo accent / --bad <span class="dim">unchanged</span></div></div>
+<div class="sw"><div class="chip" style="background:#e6effb"></div><div class="lb"><b>#e6effb</b>--sf light-blue accent <span class="dim">unchanged</span></div></div>
+<div class="sw"><div class="chip" style="background:linear-gradient(135deg,#5b3fae,#8b5cc4)"></div><div class="lb"><b>#5b3fae→#8b5cc4</b>hero gradient <span class="dim">unchanged (approved)</span></div></div>
+</div>
+</div>
+
+<h2>2. Changed colors — light mode (before → after)</h2>
+<div class="sec">
+<div class="grid">
+<div class="sw"><div class="chip" style="background:linear-gradient(90deg,#b0623a 50%,#5f7a95 50%)"></div><div class="lb"><b>idiom POS chip</b>#b0623a (red-brown ✗) → #5f7a95</div></div>
+<div class="sw"><div class="chip" style="background:linear-gradient(90deg,#7c5cd6 50%,#7986cb 50%)"></div><div class="lb"><b>verb POS chip</b>#7c5cd6 (purple ✗) → #7986cb</div></div>
+<div class="sw"><div class="chip" style="background:linear-gradient(90deg,#f8f5fe 50%,#eef2fb 50%)"></div><div class="lb"><b>grammar table even rows</b>#f8f5fe (pale purple ✗) → #eef2fb (pale blue)</div></div>
+<div class="sw"><div class="chip" style="background:linear-gradient(90deg,#eee6fa 50%,#c7d4f2 50%)"></div><div class="lb"><b>grammar table row border</b>#eee6fa → #c7d4f2</div></div>
+</div>
+</div>
+
+<h2>3. Changed colors — dark mode (before → after)</h2>
+<div class="darksec">
+<div class="grid">
+<div class="sw"><div class="chip" style="background:linear-gradient(90deg,#3d2f66 50%,#2c3457 50%)"></div><div class="lb"><b>gtable header</b>#3d2f66 (purple ✗) → #2c3457</div></div>
+<div class="sw"><div class="chip" style="background:linear-gradient(90deg,#e6e2f2 50%,#9fa8da 50%)"></div><div class="lb"><b>gtable text</b>#e6e2f2 → #9fa8da</div></div>
+<div class="sw"><div class="chip" style="background:linear-gradient(90deg,#39314f 50%,#3a4370 50%)"></div><div class="lb"><b>gtable row border</b>#39314f → #3a4370</div></div>
+<div class="sw"><div class="chip" style="background:linear-gradient(90deg,#2a2242 50%,#24335e 50%)"></div><div class="lb"><b>gtable even rows</b>#2a2242 → #24335e</div></div>
+<div class="sw"><div class="chip" style="background:linear-gradient(90deg,#1f2540 50%,#1f2540 25%,#232a4d 50%,#24335e 75%)"></div><div class="lb"><b>gform gradient end</b>#232a4d → #24335e</div></div>
+</div>
+</div>
+
+<h2>4. Full current app palette (unchanged + new)</h2>
+<div class="sec">
+<table>
+<tr><th>Token / use</th><th>Light</th><th>Dark</th></tr>
+<tr><td>--bg page</td><td>#faf3e7</td><td>#161a2e</td></tr>
+<tr><td>--card</td><td>#ffffff</td><td>#1f2540</td></tr>
+<tr><td>--btn</td><td>#f1ecdd</td><td>#2c3457</td></tr>
+<tr><td>--tx text</td><td>#23222c</td><td>#eeeff7</td></tr>
+<tr><td>--mut muted</td><td>#6b6a58</td><td>#9aa0c0</td></tr>
+<tr><td>--ac accent / --bad</td><td>#3f51b5</td><td>#7986cb / #9fa8da</td></tr>
+<tr><td>--sf accent surface</td><td>#e6effb</td><td>#24335e</td></tr>
+<tr><td>--ok success</td><td>#2f8f6e</td><td>#6fbf9b</td></tr>
+<tr><td>FSRS Forgot</td><td>#5c6bc0</td><td colspan=2 rowspan=4 style="vertical-align:middle">rating bar only in light card context</td></tr>
+<tr><td>FSRS Hard</td><td>#d98a1f</td></tr>
+<tr><td>FSRS Good</td><td>#5f7a95</td></tr>
+<tr><td>FSRS Easy <b>(changed)</b></td><td>#7c5cd6 → <b>#7986cb</b></td></tr>
+</table>
+</div>
+</body>
+</html>
