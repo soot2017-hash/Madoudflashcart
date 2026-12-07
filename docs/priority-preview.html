@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priority view — plan preview (not deployed)</title>
+<style>
+:root{--bg:#faf3e7;--card:#ffffff;--btn:#f1ecdd;--tx:#23222c;--mut:#6b6a58;--ac:#3f51b5;--bd:#e6dfc9;--sf:#e6effb;--ok:#2f8f6e}
+.dark{--bg:#191c2b;--card:#22263a;--btn:#2c3457;--tx:#e8e6f2;--mut:#9fa8da;--ac:#7986cb;--bd:#3a4370;--sf:#24335e}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e4d8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--tx)}
+.wrap{max-width:980px;margin:0 auto;padding:14px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.bar .btn,.bar button{min-height:44px;padding:8px 16px;font-size:16px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+.bar button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.phone{width:390px;max-width:100%;margin:0 auto;background:var(--bg);border-radius:22px;border:1px solid var(--bd);overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.phead{background:var(--ac);color:#fff;padding:12px 14px;font-weight:700;font-size:16px}
+.tabs{display:flex;gap:6px;padding:8px 10px;background:var(--card);border-bottom:1px solid var(--bd)}
+.tabs button{flex:1;min-height:40px;font-size:15px;border:1px solid var(--bd);background:var(--card);color:var(--mut);border-radius:9px;cursor:pointer}
+.tabs button.on{background:var(--sf);color:var(--ac);border-color:var(--ac);font-weight:700}
+.grp{background:var(--card);margin:10px;border-radius:12px;border:1px solid var(--bd);overflow:hidden}
+.dh{display:flex;align-items:center;gap:8px;padding:12px 14px;cursor:pointer;font-size:16px}
+.dh b{text-transform:none}
+.dh .cnt{margin-left:auto;color:var(--mut);font-size:14px}
+.dh .tri{color:var(--mut);font-size:14px;width:18px}
+.rows{border-top:1px solid var(--bd)}
+.wi{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--bd);background:var(--card)}
+.wi:last-child{border-bottom:none}
+.wi .w{font-weight:800;font-size:16px;color:var(--tx);flex:1}
+.gto{min-width:66px;height:46px;font-size:16px;border-radius:10px;border:1px solid var(--ac);background:var(--sf);color:var(--ac);cursor:pointer;flex:none}
+.sheetwrap{position:absolute;inset:0;background:rgba(20,20,40,.45);display:none;align-items:flex-end}
+.sheetwrap.open{display:flex}
+.sheet{background:var(--card);width:100%;padding:14px 14px 18px;border-radius:16px 16px 0 0}
+.sheet h3{margin:0 0 10px;font-size:16px}
+.sheet .opt{display:block;width:100%;min-height:46px;margin:6px 0;font-size:16px;border-radius:10px;border:none;color:#fff;cursor:pointer}
+.sheet .cancel{background:var(--btn);color:var(--tx);border:1px solid var(--bd)}
+.c0{background:#5c6bc0}.c2{background:#d98a1f}.c3{background:#5f7a95}.c4{background:#5f7a95}.c5{background:#7986cb}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:14px;line-height:1.55}
+.panel h2{font-size:16px;margin:0 0 8px;color:var(--ac)}
+.panel code{background:var(--sf);padding:1px 5px;border-radius:5px;font-size:13px}
+.sw{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:4px;border:1px solid var(--bd)}
+.pview{position:relative}
+.note{color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bar">
+<strong>Priority view — plan preview</strong>
+<button id="tl">Dark / Light</button>
+<span class="note">interactive mock · file outside app/ · never deployed</span>
+</div>
+
+<div class="phone pview" id="phone">
+<div class="phead">Study</div>
+<div class="tabs">
+<button>Days</button><button class="on">Priority</button><button>All</button><button>Reviews</button>
+</div>
+
+<div id="groups"></div>
+<div style="text-align:center;color:var(--mut);font-size:13px;padding:10px 0 18px">Menu ▸ “Priority view” toggle hides this whole tab</div>
+
+<div class="sheetwrap" id="sh">
+<div class="sheet">
+<h3>Move <span id="shw" style="color:var(--ac)"></span> to…</h3>
+<button class="opt c0" data-q="0">very hard</button>
+<button class="opt c2" data-q="2">hard</button>
+<button class="opt c3" data-q="3">normal</button>
+<button class="opt c4" data-q="4">good</button>
+<button class="opt c5" data-q="5">excellent</button>
+<button class="opt cancel" id="cx">Cancel</button>
+</div>
+</div>
+</div>
+
+<div class="panel"><h2>1 · What the demo shows</h2>
+Groups appear in this exact order, collapsible, with word counts: <b>very hard, hard, normal, good, excellent, unrated</b>.
+Each row = word + <b>Go to</b> button (46px high, 16px font). Tapping it opens the 5-option sheet; choosing one changes
+<b>only the stored rating</b> and the word moves to that group — no review, no reps++, no FSRS change. Try it above.
+</div>
+
+<div class="panel"><h2>2 · Setting to hide the view</h2>
+Menu gains a toggle <b>“Priority view: on/off”</b> (stored in <code>localStorage fc_prio_hide</code>, default on).
+When off, the Priority tab is not rendered at all. Smart scheduling keeps working independently.
+</div>
+
+<div class="panel"><h2>3 · How the stored rating works</h2>
+New card field <code>rating</code> (0, 2, 3, 4, 5; absent = unrated). <b>No migration</b> — old cards load untouched and appear in <b>unrated</b>.
+<ul>
+<li>Rating bar in review (Forgot/Hard/Good/Easy → q 0/2/3/5) commits <b>also</b> write <code>rating</code> → the word moves group. Tapping nothing = no rating change, word stays.</li>
+<li>Entry difficulty sheet (5 options) sets <code>rating</code> too.</li>
+<li><b>Go to</b> writes <code>rating</code> only. Note: the review bar has 4 buttons, so the “good” (q=4) group is reachable via Go to / entry sheet; bar “Good” lands in “normal” (same FSRS grade 3 as today).</li>
+</ul>
+</div>
+
+<div class="panel"><h2>4 · Review pool = who appears in Priority</h2>
+Exactly the words with <code>rv=1</code> (the existing FSRS review pool — same set the “Smart scheduling” counter and the Due filter use).
+New words enter only through the entry difficulty sheet when a card is created (pick a difficulty → pool + rated; Skip → out of pool).
+Unrated = pool words without <code>rating</code> (e.g., added before this change).
+</div>
+
+<div class="panel"><h2>5 · Palette &amp; plan</h2>
+<span class="sw" style="background:#faf3e7"></span>cream <span class="sw" style="background:#ffffff"></span>white <span class="sw" style="background:#3f51b5"></span>indigo <span class="sw" style="background:#e6effb"></span>light blue — no red, no purple; English UI.<br><br>
+<b>Data fields:</b> <code>c.rating</code> only (plus localStorage <code>fc_prio_hide</code>).<br>
+<b>Files:</b> <code>app/index.html</code> (rating writes in commitBar + entry sheet, Priority tab + go-to sheet + menu toggle + CSS), <code>app/sw.js</code> (VER fc-v55 → <b>fc-v56</b>), <code>tools/fsrs_behavior_test.mjs</code> (new tests).<br>
+<b>Tests:</b> go-to changes ONLY rating (reps/ease/interval/due/last/FSRS/log unchanged); bar tap also sets rating; untouched review keeps group; old cards load clean → unrated, nothing written; toggle hides tab; CSS check 44–48px + font ≥16px + no red/purple hex.
+</div>
+</div>
+
+<script>
+const seed=[
+ {w:'significant',r:3},{w:'challenge',r:3},{w:'gradually',r:5},
+ {w:'benefit',r:0},{w:'burden',r:2},{w:'threshold',r:4},
+ {w:'scrutiny',r:0},{w:'hierarchy',r:5},{w:'nuance'},{w:'paradox'},{w:'celebrate',r:3}
+];
+const G=[['very hard',0,'c0'],['hard',2,'c2'],['normal',3,'c3'],['good',4,'c4'],['excellent',5,'c5'],['unrated',null,'']];
+const open=new Set([0,1,2,3,4,5]);
+function render(){
+ document.getElementById('groups').innerHTML=G.map(([name,q,cls],gi)=>{
+  const cs=seed.filter(s=>(s.r===undefined?null:s.r)===q||(q===null&&s.r===undefined));
+  if(!cs.length)return '';
+  const o=open.has(gi);
+  return '<div class="grp"><div class="dh" data-g="'+gi+'"><span class="tri">'+(o?'▾':'▸')+'</span><b>'+name+'</b><span class="cnt">'+cs.length+' words</span></div>'
+   +(o?'<div class="rows">'+cs.map(s=>'<div class="wi"><span class="w">'+s.w+'</span><button class="gto" data-w="'+s.w+'">Go to</button></div>').join('')+'</div>':'')+'</div>';
+ }).join('')||'<div class="grp"><div class="dh"><b>No pool words</b></div></div>';
+ document.querySelectorAll('.dh').forEach(e=>e.onclick=()=>{const g=+e.dataset.g;open.has(g)?open.delete(g):open.add(g);render()});
+ document.querySelectorAll('.gto').forEach(b=>b.onclick=()=>{document.getElementById('shw').textContent=b.dataset.w;document.getElementById('sh').classList.add('open')});
+}
+document.querySelectorAll('.opt[data-q]').forEach(b=>b.onclick=()=>{
+ const q=+b.dataset.q,w=document.getElementById('shw').textContent,s=seed.find(x=>x.w===w);
+ s.r=q;document.getElementById('sh').classList.remove('open');render();
+});
+document.getElementById('cx').onclick=()=>document.getElementById('sh').classList.remove('open');
+document.getElementById('tl').onclick=()=>document.getElementById('phone').classList.toggle('dark');
+render();
+</script>
+</body>
+</html>
