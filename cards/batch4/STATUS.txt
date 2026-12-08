@@ -1,4 +1,4 @@
-run_id: 48107938684
+run_id: 48108781084
 event: push
 llm_provider: github
 judge_provider: github (openai/gpt-4.1-mini)
@@ -13,6 +13,9 @@ steps:
   validate: skipped
   copy:     skipped
   commit:   skipped
+gh_probe:
+openai/gpt-4.1-mini: HTTP 200 content-type=text/plain len=4
+first200: b'OK\r\n'
 models_available_to_key:
   (diagnose did not run or is gemini-only)
 generate_log_last_30_lines:
