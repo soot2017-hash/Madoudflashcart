@@ -113,6 +113,16 @@ jobs:
         id: install
         run: pip install -r tools/requirements.txt
 
+      - name: Fetch Open English Wordnet (CC-BY 4.0) - syn/ant anchor
+        run: |
+          if [ -d tools/wordnet/oewn/src/yaml ]; then
+            echo "OEWN already present"
+          else
+            git clone --depth 1 https://github.com/globalwordnet/english-wordnet \
+              tools/wordnet/oewn \
+              || echo "::warning::OEWN clone failed - synonyms will be unanchored"
+          fi
+
       - name: Preflight (chosen provider's secrets must exist — fail loud)
         id: preflight
         env:
@@ -167,6 +177,7 @@ jobs:
       - name: Generate + judge cards
         id: generate
         env:
+          OEWN_SRC: ${{ github.workspace }}/tools/wordnet/oewn/src/yaml
           P: ${{ steps.resolve.outputs.provider }}
           GEMINI_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_KEY }}
           CF_TOKEN: ${{ secrets.CF_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}

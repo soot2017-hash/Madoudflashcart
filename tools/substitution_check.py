@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
-"""Substitution harness with grammar checks (agent-independent verdicts).
+"""Substitution harness (agent-independent verdicts).
 
 HARD RULES
   A. ANCHOR: a synonym is evaluated ONLY on the sense's FIRST stored example
      (examples[0]). The harness physically cannot read another sentence.
-  B. VERDICTS: pass / fail / unverified. 'unverified' -> treat as fail
-     (leave the synonym list empty). No LLM in this harness.
-  C. GRAMMAR is evaluated, not only meaning:
+  B. VERDICTS: pass / fail / unverified. 'unverified' -> do NOT auto-keep
+     (leave the synonym list empty in strict mode). No LLM in this harness.
+  C. MEANING-ONLY RULE (user decision, this session): the FRAME/preposition
+     constraint is REMOVED. Two synonymous words do NOT need the same
+     preposition/frame (e.g. liken for compare/1 is VALID). A substituted
+     sentence that differs from the anchor beyond the single headword token
+     is 'unverified', NOT 'fail'. Grammar collocation checks below remain:
      - adverb collocation (e.g. "highly crucial", "highly major" -> fail)
      - adjective-noun collocation (e.g. "noticeable number" -> fail)
      - countability/articles ("a serious opposition" -> fail)
      - headword inside a hyphenated compound ("load-bearing" -> fail)
      - synonym containing the headword stem ("workload" for load -> fail)
-  D. ANT_RONYMS need the Longman OPP anchor of THAT sense.
+  D. ANT_RONYMS need the Longman OPP anchor of THAT sense (or an OEWN
+     antonym relation - see card_fast.py WordNet anchor).
   E. MUST_REJECT: hand-picked items from user review must ALWAYS fail.
 """
 import json
@@ -202,14 +207,17 @@ def check(word, pos, sid, syn, antonym=False, anchor=None):
         return 'unverified', 'no reviewed substitution pair for this synonym'
     a_toks, s_toks = _tokens(anchor), _tokens(sub)
     if len(a_toks) != len(s_toks):
-        return 'fail', 'substituted sentence is not the anchor sentence'
+        return 'unverified', ('substituted sentence differs from the anchor '
+                              '(meaning-only rule: frame check removed)')
     diffs = [(i, a, b) for i, (a, b) in enumerate(zip(a_toks, s_toks))
              if a.lower() != b.lower()]
     if len(diffs) != 1:
-        return 'fail', 'substitution must change exactly one token'
+        return 'unverified', ('substitution changes more than one token '
+                              '(meaning-only rule: frame check removed)')
     _, orig, repl = diffs[0]
     if stem not in orig.lower():
-        return 'fail', 'replaced token does not contain the headword'
+        return 'unverified', ('frame differs (allowed: meaning-only rule '
+                              '- synonyms need not share the preposition/frame)')
     if '-' in orig:
         return 'fail', 'headword inside a hyphenated compound cannot be substituted'
     low = sub.lower().replace('\u2019', "'")
@@ -261,19 +269,20 @@ if __name__ == '__main__':
         if not probs:
             print(f'OK {w}: no example/sense mismatch flags')
     print()
-    print('== frame-aware substitution: the frame must never change ==')
+    print('== meaning-only rule: frame/preposition difference is NOT a rejection ==')
     # Positive: production anchor, substitution keeps every other token (frame intact).
     v_pos, why_pos = check('load', 'verb', 1, 'pack')
     ok_pos = v_pos == 'pass'
     fails += 0 if ok_pos else 1
     print(('PASS' if ok_pos else 'FAIL'), f"frame kept: load verb/1 pack -> {v_pos}: {why_pos}")
-    # Negative: same substitution attempted on an anchor whose preposition differs
-    # ('into' -> 'in'): the substituted sentence no longer matches the anchor frame.
+    # Same synonym attempted on an anchor whose preposition differs ('into' -> 'in'):
+    # per the MEANING-ONLY rule this is NOT a fail -> 'unverified' (synonymy may
+    # still hold; the harness cannot verify it without an LLM).
     v_neg, why_neg = check('load', 'verb', 1, 'pack',
                            anchor='Emma packed all the groceries in the car.')
-    ok_neg = v_neg == 'fail'
+    ok_neg = v_neg == 'unverified'
     fails += 0 if ok_neg else 1
-    print(('PASS' if ok_neg else 'FAIL'), f"frame broken rejected: -> {v_neg}: {why_neg}")
+    print(('PASS' if ok_neg else 'FAIL'), f"frame broken (meaning-only): -> {v_neg}: {why_neg}")
     print()
     print('== empty syn/ant share over ALL pack headwords (read-only) ==')
     total, e_syn, e_ant, e_either, hw = empty_synant_share()
