@@ -1,0 +1,35 @@
+# Service worker guard CI — fails if app/sw.js regresses to a stub
+# (happened 2026-12-05: 20-byte stub on main for ~2 days, no offline cache).
+# Runs the dependency-free test in tools/sw_guard_test.mjs.
+# On the working branch it also guards card-batch's own pushes to that branch.
+# This workflow is only a guard; it never deploys and never merges.
+name: sw-guard
+
+on:
+  push:
+    branches:
+      - main
+      - vibe/card-quality-fix-015372
+    paths:
+      - 'app/sw.js'
+      - 'tools/sw_guard_test.mjs'
+      - '.github/workflows/sw-guard.yml'
+  pull_request:
+    paths:
+      - 'app/sw.js'
+      - 'tools/sw_guard_test.mjs'
+      - '.github/workflows/sw-guard.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Service worker guard test
+        run: node tools/sw_guard_test.mjs
