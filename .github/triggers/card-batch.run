@@ -1,3 +1,3 @@
-benefit reduce
-provider=pollinations
-# gemini 503 (high demand); pollinations live-tested OK; drop line2 for default github
+compare encounter
+provider=gemini
+# run 48145937859 skipped (cards existed); user-approved rerun with fresh words, gemini, judge_on=0 (default)
