@@ -1,2 +1,2 @@
 benefit reduce
-batch run (user-approved): regenerate disabled benefit reduce — provider=gemini, judge_on=0
+# provider=github (GitHub Models / GITHUB_TOKEN), judge_on=0, engine=fast — run 2026-12-08
