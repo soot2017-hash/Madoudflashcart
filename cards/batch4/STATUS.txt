@@ -1,8 +1,8 @@
-run_id: 48112497503
-event: push
-llm_provider: pollinations
-judge_provider: pollinations (gemini-3.8-flash)
-words: benefit reduce
+run_id: 48141973976
+event: workflow_dispatch
+llm_provider: github
+judge_provider: github (openai/gpt-4.1-mini)
+words: load challenge significant
 preflight: success
 steps:
   install:  success
@@ -14,17 +14,21 @@ steps:
   copy:     success
   commit:   success
 gh_probe:
-  (probe did not run)
+CATALOG: 200 https://models.github.ai/catalog/models text/plain len 4
+  first200: b'OK\r\n'
+CHAT: 200 final-url: https://models.github.ai/inference/chat/completions
+  hdr content-type = text/plain
+  hdr content-encoding = None
+  hdr transfer-encoding = None
+  hdr server = None
+  hdr via = None
+  raw: b'OK\r\n'
+LEGACY /models: URLError <urlopen error [Errno -2] Name or service not known>
 models_available_to_key:
   (diagnose did not run or is gemini-only)
 generate_log_last_30_lines:
-== benefit == source: 9 senses, 20 longman examples
-  WARN: noun/1: no example
-  WARN: noun/2: no example
-  WARN: noun/3: no example
-  saved /tmp/batch/benefit.json (2 POS, 9 verbatim longman examples)
-== reduce == source: 3 senses, 6 longman examples
-  retry 1 (HTTPError 402) in 60s
-  WARN: verb/2: no example
-  WARN: verb/3: no example
-  saved /tmp/batch/reduce.json (1 POS, 6 verbatim longman examples)
+skip load: card already exists (cards/batch4/load.json)
+skip challenge: card already exists (cards/batch4/challenge.json)
+skip significant: card already exists (cards/batch4/significant.json)
+
+3 word(s) skipped: load challenge significant
