@@ -73,31 +73,80 @@ REVIEWED = {
         'He gave me a meaningful look.',
 }
 
-# --- 15 hand-picked MUST-REJECT items (user review) ---
-# (key, reason, anchor_override or None). The override exists ONLY to unit-test
-# a grammar rule against a crafted sentence; production verdicts always use
-# the sense's own examples[0].
+# --- hand-picked MUST-REJECT items (user review) ---
+# Single source of truth: tools/must_reject.json (hand-curated, human-readable;
+# the test code does not generate this list). Each item: key + reason + optional
+# anchor_override. The override exists ONLY to unit-test a grammar rule against
+# a crafted sentence; production verdicts always use the sense's own examples[0].
+_MUST_REJECT_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'must_reject.json')
+with open(_MUST_REJECT_FILE, encoding='utf-8') as _f:
+    _MR = json.load(_f)
 MUST_REJECT = [
-    (('significant', 'adjective', 1, 'major'), 'highly major - adverb collocation', None),
-    (('significant', 'adjective', 1, 'crucial'), 'highly crucial - adverb collocation', None),
-    (('significant', 'adjective', 2, 'noticeable'),
-     'a noticeable number - collocation; also was tested on a different sentence', None),
-    (('challenge', 'noun', 1, 'test'), 'relish the test - not natural (user)', None),
-    (('challenge', 'noun', 2, 'opposition'),
-     'a serious opposition - uncountable, ungrammatical (user)', None),
-    (('challenge', 'verb', 1, 'question'), 'question the decision - meaning shift (user)', None),
-    (('challenge', 'verb', 3, 'push'), 'when I am pushed = pressure, not testing (user)', None),
-    (('load', 'noun', 2, 'workload'), 'contains the headword', None),
-    (('load', 'verb', 2, 'insert'), 'hand-rejected in review', None),
-    (('load', 'verb', 1, 'fill'), 'hand-rejected in review', None),
-    (('load', 'verb', 5, 'transfer'), 'hand-rejected in review', None),
-    (('load', 'noun', 5, 'weight'),
-     'headword inside hyphenated compound (load-bearing)', 'a load-bearing wall'),
-    (('challenge', 'noun', 7, 'obstacle'), 'substitution fails on the full sentence', None),
-    (('challenge', 'noun', 7, 'hurdle'), 'substitution fails on the full sentence', None),
-    (('challenge', 'verb', 1, 'accept'), 'antonym without Longman OPP anchor', None),
+    (tuple(it['key']), it['reason'], it.get('anchor_override')) for it in _MR['items']
 ]
 MUST_REJECT_KEYS = {k for k, _, _ in MUST_REJECT}
+
+# Inflected forms accepted when checking that an example belongs to its sense.
+_INFLECT = {
+    'load': ('load', 'loads', 'loaded', 'loading'),
+    'challenge': ('challenge', 'challenges', 'challenged', 'challenging'),
+    'significant': ('significant',),
+}
+
+
+def example_sense_mismatch(word):
+    """Example/sense consistency check BEFORE any substitution (flag-only, no auto-fix).
+
+    Flags, per sense:
+      - 'no-headword-form': the stored example contains no inflected form of the
+        headword (likely an example from another word or a generated one)
+      - 'duplicate-example': the exact same example string is stored under two
+        different senses of the same card (one of them is in the wrong sense)
+    Returns a list of (pos, sense_index, flag, detail). Never edits data.
+    """
+    card = load_card(word)
+    forms = _INFLECT.get(word, (word,))
+    problems = []
+    seen = {}
+    for g in card['senses_by_pos']:
+        for i, s in enumerate(g['senses'], 1):
+            exs = s.get('examples') or []
+            if not exs:
+                continue
+            ex_text = exs[0].get('en', '')
+            low = ex_text.lower().replace('\u2019', "'")
+            if not any(re.search(r'\b' + re.escape(f) + r'\b', low) for f in forms):
+                problems.append((g['pos'], i, 'no-headword-form', ex_text[:80]))
+            if ex_text in seen and seen[ex_text] != (g['pos'], i):
+                problems.append((g['pos'], i, 'duplicate-example',
+                                 f"same as {seen[ex_text][0]}/{seen[ex_text][1]}"))
+            else:
+                seen[ex_text] = (g['pos'], i)
+    return problems
+
+
+def empty_synant_share():
+    """Share of senses with empty synonyms OR empty antonyms over ALL pack headwords
+    (593 words in app/index.html __PACKS — satisfies the >=50 headword requirement).
+    Read-only; returns (total_senses, empty_syn, empty_ant, empty_either, headwords)."""
+    idx = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                       'app', 'index.html')
+    with open(idx, encoding='utf-8') as f:
+        line = next(l for l in f if l.startswith('window.__PACKS='))
+    packs = json.loads(line[len('window.__PACKS='):].strip().rstrip(';'))
+    total = e_syn = e_ant = e_either = 0
+    headwords = 0
+    for words in packs['data'].values():
+        for e in words:
+            headwords += 1
+            for s in e.get('senses', []):
+                total += 1
+                syn_empty = not s.get('syn')
+                ant_empty = not s.get('ant')
+                e_syn += syn_empty
+                e_ant += ant_empty
+                e_either += (syn_empty or ant_empty)
+    return total, e_syn, e_ant, e_either, headwords
 
 
 def load_card(word):
@@ -187,7 +236,7 @@ def audit_card(word):
 
 if __name__ == '__main__':
     fails = 0
-    print('== MUST-REJECT: all 15 must FAIL ==')
+    print(f"== MUST-REJECT: all {len(MUST_REJECT)} must FAIL (source: tools/must_reject.json) ==")
     for key, reason, anchor_ovr in MUST_REJECT:
         got = check(*key, anchor=anchor_ovr)
         ok = got[0] == 'fail'
@@ -203,6 +252,34 @@ if __name__ == '__main__':
                 for g in load_card(w)['senses_by_pos']
                 for s in g['senses'] for _ in s['synonyms'])
     print(f'stored synonyms checked: {n_syn}')
+    print()
+    print('== example/sense consistency BEFORE substitution (flag-only, no auto-fix) ==')
+    for w in ('load', 'challenge', 'significant'):
+        probs = example_sense_mismatch(w)
+        for pos, i, flag, detail in probs:
+            print(f'FLAG {w} {pos}/{i}: {flag}: {detail}')
+        if not probs:
+            print(f'OK {w}: no example/sense mismatch flags')
+    print()
+    print('== frame-aware substitution: the frame must never change ==')
+    # Positive: production anchor, substitution keeps every other token (frame intact).
+    v_pos, why_pos = check('load', 'verb', 1, 'pack')
+    ok_pos = v_pos == 'pass'
+    fails += 0 if ok_pos else 1
+    print(('PASS' if ok_pos else 'FAIL'), f"frame kept: load verb/1 pack -> {v_pos}: {why_pos}")
+    # Negative: same substitution attempted on an anchor whose preposition differs
+    # ('into' -> 'in'): the substituted sentence no longer matches the anchor frame.
+    v_neg, why_neg = check('load', 'verb', 1, 'pack',
+                           anchor='Emma packed all the groceries in the car.')
+    ok_neg = v_neg == 'fail'
+    fails += 0 if ok_neg else 1
+    print(('PASS' if ok_neg else 'FAIL'), f"frame broken rejected: -> {v_neg}: {why_neg}")
+    print()
+    print('== empty syn/ant share over ALL pack headwords (read-only) ==')
+    total, e_syn, e_ant, e_either, hw = empty_synant_share()
+    print(f'headwords={hw} senses={total} empty_syn={e_syn} ({100*e_syn/max(total,1):.0f}%) '
+          f'empty_ant={e_ant} ({100*e_ant/max(total,1):.0f}%) '
+          f'empty_either={e_either} ({100*e_either/max(total,1):.0f}%)')
     print()
     print('ALL OK' if fails == 0 else f'FAILURES: {fails}')
     sys.exit(0 if fails == 0 else 1)
