@@ -1,2 +1,2 @@
 benefit reduce
-# provider=github (GitHub Models / GITHUB_TOKEN+models:read), judge_on=0 — retry
+# probe run: github models diagnostics

@@ -157,6 +157,34 @@ jobs:
               print(f'DIAGNOSE FAIL: HTTP {e.code} (status only, body not printed)')
           PY
 
+      - name: Probe GitHub Models (github only - status/headers, secret-safe)
+        id: ghprobe
+        if: ${{ steps.resolve.outputs.provider == 'github' }}
+        env:
+          GH_MODELS_KEY: ${{ secrets.GH_MODELS_TOKEN || secrets.GH_MODELS_KEY || secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY' | tee /tmp/ghprobe.txt
+          import json, os, urllib.request, urllib.error
+          key = os.environ['GH_MODELS_KEY']
+          for model in ('openai/gpt-4.1-mini',):
+              body = json.dumps({'model': model,
+                                 'messages': [{'role': 'user', 'content': 'Reply with the single word OK'}],
+                                 'max_tokens': 5}).encode()
+              req = urllib.request.Request('https://models.github.ai/inference/chat/completions',
+                                           data=body, headers={
+                                             'Authorization': 'Bearer ' + key,
+                                             'Content-Type': 'application/json',
+                                             'Accept': 'application/json',
+                                             'User-Agent': 'madoudflashcart-probe'})
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      raw = r.read()
+                      print(f'{model}: HTTP {r.status} content-type={r.headers.get("content-type")} len={len(raw)}')
+                      print('first200:', repr(raw[:200]))
+              except urllib.error.HTTPError as e:
+                  print(f'{model}: HTTP {e.code} body={e.read()[:300]!r}')
+          PY
+
       - name: Fetch LDOCE sources
         id: fetch
         env:
@@ -254,6 +282,8 @@ jobs:
             echo "  validate: ${{ steps.validate.conclusion }}"
             echo "  copy:     ${{ steps.copy.conclusion }}"
             echo "  commit:   ${{ steps.commit.conclusion }}"
+            echo "gh_probe:"
+            if [ -f /tmp/ghprobe.txt ]; then cat /tmp/ghprobe.txt; else echo "  (probe did not run)"; fi
             echo "models_available_to_key:"
             if [ -f /tmp/diagnose_models.txt ]; then cat /tmp/diagnose_models.txt; else echo "  (diagnose did not run or is gemini-only)"; fi
             echo "generate_log_last_30_lines:"
