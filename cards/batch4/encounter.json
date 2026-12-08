@@ -1,0 +1,213 @@
+{
+ "word": "encounter",
+ "ipa_uk": "/ɪnˈkaʊntə/",
+ "ipa_us": "/-ər/",
+ "cefr_level": "B2",
+ "ielts_useful": true,
+ "academic_word_list": true,
+ "senses_by_pos": [
+  {
+   "pos": "verb",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "to experience something, especially problems, difficulties, or opposition",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "reading"
+     ],
+     "register": null,
+     "grammar_pattern": "transitive",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "They encountered serious problems when two members of the expedition were injured.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The government has encountered strong opposition to its plans to raise income tax.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The doctor had encountered several similar cases in the past.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "face",
+       "nuance": "focuses more directly on having to deal with the problem in front of you"
+      },
+      {
+       "word": "experience",
+       "nuance": "more neutral and general, without necessarily implying suddenness"
+      }
+     ],
+     "antonyms": []
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "to meet someone by chance or without planning to",
+     "ielts_priority": "expanding",
+     "ielts_skills": [
+      "reading",
+      "listening"
+     ],
+     "register": null,
+     "grammar_pattern": "transitive",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "I first encountered him when studying at Cambridge.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "meet",
+       "nuance": "more common and general, and often refers to planned interactions"
+      }
+     ],
+     "antonyms": []
+    }
+   ]
+  },
+  {
+   "pos": "noun",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "an occasion when you meet someone, especially unexpectedly, or interact with someone you do not know",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "reading"
+     ],
+     "register": null,
+     "grammar_pattern": "countable",
+     "preposition": "with",
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "His first encounter with Wilson was back in 1989.",
+       "source": "dictionary"
+      },
+      {
+       "en": "hostile encounters between supporters of rival football teams",
+       "source": "dictionary"
+      },
+      {
+       "en": "She didn’t remember our encounter last summer.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Bernstein began training the young musician after a chance encounter at a concert (= a meeting that happened by chance ).",
+       "source": "dictionary"
+      },
+      {
+       "en": "casual sexual encounters (= occasions when people have sex )",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "meeting",
+       "nuance": "a more general and neutral term that can be planned or formal"
+      }
+     ],
+     "antonyms": []
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "an occasion when you experience, discover, or come into contact with something",
+     "ielts_priority": "expanding",
+     "ielts_skills": [
+      "reading"
+     ],
+     "register": null,
+     "grammar_pattern": "countable",
+     "preposition": "with",
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "a child’s first encounter with books",
+       "source": "dictionary"
+      },
+      {
+       "en": "a close encounter with a snake (= a frightening situation in which you get too close to something )",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "face",
+     "nuance": "focuses more directly on having to deal with the problem in front of you"
+    },
+    {
+     "word": "experience",
+     "nuance": "more neutral and general, without necessarily implying suddenness"
+    }
+   ],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "meet",
+     "nuance": "more common and general, and often refers to planned interactions"
+    }
+   ],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 1,
+   "pos": "noun",
+   "synonyms": [
+    {
+     "word": "meeting",
+     "nuance": "a more general and neutral term that can be planned or formal"
+    }
+   ],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 2,
+   "pos": "noun",
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [],
+ "ielts_meta": {},
+ "word_family": [
+  {
+   "word": "encounter",
+   "pos": "verb"
+  },
+  {
+   "word": "encounter",
+   "pos": "noun"
+  }
+ ],
+ "audit_issues": []
+}

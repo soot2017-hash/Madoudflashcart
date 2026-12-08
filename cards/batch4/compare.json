@@ -1,0 +1,145 @@
+{
+ "word": "compare",
+ "ipa_uk": "/kəmˈpeə/",
+ "ipa_us": "/-ˈper/",
+ "cefr_level": "A2",
+ "ielts_useful": true,
+ "academic_word_list": false,
+ "senses_by_pos": [
+  {
+   "pos": "verb",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "to examine two or more things or people to see how they are similar or different",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "reading",
+      "speaking"
+     ],
+     "register": null,
+     "grammar_pattern": "transitive",
+     "preposition": "with",
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The police compared the suspect’s fingerprints with those found at the crime scene.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Davies’ style of writing has been compared to Dickens’.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The report compares the different types of home computer available.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Compare and contrast the main characters of these two novels.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "liken",
+       "nuance": "Focuses specifically on pointing out similarities rather than both similarities and differences."
+      }
+     ],
+     "antonyms": []
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "to be of a similar standard, or to be judged as better or worse when evaluated against something else",
+     "ielts_priority": "high",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading"
+     ],
+     "register": null,
+     "grammar_pattern": "intransitive",
+     "preposition": "with",
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The quality of English wines can now compare with wines from Germany.",
+       "source": "dictionary"
+      },
+      {
+       "en": "How does life in Britain compare with life in the States?",
+       "source": "dictionary"
+      },
+      {
+       "en": "The imported fabric is 30% cheaper and compares favourably (= is as good ) in quality.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "compete",
+       "nuance": "Emphasizes being able to rival another in quality or standard."
+      }
+     ],
+     "antonyms": []
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "liken",
+     "nuance": "Focuses specifically on pointing out similarities rather than both similarities and differences."
+    }
+   ],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "compete",
+     "nuance": "Emphasizes being able to rival another in quality or standard."
+    }
+   ],
+   "antonyms": [],
+   "note": ""
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [],
+ "ielts_meta": {},
+ "word_family": [
+  {
+   "word": "compare",
+   "pos": "verb"
+  },
+  {
+   "word": "comparison",
+   "pos": "noun"
+  },
+  {
+   "word": "comparable",
+   "pos": "adjective"
+  },
+  {
+   "word": "comparative",
+   "pos": "adjective"
+  },
+  {
+   "word": "incomparable",
+   "pos": "adjective"
+  },
+  {
+   "word": "comparatively",
+   "pos": "adverb"
+  }
+ ],
+ "audit_issues": []
+}
