@@ -107,8 +107,8 @@ jobs:
           fi
           p="${pv:-${{ github.event.inputs.provider || 'github' }}}"
           case "$p" in
-            github|gemini|cloudflare) echo "provider=$p" >> "$GITHUB_OUTPUT" ;;
-            *) echo "FATAL: unknown provider '$p' (allowed: github | gemini | cloudflare)"; exit 1 ;;
+            github|gemini|cloudflare|pollinations) echo "provider=$p" >> "$GITHUB_OUTPUT" ;;
+            *) echo "FATAL: unknown provider '$p' (allowed: github | gemini | cloudflare | pollinations)"; exit 1 ;;
           esac
 
       - name: Set up Python
@@ -140,6 +140,8 @@ jobs:
               [ -n "$CF_TOKEN" ]   || { echo 'FATAL: provider=cloudflare but CF_TOKEN is empty'; exit 1; }
               [ -n "$CF_ACCOUNT" ] || { echo 'FATAL: provider=cloudflare but CF_ACCOUNT is empty'; exit 1; }
               echo "preflight: cloudflare creds present" ;;
+            pollinations)
+              echo "preflight: pollinations needs no key" ;;
           esac
 
       - name: Diagnose - list Gemini models available to this key (gemini only)
