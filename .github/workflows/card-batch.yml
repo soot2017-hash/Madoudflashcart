@@ -98,7 +98,7 @@ jobs:
       - name: Resolve provider (fail loudly on unknown value)
         id: resolve
         run: |
-          p="${{ github.event.inputs.provider || 'gemini' }}"
+          p="${{ github.event.inputs.provider || 'github' }}"
           case "$p" in
             github|gemini|cloudflare) echo "provider=$p" >> "$GITHUB_OUTPUT" ;;
             *) echo "FATAL: unknown provider '$p' (allowed: github | gemini | cloudflare)"; exit 1 ;;
@@ -120,7 +120,7 @@ jobs:
           GEMINI_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_KEY }}
           CF_TOKEN: ${{ secrets.CF_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT: ${{ secrets.CF_ACCOUNT || secrets.CLOUDFLARE_ACCOUNT_ID }}
-          GH_KEY: ${{ secrets.GH_MODELS_TOKEN || secrets.GH_MODELS_KEY }}
+          GH_KEY: ${{ secrets.GH_MODELS_TOKEN || secrets.GH_MODELS_KEY || secrets.GITHUB_TOKEN }}
         run: |
           case "$P" in
             github)
@@ -171,7 +171,7 @@ jobs:
           GEMINI_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_KEY }}
           CF_TOKEN: ${{ secrets.CF_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT: ${{ secrets.CF_ACCOUNT || secrets.CLOUDFLARE_ACCOUNT_ID }}
-          GH_MODELS_KEY: ${{ secrets.GH_MODELS_TOKEN || secrets.GH_MODELS_KEY }}
+          GH_MODELS_KEY: ${{ secrets.GH_MODELS_TOKEN || secrets.GH_MODELS_KEY || secrets.GITHUB_TOKEN }}
           GH_MODEL: ${{ github.event.inputs.gh_model || 'openai/gpt-4.1-mini' }}
           GH_JUDGE_MODEL: ${{ github.event.inputs.gh_judge_model || 'openai/gpt-4.1-mini' }}
           LLM_PROVIDER: ${{ steps.resolve.outputs.provider }}
