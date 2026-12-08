@@ -1,4 +1,4 @@
-run_id: 48108781084
+run_id: 48109629952
 event: push
 llm_provider: github
 judge_provider: github (openai/gpt-4.1-mini)
@@ -14,8 +14,16 @@ steps:
   copy:     skipped
   commit:   skipped
 gh_probe:
-openai/gpt-4.1-mini: HTTP 200 content-type=text/plain len=4
-first200: b'OK\r\n'
+CATALOG: 200 https://models.github.ai/catalog/models text/plain len 4
+  first200: b'OK\r\n'
+CHAT: 200 final-url: https://models.github.ai/inference/chat/completions
+  hdr content-type = text/plain
+  hdr content-encoding = None
+  hdr transfer-encoding = None
+  hdr server = None
+  hdr via = None
+  raw: b'OK\r\n'
+LEGACY /models: URLError <urlopen error [Errno -2] Name or service not known>
 models_available_to_key:
   (diagnose did not run or is gemini-only)
 generate_log_last_30_lines:
