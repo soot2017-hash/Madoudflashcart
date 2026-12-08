@@ -68,6 +68,7 @@ on:
 
 permissions:
   contents: write
+  models: read   # required for GitHub Models with the built-in GITHUB_TOKEN
 
 concurrency:
   group: card-batch

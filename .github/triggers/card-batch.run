@@ -1,2 +1,2 @@
 benefit reduce
-# provider=github (GitHub Models / GITHUB_TOKEN), judge_on=0, engine=fast — run 2026-12-08
+# provider=github (GitHub Models / GITHUB_TOKEN+models:read), judge_on=0 — retry
