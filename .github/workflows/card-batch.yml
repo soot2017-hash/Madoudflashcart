@@ -1,8 +1,8 @@
 # Card batch: generate + judge + validate, then commit ONLY to the PR #5
 # branch (cards/batch4/). Never touches main content.
 #
-# Provider: workflow_dispatch input "provider" (gemini | cloudflare, default
-# gemini). The chosen provider is used for BOTH generation and judging.
+# Provider: workflow_dispatch input "provider" (github | gemini | cloudflare,
+# default github = GitHub Models / GH_MODELS_TOKEN secret). The chosen provider is used for BOTH generation and judging.
 # Preflight fails LOUDLY (exit 1) if the chosen provider's secrets are empty —
 # the provider is never switched silently. Providers used are logged in
 # STATUS.txt (llm_provider / judge_provider).
@@ -22,9 +22,17 @@ on:
   workflow_dispatch:
     inputs:
       provider:
-        description: 'LLM provider for generation AND judging (gemini | cloudflare)'
+        description: 'LLM provider for generation AND judging (github | gemini | cloudflare)'
         required: true
-        default: 'gemini'
+        default: 'github'
+      gh_model:
+        description: 'GitHub Models model - ONLY when provider=github'
+        required: false
+        default: 'openai/gpt-4.1-mini'
+      gh_judge_model:
+        description: 'GitHub Models judge model - ONLY when provider=github'
+        required: false
+        default: 'openai/gpt-4.1-mini'
       engine:
         description: 'Card engine (fast = 1 LLM call/word, verbatim Longman examples | full = legacy multi-step pipeline)'
         required: false
@@ -92,8 +100,8 @@ jobs:
         run: |
           p="${{ github.event.inputs.provider || 'gemini' }}"
           case "$p" in
-            gemini|cloudflare) echo "provider=$p" >> "$GITHUB_OUTPUT" ;;
-            *) echo "FATAL: unknown provider '$p' (allowed: gemini | cloudflare)"; exit 1 ;;
+            github|gemini|cloudflare) echo "provider=$p" >> "$GITHUB_OUTPUT" ;;
+            *) echo "FATAL: unknown provider '$p' (allowed: github | gemini | cloudflare)"; exit 1 ;;
           esac
 
       - name: Set up Python
@@ -112,8 +120,12 @@ jobs:
           GEMINI_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_KEY }}
           CF_TOKEN: ${{ secrets.CF_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT: ${{ secrets.CF_ACCOUNT || secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GH_KEY: ${{ secrets.GH_MODELS_TOKEN || secrets.GH_MODELS_KEY }}
         run: |
           case "$P" in
+            github)
+              [ -n "$GH_KEY" ] || { echo 'FATAL: provider=github but GH_MODELS_TOKEN secret is empty'; exit 1; }
+              echo "preflight: github models key present" ;;
             gemini)
               [ -n "$GEMINI_KEY" ] || { echo 'FATAL: provider=gemini but GEMINI secret is empty'; exit 1; }
               echo "preflight: gemini key present" ;;
@@ -159,6 +171,9 @@ jobs:
           GEMINI_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_KEY }}
           CF_TOKEN: ${{ secrets.CF_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT: ${{ secrets.CF_ACCOUNT || secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GH_MODELS_KEY: ${{ secrets.GH_MODELS_TOKEN || secrets.GH_MODELS_KEY }}
+          GH_MODEL: ${{ github.event.inputs.gh_model || 'openai/gpt-4.1-mini' }}
+          GH_JUDGE_MODEL: ${{ github.event.inputs.gh_judge_model || 'openai/gpt-4.1-mini' }}
           LLM_PROVIDER: ${{ steps.resolve.outputs.provider }}
           WORDS: ${{ steps.trig.outputs.words }}
           GEMINI_MODEL: ${{ github.event.inputs.judge_model || 'gemini-3.8-flash' }}
@@ -167,7 +182,7 @@ jobs:
           CF_MODEL_JUDGE: ${{ github.event.inputs.cf_judge_model || '@cf/meta/llama-3.3-70b-instruct-fp8-fast' }}
           JUDGE_ON: ${{ github.event.inputs.judge_on || '0' }}
           JUDGE_PROVIDER: ${{ steps.resolve.outputs.provider }}
-          JUDGE_MODEL: ${{ steps.resolve.outputs.provider == 'gemini' && (github.event.inputs.judge_model || 'gemini-3.8-flash') || '' }}
+          JUDGE_MODEL: ${{ steps.resolve.outputs.provider == 'gemini' && (github.event.inputs.judge_model || 'gemini-3.8-flash') || (steps.resolve.outputs.provider == 'github' && (github.event.inputs.gh_judge_model || 'openai/gpt-4.1-mini')) || '' }}
         run: |
           set -o pipefail
           if [ "${{ github.event.inputs.engine || 'fast' }}" = "full" ]; then
@@ -220,12 +235,13 @@ jobs:
           P: ${{ steps.resolve.outputs.provider }}
           CFJ: ${{ github.event.inputs.cf_judge_model || '@cf/meta/llama-3.3-70b-instruct-fp8-fast' }}
           GJ: ${{ github.event.inputs.judge_model || 'gemini-3.8-flash' }}
+          GHJ: ${{ github.event.inputs.gh_judge_model || 'openai/gpt-4.1-mini' }}
         run: |
           {
             echo "run_id: $RUN_ID"
             echo "event: ${{ github.event_name }}"
             echo "llm_provider: $P"
-            echo "judge_provider: $P ($([ "$P" = 'cloudflare' ] && echo "$CFJ" || echo "$GJ"))"
+            echo "judge_provider: $P ($([ "$P" = 'cloudflare' ] && echo "$CFJ" || ([ "$P" = 'github' ] && echo "$GHJ" || echo "$GJ")))"
             echo "words: ${{ steps.trig.outputs.words }}"
             echo "preflight: ${{ steps.preflight.conclusion }}"
             echo "steps:"

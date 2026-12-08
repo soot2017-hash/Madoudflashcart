@@ -307,6 +307,56 @@ def call_cloudflare(prompt: str, retries: int = 4, model: str = None) -> str:
     raise RuntimeError('unreachable')
 
 
+# --- GitHub Models (OpenAI-compatible inference; needs User-Agent header) ---
+GH_MODELS_API = os.environ.get('GH_MODELS_API',
+                               'https://models.github.ai/inference/chat/completions')
+GH_MODEL = os.environ.get('GH_MODEL', 'openai/gpt-4.1-mini')
+
+
+def load_github_key() -> str:
+    return (os.environ.get('GH_MODELS_KEY')
+            or os.environ.get('GH_MODELS_TOKEN')
+            or (open('/tmp/gh_models_key.txt').read().strip()
+                if os.path.exists('/tmp/gh_models_key.txt') else ''))
+
+
+def call_github(prompt: str, retries: int = 4, model: str = None) -> str:
+    key = load_github_key()
+    if not key:
+        sys.exit('ERROR: provider=github but no GH_MODELS_KEY')
+    model = model or GH_MODEL
+    body = json.dumps({'model': model,
+                       'messages': [{'role': 'system',
+                                     'content': 'You are an expert lexicographer. '
+                                                'Return ONLY valid JSON, no commentary.'},
+                                    {'role': 'user', 'content': prompt}],
+                       'temperature': 0.2,
+                       'max_tokens': 8000,
+                       'response_format': {'type': 'json_object'}}).encode()
+    for attempt in range(retries):
+        req = urllib.request.Request(GH_MODELS_API, data=body, headers={
+            'Authorization': 'Bearer ' + key,
+            'Content-Type': 'application/json',
+            'User-Agent': 'madoudflashcart-cardbot'})
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                d = json.load(r)
+            content = d['choices'][0]['message']['content']
+            if isinstance(content, str) and content.strip():
+                return content
+            raise ValueError('GH: empty response')
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError,
+                ValueError, KeyError) as e:
+            code = getattr(e, 'code', None)
+            if attempt < retries - 1:
+                wait = 30 * (attempt + 1)
+                print(f'  retry {attempt + 1} ({type(e).__name__} {code}) in {wait}s', flush=True)
+                time.sleep(wait)
+                continue
+            raise
+    raise RuntimeError('unreachable')
+
+
 GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/'
 GEMINI_MODEL_FALLBACK = os.environ.get('GEMINI_MODEL_FALLBACK', 'gemini-flash-latest')
 
@@ -473,6 +523,7 @@ JUDGE_MODEL = os.environ.get('JUDGE_MODEL') or (
     else 'Meta-Llama-3_3-70B-Instruct' if JUDGE_PROVIDER == 'ovh'
     else 'qwen-3.8-27b' if JUDGE_PROVIDER == 'cerebras'
     else CF_JUDGE_MODEL if JUDGE_PROVIDER == 'cloudflare'
+    else os.environ.get('GH_JUDGE_MODEL', GH_MODEL) if JUDGE_PROVIDER == 'github'
     else 'mistral-small-latest' if JUDGE_PROVIDER == 'mistral'
     else GEMINI_MODEL)
 
@@ -622,6 +673,38 @@ def call_judge(prompt: str) -> tuple:
         text = (res.get('response') or (res.get('choices') or [{}])[0]
                 .get('message', {}).get('content', ''))
         return text, usage
+    if JUDGE_PROVIDER == 'github':
+        key = load_github_key()
+        if not key:
+            raise RuntimeError('ERROR: judge provider=github but no GH_MODELS_KEY')
+        body = json.dumps({'model': JUDGE_MODEL,
+                           'messages': [{'role': 'system',
+                                         'content': 'You are a strict lexical '
+                                                    'semantics judge. Return ONLY '
+                                                    'valid JSON.'},
+                                        {'role': 'user', 'content': prompt}],
+                           'temperature': 0.1,
+                           'max_tokens': 4000,
+                           'response_format': {'type': 'json_object'}}).encode()
+        last_err = None
+        for attempt in range(3):
+            req = urllib.request.Request(GH_MODELS_API, data=body, headers={
+                'Authorization': 'Bearer ' + key,
+                'Content-Type': 'application/json',
+                'User-Agent': 'madoudflashcart-cardbot'})
+            try:
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    d = json.load(r)
+                usage = d.get('usage', {})
+                return d['choices'][0]['message']['content'], usage
+            except (urllib.error.HTTPError, urllib.error.URLError,
+                    TimeoutError, KeyError) as e:
+                last_err = e
+                code = getattr(e, 'code', None)
+                if attempt < 2:
+                    time.sleep(20 * (attempt + 1))
+                    continue
+        raise RuntimeError(f'judge github failed: {last_err!r}')
     if JUDGE_PROVIDER == 'pollinations':
         key = load_pollinations_key()
         headers = {'Content-Type': 'application/json'}
@@ -788,6 +871,8 @@ def make_llm():
     provider = load_provider()
     if provider == 'cloudflare':
         return call_cloudflare
+    if provider == 'github':
+        return call_github
     if provider == 'pollinations':
         return call_pollinations
     if provider == 'gemini':
@@ -796,7 +881,7 @@ def make_llm():
             sys.exit('ERROR: provider=gemini but no key (set GEMINI_KEY)')
         return lambda prompt, retries=4: call_gemini(key, prompt, retries)
     sys.exit(f'ERROR: unknown LLM_PROVIDER {provider!r} '
-             '(cloudflare | pollinations | gemini)')
+             '(cloudflare | github | pollinations | gemini)')
 
 
 def run_word(word: str, source: str, out_dir: str) -> dict:
