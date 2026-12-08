@@ -1,0 +1,825 @@
+{
+ "word": "benefit",
+ "ipa_uk": "/ˈbenəfɪt/",
+ "ipa_us": null,
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "noun",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "an advantage, improvement, or help that you get from something",
+     "definition_fa": "فایده‌ای که از چیزی به دست می‌آوری، مانند سود، بهبود یا کمک",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[ countable, uncountable ]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The new credit cards will be of great benefit to our customers.",
+       "fa": "کارت‌های اعتباری جدید برای مشتریان ما بسیار مفید خواهند بود.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I never had the benefit of a university education.",
+       "fa": "من هرگز از تحصیل در دانشگاه بهره‌مند نشدم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "I hope that the decision taken today will be to the benefit of the whole nation.",
+       "fa": "امیدوارم تصمیم گرفته شده امروز برای کل ملت مفید باشد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The benefits of contact lenses.",
+       "fa": "فایده‌های لنزهای تماسی.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "advantage",
+       "nuance": "neutral, general term"
+      },
+      {
+       "word": "gain",
+       "nuance": "neutral, general term"
+      },
+      {
+       "word": "profit",
+       "nuance": "neutral, general term"
+      }
+     ],
+     "antonyms": [
+      "disadvantage",
+      "loss",
+      "detriment"
+     ]
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "money provided by the government to people who are sick, unemployed, or have little money",
+     "definition_fa": "پول‌هایی که دولت به کسانی که بیمار، بیکار یا کم درآمد هستند، می‌دهد",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[ countable, uncountable ]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "You might be entitled to housing benefit.",
+       "fa": "شاید شما حق دریافت کمک مسکن داشته باشید.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Those people eligible to claim benefit.",
+       "fa": "آن افراد که حق دریافت کمک دارند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Families on benefit.",
+       "fa": "خانواده‌هایی که کمک دریافت می‌کنند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The number of people out of work and receiving benefit.",
+       "fa": "تعداد افرادی که بیکار هستند و کمک دریافت می‌کنند.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 3,
+     "definition_en": "extra money or other advantages that you get as part of your job or from insurance that you have",
+     "definition_fa": "پول اضافی یا سایر مزایای که به عنوان بخشی از شغل یا بیمه‌ای که دارید، به دست می‌آورید",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[ countable usually plural ]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "We offer an excellent benefits package.",
+       "fa": "ما یک بسته مزایای عالی ارائه می‌دهیم.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The company offers an excellent salary and benefits package, including relocation costs.",
+       "fa": "شرکت یک دستمزد و بسته مزایای عالی ارائه می‌دهد که شامل هزینه‌های نقل مکان نیز می‌شود.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The system offers real benefits to the consumer.",
+       "fa": "این سیستم مزایای واقعی برای مصرف‌کننده ارائه می‌دهد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The company offers medical benefits.",
+       "fa": "شرکت مزایای پزشکی ارائه می‌دهد.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "perks",
+       "nuance": "informal, general term"
+      }
+     ],
+     "antonyms": [],
+     "specialized": "insurance"
+    },
+    {
+     "sense_id": 4,
+     "definition_en": "a good effect or advantage that something has, for example a product or service",
+     "definition_fa": "تاثیر یا مزایای خوب چیزی، مانند یک محصول یا سرویس",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[ countable ]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "We will focus our marketing message on the environmental benefits of the product.",
+       "fa": "پیام بازاریابی ما را بر مزایای زیست‌محیطی محصول متمرکز خواهیم کرد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The system offers real benefits to the consumer.",
+       "fa": "این سیستم مزایای واقعی برای مصرف‌کننده ارائه می‌دهد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The environmental benefits of the product.",
+       "fa": "مزایای زیست‌محیطی محصول.",
+       "source": "generated"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "advantage",
+       "nuance": "neutral, general term"
+      },
+      {
+       "word": "gain",
+       "nuance": "neutral, general term"
+      }
+     ],
+     "antonyms": [
+      "detriment",
+      "drawback"
+     ]
+    }
+   ]
+  },
+  {
+   "pos": "verb",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "to get help or an advantage from something",
+     "definition_fa": "از چیزی کمک یا سود بردن",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "intransitive",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "This sector will benefit from lower borrowing costs.",
+       "fa": "این بخش از کاهش هزینه‌های وام بردن سود می‌برد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The new policy will benefit all students in the school.",
+       "fa": "سیاست جدید به تمامی دانش آموزان مدرسه سود می‌رساند.",
+       "source": "generated"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "gain",
+       "nuance": "to receive an advantage or profit"
+      },
+      {
+       "word": "profit",
+       "nuance": "to receive an advantage or benefit"
+      }
+     ],
+     "antonyms": [
+      "lose",
+      "suffer",
+      "lose out"
+     ]
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "to give someone help or advantage",
+     "definition_fa": "به کسی کمک یا سود رساندن",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "transitive",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The increase in house prices in the past 30 years has mainly benefited the comfortably-off.",
+       "fa": "افزایش قیمت خانه‌ها در ۳۰ سال گذشته بیشتر به کسانی که زندگی راحتی دارند سود رسانی کرده است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The new program will benefit the local community.",
+       "fa": "برنامه جدید به جامعه محلی سود می‌رساند.",
+       "source": "generated"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "help",
+       "nuance": "to provide assistance or support"
+      },
+      {
+       "word": "aid",
+       "nuance": "to provide assistance or support"
+      }
+     ],
+     "antonyms": [
+      "hurt",
+      "harm"
+     ]
+    },
+    {
+     "sense_id": 3,
+     "definition_en": "it gives you an advantage, improves your life, or helps you in some way",
+     "definition_fa": "به شما سود می‌رساند، زندگی شما را بهبود می‌بخشد یا به شما در یک روش کمک می‌کند",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "intransitive, transitive",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Many thousands have benefited from the new treatment.",
+       "fa": "هزاران نفر از درمان جدید سود برده‌اند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The new regulations will benefit the environment.",
+       "fa": "قوانین جدید به محیط زیست سود می‌رساند.",
+       "source": "generated"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "improve",
+       "nuance": "to make something better"
+      },
+      {
+       "word": "advance",
+       "nuance": "to move forward or improve"
+      }
+     ],
+     "antonyms": [
+      "harm",
+      "damage"
+     ]
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "noun",
+   "synonyms": [
+    {
+     "word": "advantage",
+     "nuance": "neutral, general term"
+    },
+    {
+     "word": "gain",
+     "nuance": "neutral, general term"
+    },
+    {
+     "word": "profit",
+     "nuance": "neutral, general term"
+    }
+   ],
+   "antonyms": [
+    "disadvantage",
+    "loss",
+    "detriment"
+   ],
+   "note": ""
+  },
+  {
+   "sense_id": 2,
+   "pos": "noun",
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 3,
+   "pos": "noun",
+   "synonyms": [
+    {
+     "word": "perks",
+     "nuance": "informal, general term"
+    }
+   ],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 4,
+   "pos": "noun",
+   "synonyms": [
+    {
+     "word": "advantage",
+     "nuance": "neutral, general term"
+    },
+    {
+     "word": "gain",
+     "nuance": "neutral, general term"
+    }
+   ],
+   "antonyms": [
+    "detriment",
+    "drawback"
+   ],
+   "note": ""
+  },
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "gain",
+     "nuance": "to receive an advantage or profit"
+    },
+    {
+     "word": "profit",
+     "nuance": "to receive an advantage or benefit"
+    }
+   ],
+   "antonyms": [
+    "lose",
+    "suffer",
+    "lose out"
+   ],
+   "note": ""
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "help",
+     "nuance": "to provide assistance or support"
+    },
+    {
+     "word": "aid",
+     "nuance": "to provide assistance or support"
+    }
+   ],
+   "antonyms": [
+    "hurt",
+    "harm"
+   ],
+   "note": ""
+  },
+  {
+   "sense_id": 3,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "improve",
+     "nuance": "to make something better"
+    },
+    {
+     "word": "advance",
+     "nuance": "to move forward or improve"
+    }
+   ],
+   "antonyms": [
+    "harm",
+    "damage"
+   ],
+   "note": ""
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "یک مزیت، بهبود یا کمک است که از چیزی به دست می‌آورید.",
+   "examples": [
+    {
+     "en": "the benefits of contact lenses",
+     "fa": "مزایای لنزهای تماسی",
+     "source": "dictionary"
+    },
+    {
+     "en": "Could you just explain again for Mark’s benefit?",
+     "fa": "آیا می‌توانید برای فایده مارک دوباره توضیح دهید؟",
+     "source": "dictionary"
+    },
+    {
+     "en": "Most motorists manage without the benefit of four-wheel drive.",
+     "fa": "بیشتر رانندگان بدون مزایای چهار چرخ محرک کار می‌کنند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I never had the benefit of a university education.",
+     "fa": "من هرگز از مزایای تحصیل در دانشگاه برخوردار نشدم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The new credit cards will be of great benefit to our customers.",
+     "fa": "کارت‌های اعتباری جدید برای مشتریان ما بسیار مفید خواهند بود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "I hope that the decision taken today will be to the benefit of the whole nation.",
+     "fa": "امیدوارم تصمیمات امروز برای کل ملت مفید باشد.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "پول‌هایی که دولت به افرادی که بیمار، بی‌کار یا کم درآمد هستند، می‌دهد.",
+   "examples": [
+    {
+     "en": "families on benefit",
+     "fa": "خانواده‌هایی که از کمک‌های دولتی استفاده می‌کنند",
+     "source": "dictionary"
+    },
+    {
+     "en": "You might be entitled to housing benefit.",
+     "fa": "شاید شما حق دریافت کمک‌های مسکن دارید.",
+     "source": "dictionary"
+    },
+    {
+     "en": "those people eligible to claim benefit",
+     "fa": "آن افراد که می‌توانند کمک‌های دولتی را دریافت کنند",
+     "source": "dictionary"
+    },
+    {
+     "en": "The government provides benefits to people who are unemployed.",
+     "fa": "دولت به افرادی که بی‌کار هستند، کمک‌های مالی می‌دهد.",
+     "source": "generated"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "پول یا مزایای اضافی که به عنوان بخشی از شغل یا بیمه‌ای که دارید، دریافت می‌کنید.",
+   "examples": [
+    {
+     "en": "We offer an excellent benefits package.",
+     "fa": "ما یک بسته مزایای عالی ارائه می‌دهیم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "medical benefits",
+     "fa": "مزایای پزشکی",
+     "source": "dictionary"
+    },
+    {
+     "en": "Employees receive benefits such as health insurance and retirement plans.",
+     "fa": "کارمندان مزایای مانند بیمه سلامت و برنامه‌های بازنشستگی دریافت می‌کنند.",
+     "source": "generated"
+    }
+   ]
+  },
+  {
+   "sense_id": 4,
+   "definition_fa": "یک مزیت خوب یا سودمندی است که چیزی، مانند یک محصول یا سرویس، دارد.",
+   "examples": [
+    {
+     "en": "We will focus our marketing message on the environmental benefits of the product.",
+     "fa": "پیام بازاریابی ما بر مزایای زیست‌محیطی محصول متمرکز خواهد بود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The system offers real benefits to the consumer.",
+     "fa": "این سیستم مزایای واقعی برای مصرف‌کننده ارائه می‌دهد.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 5,
+   "definition_fa": "پول‌هایی که دولت به افرادی که پیر و دیگر کار نمی‌کنند یا بی‌کار، بیمار یا کم درآمد هستند، می‌دهد.",
+   "examples": [
+    {
+     "en": "the number of people out of work and receiving benefit",
+     "fa": "تعداد افرادی که بی‌کار هستند و کمک‌های دولتی دریافت می‌کنند",
+     "source": "dictionary"
+    },
+    {
+     "en": "Two thirds of lone parents on benefit receive income support.",
+     "fa": "دو سوم والدین تک‌نفری که از کمک‌های دولتی استفاده می‌کنند، پشتیبانی درآمدی دریافت می‌کنند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The government provides benefits to elderly people who no longer work.",
+     "fa": "دولت به افرادی که پیر و دیگر کار نمی‌کنند، کمک‌های مالی می‌دهد.",
+     "source": "generated"
+    }
+   ]
+  },
+  {
+   "sense_id": 6,
+   "definition_fa": "پول‌هایی که از برخی بیمه‌ها، به ویژه بیمه سلامت، پرداخت می‌شود.",
+   "examples": [
+    {
+     "en": "In the event of a justified claim, permanent total disablement benefit will be payable from the date of the claimant’s disablement.",
+     "fa": "در صورت یک درخواست معتبر، مزایای معلولیت دائمی از تاریخ معلولیت درخواست‌کننده قابل پرداخت خواهد بود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Health insurance benefits cover medical expenses.",
+     "fa": "مزایای بیمه سلامت هزینه‌های پزشکی را پوشش می‌دهد.",
+     "source": "generated"
+    }
+   ]
+  },
+  {
+   "sense_id": 7,
+   "definition_fa": "چیزی است که کارفرما به کارگران به علاوه حقوق معمولی خود، می‌دهد تا کارشان را سخت‌تر انجام دهند یا در محل کارشان راضی باشند.",
+   "examples": [
+    {
+     "en": "The company offers an excellent salary and benefits package, including relocation costs.",
+     "fa": "شرکت یک بسته حقوق و مزایا عالی ارائه می‌دهد که شامل هزینه‌های نقل مکان نیز می‌شود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Employees receive bonuses and other benefits as part of their compensation.",
+     "fa": "کارمندان به عنوان بخشی از دستمزد خود، پاداش‌ها و مزایای دیگر دریافت می‌کنند.",
+     "source": "generated"
+    }
+   ]
+  },
+  {
+   "sense_id": 8,
+   "definition_fa": "از چیزی کمک یا مزیت دریافت کنید.",
+   "examples": [
+    {
+     "en": "This sector will benefit from lower borrowing costs.",
+     "fa": "این بخش از هزینه‌های وام کمتری بهره‌مند خواهد شد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The taxpayer benefits because we do not have to borrow public money from the Treasury.",
+     "fa": "مالکین مالیات بهره‌مند می‌شوند زیرا به ما نیاز نیست از خزانه‌داری پول عمومی وام بگیریم.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Students benefit from scholarships that cover their tuition fees.",
+     "fa": "دانشجویان از بورس‌هایی که هزینه‌های تحصیلشان را پوشش می‌دهند، بهره‌مند می‌شوند.",
+     "source": "generated"
+    }
+   ]
+  },
+  {
+   "sense_id": 9,
+   "definition_fa": "به کسی کمک یا مزیت بدهید.",
+   "examples": [
+    {
+     "en": "The increase in house prices in the past 30 years has mainly benefited the comfortably-off.",
+     "fa": "افزایش قیمت خانه‌ها در ۳۰ سال گذشته عمدتاً به افرادی که وضعیت مالی خوب دارند، سود رسانی کرده است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The new policy will benefit low-income families.",
+     "fa": "سیاست جدید به خانواده‌های کم درآمد سود رسانی خواهد کرد.",
+     "source": "generated"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "benefit",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنای اصلی و رایج ترین معنای کلمه است."
+   },
+   {
+    "sense_id": 2,
+    "reason_fa": "این معنای مربوط به کمک های دولتی است که در نوشتارهای اجتماعی و اقتصادی بسیار مورد استفاده قرار می گیرد."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "unemployment benefit",
+    "fa": "حقوق بیکاری",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "benefit from",
+    "fa": "لطف اندیشیدن از",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "benefit package",
+    "fa": "بسته ی مزایای کار",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "benefit",
+   "pos": "noun",
+   "fa": "مزايا"
+  },
+  {
+   "word": "benefit",
+   "pos": "verb",
+   "fa": "لطف اندیشیدن"
+  },
+  {
+   "word": "beneficial",
+   "pos": "adjective",
+   "fa": "مفید"
+  },
+  {
+   "word": "beneficially",
+   "pos": "adverb",
+   "fa": "به طور مفید"
+  },
+  {
+   "word": "disbenefit",
+   "pos": "noun",
+   "fa": "ضرر"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "senses[0].synonyms[2].word",
+   "problem": "Substitution test fails",
+   "fix": "Remove 'profit' as it does not fit the context of the examples provided."
+  },
+  {
+   "path": "senses[0].antonyms[2]",
+   "problem": "Not a real opposite",
+   "fix": "Remove 'detriment' as it is not a standard antonym for 'benefit' in this sense."
+  },
+  {
+   "path": "senses[0].examples[3].fa",
+   "problem": "Not a full-sentence translation",
+   "fix": "Translate to 'فایده‌های لنزهای تماسی است.'"
+  },
+  {
+   "path": "senses[1].examples[1].en",
+   "problem": "Incorrect example",
+   "fix": "Change to 'those people eligible to claim benefits.' (plural)"
+  },
+  {
+   "path": "senses[3].examples[2].source",
+   "problem": "Example not in source",
+   "fix": "Mark as 'source': 'generated'"
+  },
+  {
+   "path": "senses[3].synonyms[1].word",
+   "problem": "Substitution test fails",
+   "fix": "Remove 'gain' as it does not fit the context of the examples provided."
+  },
+  {
+   "path": "senses[3].antonyms[1]",
+   "problem": "Not a real opposite",
+   "fix": "Remove 'drawback' as it is not a standard antonym for 'benefit' in this sense."
+  },
+  {
+   "path": "senses[0].examples[1].source",
+   "problem": "Generated example not clearly marked",
+   "fix": "Mark the generated example as 'source': 'generated'"
+  },
+  {
+   "path": "senses[0].synonyms[0].word",
+   "problem": "Substitution test failed",
+   "fix": "Remove 'gain' as it does not fit the context of the example sentence"
+  },
+  {
+   "path": "senses[0].synonyms[1].word",
+   "problem": "Substitution test failed",
+   "fix": "Remove 'profit' as it does not fit the context of the example sentence"
+  },
+  {
+   "path": "senses[0].antonyms[0]",
+   "problem": "Substitution test failed",
+   "fix": "Remove 'lose' as it does not fit the context of the example sentence"
+  },
+  {
+   "path": "senses[0].antonyms[1]",
+   "problem": "Substitution test failed",
+   "fix": "Remove 'suffer' as it does not fit the context of the example sentence"
+  },
+  {
+   "path": "senses[1].examples[1].source",
+   "problem": "Generated example not clearly marked",
+   "fix": "Mark the generated example as 'source': 'generated'"
+  },
+  {
+   "path": "senses[1].synonyms[0].word",
+   "problem": "Substitution test failed",
+   "fix": "Remove 'help' as it does not fit the context of the example sentence"
+  },
+  {
+   "path": "senses[1].synonyms[1].word",
+   "problem": "Substitution test failed",
+   "fix": "Remove 'aid' as it does not fit the context of the example sentence"
+  },
+  {
+   "path": "senses[1].antonyms[0]",
+   "problem": "Substitution test failed",
+   "fix": "Remove 'hurt' as it does not fit the context of the example sentence"
+  },
+  {
+   "path": "senses[1].antonyms[1]",
+   "problem": "Substitution test failed",
+   "fix": "Remove 'harm' as it does not fit the context of the example sentence"
+  },
+  {
+   "path": "senses[2].examples[1].source",
+   "problem": "Generated example not clearly marked",
+   "fix": "Mark the generated example as 'source': 'generated'"
+  },
+  {
+   "path": "senses[2].synonyms[0].word",
+   "problem": "Substitution test failed",
+   "fix": "Remove 'improve' as it does not fit the context of the example sentence"
+  },
+  {
+   "path": "senses[2].synonyms[1].word",
+   "problem": "Substitution test failed",
+   "fix": "Remove 'advance' as it does not fit the context of the example sentence"
+  },
+  {
+   "path": "senses[2].antonyms[0]",
+   "problem": "Substitution test failed",
+   "fix": "Remove 'harm' as it does not fit the context of the example sentence"
+  },
+  {
+   "path": "senses[2].antonyms[1]",
+   "problem": "Substitution test failed",
+   "fix": "Remove 'damage' as it does not fit the context of the example sentence"
+  },
+  {
+   "path": "senses[2].definition_fa",
+   "problem": "Not a full-sentence translation",
+   "fix": "Translate the whole definition into a full sentence in Persian"
+  }
+ ],
+ "disabled": true
+}

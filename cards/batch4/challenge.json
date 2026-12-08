@@ -1,0 +1,477 @@
+{
+ "word": "challenge",
+ "ipa_uk": "/ˈtʃæləndʒ/",
+ "ipa_us": null,
+ "cefr_level": "B1",
+ "ielts_useful": true,
+ "academic_word_list": true,
+ "senses_by_pos": [
+  {
+   "pos": "noun",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "something that tests strength, skill, or ability, especially in a way that is interesting",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "reading",
+      "speaking"
+     ],
+     "register": null,
+     "grammar_pattern": "[countable, uncountable]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "I relish the challenge of rebuilding the club.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The company is ready to meet the challenges of the next few years.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Martins now faces the biggest challenge of his career.",
+       "source": "dictionary"
+      },
+      {
+       "en": "a new and vibrant initiative to meet the challenge of the 21st century",
+       "source": "dictionary"
+      },
+      {
+       "en": "the intellectual challenge of postgraduate research",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "a refusal to accept that someone or something is right, legal, or authoritative",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "reading"
+     ],
+     "register": null,
+     "grammar_pattern": "[countable]",
+     "preposition": "to",
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The strike represented a serious challenge to the government.",
+       "source": "dictionary"
+      },
+      {
+       "en": "a direct challenge to the Governor’s authority",
+       "source": "dictionary"
+      },
+      {
+       "en": "The president faces a strong challenge from nationalists.",
+       "source": "dictionary"
+      },
+      {
+       "en": "They decided to mount a legal challenge to the decision.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 3,
+     "definition_en": "an attempt to win something or an invitation to compete in a contest or fight",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "reading",
+      "speaking"
+     ],
+     "register": null,
+     "grammar_pattern": "[countable]",
+     "preposition": "for",
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "They are ready to mount a challenge for the championship.",
+       "source": "dictionary"
+      },
+      {
+       "en": "They threw down the challenge that he couldn’t wash 40 cars in one hour (= invited him to try to do it ).",
+       "source": "dictionary"
+      },
+      {
+       "en": "The prime minister narrowly avoided a leadership challenge last year.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 4,
+     "definition_en": "a demand from a guard to stop and provide proof of identity and purpose",
+     "ielts_priority": "supplementary",
+     "ielts_skills": [
+      "reading"
+     ],
+     "register": null,
+     "grammar_pattern": "[ countable",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 5,
+     "definition_en": "a formal objection made before a trial that a juror is not acceptable",
+     "ielts_priority": "supplementary",
+     "ielts_skills": [
+      "reading"
+     ],
+     "register": null,
+     "grammar_pattern": "[ countable",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 6,
+     "definition_en": "a careful audit of cash and assets held by company employees to uncover potential dishonesty",
+     "ielts_priority": "supplementary",
+     "ielts_skills": [
+      "reading"
+     ],
+     "register": null,
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [],
+     "synonyms": [],
+     "antonyms": [],
+     "specialized": "finance"
+    },
+    {
+     "sense_id": 7,
+     "definition_en": "a difficult task or problem that you are determined to solve or achieve",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "reading",
+      "speaking"
+     ],
+     "register": null,
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Now the company’s challenge is to work out a plan to settle its $1.5 billion in debts.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Population growth is the most formidable challenge facing the nation.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 8,
+     "definition_en": "a formal refusal to accept that a law or decision is right or valid",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "reading"
+     ],
+     "register": null,
+     "grammar_pattern": null,
+     "preposition": "to",
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The suit is a major challenge to Georgia’s election laws.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    }
+   ]
+  },
+  {
+   "pos": "verb",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "to refuse to accept that something is right, fair, or legal",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "reading",
+      "speaking"
+     ],
+     "register": null,
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "They went to the High Court to challenge the decision.",
+       "source": "dictionary"
+      },
+      {
+       "en": "a boy with a reputation for challenging the authority of his teachers",
+       "source": "dictionary"
+      },
+      {
+       "en": "Viewpoints such as these are strongly challenged by environmentalists.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "dispute",
+       "nuance": ""
+      },
+      {
+       "word": "contest",
+       "nuance": ""
+      }
+     ],
+     "antonyms": [],
+     "specialized": "law"
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "to invite someone to compete against you, or to try to win something",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "reading",
+      "speaking"
+     ],
+     "register": null,
+     "grammar_pattern": null,
+     "preposition": "to",
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "After lunch, Carey challenged me to a game of tennis.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Liverpool are challenging for the title (= in a position where they could win ).",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 3,
+     "definition_en": "to test someone's skills, abilities, or thinking",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading"
+     ],
+     "register": null,
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "I’m really at my best when I’m challenged.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Every teacher ought to be challenging kids to think about current issues.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "stretch",
+       "nuance": ""
+      }
+     ],
+     "antonyms": []
+    },
+    {
+     "sense_id": 4,
+     "definition_en": "to stop someone and demand proof of identity and an explanation of their presence",
+     "ielts_priority": "supplementary",
+     "ielts_skills": [
+      "reading"
+     ],
+     "register": null,
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "We were challenged by the security guard at the gate.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 5,
+     "definition_en": "to formally object before a trial that a juror should not serve",
+     "ielts_priority": "supplementary",
+     "ielts_skills": [
+      "reading"
+     ],
+     "register": null,
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [],
+     "synonyms": [],
+     "antonyms": []
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "noun",
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 2,
+   "pos": "noun",
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 3,
+   "pos": "noun",
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 4,
+   "pos": "noun",
+   "synonyms": [],
+   "antonyms": [],
+   "note": "no example in Longman entry"
+  },
+  {
+   "sense_id": 5,
+   "pos": "noun",
+   "synonyms": [],
+   "antonyms": [],
+   "note": "no example in Longman entry"
+  },
+  {
+   "sense_id": 6,
+   "pos": "noun",
+   "synonyms": [],
+   "antonyms": [],
+   "note": "no example in Longman entry"
+  },
+  {
+   "sense_id": 7,
+   "pos": "noun",
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 8,
+   "pos": "noun",
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "dispute",
+     "nuance": ""
+    },
+    {
+     "word": "contest",
+     "nuance": ""
+    }
+   ],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 3,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "stretch",
+     "nuance": ""
+    }
+   ],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 4,
+   "pos": "verb",
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 5,
+   "pos": "verb",
+   "synonyms": [],
+   "antonyms": [],
+   "note": "no example in Longman entry"
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [],
+ "ielts_meta": {},
+ "word_family": [
+  {
+   "word": "challenge",
+   "pos": "noun"
+  },
+  {
+   "word": "challenge",
+   "pos": "verb"
+  },
+  {
+   "word": "challenger",
+   "pos": "noun"
+  },
+  {
+   "word": "challenging",
+   "pos": "adjective"
+  },
+  {
+   "word": "unchallenged",
+   "pos": "adjective"
+  }
+ ],
+ "audit_issues": []
+}

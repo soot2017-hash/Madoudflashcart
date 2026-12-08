@@ -1,0 +1,11 @@
+[
+  {"word": "gradually", "pos": "adverb", "sense_id": 1, "kind": "syn", "keep": ["slowly", "little by little"]},
+  {"word": "reduce", "pos": "verb", "sense_id": 2, "kind": "syn", "keep": ["boil down"]},
+  {"word": "reduce", "pos": "verb", "sense_id": 3, "kind": "syn", "keep": ["slim down"]},
+  {"word": "reduce", "pos": "verb", "sense_id": 3, "kind": "ant", "keep": ["gain"]},
+  {"word": "challenge", "pos": "verb", "sense_id": 3, "kind": "syn", "keep": ["push", "encourage", "stimulate"]},
+  {"word": "challenge", "pos": "noun", "sense_id": 5, "kind": "syn", "keep": ["objection"]},
+  {"word": "challenge", "pos": "noun", "sense_id": 2, "kind": "syn", "keep": ["opposition"]},
+  {"word": "essential", "pos": "adjective", "sense_id": 2, "kind": "ant", "keep": ["superficial", "minor"]},
+  {"word": "benefit", "pos": "verb", "sense_id": 1, "kind": "ant", "keep": ["lose out"]}
+]

@@ -1,0 +1,436 @@
+{
+ "word": "demonstrate",
+ "ipa_uk": "/ˈdemənstreɪt/",
+ "ipa_us": null,
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "verb",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "to show or prove something clearly",
+     "definition_fa": "چیزهایی را به طور واضح نشان دادن یا اثبات کردن",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[transitive]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Hitchcock’s films demonstrate that a British filmmaker could learn from Hollywood.",
+       "fa": "فیلم‌های هیتچکاک نشان می‌دهند که یک کارگردان بریتانیایی می‌توانست از هالیوود یاد بگیرد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "This section will attempt to demonstrate how the Bank of England operates.",
+       "fa": "این بخش سعی می‌کند نشان دهد که بانک انگلستان چگونه عمل می‌کند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The study demonstrates the link between poverty and malnutrition.",
+       "fa": "پژوهش ارتباط بین فقر و سوء تغذیه را نشان می‌دهد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The government now has an opportunity to demonstrate its commitment to reform.",
+       "fa": "حکومت اکنون فرصت دارد تا تعهد خود به اصلاحات را نشان دهد.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "show",
+       "nuance": "showing something clearly"
+      },
+      {
+       "word": "prove",
+       "nuance": "proving something clearly"
+      }
+     ],
+     "antonyms": [
+      "hide",
+      "conceal"
+     ]
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "to show or describe how to do something or how something works",
+     "definition_fa": "نشان دادن یا توضیح دادن چگونگی انجام کاری یا چگونگی کارکرد یک چیز",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "speaking"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[transitive]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "They’ll be demonstrating how to handle modern, high performance cars.",
+       "fa": "آن‌ها در حال نشان دادن چگونگی کنترل خودروهای مدرن و با عملکرد بالا هستند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Instructors should demonstrate new movements before letting the class try them.",
+       "fa": "مربی‌ها باید حرکت‌های جدید را قبل از اینکه کلاس آن‌ها را امتحان کنند نشان دهند.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "explain",
+       "nuance": "explaining how to do something"
+      },
+      {
+       "word": "illustrate",
+       "nuance": "showing how to do something"
+      }
+     ],
+     "antonyms": []
+    },
+    {
+     "sense_id": 3,
+     "definition_en": "to protest or support something in public with a lot of other people",
+     "definition_fa": "در مقابل مردم اعتراض یا حمایت از چیزی را با بسیاری از دیگران انجام دادن",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[intransitive]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "What are they demonstrating against?",
+       "fa": "آن‌ها در اعتراض به چه چیز هستند؟",
+       "source": "dictionary"
+      },
+      {
+       "en": "Supporters demonstrated outside the courtroom during the trial.",
+       "fa": "پشتیبانی کنندگان در طول دادگاه در بیرون از دادگاه اعتراض کردند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Thousands of people demonstrated in the streets to demand better working conditions.",
+       "fa": "هزاران نفر در خیابان‌ها اعتراض کردند تا شرایط کار بهتر را طلب کنند.",
+       "source": "generated"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "protest",
+       "nuance": "protesting in public"
+      }
+     ],
+     "antonyms": []
+    },
+    {
+     "sense_id": 4,
+     "definition_en": "to show that you have a particular ability, quality, or feeling",
+     "definition_fa": "نشان دادن اینکه شما یک توانایی، کیفیت یا احساس خاص دارید",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[transitive]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "He has demonstrated an ability to meet deadlines.",
+       "fa": "او توانایی رسیدن به مهلت‌ها را نشان داده است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "She demonstrated her leadership skills during the project.",
+       "fa": "او مهارت‌های رهبری خود را در طول پروژه نشان داد.",
+       "source": "generated"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "show",
+       "nuance": "showing an ability or quality"
+      },
+      {
+       "word": "exhibit",
+       "nuance": "exhibiting a quality or feeling"
+      }
+     ],
+     "antonyms": [
+      "hide",
+      "conceal"
+     ]
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "show",
+     "nuance": "showing something clearly"
+    },
+    {
+     "word": "prove",
+     "nuance": "proving something clearly"
+    }
+   ],
+   "antonyms": [
+    "hide",
+    "conceal"
+   ],
+   "note": "Neutral register. Common in both writing and speaking."
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "explain",
+     "nuance": "explaining how to do something"
+    },
+    {
+     "word": "illustrate",
+     "nuance": "showing how to do something"
+    }
+   ],
+   "antonyms": [],
+   "note": "Neutral register. Common in speaking."
+  },
+  {
+   "sense_id": 3,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "protest",
+     "nuance": "protesting in public"
+    }
+   ],
+   "antonyms": [],
+   "note": "Neutral register. Common in both writing and speaking."
+  },
+  {
+   "sense_id": 4,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "show",
+     "nuance": "showing an ability or quality"
+    },
+    {
+     "word": "exhibit",
+     "nuance": "exhibiting a quality or feeling"
+    }
+   ],
+   "antonyms": [
+    "hide",
+    "conceal"
+   ],
+   "note": "Neutral register. Common in both writing and speaking."
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "چیزهایی را به طور واضح نشان دادن یا اثبات کردن.",
+   "examples": [
+    {
+     "en": "Hitchcock’s films demonstrate that a British filmmaker could learn from Hollywood.",
+     "fa": "فیلم‌های هیتچکاک نشان می‌دهند که یک کارگردان بریتانیایی می‌تواند از هالیوود یاد بگیرد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "This section will attempt to demonstrate how the Bank of England operates.",
+     "fa": "این بخش سعی می‌کند نشان دهد که بانک انگلستان چگونه کار می‌کند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The study demonstrates the link between poverty and malnutrition.",
+     "fa": "پژوهش ارتباط بین فقر و سوء تغذیه را نشان می‌دهد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The government now has an opportunity to demonstrate its commitment to reform.",
+     "fa": "حکومت اکنون فرصت دارد تا تعهد خود به اصلاحات را نشان دهد.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "نشان دادن یا توضیح دادن چگونگی انجام کاری یا چگونگی کارکرد یک چیز.",
+   "examples": [
+    {
+     "en": "They’ll be demonstrating how to handle modern, high performance cars.",
+     "fa": "آن‌ها در حال نشان دادن چگونگی مدیریت خودروهای مدرن و با عملکرد بالا هستند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Instructors should demonstrate new movements before letting the class try them.",
+     "fa": "مربی‌ها باید حرکت‌های جدید را قبل از اینکه کلاس آن‌ها را امتحان کند، نشان دهند.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "در یک تجمع عمومی برای حمایت یا اعتراض به چیزی.",
+   "examples": [
+    {
+     "en": "What are they demonstrating against?",
+     "fa": "آن‌ها در اعتراض به چه چیز هستند؟",
+     "source": "dictionary"
+    },
+    {
+     "en": "Supporters demonstrated outside the courtroom during the trial.",
+     "fa": "پشتیبانی کنندگان در طول دادگاه در بیرون از دادگاه تجمع کردند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "People demonstrated in the streets to demand better working conditions.",
+     "fa": "مردم در خیابان‌ها تجمع کردند تا شرایط کار بهتر را طلب کنند.",
+     "source": "generated"
+    }
+   ]
+  },
+  {
+   "sense_id": 4,
+   "definition_fa": "نشان دادن یک توانایی، ویژگی یا احساس خاص.",
+   "examples": [
+    {
+     "en": "He has demonstrated an ability to meet deadlines.",
+     "fa": "او توانایی رسیدن به مهلت‌ها را نشان داده است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "She demonstrated her leadership skills during the project.",
+     "fa": "او در طول پروژه مهارت‌های رهبری خود را نشان داد.",
+     "source": "generated"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "demonstrate",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنا به طور گسترده در مقالات علمی و مقالات آکادمیک استفاده می‌شود."
+   },
+   {
+    "sense_id": 2,
+    "reason_fa": "این معنا در توضیح روش‌های عملی و آموزش‌های فنی بسیار مفید است."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "demonstrate how",
+    "fa": "نمایش دادن چگونگی",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "demonstrate the link",
+    "fa": "نمایش دادن پیوند",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "demonstrate commitment",
+    "fa": "نمایش دادن تعهد",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "demonstration",
+   "pos": "noun",
+   "fa": "نمایش"
+  },
+  {
+   "word": "demonstrative",
+   "pos": "adjective",
+   "fa": "نمایشی"
+  },
+  {
+   "word": "demonstrably",
+   "pos": "adverb",
+   "fa": "به طور قابل نمایش"
+  },
+  {
+   "word": "demonstrator",
+   "pos": "noun",
+   "fa": "نمایشگر"
+  },
+  {
+   "word": "undemonstrative",
+   "pos": "adjective",
+   "fa": "بی‌نمایش"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "senses[0].synonyms[0].word",
+   "problem": "Substitution test fails",
+   "fix": "Remove 'show' as it can change the meaning in some contexts."
+  },
+  {
+   "path": "senses[0].synonyms[1].word",
+   "problem": "Substitution test fails",
+   "fix": "Remove 'prove' as it can change the meaning in some contexts."
+  },
+  {
+   "path": "senses[0].antonyms",
+   "problem": "Antonyms do not match the sense meaning",
+   "fix": "Remove 'hide' and 'conceal' as they are not real opposites of 'demonstrate' in this sense."
+  },
+  {
+   "path": "senses[1].synonyms[1].word",
+   "problem": "Substitution test fails",
+   "fix": "Remove 'illustrate' as it is rare/archaic/legal (not roughly B2+)."
+  },
+  {
+   "path": "senses[2].examples[2].source",
+   "problem": "Example is not marked as generated",
+   "fix": "Ensure all non-source examples are clearly marked 'source': 'generated'."
+  },
+  {
+   "path": "senses[2].definition_fa",
+   "problem": "Definition is not a full-sentence translation",
+   "fix": "Translate the whole definition into a full sentence."
+  },
+  {
+   "path": "senses[3].synonyms[0].word",
+   "problem": "Substitution test fails",
+   "fix": "Remove 'show' as it can change the meaning in some contexts."
+  },
+  {
+   "path": "senses[3].synonyms[1].word",
+   "problem": "Substitution test fails",
+   "fix": "Remove 'exhibit' as it is rare/archaic/legal (not roughly B2+)."
+  },
+  {
+   "path": "senses[3].antonyms",
+   "problem": "Antonyms do not match the sense meaning",
+   "fix": "Remove 'hide' and 'conceal' as they are not real opposites of 'demonstrate' in this sense."
+  }
+ ]
+}

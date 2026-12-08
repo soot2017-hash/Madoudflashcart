@@ -1,0 +1,380 @@
+{
+ "word": "reduce",
+ "ipa_uk": "/rɪˈdjuːs/",
+ "ipa_us": "/rɪˈduːs/",
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "verb",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "to make something smaller or less in size, amount, or price",
+     "definition_fa": "یک چیز را در اندازه، مقدار یا قیمت کوچکتر یا کمتر کرد",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[transitive]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The workforce has been reduced by half.",
+       "fa": "شمار کارکنان به نصف کاهش یافته است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "All the shirts were reduced to £10.",
+       "fa": "تمام قمیص‌ها به ۱۰ پوند کاهش یافتند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The governor announced a new plan to reduce crime.",
+       "fa": "حاکم جدید طرحی برای کاهش جرم و جنایت اعلام کرد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The helmet law should reduce injuries in motorcycle accidents.",
+       "fa": "قانون کفش موتور باید جراحات در تصادفات موتور را کاهش دهد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Small businesses will need to reduce costs in order to survive.",
+       "fa": "شرکت‌های کوچک باید هزینه‌ها را کاهش دهند تا بقا کنند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The new bridge should reduce travelling time from 50 minutes to 15 minutes.",
+       "fa": "پول جدید زمان سفر را از ۵۰ دقیقه به ۱۵ دقیقه کاهش می‌دهد.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "decrease",
+       "nuance": "neutral, general purpose"
+      },
+      {
+       "word": "lower",
+       "nuance": "neutral, general purpose"
+      },
+      {
+       "word": "cut",
+       "nuance": "neutral, general purpose"
+      }
+     ],
+     "antonyms": [
+      "increase"
+     ]
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "to boil a liquid so that there is less of it",
+     "definition_fa": "یک مایع را جوشاند تا کم‌تر شود",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "reading"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[intransitive, transitive]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The chef reduced the sauce by boiling it for 10 minutes.",
+       "fa": "آشپز سس را با جوشاندن آن برای ۱۰ دقیقه کاهش داد.",
+       "source": "generated"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "thicken",
+       "nuance": "neutral, general purpose"
+      },
+      {
+       "word": "boil down",
+       "nuance": "تأیید دستی کاربر — جانشین این معنی"
+      }
+     ],
+     "antonyms": []
+    },
+    {
+     "sense_id": 3,
+     "definition_en": "to become thinner by losing weight",
+     "definition_fa": "با کاهش وزن نازک‌تر شد",
+     "ielts_priority": "peripheral",
+     "ielts_skills": [
+      "writing",
+      "speaking"
+     ],
+     "register": "neutral",
+     "grammar_pattern": "[intransitive]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "She reduced by following a strict diet.",
+       "fa": "او با پیروی از یک رژیم سخت کاهش یافت.",
+       "source": "generated"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "slim down",
+       "nuance": "informal, general purpose"
+      },
+      {
+       "word": "lose weight",
+       "nuance": "neutral, general purpose"
+      }
+     ],
+     "antonyms": [
+      "gain"
+     ]
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "decrease",
+     "nuance": "neutral, general purpose"
+    },
+    {
+     "word": "lower",
+     "nuance": "neutral, general purpose"
+    },
+    {
+     "word": "cut",
+     "nuance": "neutral, general purpose"
+    }
+   ],
+   "antonyms": [
+    "increase"
+   ],
+   "note": "The word 'cut' is more informal than 'reduce' and 'decrease'."
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "thicken",
+     "nuance": "neutral, general purpose"
+    },
+    {
+     "word": "boil down",
+     "nuance": "تأیید دستی کاربر — جانشین این معنی"
+    }
+   ],
+   "antonyms": [],
+   "note": "The word 'thicken' is the opposite of 'reduce' in this sense, as it means to make a liquid more concentrated by boiling it."
+  },
+  {
+   "sense_id": 3,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "slim down",
+     "nuance": "informal, general purpose"
+    },
+    {
+     "word": "lose weight",
+     "nuance": "neutral, general purpose"
+    }
+   ],
+   "antonyms": [
+    "gain"
+   ],
+   "note": "The word 'slim down' is more informal than 'reduce'."
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "یک چیز را در اندازه، مقدار یا قیمت کوچکتر یا کمتر کند.",
+   "examples": [
+    {
+     "en": "The workforce has been reduced by half.",
+     "fa": "نیمه نیروی کار کاهش یافته است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "All the shirts were reduced to £10.",
+     "fa": "همه قمیص‌ها به ده پوند کاهش یافتند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The governor announced a new plan to reduce crime.",
+     "fa": "حاکم جدیدی برای کاهش جرم و جنایت اعلام کرد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The helmet law should reduce injuries in motorcycle accidents.",
+     "fa": "قانون کفش موتور باید از آسیب‌های در تصادفات موتورکشی کاسته شود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Small businesses will need to reduce costs in order to survive.",
+     "fa": "شرکت‌های کوچک باید هزینه‌ها را کاهش دهند تا بقا کنند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The new bridge should reduce travelling time from 50 minutes to 15 minutes.",
+     "fa": "پول جدید باید زمان سفر را از پنجاه دقیقه به پانزده دقیقه کاهش دهد.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "یک مایع را جوشاند تا کمتر شود.",
+   "examples": [
+    {
+     "en": "She reduced the sauce by boiling it for a few minutes.",
+     "fa": "او سس را با جوشاندن آن چند دقیقه کمتر کرد.",
+     "source": "generated"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "با کاهش وزن، نازک‌تر شود.",
+   "examples": [
+    {
+     "en": "She wants to reduce by eating healthier.",
+     "fa": "او می‌خواهد با خوردن سالم‌تر، نازک‌تر شود.",
+     "source": "generated"
+    }
+   ]
+  },
+  {
+   "sense_id": 4,
+   "definition_fa": "قیمت، مقدار یا اندازه چیزی را کمتر یا کوچکتر کند.",
+   "examples": [
+    {
+     "en": "The flight had been reduced to £99.",
+     "fa": "پرواز به ۹۹ پوند کاهش یافته بود.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Jobs have been cut in order to reduce costs.",
+     "fa": "شغل‌ها برای کاهش هزینه‌ها کاهش یافته‌اند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Prices have been reduced by 20%.",
+     "fa": "قیمت‌ها ۲۰ درصد کاهش یافته‌اند.",
+     "source": "dictionary"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "reduce",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "این معنای اصلی و رایج ترین کاربرد کلمه است."
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "reduce costs",
+    "fa": "کاستن از هزینه ها",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "reduce crime",
+    "fa": "کاهش جرم و جنایت",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "reduce injuries",
+    "fa": "کاهش زخمی ها",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "reduce",
+   "pos": "verb",
+   "fa": "کاهش دادن"
+  },
+  {
+   "word": "reduction",
+   "pos": "noun",
+   "fa": "کاهش"
+  },
+  {
+   "word": "reduced",
+   "pos": "adjective",
+   "fa": "کاهش یافته"
+  },
+  {
+   "word": "reducing",
+   "pos": "adjective",
+   "fa": "کاهش دهنده"
+  },
+  {
+   "word": "irreducible",
+   "pos": "adjective",
+   "fa": "غیرقابل کاهش"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "/senses/0/examples/3/fa",
+   "problem": "Incorrect translation",
+   "fix": "The correct translation should be 'قانون کفش موتور باید جراحات در تصادفات موتور را کاهش دهد.'"
+  },
+  {
+   "path": "/senses/0/examples/5/fa",
+   "problem": "Incorrect translation",
+   "fix": "The correct translation should be 'پول جدید زمان سفر را از ۵۰ دقیقه به ۱۵ دقیقه کاهش می‌دهد.'"
+  },
+  {
+   "path": "/senses/0/synonyms",
+   "problem": "More than 3 synonyms",
+   "fix": "Remove excess synonyms"
+  },
+  {
+   "path": "/senses/0/synonyms/2",
+   "problem": "Substitution test fails",
+   "fix": "Remove 'cut' as it does not fit the context of all examples"
+  },
+  {
+   "path": "/senses/1/examples/0/source",
+   "problem": "Example not in source",
+   "fix": "Remove or mark as 'generated'"
+  },
+  {
+   "path": "/senses/2/examples/0/fa",
+   "problem": "Incorrect translation",
+   "fix": "The correct translation should be 'او با پیروی از یک رژیم سخت نازک‌تر شد.'"
+  },
+  {
+   "path": "/senses/2/examples/0/source",
+   "problem": "Example not in source",
+   "fix": "Remove or mark as 'generated'"
+  }
+ ],
+ "disabled": true
+}

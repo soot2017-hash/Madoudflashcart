@@ -1,0 +1,335 @@
+{
+ "word": "significantly",
+ "ipa_uk": "/sɪɡˈnɪfɪkəntli/",
+ "ipa_us": null,
+ "cefr_level": "unknown",
+ "ielts_useful": true,
+ "academic_word_list": "unsure",
+ "senses_by_pos": [
+  {
+   "pos": "adverb",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "in an important way or to an important degree",
+     "definition_fa": "به طور مهم یا به میزان مهم",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Health problems can be significantly reduced by careful diet.",
+       "fa": "مشکلات سلامتی می‌توان با رژیم غذایی دقیق به طور مهم کاهش یافت.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Methods used by younger teachers differ significantly from those used by older ones.",
+       "fa": "روش‌هایی که توسط معلمان جوان استفاده می‌شوند به طور مهم با روش‌هایی که توسط معلمان پیر استفاده می‌شوند متفاوت است.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Delia’s work has been significantly better this year.",
+       "fa": "کار دلیا در این سال به طور مهم بهتر بوده است.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "considerably",
+       "nuance": "to a large extent"
+      },
+      {
+       "word": "markedly",
+       "nuance": "in a noticeable way"
+      },
+      {
+       "word": "substantially",
+       "nuance": "to a great degree"
+      }
+     ],
+     "antonyms": [
+      "slightly",
+      "marginally"
+     ]
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "used to say that something is very important",
+     "definition_fa": "برای گفتن اینکه چیزی بسیار مهم است استفاده می‌شود",
+     "ielts_priority": "secondary",
+     "ielts_skills": [
+      "writing",
+      "speaking",
+      "reading"
+     ],
+     "register": "formal",
+     "grammar_pattern": "[ sentence adverb ]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The Democrats, significantly, finished well behind the Green Party.",
+       "fa": "ديمقراط‌ها، به طور مهم، به طور قابل توجهی پس از حزب سبز به پایان رسیدند.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Significantly, the new policy will affect all employees.",
+       "fa": "به طور مهم، سیاست جدید تمامی کارمندان را تحت تأثیر قرار خواهد داد.",
+       "source": "generated"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "notably",
+       "nuance": "in a way that is worthy of attention"
+      },
+      {
+       "word": "crucially",
+       "nuance": "in a way that is extremely important"
+      }
+     ],
+     "antonyms": [
+      "trivially",
+      "insignificantly"
+     ]
+    },
+    {
+     "sense_id": 3,
+     "definition_en": "in a way that seems to have a special meaning",
+     "definition_fa": "به طور خاصی که به نظر می‌رسد دارای معانی خاصی باشد",
+     "ielts_priority": "peripheral",
+     "ielts_skills": [
+      "reading",
+      "listening"
+     ],
+     "register": "neutral",
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "George paused, and glanced significantly in my direction.",
+       "fa": "جورج توقف کرد و به طور خاصی به سمت من نگاه کرد.",
+       "source": "dictionary"
+      },
+      {
+       "en": "She looked at me significantly when she mentioned the upcoming meeting.",
+       "fa": "وقتی از جلسه آینده صحبت کرد، به طور خاصی به من نگاه کرد.",
+       "source": "generated"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "adverb",
+   "synonyms": [
+    {
+     "word": "considerably",
+     "nuance": "to a large extent"
+    },
+    {
+     "word": "markedly",
+     "nuance": "in a noticeable way"
+    },
+    {
+     "word": "substantially",
+     "nuance": "to a great degree"
+    }
+   ],
+   "antonyms": [
+    "slightly",
+    "marginally"
+   ],
+   "note": ""
+  },
+  {
+   "sense_id": 2,
+   "pos": "adverb",
+   "synonyms": [
+    {
+     "word": "notably",
+     "nuance": "in a way that is worthy of attention"
+    },
+    {
+     "word": "crucially",
+     "nuance": "in a way that is extremely important"
+    }
+   ],
+   "antonyms": [
+    "trivially",
+    "insignificantly"
+   ],
+   "note": ""
+  },
+  {
+   "sense_id": 3,
+   "pos": "adverb",
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [
+  {
+   "sense_id": 1,
+   "definition_fa": "به طور مهم یا به اندازه‌ای مهم.",
+   "examples": [
+    {
+     "en": "Health problems can be significantly reduced by careful diet.",
+     "fa": "مشکلات سلامتی با رژیم غذایی دقیق به طور قابل توجهی کاهش می‌یابند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Methods used by younger teachers differ significantly from those used by older ones.",
+     "fa": "روش‌های استفاده شده توسط معلمان جوان به طور قابل توجهی با روش‌های استفاده شده توسط معلمان پیر متفاوت است.",
+     "source": "dictionary"
+    },
+    {
+     "en": "Delia’s work has been significantly better this year.",
+     "fa": "کارهای دلیا در این سال به طور قابل توجهی بهتر بوده است.",
+     "source": "dictionary"
+    }
+   ]
+  },
+  {
+   "sense_id": 2,
+   "definition_fa": "برای بیان اینکه چیزی بسیار مهم است استفاده می‌شود.",
+   "examples": [
+    {
+     "en": "The Democrats, significantly, finished well behind the Green Party.",
+     "fa": "دیموکرات‌ها، به طور قابل توجهی، به فاصله زیادی از حزب سبز باقی ماندند.",
+     "source": "dictionary"
+    },
+    {
+     "en": "The new policy, significantly, will affect all employees.",
+     "fa": "سیاست جدید، به طور قابل توجهی، بر تمامی کارمندان تأثیر خواهد گذاشت.",
+     "source": "generated"
+    }
+   ]
+  },
+  {
+   "sense_id": 3,
+   "definition_fa": "به طور خاصی که به نظر می‌رسد معنای ویژه‌ای داشته باشد.",
+   "examples": [
+    {
+     "en": "George paused, and glanced significantly in my direction.",
+     "fa": "جورج متوقف شد و به طرف من نگاه کرد که به نظر می‌رسید معنای خاصی داشته باشد.",
+     "source": "dictionary"
+    },
+    {
+     "en": "She smiled significantly when she mentioned his name.",
+     "fa": "وقتی نام او را ذکر کرد، به طور خاصی که به نظر می‌رسید معنای ویژه‌ای داشته باشد، لبخند زد.",
+     "source": "generated"
+    }
+   ]
+  }
+ ],
+ "ielts_meta": {
+  "word": "significantly",
+  "cefr_level": "unknown",
+  "ielts_useful": true,
+  "academic_word_list": "unsure",
+  "top_senses": [
+   {
+    "sense_id": 1,
+    "reason_fa": "به طور مهم و به اندازه مهم"
+   }
+  ],
+  "collocations": [
+   {
+    "phrase": "significantly better",
+    "fa": "به طور قابل توجه بهتر",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "significantly greater",
+    "fa": "به طور قابل توجه بزرگتر",
+    "ielts_context": "writing"
+   },
+   {
+    "phrase": "significantly worse",
+    "fa": "به طور قابل توجه بدتر",
+    "ielts_context": "writing"
+   }
+  ]
+ },
+ "word_family": [
+  {
+   "word": "significance",
+   "pos": "noun",
+   "fa": "اهمیت"
+  },
+  {
+   "word": "signify",
+   "pos": "verb",
+   "fa": "معنی داشتن"
+  },
+  {
+   "word": "significant",
+   "pos": "adjective",
+   "fa": "اهم"
+  },
+  {
+   "word": "insignificant",
+   "pos": "adjective",
+   "fa": "بی‌اهمیت"
+  }
+ ],
+ "audit_issues": [
+  {
+   "path": "/senses/0/antonyms",
+   "problem": "antonyms are not real opposites of this sense",
+   "fix": "remove 'slightly' and 'marginally'"
+  },
+  {
+   "path": "/senses/0/synonyms",
+   "problem": "more than 3 synonyms per sense",
+   "fix": "remove one synonym"
+  },
+  {
+   "path": "/senses/0/synonyms/2",
+   "problem": "substitution test fails",
+   "fix": "remove 'substantially'"
+  },
+  {
+   "path": "/senses/1/synonyms/1",
+   "problem": "substitution test fails",
+   "fix": "remove 'crucially'"
+  },
+  {
+   "path": "/senses/1/antonyms",
+   "problem": "antonyms are not real opposites of this sense",
+   "fix": "remove 'trivially' and 'insignificantly'"
+  },
+  {
+   "path": "/senses/1/examples/1",
+   "problem": "example is not from the source",
+   "fix": "remove or mark as 'source': 'generated'"
+  },
+  {
+   "path": "/senses/2/examples/1",
+   "problem": "example is not from the source",
+   "fix": "remove or mark as 'source': 'generated'"
+  },
+  {
+   "path": "/senses/2/definition_fa",
+   "problem": "not a full-sentence translation",
+   "fix": "translate the whole definition"
+  }
+ ]
+}

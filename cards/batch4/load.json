@@ -1,0 +1,678 @@
+{
+ "word": "load",
+ "ipa_uk": "/ləʊd/",
+ "ipa_us": "/loʊd/",
+ "cefr_level": "B1",
+ "ielts_useful": true,
+ "academic_word_list": false,
+ "senses_by_pos": [
+  {
+   "pos": "noun",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "a large quantity of something carried by a vehicle, person, or animal",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "reading",
+      "listening"
+     ],
+     "register": null,
+     "grammar_pattern": "load of something",
+     "preposition": "of",
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The plane was carrying a full load of fuel.",
+       "source": "dictionary"
+      },
+      {
+       "en": "a load of wood",
+       "source": "dictionary"
+      },
+      {
+       "en": "The lorry had shed its load (= the load had fallen off ).",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "cargo",
+       "nuance": ""
+      }
+     ],
+     "antonyms": []
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "the amount of work that a person, group, or machine is expected to handle",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking"
+     ],
+     "register": null,
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Hans has a heavy teaching load this semester.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The computer couldn’t handle the load and crashed.",
+       "source": "dictionary"
+      },
+      {
+       "en": "My work load has doubled since Henry left.",
+       "source": "dictionary"
+      },
+      {
+       "en": "They hired more staff in order to spread the load.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "burden",
+       "nuance": ""
+      }
+     ],
+     "antonyms": []
+    },
+    {
+     "sense_id": 3,
+     "definition_en": "a heavy responsibility, worry, or problem that causes mental or emotional stress",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "speaking"
+     ],
+     "register": null,
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "When someone is depressed, the extra load of having financial problems can make the situation worse.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Knowing he was safe was a load off my mind (= I felt less worried ).",
+       "source": "dictionary"
+      },
+      {
+       "en": "Coping with ill health was a heavy load to bear.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 4,
+     "definition_en": "a batch of clothes or items washed together at one time in a washing machine",
+     "ielts_priority": "supplementary",
+     "ielts_skills": [
+      "listening"
+     ],
+     "register": null,
+     "grammar_pattern": "load of",
+     "preposition": "of",
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "I’ve already done three loads of laundry this morning.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 5,
+     "definition_en": "the total amount of physical weight or mechanical force supported by a structure or object",
+     "ielts_priority": "topic-specific",
+     "ielts_skills": [
+      "reading"
+     ],
+     "register": null,
+     "grammar_pattern": "load on",
+     "preposition": "on",
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "It increased the load on the wheels.",
+       "source": "dictionary"
+      },
+      {
+       "en": "a load-bearing wall",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": [],
+     "specialized": "technical"
+    },
+    {
+     "sense_id": 6,
+     "definition_en": "the amount of electrical power delivered or absorbed by a circuit or generator",
+     "ielts_priority": "topic-specific",
+     "ielts_skills": [
+      "reading"
+     ],
+     "register": null,
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [],
+     "synonyms": [],
+     "antonyms": [],
+     "specialized": "technical"
+    },
+    {
+     "sense_id": 7,
+     "definition_en": "a specific quantity of goods or passengers transported by a commercial vehicle, train, or airplane",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "reading",
+      "writing"
+     ],
+     "register": null,
+     "grammar_pattern": "load of",
+     "preposition": "of",
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The lorry returned with a load of Spanish apricots.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Rail cars are used to move the bigger loads.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The plane was carrying a full load of passengers.",
+       "source": "dictionary"
+      },
+      {
+       "en": "a lorry-load of gravel",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "shipment",
+       "nuance": ""
+      }
+     ],
+     "antonyms": [],
+     "hidden_dup_of": "noun#1"
+    },
+    {
+     "sense_id": 8,
+     "definition_en": "the volume of requests, data, or operations handled by an organization or electronic network",
+     "ielts_priority": "topic-specific",
+     "ielts_skills": [
+      "reading",
+      "writing"
+     ],
+     "register": null,
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The firm’s computers are struggling to cope with the increased load.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The network has to deal with a heavy load of telephone traffic.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "volume",
+       "nuance": ""
+      }
+     ],
+     "antonyms": [],
+     "specialized": "technical",
+     "hidden_dup_of": "noun#2"
+    },
+    {
+     "sense_id": 9,
+     "definition_en": "a sales commission or administrative fee charged to an investor buying or managing shares in an investment fund",
+     "ielts_priority": "topic-specific",
+     "ielts_skills": [
+      "reading"
+     ],
+     "register": null,
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Because of the 5% load, only $950 of the $1,000 actually gets invested in your name.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The new fund carries a front-end load (= an amount paid when the fund is first started ) of 5.5%",
+       "source": "dictionary"
+      },
+      {
+       "en": "a no-load fund",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "fee",
+       "nuance": ""
+      },
+      {
+       "word": "charge",
+       "nuance": ""
+      }
+     ],
+     "antonyms": [],
+     "specialized": "finance"
+    }
+   ]
+  },
+  {
+   "pos": "verb",
+   "senses": [
+    {
+     "sense_id": 1,
+     "definition_en": "to place a large quantity of items or goods into a vehicle, container, or surface",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "writing",
+      "listening",
+      "speaking"
+     ],
+     "register": null,
+     "grammar_pattern": "[intransitive, transitive]",
+     "preposition": "into",
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Emma loaded all the groceries into the car.",
+       "source": "dictionary"
+      },
+      {
+       "en": "She loaded up the car with camping gear.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Have you finished loading up?",
+       "source": "dictionary"
+      },
+      {
+       "en": "It took an hour to load the van.",
+       "source": "dictionary"
+      },
+      {
+       "en": "Will you help me load the dishwasher?",
+       "source": "dictionary"
+      },
+      {
+       "en": "He loaded the cups onto a tray.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "pack",
+       "nuance": ""
+      }
+     ],
+     "antonyms": [
+      "unload"
+     ]
+    },
+    {
+     "sense_id": 2,
+     "definition_en": "to insert an essential component, such as ammunition, film, or a disk, into a device to make it operate",
+     "ielts_priority": "supplementary",
+     "ielts_skills": [
+      "listening"
+     ],
+     "register": null,
+     "grammar_pattern": "[transitive]",
+     "preposition": "into",
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "Did you load it with 200 or 400 film?",
+       "source": "dictionary"
+      },
+      {
+       "en": "Can you load the CD into the player, please?",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 3,
+     "definition_en": "to transfer a program or data file into a computer's memory so that it can run or be used",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "reading",
+      "listening"
+     ],
+     "register": null,
+     "grammar_pattern": "[intransitive, transitive]",
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The program takes a while to load.",
+       "source": "dictionary"
+      },
+      {
+       "en": "To load the file, press the ‘return’ key.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 4,
+     "definition_en": "to have cargo, fuel, or supplies placed aboard a ship or aircraft",
+     "ielts_priority": "topic-specific",
+     "ielts_skills": [
+      "reading"
+     ],
+     "register": null,
+     "grammar_pattern": "[ intransitive",
+     "preposition": "at",
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The boat called at Lerwick to load up with fresh vegetables.",
+       "source": "dictionary"
+      },
+      {
+       "en": "The first ship to load at the new port was the ‘Secil Angola’.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": []
+    },
+    {
+     "sense_id": 5,
+     "definition_en": "to put commercial goods onto a transport vehicle, train, ship, or aircraft",
+     "ielts_priority": "core",
+     "ielts_skills": [
+      "reading",
+      "writing"
+     ],
+     "register": null,
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The tankers set off as soon as they have been loaded.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": [],
+     "hidden_dup_of": "verb#1"
+    },
+    {
+     "sense_id": 6,
+     "definition_en": "to copy or install software or a digital file onto a computer or digital storage medium",
+     "ielts_priority": "topic-specific",
+     "ielts_skills": [
+      "reading"
+     ],
+     "register": null,
+     "grammar_pattern": "load onto",
+     "preposition": "onto",
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "The new software can be loaded easily onto most machines.",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [
+      {
+       "word": "install",
+       "nuance": ""
+      }
+     ],
+     "antonyms": []
+    },
+    {
+     "sense_id": 7,
+     "definition_en": "to allocate administrative charges or fees to a specific stage of an investment fund or insurance policy",
+     "ielts_priority": "topic-specific",
+     "ielts_skills": [
+      "reading"
+     ],
+     "register": null,
+     "grammar_pattern": null,
+     "preposition": null,
+     "usage_note": null,
+     "examples": [
+      {
+       "en": "A lot of personal pension funds are front-end loaded (= make most of their charges when the fund is first started ).",
+       "source": "dictionary"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": [],
+     "specialized": "finance"
+    }
+   ]
+  }
+ ],
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "noun",
+   "synonyms": [
+    {
+     "word": "cargo",
+     "nuance": ""
+    }
+   ],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 2,
+   "pos": "noun",
+   "synonyms": [
+    {
+     "word": "burden",
+     "nuance": ""
+    }
+   ],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 3,
+   "pos": "noun",
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 4,
+   "pos": "noun",
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 5,
+   "pos": "noun",
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 6,
+   "pos": "noun",
+   "synonyms": [],
+   "antonyms": [],
+   "note": "no example in Longman entry"
+  },
+  {
+   "sense_id": 7,
+   "pos": "noun",
+   "synonyms": [
+    {
+     "word": "shipment",
+     "nuance": ""
+    }
+   ],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 8,
+   "pos": "noun",
+   "synonyms": [
+    {
+     "word": "volume",
+     "nuance": ""
+    }
+   ],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 9,
+   "pos": "noun",
+   "synonyms": [
+    {
+     "word": "fee",
+     "nuance": ""
+    },
+    {
+     "word": "charge",
+     "nuance": ""
+    }
+   ],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "pack",
+     "nuance": ""
+    }
+   ],
+   "antonyms": [
+    "unload"
+   ],
+   "note": ""
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 3,
+   "pos": "verb",
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 4,
+   "pos": "verb",
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 5,
+   "pos": "verb",
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 6,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "install",
+     "nuance": ""
+    }
+   ],
+   "antonyms": [],
+   "note": ""
+  },
+  {
+   "sense_id": 7,
+   "pos": "verb",
+   "synonyms": [],
+   "antonyms": [],
+   "note": ""
+  }
+ ],
+ "patterns_by_sense": [],
+ "fa_overrides": [],
+ "ielts_meta": {},
+ "word_family": [
+  {
+   "word": "load",
+   "pos": "noun"
+  },
+  {
+   "word": "load",
+   "pos": "verb"
+  },
+  {
+   "word": "loaded",
+   "pos": "adjective"
+  },
+  {
+   "word": "loader",
+   "pos": "noun"
+  },
+  {
+   "word": "overload",
+   "pos": "verb"
+  },
+  {
+   "word": "overload",
+   "pos": "noun"
+  },
+  {
+   "word": "reload",
+   "pos": "verb"
+  },
+  {
+   "word": "unload",
+   "pos": "verb"
+  },
+  {
+   "word": "workload",
+   "pos": "noun"
+  }
+ ],
+ "audit_issues": []
+}
