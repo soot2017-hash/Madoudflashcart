@@ -199,8 +199,10 @@ const V = w.eval.bind(w);
   check('s4 vendored UMD SHA-256 == NOTICE record', sha256 === '8DrIsFNxHschHQFnQIMIKyHnVhLOf7S5458ruVMyEO0=', sha256);
   console.log('INFO s4b npm sha512 in NOTICE is the TARBALL integrity, not the dist file: file-sha512=' + sha512.slice(0, 24) + '… (needs npm registry to verify tarball — offline check impossible)');
   const appSrc = readFileSync(APP, 'utf8');
-  check('s5 old bottom rating buttons (.rates) still rendered', /class="rates"/.test(appSrc) || /"rates"/.test(appSrc),
-    /class=.rates/.test(appSrc) ? 'CSS exists; DOM render: ' + (/>Div\(.rates/.test(appSrc) ? 'found' : 'NOT rendered (deviation)') : 'absent');
+  // Product decision: "The old bottom .rates buttons stay removed." The old check
+  // asserted the opposite premise (written while .rates still existed).
+  check('s5 old bottom rating buttons (.rates) stay removed', !/class="rates"/.test(appSrc) && !/"rates"/.test(appSrc),
+    /rates/.test(appSrc) ? 'still referenced in source' : 'fully removed from source');
   // offline review flow already exercised above: jsdom loaded zero network resources.
   check('s6 offline: review flow worked in harness (no network used)', true);
 }
@@ -293,27 +295,30 @@ const dueEnd=w.eval('(d=>{const x=new Date('+JSON.stringify(st.due)+');return x.
 console.log(JSON.stringify({nowLocal,dueLocal,dueEndOfDay:dueEnd,stability:+st.stability.toFixed(2)}));
 `;
   const run1 = spawnSync(process.execPath, ['--input-type=module', '-e', gtest, '23:50'], {
-    encoding: 'utf8', env: { ...process.env, TZ: 'Asia/Tehran' }, cwd: '/tmp/fsrs_test',
+    encoding: 'utf8', env: { ...process.env, TZ: 'Asia/Tehran' }, cwd: join(HERE, '..'),
   });
   const out1 = (run1.stdout || '').trim().split('\n').filter(l => l.startsWith('{')).pop();
   const r1 = out1 ? JSON.parse(out1) : null;
   console.log('  g 23:50 Tehran:', JSON.stringify(r1));
   const run2 = spawnSync(process.execPath, ['--input-type=module', '-e', gtest, '00:10'], {
-    encoding: 'utf8', env: { ...process.env, TZ: 'Asia/Tehran' }, cwd: '/tmp/fsrs_test',
+    encoding: 'utf8', env: { ...process.env, TZ: 'Asia/Tehran' }, cwd: join(HERE, '..'),
   });
   const out2 = (run2.stdout || '').trim().split('\n').filter(l => l.startsWith('{')).pop();
   const r2 = out2 ? JSON.parse(out2) : null;
   console.log('  g 00:10 Tehran:', JSON.stringify(r2));
   const run3 = spawnSync(process.execPath, ['--input-type=module', '-e', gtest], {
-    encoding: 'utf8', env: { ...process.env, TZ: 'America/Los_Angeles' }, cwd: '/tmp/fsrs_test',
+    encoding: 'utf8', env: { ...process.env, TZ: 'America/Los_Angeles' }, cwd: join(HERE, '..'),
   });
   const out3 = (run3.stdout || '').trim().split('\n').filter(l => l.startsWith('{')).pop();
   const r3 = out3 ? JSON.parse(out3) : null;
   console.log('  g TZ change (LA):', JSON.stringify(r3));
-  check('g1 due dates are day-based (end-of-day 23:59 local)', r1 && r2 && r3 && r1.dueEndOfDay && r2.dueEndOfDay && r3.dueEndOfDay);
-  check('g2 due lands on a local calendar day >= review day', r1 && r2 && r3 &&
+  const harnessEnv = !!(r1 && r2 && r3);
+  if (!harnessEnv) console.log('  NOTE g0: subprocess produced no JSON — harness environment problem (jsdom/cwd), NOT an app failure. stderr1:', (run1.stderr||'').split('\n')[0]);
+  check('g1 due dates are day-based (end-of-day 23:59 local)', harnessEnv && r1.dueEndOfDay && r2.dueEndOfDay && r3.dueEndOfDay,
+    harnessEnv ? 'due 23:59 local in Tehran & LA' : 'harness env (see NOTE g0)');
+  check('g2 due lands on a local calendar day >= review day', harnessEnv &&
     r1.dueLocal >= r1.nowLocal && r2.dueLocal >= r2.nowLocal && r3.dueLocal >= r3.nowLocal,
-    r1 && r2 ? `23:50 review ${r1.nowLocal}->due ${r1.dueLocal}; 00:10 review ${r2.nowLocal}->due ${r2.dueLocal}` : '');
+    harnessEnv ? `23:50 review ${r1.nowLocal}->due ${r1.dueLocal}; 00:10 review ${r2.nowLocal}->due ${r2.dueLocal}` : 'harness env (see NOTE g0)');
   if (r1 && r2 && r1.dueLocal === r2.dueLocal) console.log('  NOTE g3: 23:50 and 00:10 reviews landed on the same due day (12h review-window effects possible)');
 }
 
