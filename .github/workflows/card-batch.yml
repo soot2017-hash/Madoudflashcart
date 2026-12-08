@@ -166,23 +166,40 @@ jobs:
           python3 - <<'PY' | tee /tmp/ghprobe.txt
           import json, os, urllib.request, urllib.error
           key = os.environ['GH_MODELS_KEY']
-          for model in ('openai/gpt-4.1-mini',):
-              body = json.dumps({'model': model,
-                                 'messages': [{'role': 'user', 'content': 'Reply with the single word OK'}],
-                                 'max_tokens': 5}).encode()
-              req = urllib.request.Request('https://models.github.ai/inference/chat/completions',
-                                           data=body, headers={
-                                             'Authorization': 'Bearer ' + key,
-                                             'Content-Type': 'application/json',
-                                             'Accept': 'application/json',
-                                             'User-Agent': 'madoudflashcart-probe'})
-              try:
-                  with urllib.request.urlopen(req, timeout=60) as r:
-                      raw = r.read()
-                      print(f'{model}: HTTP {r.status} content-type={r.headers.get("content-type")} len={len(raw)}')
-                      print('first200:', repr(raw[:200]))
-              except urllib.error.HTTPError as e:
-                  print(f'{model}: HTTP {e.code} body={e.read()[:300]!r}')
+          def hdrs(): return {'Authorization': 'Bearer ' + key,
+                              'Content-Type': 'application/json',
+                              'Accept': 'application/json',
+                              'User-Agent': 'madoudflashcart-probe'}
+          # 1) catalog GET - is the API JSON at all?
+          try:
+              r = urllib.request.urlopen(urllib.request.Request('https://models.github.ai/catalog/models', headers=hdrs()), timeout=60)
+              raw = r.read()
+              print('CATALOG:', r.status, r.geturl(), r.headers.get('content-type'), 'len', len(raw))
+              print('  first200:', repr(raw[:200]))
+          except urllib.error.HTTPError as e:
+              print('CATALOG: HTTP', e.code, repr(e.read()[:200]))
+          # 2) chat call - full response metadata
+          body = json.dumps({'model': 'openai/gpt-4.1-mini',
+                             'messages': [{'role': 'user', 'content': 'Return exactly this JSON: {"x":1}'}],
+                             'max_tokens': 20}).encode()
+          req = urllib.request.Request('https://models.github.ai/inference/chat/completions', data=body, headers=hdrs())
+          try:
+              r = urllib.request.urlopen(req, timeout=60)
+              raw = r.read()
+              print('CHAT:', r.status, 'final-url:', r.geturl())
+              for h in ('content-type', 'content-encoding', 'transfer-encoding', 'server', 'via'):
+                  print('  hdr', h, '=', r.headers.get(h))
+              print('  raw:', repr(raw))
+          except urllib.error.HTTPError as e:
+              print('CHAT: HTTP', e.code, repr(e.read()[:300]))
+          # 3) legacy endpoint reachability
+          try:
+              r = urllib.request.urlopen(urllib.request.Request('https://models.inference.ai.azure.com/models', headers=hdrs()), timeout=60)
+              print('LEGACY /models:', r.status, r.headers.get('content-type'), 'len', len(r.read()))
+          except urllib.error.HTTPError as e:
+              print('LEGACY /models: HTTP', e.code, repr(e.read()[:150]))
+          except Exception as e:
+              print('LEGACY /models:', type(e).__name__, str(e)[:120])
           PY
 
       - name: Fetch LDOCE sources
