@@ -1,8 +1,8 @@
-run_id: 48141973976
+run_id: 48145537271
 event: workflow_dispatch
 llm_provider: github
 judge_provider: github (openai/gpt-4.1-mini)
-words: load challenge significant
+words: benefit reduce
 preflight: success
 steps:
   install:  success
@@ -27,8 +27,7 @@ LEGACY /models: URLError <urlopen error [Errno -2] Name or service not known>
 models_available_to_key:
   (diagnose did not run or is gemini-only)
 generate_log_last_30_lines:
-skip load: card already exists (cards/batch4/load.json)
-skip challenge: card already exists (cards/batch4/challenge.json)
-skip significant: card already exists (cards/batch4/significant.json)
+skip benefit: card already exists (cards/batch4/benefit.json)
+skip reduce: card already exists (cards/batch4/reduce.json)
 
-3 word(s) skipped: load challenge significant
+2 word(s) skipped: benefit reduce
