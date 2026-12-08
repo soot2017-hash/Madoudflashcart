@@ -1,2 +1,3 @@
 benefit reduce
-# probe v2: endpoint diagnostics
+provider=gemini
+# gemini retry (quota reset); drop line2 for default github

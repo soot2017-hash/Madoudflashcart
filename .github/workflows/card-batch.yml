@@ -99,7 +99,13 @@ jobs:
       - name: Resolve provider (fail loudly on unknown value)
         id: resolve
         run: |
-          p="${{ github.event.inputs.provider || 'github' }}"
+          if [ "${{ github.event_name }}" = "push" ]; then
+            git fetch origin main --depth 1 || true
+            pv="$(git show FETCH_HEAD:.github/triggers/card-batch.run 2>/dev/null | sed -n 's/^provider=//p' | head -1 | tr -d '\r' | xargs || true)"
+          else
+            pv=""
+          fi
+          p="${pv:-${{ github.event.inputs.provider || 'github' }}}"
           case "$p" in
             github|gemini|cloudflare) echo "provider=$p" >> "$GITHUB_OUTPUT" ;;
             *) echo "FATAL: unknown provider '$p' (allowed: github | gemini | cloudflare)"; exit 1 ;;
