@@ -295,7 +295,7 @@
       "speaking"
      ],
      "register": null,
-     "grammar_pattern": "[intransitive, transitive]",
+     "grammar_pattern": "intransitive, transitive",
      "preposition": "into",
      "usage_note": null,
      "examples": [
@@ -342,7 +342,7 @@
       "listening"
      ],
      "register": null,
-     "grammar_pattern": "[transitive]",
+     "grammar_pattern": "transitive",
      "preposition": "into",
      "usage_note": null,
      "examples": [
@@ -367,7 +367,7 @@
       "listening"
      ],
      "register": null,
-     "grammar_pattern": "[intransitive, transitive]",
+     "grammar_pattern": "intransitive, transitive",
      "preposition": null,
      "usage_note": null,
      "examples": [
@@ -391,7 +391,7 @@
       "reading"
      ],
      "register": null,
-     "grammar_pattern": "[ intransitive",
+     "grammar_pattern": "intransitive",
      "preposition": "at",
      "usage_note": null,
      "examples": [

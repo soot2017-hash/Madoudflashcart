@@ -17,7 +17,7 @@
       "writing"
      ],
      "register": null,
-     "grammar_pattern": "[ transitive",
+     "grammar_pattern": "transitive",
      "preposition": null,
      "usage_note": null,
      "examples": [
@@ -68,7 +68,7 @@
      "ielts_priority": "low",
      "ielts_skills": [],
      "register": null,
-     "grammar_pattern": "[ intransitive, transitive",
+     "grammar_pattern": "intransitive, transitive",
      "preposition": null,
      "usage_note": null,
      "examples": [],
@@ -86,7 +86,7 @@
      "ielts_priority": "low",
      "ielts_skills": [],
      "register": null,
-     "grammar_pattern": "[ intransitive",
+     "grammar_pattern": "intransitive",
      "preposition": null,
      "usage_note": null,
      "examples": [],

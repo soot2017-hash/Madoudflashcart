@@ -48,6 +48,18 @@ HIDDEN_DUP_OVERRIDES = {
 
 
 # ---------------------------------------------------------------- source parse
+def _norm_gram(g):
+    """Normalize a grammar label: '[ countable' -> 'countable',
+    '[ intransitive, transitive' -> 'intransitive, transitive'.
+    Defensive against bracketed LDOCE .GRAM text leaking into cards."""
+    if not isinstance(g, str):
+        return g
+    g = g.replace('grammar:', ' ').strip()
+    g = g.strip('[]').strip()
+    g = re.sub(r'\s*,\s*', ', ', g)
+    return g or None
+
+
 def parse_source(text: str, word: str) -> dict:
     """Parse ldoce_fetch.py output into structured data with numbered examples."""
     d = {'word': word, 'pron_uk': '', 'pron_us': '', 'senses': [],
@@ -96,7 +108,11 @@ def parse_source(text: str, word: str) -> dict:
                 elif p.startswith('OPP: '):
                     opps.append(p[len('OPP: '):].strip())
                 elif p.startswith('[grammar:'):
-                    grammar = p.strip('[]').replace('grammar:', '').strip()
+                    # remove the '[grammar:' prefix and the single closing bracket
+                    # that ldoce_fetch appends; then strip any brackets LDOCE kept
+                    # inside (defensive — older sources may still be bracketed).
+                    grammar = (p[len('[grammar:'):].strip().rstrip(']')
+                               .strip().strip('[]').strip()) or None
                 elif not definition:
                     definition = p
             d['senses'].append({'pos': cur_pos or '?', 'num': num,
@@ -224,7 +240,7 @@ def build_card(word: str, src: dict, out_json: dict) -> dict:
             'ielts_priority': s.get('ielts_priority') or 'core',
             'ielts_skills': s.get('ielts_skills') or [],
             'register': s.get('register'),
-            'grammar_pattern': src_s['grammar'] or s.get('grammar_pattern'),
+            'grammar_pattern': _norm_gram(src_s['grammar'] or s.get('grammar_pattern')),
             'preposition': s.get('preposition'),
             'usage_note': None,
             'examples': exs,

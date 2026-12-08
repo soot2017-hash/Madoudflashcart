@@ -17,7 +17,7 @@
       "writing"
      ],
      "register": null,
-     "grammar_pattern": "[ countable",
+     "grammar_pattern": "countable",
      "preposition": null,
      "usage_note": null,
      "examples": [],
@@ -32,7 +32,7 @@
       "writing"
      ],
      "register": null,
-     "grammar_pattern": "[ countable, uncountable",
+     "grammar_pattern": "countable, uncountable",
      "preposition": null,
      "usage_note": null,
      "examples": [],
@@ -47,7 +47,7 @@
       "writing"
      ],
      "register": null,
-     "grammar_pattern": "[ countable",
+     "grammar_pattern": "countable",
      "preposition": null,
      "usage_note": null,
      "examples": [],
@@ -63,7 +63,7 @@
       "writing"
      ],
      "register": null,
-     "grammar_pattern": "[ countable",
+     "grammar_pattern": "countable",
      "preposition": null,
      "usage_note": null,
      "examples": [
@@ -87,7 +87,7 @@
       "writing"
      ],
      "register": null,
-     "grammar_pattern": "[ countable, uncountable",
+     "grammar_pattern": "countable, uncountable",
      "preposition": null,
      "usage_note": null,
      "examples": [
@@ -111,7 +111,7 @@
       "writing"
      ],
      "register": null,
-     "grammar_pattern": "[ countable",
+     "grammar_pattern": "countable",
      "preposition": null,
      "usage_note": null,
      "examples": [
@@ -132,7 +132,7 @@
       "writing"
      ],
      "register": null,
-     "grammar_pattern": "[ countable",
+     "grammar_pattern": "countable",
      "preposition": null,
      "usage_note": null,
      "examples": [
@@ -157,7 +157,7 @@
       "writing"
      ],
      "register": null,
-     "grammar_pattern": "[ intransitive",
+     "grammar_pattern": "intransitive",
      "preposition": "from",
      "usage_note": null,
      "examples": [
@@ -183,7 +183,7 @@
       "writing"
      ],
      "register": null,
-     "grammar_pattern": "[ transitive",
+     "grammar_pattern": "transitive",
      "preposition": null,
      "usage_note": null,
      "examples": [

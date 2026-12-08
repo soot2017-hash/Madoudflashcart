@@ -82,7 +82,12 @@ def extract(html: str, word: str) -> str:
                     parts.append(f"OPP: {t}")
             gram = sense.select_one(".GRAM")
             if gram:
-                parts.append(f"[grammar: {clean(gram)}]")
+                # LDOCE .GRAM text arrives bracketed, e.g. "[countable, uncountable]";
+                # strip the outer brackets so downstream "[grammar: ...]" markers stay
+                # single-level and parse cleanly (fixes "[ countable" artifacts).
+                gt = clean(gram).strip("[] \u200f\u200e\t").strip()
+                if gt:
+                    parts.append(f"[grammar: {gt}]")
             for gx in sense.select(".GramExa"):
                 g = gx.select_one(".GRAM")
                 e = gx.select_one(".EXAMPLE")
