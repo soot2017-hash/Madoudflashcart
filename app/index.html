@@ -340,8 +340,19 @@ function leaveCard(c){ /* رفتن به کارت بعدی: نمره‌ی انت�
  if(!sessUn[c.id]){sessUn[c.id]=1;c.reps=(c.reps||0)+1;c.last=Date.now();save();fsrsUngraded(c)}
 }
 
+/* ═══ Go-to: تغییر فقط نمرهٔ ذخیره‌شده (d0) — بدون مرور، بدون شمرش، بدون FSRS ═══ */
+const GOTO_OPTS=[[0,'Very hard','#5c6bc0'],[2,'Hard','#d98a1f'],[3,'Normal','#5f7a95'],[4,'Easy','#7986cb'],[5,'Very easy','#3f51b5']];
+const gotoLabel=q=>{const o=GOTO_OPTS.find(x=>x[0]===q);return o?o[1]:''};
+const rated5=c=>c.d0===0||c.d0===2||c.d0===3||c.d0===4||c.d0===5;
+const PKEY='fc_prio_hide';
+const prioHide=()=>{try{return localStorage.getItem(PKEY)==='1'}catch(e){return false}};
+const prioSetHide=v=>{try{localStorage.setItem(PKEY,v?'1':'0')}catch(e){}};
+function gotoSheet(c){
+ sheet('<h3 style="margin-top:0">Go to \u2014 '+esc(c.w)+'</h3><div class="btnrow">'+GOTO_OPTS.map(o=>'<button class="btn" data-g="'+o[0]+'" style="background:'+o[2]+';color:#fff;border:none;min-height:46px;font-size:1rem">'+o[1]+'</button>').join('')+'</div><div class="hint" dir="ltr">Moves the word to another priority group only. No review, no review-count change, no FSRS update.</div>');
+ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{c.d0=+b.dataset.g;save();close();toast('Moved \u2713',2000);list()});
+}
 function askInitDifficulty(c){
- const opts=[[0,'Very hard','#5c6bc0'],[2,'Hard','#d98a1f'],[3,'Normal','#5f7a95'],[4,'Easy','#7986cb'],[5,'Very easy','#3f51b5']];
+ const opts=GOTO_OPTS;
  sheet('<h3 style="margin-top:0">How hard is this word?</h3><div class="ps" dir="ltr" style="line-height:1.7">Pick once — it sets the word\'s place in the review pool. Skipped words stay out of the pool.</div><div class="btnrow">'+opts.map(o=>'<button class="btn" data-d="'+o[0]+'" style="background:'+o[2]+';color:#fff;border:none">'+o[1]+'</button>').join('')+'</div><button class="btn" id="dsk" style="width:100%;margin-top:8px">Skip — keep out of review pool</button>');
  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const q=+b.dataset.d;c.d0=q;c.rv=1;applySM2(c,q);fsrsReview(c,q);save();close();toast('Added to review pool ✓',2600);render()});
  $('#dsk').onclick=close;
@@ -364,6 +375,12 @@ function load(){
     fam:normFam(c.fam), senses:normSenses(list), src:String(c.src||''),
     srcs:Array.isArray(c.srcs)?c.srcs:[]
   };
+  /* preserve review-pool membership (rv) and the stored rating (d0) across
+     reloads — they were silently dropped here, so the stored rating reset on
+     every app restart (found while building the priority view, Phase 2) */
+  if(c.rv)card.rv=1;
+  const d0v=+c.d0;
+  if(Number.isFinite(d0v)&&d0v>=0&&d0v<=5)card.d0=d0v;
   const ex=cards.find(x=>loose(x.w)===loose(card.w));
   if(ex){
     card.senses.forEach(s=>{if(!ex.senses.some(y=>y.d===s.d))ex.senses.push(s)});
@@ -1804,25 +1821,39 @@ function importSheet(){
 function list(){
  $('#act').innerHTML='';
  const v=$('#view');
- const TABS=[['all','All'],['r1','1 review'],['r2','2 reviews'],['r3p','3+ reviews'],['due','Due today']];
+ if(listTab==='prio'&&prioHide())listTab='all';
+ const TABS=[['all','All'],['r1','1 review'],['r2','2 reviews'],['r3p','3+ reviews'],['due','Due today']]
+  .concat(prioHide()?[]:[['prio','Priority']]);
  let pool=cards.slice();
  if(fDueOnly&&!fHide()&&fsrsLib())pool=pool.filter(c=>isDue(c)||(c.rv&&fsrsDue(c)));
  if(listTab==='r1')pool=pool.filter(c=>(c.reps||0)===1);
  else if(listTab==='r2')pool=pool.filter(c=>(c.reps||0)===2);
  else if(listTab==='r3p')pool=pool.filter(c=>(c.reps||0)>=3);
  else if(listTab==='due')pool=pool.filter(isDue);
- pool.sort((a,b)=>a.w.localeCompare(b.w));
+ const ratedN=cards.filter(rated5).length;
+ const tabCount=id=>id==='all'?cards.length:id==='r1'?cards.filter(c=>(c.reps||0)===1).length:id==='r2'?cards.filter(c=>(c.reps||0)===2).length:id==='r3p'?cards.filter(c=>(c.reps||0)>=3).length:id==='prio'?ratedN:cards.filter(isDue).length;
+ const rowHtml=(c,withGoto)=>'<div class="it" data-q="'+esc((c.w+' '+c.ipa+' '+c.senses.map(s=>[s.d,s.e,s.p,(s.syn||[]).join(' '),(s.ant||[]).join(' ')].join(' ')).join(' ')).toLowerCase())+'"><div class="t" data-e="'+c.id+'"><b>'+esc(c.w)+'</b><small dir="ltr">'+esc(summ(c)+' \u00b7 '+(c.reps||0)+' reviews')+(isDue(c)?' \u00b7 Due':'')+((!fHide()&&fsrsLib()&&c.rv)?(dl=>dl!=null?(' \u00b7 '+(dl<=0?'Due today':'due in '+dl+' days')):'')(fsrsDaysLeft(c)):'')+((listTab==='prio'&&rated5(c))?' \u00b7 <b dir="ltr">'+esc(gotoLabel(c.d0))+'</b>':'')+'</small></div>'+(withGoto?'<button class="ib" data-gto="'+c.id+'" aria-label="Go to" title="Go to" style="min-width:46px;min-height:46px;font-size:1rem">\u25b8</button>':'')+'<button class="ib" data-e="'+c.id+'" aria-label="Edit">\u270e</button><button class="ib" data-s="'+c.id+'" aria-label="Share">\u2197</button><button class="ib" data-del="'+c.id+'" aria-label="Delete">\u2715</button></div>';
+ const emptyHtml='<div style="padding:12px 0;text-align:center;color:var(--mut)">Empty</div>';
+ let body='';
+ if(listTab==='prio'){
+  const groups=GOTO_OPTS.map(o=>({label:o[1],cs:pool.filter(c=>c.d0===o[0])}));
+  groups.push({label:'Not rated',cs:pool.filter(c=>!rated5(c))});
+  body=groups.filter(g=>g.cs.length).map(g=>'<div style="font-weight:800;margin:10px 4px 2px;font-size:.95rem" dir="ltr">'+esc(g.label)+' <span class="mut" style="font-weight:400">('+g.cs.length+')</span></div><div>'+g.cs.slice().sort((a,b)=>a.w.localeCompare(b.w)).map(c=>rowHtml(c,true)).join('')+'</div>').join('')||emptyHtml;
+ }else{
+  body=(pool.length?pool.map(c=>rowHtml(c,false)).join(''):emptyHtml);
+ }
 
  v.innerHTML=
   '<div class="row" style="margin:0 0 10px"><button class="btn" id="exp">Export all</button><button class="btn" id="imp">Import</button></div>'+
-  '<input id="lq" class="en" placeholder="Search words and meanings…" style="margin-bottom:10px">'+
-  '<div class="tabs">'+TABS.map(t=>'<button class="'+(listTab===t[0]?'on':'')+'" data-lt="'+t[0]+'">'+t[1]+' ('+(t[0]==='all'?cards.length:t[0]==='r1'?cards.filter(c=>(c.reps||0)===1).length:t[0]==='r2'?cards.filter(c=>(c.reps||0)===2).length:t[0]==='r3p'?cards.filter(c=>(c.reps||0)>=3).length:cards.filter(isDue).length)+')</button>').join('')+'</div>'+
-  '<div class="box" style="padding:6px 14px" id="lst">'+(pool.length?pool.map(c=>'<div class="it" data-q="'+esc((c.w+' '+c.ipa+' '+c.senses.map(s=>[s.d,s.e,s.p,(s.syn||[]).join(' '),(s.ant||[]).join(' ')].join(' ')).join(' ')).toLowerCase())+'"><div class="t" data-e="'+c.id+'"><b>'+esc(c.w)+'</b><small dir="ltr">'+esc(summ(c)+' · '+(c.reps||0)+' reviews')+(isDue(c)?' · Due':'')+((!fHide()&&fsrsLib()&&c.rv)?(dl=>dl!=null?(' · '+(dl<=0?'Due today':'due in '+dl+' days')):'')(fsrsDaysLeft(c)):'')+'</small></div><button class="ib" data-e="'+c.id+'" aria-label="Edit">✎</button><button class="ib" data-s="'+c.id+'" aria-label="Share">↗</button><button class="ib" data-del="'+c.id+'" aria-label="Delete">✕</button></div>').join(''):'<div style="padding:12px 0;text-align:center;color:var(--mut)">Empty</div>')+'</div>';
+  '<input id="lq" class="en" placeholder="Search words and meanings\u2026" style="margin-bottom:10px">'+
+  '<div class="tabs">'+TABS.map(t=>'<button class="'+(listTab===t[0]?'on':'')+'" data-lt="'+t[0]+'">'+t[1]+' ('+tabCount(t[0])+')</button>').join('')+'</div>'+
+  '<div class="box" style="padding:6px 14px" id="lst">'+body+'</div>';
 
  v.querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>{listTab=b.dataset.lt;list()});
- v.querySelectorAll('[data-del]').forEach(e=>e.onclick=()=>{askConfirm('Delete this card?').then(y=>{if(!y)return;cards=cards.filter(x=>x.id!==e.dataset.del);save();toast('Card deleted ✓',2500);list()})});
+ v.querySelectorAll('[data-del]').forEach(e=>e.onclick=()=>{askConfirm('Delete this card?').then(y=>{if(!y)return;cards=cards.filter(x=>x.id!==e.dataset.del);save();toast('Card deleted \u2713',2500);list()})});
  v.querySelectorAll('[data-e]').forEach(e=>e.onclick=()=>edit(e.dataset.e));
- v.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{const c=cards.find(x=>x.id===e.dataset.s);out(c.w+(c.ipa?' '+c.ipa:'')+'\n'+group(c.senses).map(([p,a])=>'['+p+']\n'+a.map(({s},k)=>(k+1)+'. '+s.d+(s.e?'\n   '+s.e:'')+(s.p?'\n   '+s.p:'')+(s.syn.length?'\n   ≈ '+s.syn.join(', '):'')+(s.ant.length?'\n   ≠ '+s.ant.join(', '):'')+(s.prep&&s.prep.length?'\n   ⚑ '+s.prep.join(' · '):'')).join('\n')).join('\n'),c.w)});
+ v.querySelectorAll('[data-gto]').forEach(e=>e.onclick=()=>{const c=cards.find(x=>x.id===e.dataset.gto);if(c)gotoSheet(c)});
+ v.querySelectorAll('[data-s]').forEach(e=>e.onclick=()=>{const c=cards.find(x=>x.id===e.dataset.s);out(c.w+(c.ipa?' '+c.ipa:'')+'\n'+group(c.senses).map(([p,a])=>'['+p+']\n'+a.map(({s},k)=>(k+1)+'. '+s.d+(s.e?'\n   '+s.e:'')+(s.p?'\n   '+s.p:'')+(s.syn.length?'\n   \u2248 '+s.syn.join(', '):'')+(s.ant.length?'\n   \u2260 '+s.ant.join(', '):'')+(s.prep&&s.prep.length?'\n   \u2691 '+s.prep.join(' \u00b7 '):'')).join('\n')).join('\n'),c.w)});
  $('#lq').oninput=e=>{const q=e.target.value.trim().toLowerCase();v.querySelectorAll('.it').forEach(x=>x.hidden=!!q&&!x.dataset.q.includes(q))};
  $('#exp').onclick=()=>{if(!cards.length)return toast('No cards');out(backupJSON(),'flashcards')};
  $('#imp').onclick=importSheet;
@@ -2062,7 +2093,7 @@ function errReport(){
 }
 
 function menu(){
- sheet('<h3>Menu <span class="mut" style="font-size:.72rem;font-weight:400;direction:ltr">v1.41</span></h3>'+
+ sheet('<h3>Menu <span class="mut" style="font-size:.72rem;font-weight:400;direction:ltr">v1.42</span></h3>'+
   '<button class="btn" id="m1" style="width:100%">AI keys</button>'+
   '<button class="btn" id="m2" style="width:100%;margin-top:8px">Share app</button>'+
   '<button class="btn" id="m3" style="width:100%;margin-top:8px">Backup cards</button>'+
@@ -2072,6 +2103,7 @@ function menu(){
   '<button class="btn" id="m5" style="width:100%;margin-top:8px">Word packs</button>'+
   '<button class="btn" id="m8" style="width:100%;margin-top:8px">Web version (for iOS/iPhone)</button>'+
   '<button class="btn" id="m9" style="width:100%;margin-top:8px">Report a problem</button>'+
+  '<button class="btn" id="mp" style="width:100%;margin-top:8px">Priority view: '+(prioHide()?'off':'on')+'</button>'+
   '<button class="btn" id="mf" style="width:100%;margin-top:8px">Smart scheduling (FSRS): '+(fHide()?'off':'on')+'</button>'+
   '<button class="btn" id="ms" style="width:100%;margin-top:8px">Review stats (graded/ungraded)</button>'+
   '<button class="btn" id="m10" style="width:100%;margin-top:8px">Sync between devices</button>'+
@@ -2087,6 +2119,7 @@ function menu(){
  $('#m8').onclick=()=>{location.href=WEB_URL};
  $('#m9').onclick=errReport;
  $('#mf').onclick=()=>{fSetHide(!fHide());close();toast(fHide()?'Smart scheduling off':'Smart scheduling on');menu()};
+ $('#mp').onclick=()=>{prioSetHide(!prioHide());if(prioHide()&&listTab==='prio')listTab='all';close();toast(prioHide()?'Priority view hidden':'Priority view shown');menu()};
  $('#ms').onclick=()=>{const L=flogAll(),g=L.filter(x=>x.graded).length,u=L.length-g;sheet('<h3>Review stats</h3><div class="box" style="text-align:center"><div style="font-size:1.6rem;font-weight:800">'+g+'</div><div class="mut">Graded reviews (FSRS)</div><div style="font-size:1.6rem;font-weight:800;margin-top:10px">'+u+'</div><div class="mut">Ungraded reviews</div></div><div class="row"><button class="btn" id="cl">Close</button></div>');$('#cl').onclick=close};
  $('#m10').onclick=syncSheet;
  $('#cl').onclick=close;
