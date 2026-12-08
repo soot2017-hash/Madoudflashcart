@@ -125,8 +125,10 @@ const V = w.eval.bind(w);
 
 /* ---- (d) "go to" control ---- */
 {
-  const exists = V('!!document.getElementById("gto")||!!document.querySelector("[data-gto],[id^=goto]")');
-  check('d1 "go to" control exists on main', !!exists, exists ? 'found' : 'NOT FOUND (deviation — see report)');
+  // The control lives in the Priority view (Cards -> Priority tab, hideable via Menu).
+  // Phase 2 shipped it there; the old probe only looked at whatever view was open.
+  const exists = V('(function(){go("list");listTab="prio";list();return !!document.querySelector("[data-gto]")})()');
+  check('d1 "go to" control exists in Priority view', !!exists, exists ? 'found' : 'NOT FOUND (deviation — see report)');
 }
 
 /* ---- (e) old cards from app/packs: load clean, not mutated, not due ---- */

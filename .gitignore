@@ -24,3 +24,6 @@ Thumbs.db
 *.log
 .idea/
 .vscode/
+
+# local test deps (installed ad hoc; never commit)
+node_modules/
