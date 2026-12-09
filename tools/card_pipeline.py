@@ -464,12 +464,24 @@ def call_gemini(key: str, prompt: str, retries: int = 4) -> str:
                'responseMimeType': 'application/json'}
     # Optional thinking control (cost test): THINKING_BUDGET=0 disables
     # thinking; unset = provider default (current behaviour unchanged).
-    tb = os.environ.get('THINKING_BUDGET')
+    # Source order: env var > tools/THINKING_BUDGET file (first token).
+    tb, tb_src = os.environ.get('THINKING_BUDGET'), 'env'
+    if tb is None:
+        fpath = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             'THINKING_BUDGET')
+        if os.path.exists(fpath):
+            first = open(fpath, encoding='utf-8').read().split()
+            if first:
+                tb, tb_src = first[0], 'file'
     if tb is not None:
         try:
-            gen_cfg['thinkingConfig'] = {'thinkingBudget': int(tb)}
+            budget = int(tb)
+            gen_cfg['thinkingConfig'] = {'thinkingBudget': budget}
+            print(f'  gen | {_ctx_word()} | thinkingBudget={budget} '
+                  f'(source: {tb_src})', flush=True)
         except ValueError:
-            pass
+            print(f'  gen | {_ctx_word()} | invalid THINKING_BUDGET {tb!r} '
+                  '- ignored', flush=True)
     body = json.dumps({'contents': [{'parts': [{'text': prompt}]}],
                        'generationConfig': gen_cfg}).encode()
     fails = 0
