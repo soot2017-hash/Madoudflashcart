@@ -24,3 +24,9 @@ Thumbs.db
 *.log
 .idea/
 .vscode/
+
+# ---- OEWN data checkout (cloned by card-batch.yml, never committed) ----
+tools/wordnet/
+
+# ---- local node deps ----
+node_modules/

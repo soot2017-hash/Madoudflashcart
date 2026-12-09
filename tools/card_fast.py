@@ -47,6 +47,44 @@ HIDDEN_DUP_OVERRIDES = {
 }
 
 
+# ------------------------------------------------------------ WordNet anchor
+# Open English Wordnet (globalwordnet/english-wordnet, CC-BY 4.0) is the
+# syn/ant ANCHOR source: a synonym is kept only if it is an OEWN synset
+# member of the same headword in the SAME part of speech; an antonym is kept
+# with a Longman OPP anchor OR an OEWN antonym relation. POS-level anchor by
+# design (honest limit, see tools/wordnet_lookup.py docstring).
+# If the OEWN checkout is absent, OR the headword/POS is not in the index,
+# anchoring is impossible: current (unanchored) behaviour is kept and an
+# audit note is recorded — never silently.
+_WN_CACHE = {}
+
+
+def _load_wordnet():
+    """Lazy singleton OEWN index. Returns None when unavailable (audit note).
+    Location: OEWN_SRC env var, else tools/wordnet/oewn/src/yaml."""
+    if 'idx' in _WN_CACHE:
+        return _WN_CACHE['idx']
+    src = os.environ.get('OEWN_SRC') or os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), 'wordnet', 'oewn', 'src', 'yaml')
+    idx = None
+    try:
+        from wordnet_lookup import build_index  # noqa: E402 (tools dir on sys.path)
+        idx = build_index(src)
+        print(f'OEWN index loaded ({len(idx)} lemmas) from {src}', flush=True)
+    except Exception as ex:
+        print(f'OEWN unavailable ({ex}) - synonyms will be UNANCHORED', flush=True)
+        idx = None
+    _WN_CACHE['idx'] = idx
+    return idx
+
+
+def _wn_bucket(pos: str):
+    """Card sense POS label -> OEWN index bucket ('n','v','adj','adv')."""
+    from wordnet_lookup import POS_MAP
+    want = POS_MAP.get(str(pos).strip().lower(), ())
+    return want[0] if want else str(pos)[:1]
+
+
 # ---------------------------------------------------------------- source parse
 def _norm_gram(g):
     """Normalize a grammar label: '[ countable' -> 'countable',
@@ -166,6 +204,7 @@ def build_card(word: str, src: dict, out_json: dict) -> dict:
     sense_by_key = {(s['pos'], s['num']): s for s in src['senses']}
     groups, used, seen_syn = {}, set(), set()
     audit = []
+    wn_idx = _load_wordnet()
     for s in out_json.get('senses') or []:
         if not isinstance(s, dict):
             continue
@@ -197,28 +236,45 @@ def build_card(word: str, src: dict, out_json: dict) -> dict:
             exs.append({'en': en, 'source': 'dictionary'})
             used.add(eid)
         syns, ants = [], []
+        wn_entry = None
+        if wn_idx is not None:
+            wn_entry = (wn_idx.get(word.lower()) or {}).get(_wn_bucket(pos))
         for x in (s.get('synonyms') or []):
             if not isinstance(x, dict) or not x.get('word'):
                 continue
             w = x['word'].strip()
             if w.lower() in REJECTED_SYNONYMS or w.lower() in seen_syn:
                 continue
+            # WordNet anchor: the synonym must be an OEWN synset member of
+            # this headword in the same POS (meaning-only rule: NO frame/
+            # preposition constraint here — liken for compare/1 is valid).
+            if wn_idx is not None and wn_entry is not None \
+                    and w.lower() not in wn_entry['syn']:
+                audit.append({'path': f'{pos}/{num}.synonyms',
+                              'problem': f'synonym {w!r} not a WordNet synset '
+                                         f"member of '{word}' ({pos}) \u2014 dropped"})
+                continue
             if len(syns) >= MAX_SYN:
                 break
             syns.append({'word': w, 'nuance': x.get('nuance') or ''})
             seen_syn.add(w.lower())
+        if syns and wn_idx is not None and wn_entry is None:
+            audit.append({'path': f'{pos}/{num}.synonyms',
+                          'problem': f"OEWN has no synsets for '{word}' ({pos}) "
+                                     f'\u2014 synonyms kept UNANCHORED'})
         for x in (s.get('antonyms') or []):
             w = x.get('word') if isinstance(x, dict) else str(x)
             if not w:
                 continue
             w = w.strip()
-            # antonyms: ONLY where the Longman OPP of THIS sense says so
-            # (OPP anchor required; cap 3; disjoint from this sense's synonyms)
+            # antonyms: Longman OPP of THIS sense OR OEWN antonym relation
+            # (anchor required; cap 3; disjoint from this sense's synonyms)
             opp_ok = {o.lower() for o in (src_s.get('opps') or [])}
-            if w.lower() not in opp_ok:
+            wn_ant = wn_entry['ant'] if wn_entry else set()
+            if w.lower() not in opp_ok and w.lower() not in wn_ant:
                 audit.append({'path': f'{pos}/{num}.antonyms',
-                              'problem': f'antonym {w!r} has no Longman OPP '
-                                         f'anchor for this sense \u2014 dropped'})
+                              'problem': f'antonym {w!r} has no Longman OPP or '
+                                         f'WordNet anchor for this sense \u2014 dropped'})
                 continue
             if w.lower() in REJECTED_SYNONYMS or \
                     w.lower() in {y['word'].lower() for y in syns}:

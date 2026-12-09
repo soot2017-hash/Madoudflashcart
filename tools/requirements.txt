@@ -4,3 +4,4 @@ beautifulsoup4   # ldoce_fetch.py (HTML parsing)
 lxml             # parser backend used explicitly by ldoce_fetch.py
 wordfreq         # validate_card.py (zipf filter >= 3.0)
 pyspellchecker   # validate_card.py (English spell check)
+pyyaml           # wordnet_lookup.py (OEWN YAML parsing, CC-BY 4.0 anchor)

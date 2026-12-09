@@ -290,9 +290,17 @@ def call_cloudflare(prompt: str, retries: int = 4, model: str = None) -> str:
                 raise ValueError('CF: unexpected result shape')
             ch = res.get('choices')
             if isinstance(ch, list) and ch:
+                u = res.get('usage', {}) or {}   # REAL usage, not estimates
+                print(f'  gen | {_ctx_word()} | cloudflare | tokens: '
+                      f"prompt={u.get('prompt_tokens')} output={u.get('completion_tokens')} "
+                      f"total={u.get('total_tokens')}", flush=True)
                 return ch[0]['message']['content']
             content = res.get('response', '')
             if isinstance(content, str) and content.strip():
+                u = res.get('usage', {}) or {}
+                print(f'  gen | {_ctx_word()} | cloudflare | tokens: '
+                      f"prompt={u.get('prompt_tokens')} output={u.get('completion_tokens')} "
+                      f"total={u.get('total_tokens')}", flush=True)
                 return content
             raise ValueError('CF: empty response')
         except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError,
@@ -343,6 +351,10 @@ def call_github(prompt: str, retries: int = 4, model: str = None) -> str:
                 d = json.load(r)
             content = d['choices'][0]['message']['content']
             if isinstance(content, str) and content.strip():
+                u = d.get('usage', {}) or {}   # REAL usage, not estimates
+                print(f'  gen | {_ctx_word()} | github | tokens: '
+                      f"prompt={u.get('prompt_tokens')} output={u.get('completion_tokens')} "
+                      f"total={u.get('total_tokens')}", flush=True)
                 return content
             raise ValueError('GH: empty response')
         except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError,
@@ -461,6 +473,11 @@ def call_gemini(key: str, prompt: str, retries: int = 4) -> str:
                 d = _gemini_post(key, model, body, timeout=120)
                 print(f"  {_ctx_step()} | {_ctx_word()} | {model} | OK "
                       f"(attempt {attempt + 1}, fails_so_far={fails})", flush=True)
+                um = d.get('usageMetadata', {}) or {}   # REAL usage, not estimates
+                print(f"  {_ctx_step()} | {_ctx_word()} | {model} | tokens: "
+                      f"prompt={um.get('promptTokenCount')} "
+                      f"output={um.get('candidatesTokenCount')} "
+                      f"total={um.get('totalTokenCount')}", flush=True)
                 return d['candidates'][0]['content']['parts'][0]['text']
             except urllib.error.HTTPError as e:
                 fails += 1
