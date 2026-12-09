@@ -31,7 +31,8 @@ from card_fast import REJECTED_SYNONYMS  # noqa: E402
 BASE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                     'cards', 'batch4')
 
-HEADWORD_STEM = {'load': 'load', 'challenge': 'challeng', 'significant': 'signific'}
+HEADWORD_STEM = {'load': 'load', 'challenge': 'challeng', 'significant': 'signific',
+                 'compare': 'compar', 'encounter': 'encounter'}
 
 # Longman OPP anchors (verified live on ldoceonline.com, Dec session)
 OPP_ANCHORS = {
@@ -76,6 +77,10 @@ REVIEWED = {
         'A substantial number of drivers fail to keep to speed limits.',
     ('significant', 'adjective', 3, 'meaningful'):
         'He gave me a meaningful look.',
+    # --- verified this session on the OEWN-anchored cards (agent check,
+    # --- user-reviewed batch) ---
+    ('encounter', 'noun', 1, 'meeting'):
+        'His first meeting with Wilson was back in 1989.',
 }
 
 # --- hand-picked MUST-REJECT items (user review) ---
@@ -96,6 +101,8 @@ _INFLECT = {
     'load': ('load', 'loads', 'loaded', 'loading'),
     'challenge': ('challenge', 'challenges', 'challenged', 'challenging'),
     'significant': ('significant',),
+    'compare': ('compare', 'compares', 'compared', 'comparing'),
+    'encounter': ('encounter', 'encounters', 'encountered', 'encountering'),
 }
 
 
@@ -252,17 +259,17 @@ if __name__ == '__main__':
         print(('PASS' if ok else 'FAIL'), f'{key} -> {got}')
     print()
     print('== stored synonyms: all must PASS ==')
-    for w in ('load', 'challenge', 'significant'):
+    for w in ('load', 'challenge', 'significant', 'compare', 'encounter'):
         for bad in audit_card(w):
             fails += 1
             print('FAIL', w, bad)
-    n_syn = sum(1 for w in ('load', 'challenge', 'significant')
+    n_syn = sum(1 for w in ('load', 'challenge', 'significant', 'compare', 'encounter')
                 for g in load_card(w)['senses_by_pos']
                 for s in g['senses'] for _ in s['synonyms'])
     print(f'stored synonyms checked: {n_syn}')
     print()
     print('== example/sense consistency BEFORE substitution (flag-only, no auto-fix) ==')
-    for w in ('load', 'challenge', 'significant'):
+    for w in ('load', 'challenge', 'significant', 'compare', 'encounter'):
         probs = example_sense_mismatch(w)
         for pos, i, flag, detail in probs:
             print(f'FLAG {w} {pos}/{i}: {flag}: {detail}')
