@@ -1,5 +1,4 @@
 {
- "disabled": true,
  "word": "encounter",
  "ipa_uk": "/ɪnˈkaʊntə/",
  "ipa_us": "/-ər/",
@@ -12,7 +11,7 @@
    "senses": [
     {
      "sense_id": 1,
-     "definition_en": "to experience something, especially problems, difficulties, or opposition",
+     "definition_en": "to experience something, especially problems or opposition",
      "ielts_priority": "core",
      "ielts_skills": [
       "writing",
@@ -36,22 +35,13 @@
        "source": "dictionary"
       }
      ],
-     "synonyms": [
-      {
-       "word": "face",
-       "nuance": "focuses more directly on having to deal with the problem in front of you"
-      },
-      {
-       "word": "experience",
-       "nuance": "more neutral and general, without necessarily implying suddenness"
-      }
-     ],
+     "synonyms": [],
      "antonyms": []
     },
     {
      "sense_id": 2,
-     "definition_en": "to meet someone by chance or without planning to",
-     "ielts_priority": "expanding",
+     "definition_en": "to meet someone unexpectedly",
+     "ielts_priority": "secondary",
      "ielts_skills": [
       "reading",
       "listening"
@@ -66,12 +56,7 @@
        "source": "dictionary"
       }
      ],
-     "synonyms": [
-      {
-       "word": "meet",
-       "nuance": "more common and general, and often refers to planned interactions"
-      }
-     ],
+     "synonyms": [],
      "antonyms": []
     }
    ]
@@ -81,7 +66,7 @@
    "senses": [
     {
      "sense_id": 1,
-     "definition_en": "an occasion when you meet someone, especially unexpectedly, or interact with someone you do not know",
+     "definition_en": "an occasion when you meet someone unexpectedly or interact with someone you do not know",
      "ielts_priority": "core",
      "ielts_skills": [
       "writing",
@@ -116,17 +101,18 @@
      "synonyms": [
       {
        "word": "meeting",
-       "nuance": "a more general and neutral term that can be planned or formal"
+       "nuance": "more commonly refers to an organized or planned gathering, unlike a chance encounter"
       }
      ],
      "antonyms": []
     },
     {
      "sense_id": 2,
-     "definition_en": "an occasion when you experience, discover, or come into contact with something",
-     "ielts_priority": "expanding",
+     "definition_en": "an occasion when you meet or experience something",
+     "ielts_priority": "secondary",
      "ielts_skills": [
-      "reading"
+      "reading",
+      "writing"
      ],
      "register": null,
      "grammar_pattern": "countable",
@@ -152,28 +138,14 @@
   {
    "sense_id": 1,
    "pos": "verb",
-   "synonyms": [
-    {
-     "word": "face",
-     "nuance": "focuses more directly on having to deal with the problem in front of you"
-    },
-    {
-     "word": "experience",
-     "nuance": "more neutral and general, without necessarily implying suddenness"
-    }
-   ],
+   "synonyms": [],
    "antonyms": [],
    "note": ""
   },
   {
    "sense_id": 2,
    "pos": "verb",
-   "synonyms": [
-    {
-     "word": "meet",
-     "nuance": "more common and general, and often refers to planned interactions"
-    }
-   ],
+   "synonyms": [],
    "antonyms": [],
    "note": ""
   },
@@ -183,7 +155,7 @@
    "synonyms": [
     {
      "word": "meeting",
-     "nuance": "a more general and neutral term that can be planned or formal"
+     "nuance": "more commonly refers to an organized or planned gathering, unlike a chance encounter"
     }
    ],
    "antonyms": [],
@@ -200,15 +172,19 @@
  "patterns_by_sense": [],
  "fa_overrides": [],
  "ielts_meta": {},
- "word_family": [
+ "word_family": [],
+ "audit_issues": [
   {
-   "word": "encounter",
-   "pos": "verb"
+   "path": "verb/1.synonyms",
+   "problem": "synonym 'face' not a WordNet synset member of 'encounter' (verb) — dropped"
   },
   {
-   "word": "encounter",
-   "pos": "noun"
+   "path": "verb/1.synonyms",
+   "problem": "synonym 'experience' not a WordNet synset member of 'encounter' (verb) — dropped"
+  },
+  {
+   "path": "noun/2.synonyms",
+   "problem": "synonym 'experience' not a WordNet synset member of 'encounter' (noun) — dropped"
   }
- ],
- "audit_issues": []
+ ]
 }
