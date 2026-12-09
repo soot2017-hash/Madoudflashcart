@@ -1,11 +1,10 @@
 {
- "disabled": true,
  "word": "encounter",
  "ipa_uk": "/ɪnˈkaʊntə/",
  "ipa_us": "/-ər/",
- "cefr_level": "B2",
+ "cefr_level": "B1",
  "ielts_useful": true,
- "academic_word_list": true,
+ "academic_word_list": false,
  "senses_by_pos": [
   {
    "pos": "verb",
@@ -16,10 +15,10 @@
      "ielts_priority": "core",
      "ielts_skills": [
       "writing",
-      "reading"
+      "speaking"
      ],
      "register": null,
-     "grammar_pattern": "transitive",
+     "grammar_pattern": "encounter something",
      "preposition": null,
      "usage_note": null,
      "examples": [
@@ -36,19 +35,31 @@
        "source": "dictionary"
       }
      ],
-     "synonyms": [],
+     "synonyms": [
+      {
+       "word": "see",
+       "nuance": ""
+      },
+      {
+       "word": "take on",
+       "nuance": ""
+      },
+      {
+       "word": "find",
+       "nuance": ""
+      }
+     ],
      "antonyms": []
     },
     {
      "sense_id": 2,
      "definition_en": "to meet someone without planning to",
-     "ielts_priority": "secondary",
+     "ielts_priority": "core",
      "ielts_skills": [
-      "reading",
-      "listening"
+      "speaking"
      ],
      "register": null,
-     "grammar_pattern": "transitive",
+     "grammar_pattern": "encounter someone",
      "preposition": null,
      "usage_note": null,
      "examples": [
@@ -57,7 +68,20 @@
        "source": "dictionary"
       }
      ],
-     "synonyms": [],
+     "synonyms": [
+      {
+       "word": "play",
+       "nuance": ""
+      },
+      {
+       "word": "run into",
+       "nuance": ""
+      },
+      {
+       "word": "meet",
+       "nuance": ""
+      }
+     ],
      "antonyms": []
     }
    ]
@@ -67,15 +91,15 @@
    "senses": [
     {
      "sense_id": 1,
-     "definition_en": "an occasion when you meet someone unexpectedly or interact with someone you do not know",
+     "definition_en": "an occasion when you meet someone, or do something with someone you do not know",
      "ielts_priority": "core",
      "ielts_skills": [
       "writing",
-      "reading"
+      "speaking"
      ],
      "register": null,
-     "grammar_pattern": "countable",
-     "preposition": "with",
+     "grammar_pattern": null,
+     "preposition": null,
      "usage_note": null,
      "examples": [
       {
@@ -93,16 +117,20 @@
       {
        "en": "Bernstein began training the young musician after a chance encounter at a concert (= a meeting that happened by chance ).",
        "source": "dictionary"
-      },
-      {
-       "en": "casual sexual encounters (= occasions when people have sex )",
-       "source": "dictionary"
       }
      ],
      "synonyms": [
       {
+       "word": "face-off",
+       "nuance": ""
+      },
+      {
        "word": "meeting",
-       "nuance": "more commonly refers to an organized or planned gathering, unlike a chance encounter"
+       "nuance": ""
+      },
+      {
+       "word": "coming upon",
+       "nuance": ""
       }
      ],
      "antonyms": []
@@ -110,14 +138,14 @@
     {
      "sense_id": 2,
      "definition_en": "an occasion when you meet or experience something",
-     "ielts_priority": "secondary",
+     "ielts_priority": "core",
      "ielts_skills": [
-      "reading",
-      "writing"
+      "writing",
+      "speaking"
      ],
      "register": null,
-     "grammar_pattern": "countable",
-     "preposition": "with",
+     "grammar_pattern": null,
+     "preposition": null,
      "usage_note": null,
      "examples": [
       {
@@ -129,7 +157,20 @@
        "source": "dictionary"
       }
      ],
-     "synonyms": [],
+     "synonyms": [
+      {
+       "word": "brush",
+       "nuance": ""
+      },
+      {
+       "word": "clash",
+       "nuance": ""
+      },
+      {
+       "word": "confrontation",
+       "nuance": ""
+      }
+     ],
      "antonyms": []
     }
    ]
@@ -139,14 +180,40 @@
   {
    "sense_id": 1,
    "pos": "verb",
-   "synonyms": [],
+   "synonyms": [
+    {
+     "word": "see",
+     "nuance": ""
+    },
+    {
+     "word": "take on",
+     "nuance": ""
+    },
+    {
+     "word": "find",
+     "nuance": ""
+    }
+   ],
    "antonyms": [],
    "note": ""
   },
   {
    "sense_id": 2,
    "pos": "verb",
-   "synonyms": [],
+   "synonyms": [
+    {
+     "word": "play",
+     "nuance": ""
+    },
+    {
+     "word": "run into",
+     "nuance": ""
+    },
+    {
+     "word": "meet",
+     "nuance": ""
+    }
+   ],
    "antonyms": [],
    "note": ""
   },
@@ -155,8 +222,16 @@
    "pos": "noun",
    "synonyms": [
     {
+     "word": "face-off",
+     "nuance": ""
+    },
+    {
      "word": "meeting",
-     "nuance": "more commonly refers to an organized or planned gathering, unlike a chance encounter"
+     "nuance": ""
+    },
+    {
+     "word": "coming upon",
+     "nuance": ""
     }
    ],
    "antonyms": [],
@@ -165,7 +240,20 @@
   {
    "sense_id": 2,
    "pos": "noun",
-   "synonyms": [],
+   "synonyms": [
+    {
+     "word": "brush",
+     "nuance": ""
+    },
+    {
+     "word": "clash",
+     "nuance": ""
+    },
+    {
+     "word": "confrontation",
+     "nuance": ""
+    }
+   ],
    "antonyms": [],
    "note": ""
   }
@@ -173,23 +261,32 @@
  "patterns_by_sense": [],
  "fa_overrides": [],
  "ielts_meta": {},
- "word_family": [],
+ "word_family": [
+  {
+   "word": "encounter",
+   "pos": "verb"
+  },
+  {
+   "word": "encounter",
+   "pos": "noun"
+  }
+ ],
  "audit_issues": [
   {
    "path": "verb/1.synonyms",
-   "problem": "synonym 'face' not a WordNet synset member of 'encounter' (verb) — dropped"
+   "problem": "synonyms generated from OEWN synset members (12 candidates, POS-level, zipf-ordered)"
   },
   {
-   "path": "verb/1.synonyms",
-   "problem": "synonym 'experience' not a WordNet synset member of 'encounter' (verb) — dropped"
+   "path": "verb/2.synonyms",
+   "problem": "synonyms generated from OEWN synset members (12 candidates, POS-level, zipf-ordered)"
+  },
+  {
+   "path": "noun/1.synonyms",
+   "problem": "synonyms generated from OEWN synset members (8 candidates, POS-level, zipf-ordered)"
   },
   {
    "path": "noun/2.synonyms",
-   "problem": "synonym 'experience' not a WordNet synset member of 'encounter' (noun) — dropped"
-  },
-  {
-   "path": "verb/2.definition_en",
-   "problem": "definition was a paraphrase ('to meet someone unexpectedly') - replaced with verbatim Longman 'to meet someone without planning to' (validator ERROR, run 48318212295)"
+   "problem": "synonyms generated from OEWN synset members (8 candidates, POS-level, zipf-ordered)"
   }
  ]
 }

@@ -1,5 +1,4 @@
 {
- "disabled": true,
  "word": "compare",
  "ipa_uk": "/kəmˈpeə/",
  "ipa_us": "/-ˈper/",
@@ -12,12 +11,10 @@
    "senses": [
     {
      "sense_id": 1,
-     "definition_en": "to consider two or more things or people in order to show how they are similar or different",
+     "definition_en": "to consider two or more things or people to show how they are similar or different",
      "ielts_priority": "core",
      "ielts_skills": [
-      "writing",
-      "speaking",
-      "reading"
+      "writing"
      ],
      "register": null,
      "grammar_pattern": "transitive",
@@ -41,20 +38,28 @@
        "source": "dictionary"
       }
      ],
-     "synonyms": [],
+     "synonyms": [
+      {
+       "word": "equate",
+       "nuance": ""
+      },
+      {
+       "word": "liken",
+       "nuance": ""
+      }
+     ],
      "antonyms": []
     },
     {
      "sense_id": 2,
      "definition_en": "to be better or worse than something else",
-     "ielts_priority": "high",
+     "ielts_priority": "core",
      "ielts_skills": [
-      "writing",
-      "speaking"
+      "writing"
      ],
      "register": null,
      "grammar_pattern": "intransitive",
-     "preposition": "with",
+     "preposition": null,
      "usage_note": null,
      "examples": [
       {
@@ -80,7 +85,16 @@
   {
    "sense_id": 1,
    "pos": "verb",
-   "synonyms": [],
+   "synonyms": [
+    {
+     "word": "equate",
+     "nuance": ""
+    },
+    {
+     "word": "liken",
+     "nuance": ""
+    }
+   ],
    "antonyms": [],
    "note": ""
   },
@@ -98,33 +112,17 @@
  "word_family": [
   {
    "word": "compare",
-   "pos": "verb"
-  },
-  {
-   "word": "comparison",
    "pos": "noun"
-  },
-  {
-   "word": "comparable",
-   "pos": "adjective"
-  },
-  {
-   "word": "comparative",
-   "pos": "adjective"
-  },
-  {
-   "word": "comparatively",
-   "pos": "adverb"
   }
  ],
  "audit_issues": [
   {
-   "path": "verb/3.synonyms",
-   "problem": "synonym 'compete' not a WordNet synset member of 'compare' (verb) — dropped"
+   "path": "verb/1.synonyms",
+   "problem": "synonyms generated from OEWN synset members (2 candidates, POS-level, zipf-ordered)"
   },
   {
-   "path": "verb/1.synonyms",
-   "problem": "synonym 'liken' removed: zipf 2.57 < 3.0 hard frequency filter (validator ERROR, run 48318212295)"
+   "path": "verb/3.synonyms",
+   "problem": "synonyms generated from OEWN synset members (2 candidates, POS-level, zipf-ordered)"
   }
  ]
 }
