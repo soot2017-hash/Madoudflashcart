@@ -1,4 +1,4 @@
-run_id: 48146540190
+run_id: 48279988320
 event: push
 llm_provider: gemini
 judge_provider: gemini (gemini-3.8-flash)
@@ -86,12 +86,7 @@ models available to this key: 68
   models/lyria-realtime-exp
   models/gemini-decision-1
 generate_log_last_30_lines:
-== compare == source: 2 senses, 7 longman examples
-  gen | ? | gemini-3.8-flash | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 1/4 will_retry=True
-  gen | ? | gemini-3.8-flash | TimeoutError HTTP | attempt 2/4 will_retry=True
-  gen | ? | gemini-3.8-flash | OK (attempt 3, fails_so_far=2)
-  saved /tmp/batch/compare.json (1 POS, 7 verbatim longman examples)
-== encounter == source: 4 senses, 13 longman examples
-  gen | ? | gemini-3.8-flash | HTTPError HTTP 503 {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later | attempt 1/4 will_retry=True
-  gen | ? | gemini-3.8-flash | OK (attempt 2, fails_so_far=1)
-  saved /tmp/batch/encounter.json (2 POS, 11 verbatim longman examples)
+skip compare: card already exists (cards/batch4/compare.json)
+skip encounter: card already exists (cards/batch4/encounter.json)
+
+2 word(s) skipped: compare encounter
