@@ -36,6 +36,8 @@ REJECTED_SYNONYMS = {'insert', 'workload', 'strain', 'freight', 'consignment',
                      'stow', 'transfer', 'fill'}
 MAX_SYN = 3
 MAX_ANT = 3
+# same hard floor as tools/validate_card.py — applied at GENERATION time too
+MIN_ZIPF = 3.0
 
 # (word, pos, sense_id) -> domain: forced specialized flags (hidden in the
 # app's default view, never deleted).
@@ -268,6 +270,19 @@ def build_card(word: str, src: dict, out_json: dict) -> dict:
             try:
                 from wordfreq import zipf_frequency as _zf
                 syn_pool = sorted(wn_entry['syn'], key=lambda w: -_zf(w, 'en'))
+                # Generation-time hard filter (same rule as the validator):
+                # single rare words (zipf < 3.0) never enter the card. This is
+                # the root-cause fix so the validator's ERROR cannot recur on
+                # every regeneration (user-ordered: 'delete it, the job
+                # re-adds it').
+                _dropped = [w for w in syn_pool
+                            if _zf(w, 'en') < MIN_ZIPF and ' ' not in w]
+                syn_pool = [w for w in syn_pool
+                            if _zf(w, 'en') >= MIN_ZIPF or ' ' in w]
+                if _dropped:
+                    audit.append({'path': f'{pos}/{num}.synonyms',
+                                  'problem': 'dropped at generation (zipf < '
+                                             f'{MIN_ZIPF}): {", ".join(_dropped)}'})
             except Exception:
                 syn_pool = sorted(wn_entry['syn'])
             for w in syn_pool:
@@ -292,6 +307,12 @@ def build_card(word: str, src: dict, out_json: dict) -> dict:
         # members (deterministic; cap 3; disjoint from this sense's synonyms).
         opp_list = [str(o).strip() for o in (src_s.get('opps') or []) if str(o).strip()]
         wn_ant = sorted(wn_entry['ant']) if wn_entry else []
+        try:
+            from wordfreq import zipf_frequency as _zfa
+            wn_ant = [w for w in wn_ant
+                      if _zfa(w, 'en') >= MIN_ZIPF or ' ' in w]
+        except Exception:
+            pass
         opp_lower = {o.lower() for o in opp_list}
         ant_pool = opp_list + [w for w in wn_ant if w.lower() not in opp_lower]
         for w in ant_pool:
