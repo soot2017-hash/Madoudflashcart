@@ -18,6 +18,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -61,11 +62,26 @@ _WN_CACHE = {}
 
 def _load_wordnet():
     """Lazy singleton OEWN index. Returns None when unavailable (audit note).
-    Location: OEWN_SRC env var, else tools/wordnet/oewn/src/yaml."""
+    Location: OEWN_SRC env var, else tools/wordnet/oewn/src/yaml.
+    Self-heal: if the data checkout is missing (e.g. the card-batch workflow
+    file on main predates the OEWN clone step), clone it here (depth 1,
+    CC-BY 4.0) so the anchor stays active regardless of workflow version."""
     if 'idx' in _WN_CACHE:
         return _WN_CACHE['idx']
     src = os.environ.get('OEWN_SRC') or os.path.join(
         os.path.dirname(os.path.abspath(__file__)), 'wordnet', 'oewn', 'src', 'yaml')
+    if not os.path.isdir(src):
+        repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        dst = os.path.join(repo_root, 'tools', 'wordnet', 'oewn')
+        try:
+            subprocess.run(['git', 'clone', '--depth', '1',
+                            'https://github.com/globalwordnet/english-wordnet',
+                            dst], check=True, timeout=600)
+            src = os.path.join(dst, 'src', 'yaml')
+            print(f'OEWN self-cloned into {dst}', flush=True)
+        except Exception as ex:
+            print(f'OEWN clone failed ({ex}) - synonyms will be UNANCHORED',
+                  flush=True)
     idx = None
     try:
         from wordnet_lookup import build_index  # noqa: E402 (tools dir on sys.path)
