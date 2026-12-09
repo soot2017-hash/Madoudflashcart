@@ -1,0 +1,4 @@
+# Thinking-budget test (user-ordered, audit item 5).
+# First token = thinkingBudget for Gemini generation calls.
+# 0 = thinking disabled. REMOVE this file after the test to restore default.
+0
