@@ -941,18 +941,57 @@
   "senses": [
    {
     "pos": "verb",
-    "d": "to meet someone or something, especially unexpectedly or by chance",
-    "e": "We encountered a lot of traffic on the way to the airport.",
+    "d": "to experience something, especially problems or opposition",
+    "e": "They encountered serious problems when two members of the expedition were injured.",
+    "ep": "",
+    "p": "",
     "syn": [
-     "meet",
-     "come across",
-     "run into",
+     "see",
+     "take on",
      "find"
     ],
     "ant": [],
-    "p": "مواجه شدن",
-    "prep": [],
-    "ep": "ما در راه به فرودگاه ترافیک زیادی داشتیم."
+    "gram": "encounter something"
+   },
+   {
+    "pos": "verb",
+    "d": "to meet someone without planning to",
+    "e": "I first encountered him when studying at Cambridge.",
+    "ep": "",
+    "p": "",
+    "syn": [
+     "play",
+     "run into",
+     "meet"
+    ],
+    "ant": [],
+    "gram": "encounter someone"
+   },
+   {
+    "pos": "noun",
+    "d": "an occasion when you meet someone, or do something with someone you do not know",
+    "e": "His first encounter with Wilson was back in 1989.",
+    "ep": "",
+    "p": "",
+    "syn": [
+     "face-off",
+     "meeting",
+     "coming upon"
+    ],
+    "ant": []
+   },
+   {
+    "pos": "noun",
+    "d": "an occasion when you meet or experience something",
+    "e": "a child’s first encounter with books",
+    "ep": "",
+    "p": "",
+    "syn": [
+     "brush",
+     "clash",
+     "confrontation"
+    ],
+    "ant": []
    }
   ]
  },

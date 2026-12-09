@@ -128,46 +128,24 @@
     "pos": "verb",
     "d": "to consider two or more things or people to show how they are similar or different",
     "e": "The police compared the suspect’s fingerprints with those found at the crime scene.",
-    "ep": "پلیس اثر انگشت متهم را با آن‌هایی که در محل جرم یافت شده بود مقایسه کرد.",
-    "p": "دو چیز یا دو نفر را بررسی کرد تا تفاوت یا شباهت آن‌ها را نشان دهد",
+    "ep": "",
+    "p": "",
     "syn": [
-     "contrast",
-     "analyze",
-     "examine",
-     "evaluate"
+     "equate",
+     "liken"
     ],
-    "ant": [
-     "ignore"
-    ],
-    "gram": "[transitive]"
+    "ant": [],
+    "gram": "transitive"
    },
    {
     "pos": "verb",
     "d": "to be better or worse than something else",
     "e": "The quality of English wines can now compare with wines from Germany.",
-    "ep": "کیفیت شراب‌های انگلیسی اکنون می‌تواند با شراب‌های آلمان مقایسه شود.",
-    "p": "بهتر یا بدتر از چیزی دیگر باشد",
-    "syn": [
-     "measure up",
-     "match",
-     "stand up to",
-     "rival"
-    ],
+    "ep": "",
+    "p": "",
+    "syn": [],
     "ant": [],
-    "gram": "[intransitive]"
-   },
-   {
-    "pos": "noun",
-    "d": "an examination of two or more things to see how they are similar or different",
-    "e": "The report makes a detailed compare of the different types of home computer available.",
-    "ep": "گزارش یک مقایسه مفصل از انواع مختلف رایانه خانگی موجود ارائه می‌دهد.",
-    "p": "مقایسه دو چیز یا بیشتر برای دیدن تفاوت و شباهت",
-    "syn": [
-     "comparison",
-     "analysis",
-     "evaluation"
-    ],
-    "ant": []
+    "gram": "intransitive"
    }
   ],
   "fam": [
