@@ -38,7 +38,8 @@ src = cf.parse_source(SRC_TEXT, 'testword')
 # sense key -> global example ids assigned by parse_source in order
 # noun1: 1,2  noun2: 3  verb1: 4,5
 
-# 1) LLM returns 5 synonyms for one sense -> capped to 3
+# 1) LLM-proposed synonyms are IGNORED: syn source is OEWN (user rule).
+# 'testword' is not in OEWN -> synonyms empty + audit note.
 out = {'pos_groups': ['noun'], 'senses': [
     {'pos': 'noun', 'source_sense': 1, 'definition_en': 'heavy carried thing',
      'examples': [1],
@@ -48,38 +49,61 @@ out = {'pos_groups': ['noun'], 'senses': [
 ]}
 card = cf.build_card('testword', src, out)
 n1 = card['senses_by_pos'][0]['senses'][0]
-check('cap 3 after merge (5 -> 3)', len(n1['synonyms']) == 3)
-check('rejected freight removed', all(x['word'] != 'freight' for x in n1['synonyms']))
-check('rejected consignment removed', all(x['word'] != 'consignment' for x in n1['synonyms']))
+check('LLM synonyms ignored (WordNet is the syn source)', n1['synonyms'] == [])
+check('audit note: no OEWN synsets for word',
+      any("no OEWN synsets for 'testword'" in i.get('problem', '')
+          for i in card['audit_issues']))
 
-# 2) rejected synonym never survives even as first choice
+# 1b) real OEWN headword: synonyms generated from synset members,
+# zipf-ordered, cap 3, LLM 'synonyms' fields ignored even when present
+SRC_BURDEN = """HEADWORD: burden
+PRONUNCIATION BrE: /burden/ AmE: /burden/
+PART OF SPEECH: noun
+SENSE 1 — something heavy that is carried — example: He carried a heavy burden upstairs.
+SENSE 2 — the main topic of what is said — example: The burden of his argument was equality.
+"""
+src_b = cf.parse_source(SRC_BURDEN, 'burden')
+out = {'pos_groups': ['noun'], 'senses': [
+    {'pos': 'noun', 'source_sense': 1, 'definition_en': 'heavy carried thing',
+     'examples': [1],
+     'synonyms': [{'word': 'hallucinated'}], 'antonyms': []},
+]}
+card = cf.build_card('burden', src_b, out)
+b1 = card['senses_by_pos'][0]['senses'][0]
+# OEWN burden(n) members, zipf desc: effect 5.02, core 4.73, load 4.58
+check('OEWN-generated synonyms (zipf-ordered, cap 3)',
+      [x['word'] for x in b1['synonyms']] == ['effect', 'core', 'load'])
+check('LLM-proposed synonym not used',
+      all(x['word'] != 'hallucinated' for x in b1['synonyms']))
+
+# 2) rejected words never survive the OEWN pool filter
 out = {'pos_groups': ['noun'], 'senses': [
     {'pos': 'noun', 'source_sense': 2, 'definition_en': 'work to do',
-     'examples': [3],
-     'synonyms': [{'word': 'workload'}, {'word': 'burden'}], 'antonyms': []},
+     'examples': [3], 'synonyms': [], 'antonyms': []},
 ]}
-card = cf.build_card('testword', src, out)
+card = cf.build_card('burden', src_b, out)
 n2 = card['senses_by_pos'][0]['senses'][0]
-check('rejected workload removed (headword-contained)', [x['word'] for x in n2['synonyms']] == ['burden'])
+check('rejected words never in generated list',
+      not (set(x['word'].lower() for x in n2['synonyms']) & cf.REJECTED_SYNONYMS))
 
 # 3) same synonym in two senses -> kept once (cross-sense uniqueness)
 out = {'pos_groups': ['noun'], 'senses': [
     {'pos': 'noun', 'source_sense': 1, 'definition_en': 'heavy carried thing',
-     'examples': [1], 'synonyms': [{'word': 'cargo'}], 'antonyms': []},
-    {'pos': 'noun', 'source_sense': 2, 'definition_en': 'work to do',
-     'examples': [3], 'synonyms': [{'word': 'cargo'}, {'word': 'burden'}],
-     'antonyms': []},
+     'examples': [1], 'synonyms': [], 'antonyms': []},
+    {'pos': 'noun', 'source_sense': 2, 'definition_en': 'main topic of speech',
+     'examples': [2], 'synonyms': [], 'antonyms': []},
 ]}
-card = cf.build_card('testword', src, out)
+card = cf.build_card('burden', src_b, out)
 senses = card['senses_by_pos'][0]['senses']
-check('cross-sense dedupe: cargo only in sense 1',
-      [x['word'] for x in senses[0]['synonyms']] == ['cargo']
-      and [x['word'] for x in senses[1]['synonyms']] == ['burden'])
+s1w = [x['word'] for x in senses[0]['synonyms']]
+s2w = [x['word'] for x in senses[1]['synonyms']]
+check('cross-sense dedupe: no overlap between senses',
+      not (set(s1w) & set(s2w)) and len(s1w) == 3 and len(s2w) == 3)
 
 # 4) no-example sense -> syns/ants emptied + note
 out = {'pos_groups': ['noun'], 'senses': [
     {'pos': 'noun', 'source_sense': 3, 'definition_en': 'a charge paid',
-     'examples': [], 'synonyms': [{'word': 'fee'}], 'antonyms': ['refund']},
+     'examples': [], 'synonyms': [], 'antonyms': []},
 ]}
 card = cf.build_card('testword', src, out)
 n3 = card['senses_by_pos'][0]['senses'][0]
@@ -100,20 +124,21 @@ check('foreign example dropped (only own-sense example kept)',
 check('audit issue recorded for foreign example',
       any('does not belong' in i.get('problem', '') for i in card['audit_issues']))
 
-# 6) antonym allowed ONLY with that sense's own Longman OPP anchor
+# 6) antonyms generated from the sense's own Longman OPP (+ OEWN antonym)
 out = {'pos_groups': ['verb', 'noun'], 'senses': [
     {'pos': 'verb', 'source_sense': 1, 'definition_en': 'put into vehicle',
-     'examples': [4], 'synonyms': [{'word': 'pack'}], 'antonyms': ['unload']},
+     'examples': [4], 'synonyms': [], 'antonyms': []},
     {'pos': 'noun', 'source_sense': 1, 'definition_en': 'carried quantity',
-     'examples': [1], 'synonyms': [{'word': 'cargo'}], 'antonyms': ['unload']},
+     'examples': [1], 'synonyms': [], 'antonyms': []},
 ]}
 card = cf.build_card('testword', src, out)
 vs = [s for g in card['senses_by_pos'] if g['pos'] == 'verb' for s in g['senses']][0]
 ns = [s for g in card['senses_by_pos'] if g['pos'] == 'noun' for s in g['senses']][0]
-check('OPP-anchored antonym kept (verb#1 OPP: unload)', vs['antonyms'] == ['unload'])
-check('unanchored antonym dropped (noun has no OPP)', ns['antonyms'] == [])
-check('OPP audit issue recorded', any('no Longman OPP' in i.get('problem', '')
-                                      for i in card['audit_issues']))
+check('OPP-generated antonym kept (verb#1 OPP: unload)', vs['antonyms'] == ['unload'])
+check('no OPP and no OEWN ant -> empty (noun)', ns['antonyms'] == [])
+check('OPP source audit recorded',
+      any('Longman OPP + OEWN antonym' in i.get('problem', '')
+          for i in card['audit_issues']))
 
 # 7) specialized override applied (hidden, never deleted)
 card = cf.build_card('testword', src, out)
