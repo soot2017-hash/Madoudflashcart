@@ -40,7 +40,7 @@
     },
     {
      "sense_id": 2,
-     "definition_en": "to meet someone unexpectedly",
+     "definition_en": "to meet someone without planning to",
      "ielts_priority": "secondary",
      "ielts_skills": [
       "reading",
@@ -185,6 +185,10 @@
   {
    "path": "noun/2.synonyms",
    "problem": "synonym 'experience' not a WordNet synset member of 'encounter' (noun) — dropped"
+  },
+  {
+   "path": "verb/2.definition_en",
+   "problem": "definition was a paraphrase ('to meet someone unexpectedly') - replaced with verbatim Longman 'to meet someone without planning to' (validator ERROR, run 48318212295)"
   }
  ]
 }

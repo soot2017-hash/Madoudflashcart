@@ -460,9 +460,18 @@ def call_gemini(key: str, prompt: str, retries: int = 4) -> str:
     short error (no key, no full URL).
     """
     CALL_CTX.step = 'gen'
+    gen_cfg = {'temperature': 0.2,
+               'responseMimeType': 'application/json'}
+    # Optional thinking control (cost test): THINKING_BUDGET=0 disables
+    # thinking; unset = provider default (current behaviour unchanged).
+    tb = os.environ.get('THINKING_BUDGET')
+    if tb is not None:
+        try:
+            gen_cfg['thinkingConfig'] = {'thinkingBudget': int(tb)}
+        except ValueError:
+            pass
     body = json.dumps({'contents': [{'parts': [{'text': prompt}]}],
-                       'generationConfig': {'temperature': 0.2,
-                                            'responseMimeType': 'application/json'}}).encode()
+                       'generationConfig': gen_cfg}).encode()
     fails = 0
     last = ''
     for model in _gemini_models(GEMINI_MODEL):

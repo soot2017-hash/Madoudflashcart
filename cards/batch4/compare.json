@@ -40,12 +40,7 @@
        "source": "dictionary"
       }
      ],
-     "synonyms": [
-      {
-       "word": "liken",
-       "nuance": "specifically used when comparing something to another to show that they are similar"
-      }
-     ],
+     "synonyms": [],
      "antonyms": []
     },
     {
@@ -84,12 +79,7 @@
   {
    "sense_id": 1,
    "pos": "verb",
-   "synonyms": [
-    {
-     "word": "liken",
-     "nuance": "specifically used when comparing something to another to show that they are similar"
-    }
-   ],
+   "synonyms": [],
    "antonyms": [],
    "note": ""
   },
@@ -130,6 +120,10 @@
   {
    "path": "verb/3.synonyms",
    "problem": "synonym 'compete' not a WordNet synset member of 'compare' (verb) — dropped"
+  },
+  {
+   "path": "verb/1.synonyms",
+   "problem": "synonym 'liken' removed: zipf 2.57 < 3.0 hard frequency filter (validator ERROR, run 48318212295)"
   }
  ]
 }
