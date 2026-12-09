@@ -5,8 +5,14 @@ One LLM call per word (instead of 6+) and deterministic post-processing:
   * examples are NEVER taken from LLM text — the LLM only picks numbered
     example IDs from the Longman source, and this script copies the verbatim
     sentences itself (a fabricated example is structurally impossible)
-  * syn/ant go through the same deterministic reconcile (POS/frequency,
-    cap 3, empty-by-default) as the full pipeline
+  * syn/ant are generated DETERMINISTICALLY, not by the LLM (user decision:
+    'WordNet is the syn source, Gemini is not needed'):
+      - synonyms = OEWN synset members of the headword in the SAME part of
+        speech, ordered by zipf frequency (most common first), cap 3;
+      - antonyms = the sense's own Longman OPP + OEWN antonym members, cap 3;
+      - the LLM prompt no longer asks for synonyms/antonyms at all;
+      - OEWN absent / headword not in OEWN -> empty list (empty is better
+        than weak), always with an audit note
   * same output schema as card_pipeline.py, so reassert/validate/copy steps
     and the app converter keep working unchanged
 
@@ -181,13 +187,13 @@ PROMPT = """You are an expert lexicographer building English-only IELTS flashcar
 
 STRICT RULES:
 1. Use ONLY the numbered SENSES and EXAMPLES provided. Never invent or rewrite an example sentence — for "examples" output ONLY the example ID numbers (e.g. [3,7]) of the Longman examples that fit THIS sense. If none fit, output [].
-2. Synonyms/antonyms: same part of speech as the sense, common modern B2+ words, max 3 each. SUBSTITUTION TEST: the word must replace "{word}" in this sense's example without changing the meaning. [] if none truly fit - never guess.
+2. Do NOT output synonyms or antonyms. They are generated from a licensed lexical database (Open English Wordnet) by deterministic code — your output schema has no synonyms/antonyms fields.
 3. Definitions faithful to the Longman source, lightly simplified. Missing fields -> null or [].
 4. source_sense = the SENSE number for this entry from the source list. Keep the source order.
 
 Return valid JSON only:
 {{"pos_groups": ["noun", ...],
- "senses": [{{"pos": "noun", "source_sense": 1, "definition_en": "...", "grammar_pattern": "...", "preposition": null, "register": null, "ielts_priority": "core", "ielts_skills": ["writing"], "examples": [1,2], "synonyms": [{{"word": "...", "nuance": "..."}}], "antonyms": ["..."]}}],
+ "senses": [{{"pos": "noun", "source_sense": 1, "definition_en": "...", "grammar_pattern": "...", "preposition": null, "register": null, "ielts_priority": "core", "ielts_skills": ["writing"], "examples": [1,2]}}],
  "word_family": [{{"word": "...", "pos": "..."}}],
  "cefr_level": "B1", "academic_word_list": false}}
 
@@ -255,49 +261,50 @@ def build_card(word: str, src: dict, out_json: dict) -> dict:
         wn_entry = None
         if wn_idx is not None:
             wn_entry = (wn_idx.get(word.lower()) or {}).get(_wn_bucket(pos))
-        for x in (s.get('synonyms') or []):
-            if not isinstance(x, dict) or not x.get('word'):
-                continue
-            w = x['word'].strip()
-            if w.lower() in REJECTED_SYNONYMS or w.lower() in seen_syn:
-                continue
-            # WordNet anchor: the synonym must be an OEWN synset member of
-            # this headword in the same POS (meaning-only rule: NO frame/
-            # preposition constraint here — liken for compare/1 is valid).
-            if wn_idx is not None and wn_entry is not None \
-                    and w.lower() not in wn_entry['syn']:
-                audit.append({'path': f'{pos}/{num}.synonyms',
-                              'problem': f'synonym {w!r} not a WordNet synset '
-                                         f"member of '{word}' ({pos}) \u2014 dropped"})
-                continue
-            if len(syns) >= MAX_SYN:
-                break
-            syns.append({'word': w, 'nuance': x.get('nuance') or ''})
-            seen_syn.add(w.lower())
-        if syns and wn_idx is not None and wn_entry is None:
+        # SYNONYMS: generated from OEWN synset members (same POS), zipf-ordered
+        # (most common first), cap 3. User decision: WordNet is the syn source;
+        # the LLM is not asked for synonyms and its output is not used.
+        if wn_entry:
+            try:
+                from wordfreq import zipf_frequency as _zf
+                syn_pool = sorted(wn_entry['syn'], key=lambda w: -_zf(w, 'en'))
+            except Exception:
+                syn_pool = sorted(wn_entry['syn'])
+            for w in syn_pool:
+                lw = w.lower()
+                if lw in REJECTED_SYNONYMS or lw in seen_syn:
+                    continue
+                if len(syns) >= MAX_SYN:
+                    break
+                syns.append({'word': w, 'nuance': ''})
+                seen_syn.add(lw)
             audit.append({'path': f'{pos}/{num}.synonyms',
-                          'problem': f"OEWN has no synsets for '{word}' ({pos}) "
-                                     f'\u2014 synonyms kept UNANCHORED'})
-        for x in (s.get('antonyms') or []):
-            w = x.get('word') if isinstance(x, dict) else str(x)
-            if not w:
-                continue
-            w = w.strip()
-            # antonyms: Longman OPP of THIS sense OR OEWN antonym relation
-            # (anchor required; cap 3; disjoint from this sense's synonyms)
-            opp_ok = {o.lower() for o in (src_s.get('opps') or [])}
-            wn_ant = wn_entry['ant'] if wn_entry else set()
-            if w.lower() not in opp_ok and w.lower() not in wn_ant:
-                audit.append({'path': f'{pos}/{num}.antonyms',
-                              'problem': f'antonym {w!r} has no Longman OPP or '
-                                         f'WordNet anchor for this sense \u2014 dropped'})
-                continue
-            if w.lower() in REJECTED_SYNONYMS or \
-                    w.lower() in {y['word'].lower() for y in syns}:
+                          'problem': f'synonyms generated from OEWN synset members '
+                                     f'({len(wn_entry["syn"])} candidates, '
+                                     'POS-level, zipf-ordered)'})
+        else:
+            audit.append({'path': f'{pos}/{num}.synonyms',
+                          'problem': f"synonyms empty: no OEWN synsets for '{word}' "
+                                     f'({pos}) — WordNet is the syn source'
+                                     + ('' if wn_idx is not None
+                                        else ' (OEWN unavailable)')})
+        # ANTONYMS: the sense's own Longman OPP first, then OEWN antonym
+        # members (deterministic; cap 3; disjoint from this sense's synonyms).
+        opp_list = [str(o).strip() for o in (src_s.get('opps') or []) if str(o).strip()]
+        wn_ant = sorted(wn_entry['ant']) if wn_entry else []
+        opp_lower = {o.lower() for o in opp_list}
+        ant_pool = opp_list + [w for w in wn_ant if w.lower() not in opp_lower]
+        for w in ant_pool:
+            lw = w.lower()
+            if lw in REJECTED_SYNONYMS or lw in {y['word'].lower() for y in syns}:
                 continue
             if len(ants) >= MAX_ANT:
                 break
             ants.append(w)
+        if ant_pool:
+            audit.append({'path': f'{pos}/{num}.antonyms',
+                          'problem': f'antonyms from Longman OPP + OEWN antonym '
+                                     f'({len(ant_pool)} candidates)'})
         # No example in the Longman entry -> no substitution is possible:
         # synonyms only from this sense's own SYN/thesaurus box (not captured
         # per-sense by the parser), so the safe default is empty.
