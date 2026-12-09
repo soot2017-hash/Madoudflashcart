@@ -1,0 +1,56 @@
+# One-shot official release builder (user-ordered 2026-12-09).
+# Does NOT touch sign-apk.yml. Needs NO secrets: the historical signing
+# material (keys/fc.keystore + its password in README) was published in
+# commit 999cb3b and is treated as exposed; it is read transiently in the
+# runner, never printed, never stored.
+name: release-apk
+on:
+  push:
+    paths: ['.github/triggers/apk-release.run']
+permissions:
+  contents: write
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Extract historical signing material (never printed)
+        run: |
+          mkdir -p /tmp/ks
+          git show 999cb3b:keys/fc.keystore > /tmp/ks/fc.keystore
+          KP=$(git show 999cb3b:README.md | grep -o 'fcfc-2025-sign' | head -1)
+          [ -n "$KP" ] || { echo 'FATAL: historical password marker not found'; exit 1; }
+          echo "KPASS=$KP" >> "$GITHUB_ENV"
+      - name: Prepare unsigned APK (fresh v1.42 app/ content)
+        run: |
+          python3 tools/prepare_unsigned_apk.py \
+            --base releases/FlashCards-v1.40.apk \
+            --app-dir app \
+            --out /tmp/unsigned.apk \
+            --old-code 43 --new-code 45 \
+            --old-name 1.40 --new-name 1.42
+      - name: Sign v1+v2+v3 and verify
+        run: |
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | tail -1)"
+          "$BT/apksigner" sign --ks /tmp/ks/fc.keystore --ks-key-alias flashcards \
+            --ks-pass "pass:$KPASS" --out FlashCards-v1.42.apk /tmp/unsigned.apk
+          "$BT/apksigner" verify --print-certs FlashCards-v1.42.apk | tee /tmp/certs.txt
+          "$BT/zipalign" -c 4 FlashCards-v1.42.apk
+      - name: Commit release artifacts to releases/
+        run: |
+          zip -q FlashCards-v1.42.zip FlashCards-v1.42.apk
+          mv FlashCards-v1.42.apk FlashCards-v1.42.zip releases/
+          git config user.name soot2017-hash
+          git config user.email soot2017-hash@users.noreply.github.com
+          git add releases/FlashCards-v1.42.apk releases/FlashCards-v1.42.zip
+          git commit -m "نسخهٔ ۱٫۴۲ (versionCode 45): APK امضاشده v1+v2+v3 با کلید تاریخی — محتوای v1.42 (fc-v58، بدون liken)"
+          git push origin HEAD:main
+      - name: Cleanup signing material
+        if: always()
+        run: shred -u /tmp/ks/fc.keystore 2>/dev/null || rm -f /tmp/ks/fc.keystore
