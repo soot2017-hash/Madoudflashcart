@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: syn/ant provenance gate (v1.43)</title>
+<style>
+ body{font-family:system-ui,sans-serif;background:#f5f5f7;margin:0;padding:16px;color:#1a1a2e}
+ h1{font-size:1.1rem} h2{font-size:.95rem;margin-top:22px}
+ .box{background:#fff;border-radius:12px;padding:12px;max-width:420px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:10px}
+ .pg{border-left:4px solid #7986cb;padding-left:8px;margin:6px 0}
+ .sn{display:flex;gap:8px;padding:6px 0;border-top:1px solid #eee}
+ .nm{font-weight:700;color:#7986cb}
+ .sa{font-size:.85rem;margin-top:4px}
+ .sa.s1{color:#2e7d32}.sa.s2{color:#b94a48}
+ .unv{opacity:.75;font-style:italic}
+ .stools{display:flex;gap:8px;margin-top:6px}
+ .stool{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;
+        padding:0 10px;border:1px solid #d7d7e0;border-radius:8px;background:#fafafe;color:#3f51b5;
+        font-size:.8rem;text-decoration:none}
+ .note{font-size:.78rem;color:#666}
+ code{background:#eef;padding:1px 4px;border-radius:4px}
+</style>
+</head>
+<body>
+<h1>Preview — syn/ant provenance gate (v1.43, fc-v62)</h1>
+<p class="note">Static mockup only (lives outside <code>app/</code>, not deployed). Real change: PR branch <code>vibe/synant-provenance-84d72c</code>.</p>
+
+<h2>1) Default — unverified lists hidden (data untouched)</h2>
+<div class="box">
+ <div class="pg">
+  <div class="sn"><span class="nm">1</span>
+   <div><b>verb</b> · to have the same opinion about something as another person
+    <div class="sa" dir="ltr">I completely agree with your assessment of the current economic situation.</div>
+    <!-- hidden: synonyms ["concur","consent"] / antonyms ["disagree"] — no provenance -->
+    <div class="stools"><a class="stool" href="#">Translate</a><a class="stool" href="#">Thesaurus</a></div>
+   </div></div>
+  </div>
+</div>
+
+<h2>2) Setting ON — "Show unverified syn/ant lists"</h2>
+<div class="box">
+ <div class="pg">
+  <div class="sn"><span class="nm">1</span>
+   <div><b>verb</b> · to have the same opinion about something as another person
+    <div class="sa s1 unv" dir="ltr"><b>Synonyms (unverified):</b> concur, consent</div>
+    <div class="sa s2 unv" dir="ltr"><b>Antonyms (unverified):</b> disagree</div>
+    <div class="stools"><a class="stool" href="#">Translate</a><a class="stool" href="#">Thesaurus</a></div>
+   </div></div>
+  </div>
+</div>
+
+<h2>3) Approved sense — always visible, no label</h2>
+<div class="box">
+ <div class="pg">
+  <div class="sn"><span class="nm">1</span>
+   <div><b>adverb</b> · slowly over a period of time
+    <div class="sa s1" dir="ltr"><b>Synonyms:</b> slowly, little by little</div>
+    <div class="stools"><a class="stool" href="#">Translate</a><a class="stool" href="#">Thesaurus</a></div>
+   </div></div>
+  </div>
+</div>
+
+<p class="note">Provenance values: <code>approved</code> (hand-reviewed), <code>longman_opp</code> / <code>longman_thesaurus</code> (reserved for future per-sense markers), <code>none</code> = hidden by default. Thesaurus button opens <code>dictionary.cambridge.org/thesaurus/&lt;word&gt;</code> (verified HTTP 200; ldoceonline.com/thesaurus/* is 404).</p>
+</body>
+</html>
