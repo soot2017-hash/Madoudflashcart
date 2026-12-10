@@ -242,6 +242,10 @@ def call_pollinations(prompt: str, retries: int = 4) -> str:
             if isinstance(content, str) and content.lstrip().startswith('{"error"'):
                 raise urllib.error.HTTPError(POLLINATIONS_API, 502,
                                              'provider error payload', None, None)
+            u = d.get('usage', {}) or {}   # REAL usage, not estimates
+            print(f'  gen | {_ctx_word()} | pollinations | tokens: '
+                  f"prompt={u.get('prompt_tokens')} output={u.get('completion_tokens')} "
+                  f"total={u.get('total_tokens')}", flush=True)
             return content
         except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
             code = getattr(e, 'code', None)
