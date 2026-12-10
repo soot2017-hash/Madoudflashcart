@@ -1,0 +1,79 @@
+{
+ "word": "suggest",
+ "source": "dictionary.com (thesaurus.com)",
+ "definitions_source": "Longman (LDOCE) verbatim",
+ "zipf_floor": 3.0,
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "advise",
+     "nuance": ""
+    },
+    {
+     "word": "convey",
+     "nuance": ""
+    },
+    {
+     "word": "propose",
+     "nuance": ""
+    }
+   ],
+   "antonyms": [],
+   "note": "",
+   "_block_def": "propose, recommend",
+   "_score": 0.0
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "evoke",
+     "nuance": ""
+    },
+    {
+     "word": "hint",
+     "nuance": ""
+    },
+    {
+     "word": "indicate",
+     "nuance": ""
+    }
+   ],
+   "antonyms": [],
+   "note": "",
+   "_block_def": "imply, bring to mind",
+   "_score": 0.25
+  },
+  {
+   "sense_id": 3,
+   "pos": "verb",
+   "synonyms": [],
+   "antonyms": [],
+   "note": "no confident sense match",
+   "_block_def": "",
+   "_score": 0.0
+  },
+  {
+   "sense_id": 4,
+   "pos": "verb",
+   "synonyms": [],
+   "antonyms": [],
+   "note": "no confident sense match",
+   "_block_def": "",
+   "_score": 0.0
+  },
+  {
+   "sense_id": 5,
+   "pos": "verb",
+   "synonyms": [],
+   "antonyms": [],
+   "note": "no confident sense match",
+   "_block_def": "",
+   "_score": 0.0
+  }
+ ]
+}

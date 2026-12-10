@@ -1,0 +1,72 @@
+{
+ "word": "compare",
+ "source": "dictionary.com (thesaurus.com)",
+ "definitions_source": "Longman (LDOCE) verbatim",
+ "zipf_floor": 3.0,
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "analyze",
+     "nuance": ""
+    },
+    {
+     "word": "contrast",
+     "nuance": ""
+    },
+    {
+     "word": "correlate",
+     "nuance": ""
+    }
+   ],
+   "antonyms": [
+    {
+     "word": "imbalance"
+    },
+    {
+     "word": "aid"
+    },
+    {
+     "word": "assist"
+    }
+   ],
+   "note": "",
+   "_block_def": "examine in contrast",
+   "_score": 0.0
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "synonyms": [
+    {
+     "word": "connect",
+     "nuance": ""
+    },
+    {
+     "word": "equal",
+     "nuance": ""
+    },
+    {
+     "word": "link",
+     "nuance": ""
+    }
+   ],
+   "antonyms": [
+    {
+     "word": "disconnect"
+    },
+    {
+     "word": "differ"
+    },
+    {
+     "word": "disagree"
+    }
+   ],
+   "note": "",
+   "_block_def": "liken, equate",
+   "_score": 0.0
+  }
+ ]
+}

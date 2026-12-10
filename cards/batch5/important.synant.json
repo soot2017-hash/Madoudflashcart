@@ -1,0 +1,69 @@
+{
+ "word": "important",
+ "source": "dictionary.com (thesaurus.com)",
+ "definitions_source": "Longman (LDOCE) verbatim",
+ "zipf_floor": 3.0,
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "big",
+     "nuance": ""
+    },
+    {
+     "word": "major",
+     "nuance": ""
+    },
+    {
+     "word": "serious",
+     "nuance": ""
+    }
+   ],
+   "antonyms": [
+    {
+     "word": "insignificant"
+    },
+    {
+     "word": "little"
+    },
+    {
+     "word": "negligible"
+    }
+   ],
+   "note": "",
+   "_block_def": "significant",
+   "_score": 0.0
+  },
+  {
+   "sense_id": 2,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "eminent",
+     "nuance": ""
+    },
+    {
+     "word": "esteemed",
+     "nuance": ""
+    },
+    {
+     "word": "great",
+     "nuance": ""
+    }
+   ],
+   "antonyms": [
+    {
+     "word": "common"
+    },
+    {
+     "word": "ordinary"
+    }
+   ],
+   "note": "",
+   "_block_def": "eminent, influential, outstanding",
+   "_score": 0.0
+  }
+ ]
+}
