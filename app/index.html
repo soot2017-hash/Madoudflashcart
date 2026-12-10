@@ -1445,6 +1445,7 @@ function studyInner(){
  barPick=(barPick&&barPickOwner===c.id)?barPick:null;
  v.innerHTML='<div class="row" style="margin:0 0 8px;align-items:center"><button class="ib" id="bk" aria-label="Back">←</button><div style="flex:1;text-align:center"><b>'+esc(g2.title)+'</b><div class="mut" style="font-size:.75rem">'+(idx+1)+' of '+cs.length+' · '+(c.reps||0)+' reviews</div></div><button class="btn" id="jp" style="min-height:40px;padding:2px 12px;flex:none">List ▾</button></div>'+
  '<div class="box fc '+(flip?'top':'')+' '+(showBar?'hasbar':'')+'" id="fc">'+(showBar?rbarHTML(c):'')+'<div class="wrow"><span class="w">'+esc(c.w)+'</span><button class="spk" id="sp1" aria-label="Pronounce">'+SPKICON+'</button><span class="ipa">'+esc(c.ipa||'')+'</span></div>'+(isDue(c)&&!rated?'<span class="badge" style="background:color-mix(in srgb,var(--bad) 15%,var(--card));color:var(--bad)">Due</span>':'')+
+function noteHTML(c){ return ''; } /* cards carry no notes (Persian data stays hidden); fixes 'noteHTML is not defined' crash on flip — v1.42.1 */
  (flip?gh(c.senses)+'<div id="mxex">'+xexHTML(c)+'</div><div class="tools"><button class="btn" id="mex">More examples</button><button class="btn" id="famT">Word family</button><button class="btn" id="noteB">Note</button><button class="btn" id="rwc">Rewrite</button></div><div id="famSec" hidden>'+famHTML(c)+'</div>'+noteHTML(c) :'<div class="chips">'+group(c.senses).map(chipHTML).join('')+'</div><div class="mut" style="margin-top:16px">Tap to see meanings</div>')+'</div>';
 
  if(!flip){
@@ -2085,7 +2086,7 @@ function errReport(){
   const lmap={};cards.forEach(c=>{const k=loose(c.w);(lmap[k]=lmap[k]||[]).push(c)});
   const dups=Object.keys(lmap).filter(k=>lmap[k].length>1).map(k=>k+' \u00d7'+lmap[k].length).join(', ')||'(none)';
   let audit='';try{audit=(JSON.parse(localStorage.getItem('fc_audit')||'[]')||[]).map(a=>typeof a==='string'?a:JSON.stringify(a)).join('\n')||'(empty)'}catch(e){audit='(unreadable)'}
-  const rep='version: 1.42 (fc-v57)\nUA: '+navigator.userAgent+'\ncards: '+cards.length+'\npackFilter: '+packFilter+'\nfilter pool: '+pool.length+'\nreps histogram: '+byRep+'\nsenses total: '+cards.reduce((a,c)=>a+(c.senses||[]).length,0)+'\nduplicate words: '+dups+'\ncard samples (first 4 of filter):\n'+sample+'\naudit (last ratings):\n'+audit+'\nerrors:\n'+(errs.length?errs.map((x,i)=>(i+1)+'. '+x).join('\n'):'(no errors captured)');
+  const rep='version: 1.42.1 (fc-v59)\nUA: '+navigator.userAgent+'\ncards: '+cards.length+'\npackFilter: '+packFilter+'\nfilter pool: '+pool.length+'\nreps histogram: '+byRep+'\nsenses total: '+cards.reduce((a,c)=>a+(c.senses||[]).length,0)+'\nduplicate words: '+dups+'\ncard samples (first 4 of filter):\n'+sample+'\naudit (last ratings):\n'+audit+'\nerrors:\n'+(errs.length?errs.map((x,i)=>(i+1)+'. '+x).join('\n'):'(no errors captured)');
  $('#ertx').value=rep;
  $('#ercp').onclick=()=>{ $('#ertx').select();try{document.execCommand('copy');toast('Copied \u2713')}catch(e){} };
   $('#erclr').onclick=()=>{window.__ERRS=[];try{localStorage.removeItem('fc_errlog')}catch(e){};$('#ertx').value=rep.split('\nerrors:')[0]+'\nerrors:\n(none)';toast('Cleared \u2713')};

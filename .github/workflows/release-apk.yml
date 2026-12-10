@@ -27,29 +27,35 @@ jobs:
           KP=$(git show 999cb3b:README.md | grep -o 'fcfc-2025-sign' | head -1)
           [ -n "$KP" ] || { echo 'FATAL: historical password marker not found'; exit 1; }
           echo "KPASS=$KP" >> "$GITHUB_ENV"
-      - name: Prepare unsigned APK (fresh v1.42 app/ content)
+      - name: Read version from trigger file (defaults 46 / 1.42)
+        run: |
+          VC=$(sed -n 's/^version_code=//p' .github/triggers/apk-release.run | head -1 | tr -d '\r' | xargs || true)
+          VN=$(sed -n 's/^version_name=//p' .github/triggers/apk-release.run | head -1 | tr -d '\r' | xargs || true)
+          echo "VCODE=${VC:-46}" >> "$GITHUB_ENV"
+          echo "VNAME=${VN:-1.42}" >> "$GITHUB_ENV"
+      - name: Prepare unsigned APK (fresh app/ content)
         run: |
           python3 tools/prepare_unsigned_apk.py \
             --base releases/FlashCards-v1.40.apk \
             --app-dir app \
             --out /tmp/unsigned.apk \
-            --old-code 43 --new-code 45 \
-            --old-name 1.40 --new-name 1.42
+            --old-code 43 --new-code "$VCODE" \
+            --old-name 1.40 --new-name "$VNAME"
       - name: Sign v1+v2+v3 and verify
         run: |
           BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | tail -1)"
           "$BT/apksigner" sign --ks /tmp/ks/fc.keystore --ks-key-alias flashcards \
-            --ks-pass "pass:$KPASS" --out FlashCards-v1.42.apk /tmp/unsigned.apk
-          "$BT/apksigner" verify --print-certs FlashCards-v1.42.apk | tee /tmp/certs.txt
-          "$BT/zipalign" -c 4 FlashCards-v1.42.apk
+            --ks-pass "pass:$KPASS" --out "FlashCards-v$VNAME.apk" /tmp/unsigned.apk
+          "$BT/apksigner" verify --print-certs "FlashCards-v$VNAME.apk" | tee /tmp/certs.txt
+          "$BT/zipalign" -c 4 "FlashCards-v$VNAME.apk"
       - name: Commit release artifacts to releases/
         run: |
-          zip -q FlashCards-v1.42.zip FlashCards-v1.42.apk
-          mv FlashCards-v1.42.apk FlashCards-v1.42.zip releases/
+          zip -q "FlashCards-v$VNAME.zip" "FlashCards-v$VNAME.apk"
+          mv "FlashCards-v$VNAME.apk" "FlashCards-v$VNAME.zip" releases/
           git config user.name soot2017-hash
           git config user.email soot2017-hash@users.noreply.github.com
-          git add releases/FlashCards-v1.42.apk releases/FlashCards-v1.42.zip
-          git commit -m "نسخهٔ ۱٫۴۲ (versionCode 45): APK امضاشده v1+v2+v3 با کلید تاریخی — محتوای v1.42 (fc-v58، بدون liken)"
+          git add "releases/FlashCards-v$VNAME.apk" "releases/FlashCards-v$VNAME.zip"
+          git commit -m "release: FlashCards-v$VNAME (versionCode $VCODE) signed v1+v2+v3 with historical key"
           git push origin HEAD:main
       - name: Cleanup signing material
         if: always()
