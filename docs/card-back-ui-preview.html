@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card back UI preview — work item 3 (fc-v63)</title>
+<style>
+:root{--bg:#f7f4ec;--card:#ffffff;--btn:#ece7f7;--tx:#23263a;--mut:#6a7086;--ac:#3f51b5;--bd:#d8d3e8;--indigo:#3f51b5}
+@media (prefers-color-scheme:dark){:root{--bg:#161a2e;--card:#1f2540;--btn:#2c3457;--tx:#eeeff7;--mut:#9aa0c0;--ac:#7986cb;--bd:#3a4370}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 -apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+.wrap{max-width:390px;margin:0 auto;padding:14px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px}
+.w{font-size:1.5rem;font-weight:800}
+.pg{border:1px solid var(--bd);border-radius:12px;overflow:hidden;margin-top:12px}
+.ph{display:flex;gap:8px;align-items:center;background:color-mix(in srgb,var(--ac) 14%,var(--card));padding:8px 10px;font-weight:700}
+.cnt{margin-left:auto;font-weight:400;font-size:.72rem;color:var(--mut)}
+.sn{padding:10px;border-top:1px solid var(--bd)}
+.nm{color:var(--mut);font-size:.72rem;margin-right:6px}
+.df{font-weight:600}
+.ex{font-style:italic;color:var(--mut);margin-top:2px}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.actb{min-height:48px;font-size:1rem;border-radius:12px;border:1px solid var(--bd);background:var(--btn);color:var(--tx);font-weight:600}
+.pg .actb{min-height:48px;font-size:1rem}
+.ailbl{display:inline-block;font-size:.62rem;border:1px solid var(--bd);border-radius:8px;padding:1px 6px;color:var(--mut);margin-top:4px}
+.hint{font-size:.72rem;color:var(--mut)}
+.fm{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--bd)}
+.fmb{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--bd);background:var(--btn);color:var(--ac);font-size:1.2rem;font-weight:800}
+#resBox .pg{border-style:dashed}
+textarea{width:100%;min-height:90px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);padding:8px;font:inherit}
+.btnrow{display:flex;gap:8px;margin-top:8px}
+.btnrow .actb{flex:1}
+h2{font-size:.85rem;color:var(--mut);margin:22px 0 6px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h2>1 · Default card back (Word family always open — no button)</h2>
+<div class="box">
+ <div class="w">decide</div>
+ <div class="pg"><div class="ph"><b>verb</b><span class="cnt">verb · 4 meanings</span></div>
+  <div class="sn"><span class="nm">1</span><div class="df">to make a choice after thinking</div><div class="ex">Tina’s decided to go to Rome.</div></div>
+ </div>
+ <div class="pg" id="famSec"><div class="ph"><b>Word family</b><span class="cnt">2 words</span></div>
+  <div class="fm"><span><b>decision</b> <span class="hint">noun</span></span><button class="fmb">+</button></div>
+  <div class="fm"><span><b>decisive</b> <span class="hint">adjective</span></span><span class="hint">✓ Saved</span></div>
+ </div>
+ <div class="tools">
+  <button class="actb">More examples</button><button class="actb">Note</button><button class="actb">Rewrite</button>
+ </div>
+ <div id="resBox"></div>
+</div>
+
+<h2>2 · Results open BELOW the button row (More examples, Note, Rewrite output)</h2>
+<div class="box">
+ <div class="w">decide</div>
+ <div class="pg"><div class="ph"><b>verb</b><span class="cnt">verb · 4 meanings</span></div>
+  <div class="sn"><span class="nm">1</span><div class="df">to make a choice after thinking</div></div>
+ </div>
+ <div class="pg"><div class="ph"><b>Word family</b><span class="cnt">1 word</span></div>
+  <div class="fm"><span><b>decision</b> <span class="hint">noun</span></span><span class="hint">✓ Saved</span></div>
+ </div>
+ <div class="tools">
+  <button class="actb" style="outline:2px solid var(--ac)">More examples</button><button class="actb">Note</button><button class="actb">Rewrite</button>
+ </div>
+ <div id="resBox">
+  <div class="pg"><div class="ph"><b>More examples</b><span class="cnt">2</span></div>
+   <div class="hint" style="padding:2px 10px 6px">These examples are model-generated (AI) and may be inaccurate.</div>
+   <div class="sn"><div class="ex">We decided to leave early.</div><span class="ailbl">AI-generated</span></div>
+   <div class="sn"><div class="ex">It was hard to decide between the two.</div><span class="ailbl">AI-generated</span></div>
+  </div>
+ </div>
+</div>
+
+<h2>3 · Sense without a POS: badge hidden, count kept · Note panel</h2>
+<div class="box">
+ <div class="w">sweet</div>
+ <div class="pg"><div class="ph"><span class="cnt">1 meaning</span></div>
+  <div class="sn"><span class="nm">1</span><div class="df">used to say that you think that something is very good</div><div class="ex">Sweet!</div></div>
+ </div>
+ <div class="tools">
+  <button class="actb">More examples</button><button class="actb" style="outline:2px solid var(--ac)">Note</button><button class="actb">Rewrite</button>
+ </div>
+ <div id="resBox2">
+  <div class="pg"><div class="ph"><b>Note</b></div>
+   <div class="sn"><textarea placeholder="Write a note for this word (English)">slang sense = excellent</textarea></div>
+   <div class="btnrow" style="padding:0 10px 10px"><button class="actb">Save note</button><button class="actb">Close</button></div>
+  </div>
+ </div>
+</div>
+<p class="hint">Card with no family data → the Word family section is not rendered at all (no empty box). Offline “+” → toast “Offline — card not created”, nothing changes.</p>
+</div>
+</body>
+</html>

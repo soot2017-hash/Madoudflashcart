@@ -141,6 +141,9 @@ label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 4px}
 .gtr{color:var(--mut);font-size:.72rem;text-decoration:none;border-bottom:1px dashed var(--bd);margin-inline-start:8px;white-space:nowrap}
 .tr{direction:rtl;text-align:right;color:var(--ok);font-size:.9rem;margin-top:2px}
 /* FSRS: vertical rating bar on the left of the card */
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.tools .actb{min-height:48px;font-size:1rem}
+.ailbl{display:inline-block;font-size:.62rem;border:1px solid var(--bd);border-radius:8px;padding:1px 6px;color:var(--mut);margin-top:4px}
 #fc.hasbar{display:grid;grid-template-columns:48px 1fr;gap:2px;align-items:start}
 #fc.hasbar>*:not(.rbar){grid-column:2}
 .rbar{grid-column:1;grid-row:1/span 30;display:flex;flex-direction:column;gap:6px;align-self:center;margin-top:10px}
@@ -233,6 +236,7 @@ let cards=[];
 let tb='study', day=null, idx=0, flip=false, startAt=0;
 let openD=new Set(), showFa=false;
 let smode='days', sessKey=null, sessIds=[], sessRated={}, sessUn={}, barPick=null, barPickOwner=null, fDueOnly=false;
+let resTab=null, resTabOwner=null; /* card-back results panel: null | 'xex' | 'note' | 'rw' */
 let sp=null;
 let dr=null;
 let wv='',sugg=[],sw='',sipa='',sfam=[];
@@ -387,6 +391,7 @@ function load(){
   if(c.rv)card.rv=1;
   const d0v=+c.d0;
   if(Number.isFinite(d0v)&&d0v>=0&&d0v<=5)card.d0=d0v;
+  if(c.note)card.note=String(c.note).slice(0,2000); /* keep the user's English note (card-back Note button) */
   const ex=cards.find(x=>loose(x.w)===loose(card.w));
   if(ex){
     card.senses.forEach(s=>{if(!ex.senses.some(y=>y.d===s.d))ex.senses.push(s)});
@@ -452,7 +457,10 @@ function gramFa(g){
  return '';
 }
 function gh(ss,chk,w){
- return group(ss).map(([p,a])=>'<div class="pg" style="--c:'+pcol(p)+'"><div class="ph"><b>'+fa(p)+'</b><span class="cnt">'+p+' · '+a.length+' meanings</span></div>'+
+ return group(ss).map(([p,a])=>{
+  /* 'other' = sense without a reliable POS: hide the POS badge, keep the count; never guess POS from the definition */
+  const head=p==='other'?'<span class="cnt">'+a.length+(a.length===1?' meaning':' meanings')+'</span>':'<b>'+fa(p)+'</b><span class="cnt">'+p+' · '+a.length+(a.length===1?' meaning':' meanings')+'</span>';
+  return '<div class="pg" style="--c:'+pcol(p)+'"><div class="ph">'+head+'</div>'+
   a.map(({s,i},k)=>{
    const gr=gramFa(s.gram)||gramFa(s.g);
    const gRaw=(s.g&&GRAMOK.test(String(s.g))&&!gramFa(s.g))?'<span class="gchip" dir="ltr">'+esc(s.g)+'</span> ':'';
@@ -461,7 +469,7 @@ function gh(ss,chk,w){
    const rAnt=(vant==='approved'||showUnsyn())?tagRow('s2','Antonyms'+(vant==='approved'?'':' (unverified)'),s.ant):'';
    const body='<div class="sb">'+(s.sp?'<div class="spx" dir="ltr">'+boldPrep(s.sp,true)+'</div>':'')+'<div class="df">'+(gr?'<span class="gchip gchip-fa">'+gr+'</span> ':'')+gRaw+boldSensePrep(s,s.d)+'</div>'+(s.e?'<div class="ex">'+boldSensePrep(s,s.e)+'</div>':'')+prepRow(s.prep)+sepRow(s.sep)+rSyn+rAnt+senseTools(w,s.d)+'</div>';
    return chk?'<label class="sn"><input type="checkbox" data-i="'+i+'"'+(s.on?' checked':'')+'><span class="nm">'+(k+1)+'</span>'+body+'</label>':'<div class="sn"><span class="nm">'+(k+1)+'</span>'+body+'</div>';
-  }).join('')+'</div>').join('');
+  }).join('')+'</div>'}).join('');
 }
 function days(){
  const P=pcards();
@@ -1364,8 +1372,12 @@ async function famMake(c,i){
  const f=(c.fam||[])[i];if(!f)return;
  if(hasCardFn(f.w))return toast('Already saved');
  toast('Making card "'+f.w+'"…',4000);
- const r=await askChain(PROMPT(f.w));
- if(!r.res||!r.res.list.length){edit(null,f.w);return}
+ let r=null;
+ try{r=await askChain(PROMPT(f.w))}catch(e){r=null}
+ if(!r||!r.res||!r.res.list.length){
+  if(navigator.onLine===false)return toast('Offline — card not created',3000); /* no network: change nothing */
+  edit(null,f.w);return;
+ }
  const n=addSenses(f.w,r.res.list.slice(0,12),r.res.ipa,r.res.fam);
  if(n){toast('Card "'+f.w+'" created ✓',3000);if(tb==='study')study();return}
  edit(null,f.w);
@@ -1383,11 +1395,12 @@ async function rewriteFetch(w){
 }
 async function reworkCard(id){
  const c=cards.find(x=>x.id===id);if(!c)return;
- if(!(await askConfirm('Meanings of "'+c.w+'" will be re-fetched and rewritten.\nReview progress of this card is kept.')))return;
+ if(!(await askConfirm('Meanings of "'+c.w+'" will be re-fetched and rewritten.\nReview progress of this card is kept.'))){resTab=null;if(tb==='study')study();return}
  const b=$('#rwc');if(b){b.disabled=true;b.textContent='Fetching meanings…'}
  const r=await rewriteFetch(c.w);
  if(b){b.disabled=false;b.textContent='Rewrite'}
- if(!r)return toast('Rewrite failed; check your connection',4000);
+ resTab=null;
+ if(!r){if(tb==='study')study();return toast('Rewrite failed; check your connection',4000)};
  c.senses=r.list;
  if(r.ipa&&!c.ipa)c.ipa=r.ipa;
  if(r.fam&&r.fam.length&&!(c.fam||[]).length)c.fam=r.fam;
@@ -1486,7 +1499,11 @@ function studyInner(){
  barPick=(barPick&&barPickOwner===c.id)?barPick:null;
  v.innerHTML='<div class="row" style="margin:0 0 8px;align-items:center"><button class="ib" id="bk" aria-label="Back">←</button><div style="flex:1;text-align:center"><b>'+esc(g2.title)+'</b><div class="mut" style="font-size:.75rem">'+(idx+1)+' of '+cs.length+' · '+(c.reps||0)+' reviews</div></div><button class="btn" id="jp" style="min-height:40px;padding:2px 12px;flex:none">List ▾</button></div>'+
  '<div class="box fc '+(flip?'top':'')+' '+(showBar?'hasbar':'')+'" id="fc">'+(showBar?rbarHTML(c):'')+'<div class="wrow"><span class="w">'+esc(c.w)+'</span><button class="spk" id="sp1" aria-label="Pronounce">'+SPKICON+'</button><span class="ipa">'+esc(c.ipa||'')+'</span></div>'+(isDue(c)&&!rated?'<span class="badge" style="background:color-mix(in srgb,var(--bad) 15%,var(--card));color:var(--bad)">Due</span>':'')+
- (flip?gh(c.senses,false,c.w)+'<div id="mxex">'+xexHTML(c)+'</div><div class="tools"><button class="btn" id="mex">More examples</button><button class="btn" id="famT">Word family</button><button class="btn" id="noteB">Note</button><button class="btn" id="rwc">Rewrite</button></div><div id="famSec" hidden>'+famHTML(c)+'</div>'+noteHTML(c) :'<div class="chips">'+group(c.senses).map(chipHTML).join('')+'</div><div class="mut" style="margin-top:16px">Tap to see meanings</div>')+'</div>';
+ (flip?gh(c.senses,false,c.w)
+  +((c.fam&&c.fam.length)?'<div id="famSec">'+famHTML(c)+'</div>':'') /* Word family: permanent section, hidden entirely when the card has no family data */
+  +'<div class="tools"><button class="btn actb" id="mex">More examples</button><button class="btn actb" id="noteB">Note</button><button class="btn actb" id="rwc">Rewrite</button></div>'
+  +'<div id="resBox"></div>'
+  :'<div class="chips">'+group(c.senses).map(chipHTML).join('')+'</div><div class="mut" style="margin-top:16px">Tap to see meanings</div>')+'</div>';
 
  if(!flip){
   $('#act').innerHTML=
@@ -1511,11 +1528,40 @@ function studyInner(){
  $('#sp1').onclick=e=>{e.stopPropagation();speak(c.w)};
  $('#fc').onclick=()=>{if(!flip){flip=true;study();scrollTo(0,0)}};
 
- if($('#rwc'))$('#rwc').onclick=e=>{e.stopPropagation();reworkCard(c.id)};
- if($('#mex'))$('#mex').onclick=async e=>{e.stopPropagation();const btn=$('#mex');btn.disabled=true;btn.textContent='Making more examples…';
-  try{const n=await genMoreEx(c);save();const bx=$('#mxex');if(bx)bx.innerHTML=xexHTML(c);btn.textContent='More examples';btn.disabled=false;toast(n+' new examples added ✓',3000)}
-  catch(err){const m=String((err&&err.message)||'');const dup=m==='dup';const off=m==='ai-off';const down=m==='empty'||/^HTTP/.test(m);btn.textContent=off?'AI extras off':(dup?'Duplicate example':'Not available');btn.disabled=false;toast(off?'AI extras are turned off — enable them when asked':dup?'A duplicate example was generated — try again':down?'More examples are unavailable right now — try again later':'Internet needed for more examples',3000)}
+ /* --- results area: opens BELOW the button row; one panel at a time; same button closes it --- */
+ if(resTabOwner!==c.id){resTab=null;resTabOwner=c.id}
+ const scrollRes=()=>{const b=$('#resBox');if(b&&b.innerHTML)setTimeout(()=>{try{b.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},30)};
+ function renderRes(){
+  const box=$('#resBox');if(!box)return;
+  if(!resTab){box.innerHTML='';return}
+  if(resTab==='xex'){
+   const x=c.xex||[];
+   box.innerHTML='<div class="pg" style="--c:#6d8bc4;margin-top:10px"><div class="ph"><b>More examples</b><span class="cnt">'+x.length+'</span></div>'
+    +(x.length?'<div class="hint" style="margin:2px 10px 6px">These examples are model-generated (AI) and may be inaccurate.</div>':'')
+    +x.map(x=>'<div class="sb"><div class="ex">'+esc(x.e)+'</div><span class="ailbl">AI-generated</span></div>').join('')
+    +(x.length?'':'<div class="sb"><span class="mut">Making more examples…</span></div>')+'</div>';
+  }else if(resTab==='note'){
+   box.innerHTML='<div class="pg" style="--c:#7986cb;margin-top:10px"><div class="ph"><b>Note</b></div>'
+    +(c.note?'<div class="sb"><div class="df">'+esc(c.note)+'</div></div>':'')
+    +'<div class="sb"><textarea id="ntx" class="en" style="width:100%;min-height:90px" placeholder="Write a note for this word (English)">'+esc(c.note||'')+'</textarea>'
+    +'<div class="btnrow"><button class="btn p" id="ntsv">Save note</button><button class="btn" id="ntcl">Close</button></div></div></div>';
+   $('#ntsv').onclick=e=>{e.stopPropagation();c.note=($('#ntx').value||'').trim().slice(0,2000);save();toast('Note saved ✓',2200);resTab=null;renderRes()};
+   $('#ntcl').onclick=e=>{e.stopPropagation();resTab=null;renderRes()};
+  }else if(resTab==='rw'){
+   box.innerHTML='<div class="pg" style="--c:#7986cb;margin-top:10px"><div class="ph"><b>Rewrite</b></div><div class="sb"><span class="mut">Rewriting meanings…</span></div></div>';
+  }
+  scrollRes();
+ }
+ if($('#rwc'))$('#rwc').onclick=e=>{e.stopPropagation();if(resTab==='rw'){resTab=null;renderRes();return}resTab='rw';renderRes();reworkCard(c.id)};
+ if($('#mex'))$('#mex').onclick=async e=>{e.stopPropagation();
+  if(resTab==='xex'){resTab=null;renderRes();return} /* same button closes */
+  resTab='xex';renderRes();
+  if(!(c.xex||[]).length){
+   try{const n=await genMoreEx(c);save();if(resTabOwner===c.id&&resTab==='xex')renderRes();toast(n+' new examples added ✓',3000)}
+   catch(err){const m=String((err&&err.message)||'');const dup=m==='dup';const off=m==='ai-off';const down=m==='empty'||/^HTTP/.test(m);if(resTabOwner===c.id){resTab=null;renderRes()}toast(off?'AI extras are turned off — enable them when asked':dup?'A duplicate example was generated — try again':down?'More examples are unavailable right now — try again later':'Internet needed for more examples',3000)}
+  }
  };
+ if($('#noteB'))$('#noteB').onclick=e=>{e.stopPropagation();resTab=(resTab==='note'?null:'note');renderRes()};
  document.querySelectorAll('[data-fm]').forEach(b=>b.onclick=e=>{e.stopPropagation();famMake(c,+b.dataset.fm)});
  if($('#ffind'))$('#ffind').onclick=()=>famFind(c);
  $('#jp').onclick=()=>{
@@ -2109,10 +2155,11 @@ async function genMoreEx(c){
 }
 /* --- end more examples --- */
 
-function errReport(){
+async function errReport(){
  let log='';try{log=localStorage.getItem('fc_errlog')||''}catch(e){}
  let errs=window.__ERRS&&window.__ERRS.length?window.__ERRS.slice():[];
  if(!errs.length&&log){try{errs=JSON.parse(log)}catch(e){}}
+ let swVer='';try{const t=await (await fetch('sw.js')).text();swVer=(t.match(/VER='([^']+)'/)||[])[1]||''}catch(e){} /* single source of truth: the service worker VER */
  let store='?';try{store=(localStorage.getItem(KEY)||'').length+' bytes'}catch(e){}
  sheet('<h3>Report a problem</h3>'+
   '<div class="hint">Copy this text and send it for debugging.</div>'+
@@ -2126,7 +2173,7 @@ function errReport(){
   const lmap={};cards.forEach(c=>{const k=loose(c.w);(lmap[k]=lmap[k]||[]).push(c)});
   const dups=Object.keys(lmap).filter(k=>lmap[k].length>1).map(k=>k+' \u00d7'+lmap[k].length).join(', ')||'(none)';
   let audit='';try{audit=(JSON.parse(localStorage.getItem('fc_audit')||'[]')||[]).map(a=>typeof a==='string'?a:JSON.stringify(a)).join('\n')||'(empty)'}catch(e){audit='(unreadable)'}
-  const rep='version: 1.42.3 (fc-v61)\nUA: '+navigator.userAgent+'\ncards: '+cards.length+'\npackFilter: '+packFilter+'\nfilter pool: '+pool.length+'\nreps histogram: '+byRep+'\nsenses total: '+cards.reduce((a,c)=>a+(c.senses||[]).length,0)+'\nduplicate words: '+dups+'\ncard samples (first 4 of filter):\n'+sample+'\naudit (last ratings):\n'+audit+'\nerrors:\n'+(errs.length?errs.map((x,i)=>(i+1)+'. '+x).join('\n'):'(no errors captured)');
+  const rep='version: 1.42.3'+(swVer?' ('+swVer+')':' (sw VER unavailable)')+'\nUA: '+navigator.userAgent+'\ncards: '+cards.length+'\npackFilter: '+packFilter+'\nfilter pool: '+pool.length+'\nreps histogram: '+byRep+'\nsenses total: '+cards.reduce((a,c)=>a+(c.senses||[]).length,0)+'\nduplicate words: '+dups+'\ncard samples (first 4 of filter):\n'+sample+'\naudit (last ratings):\n'+audit+'\nerrors:\n'+(errs.length?errs.map((x,i)=>(i+1)+'. '+x).join('\n'):'(no errors captured)');
  $('#ertx').value=rep;
  $('#ercp').onclick=()=>{ $('#ertx').select();try{document.execCommand('copy');toast('Copied \u2713')}catch(e){} };
   $('#erclr').onclick=()=>{window.__ERRS=[];try{localStorage.removeItem('fc_errlog')}catch(e){};$('#ertx').value=rep.split('\nerrors:')[0]+'\nerrors:\n(none)';toast('Cleared \u2713')};
@@ -2134,7 +2181,7 @@ function errReport(){
 }
 
 function menu(){
- sheet('<h3>Menu <span class="mut" style="font-size:.72rem;font-weight:400;direction:ltr">v1.43</span></h3>'+
+ sheet('<h3>Menu <span class="mut" style="font-size:.72rem;font-weight:400;direction:ltr">v1.44</span></h3>'+
   '<button class="btn" id="m1" style="width:100%">AI keys</button>'+
   '<button class="btn" id="m2" style="width:100%;margin-top:8px">Share app</button>'+
   '<button class="btn" id="m3" style="width:100%;margin-top:8px">Backup cards</button>'+

@@ -125,8 +125,8 @@ async function runtimeTest() {
     const tg = w.document.querySelector('#tg');
     ok(!!tg, `card ${i + 1}: "Show meanings" button present`);
     if (tg) { tg.click(); await new Promise(r => setTimeout(r, 80)); }
-    ok(!!w.document.querySelector('#mxex') || !!w.document.querySelector('#fc .sa'),
-      `card ${i + 1}: meanings rendered after flip (noteHTML path executed)`);
+    ok(!!w.document.querySelector('#resBox') || !!w.document.querySelector('#fc .sa'),
+      `card ${i + 1}: meanings rendered after flip (results area present)`);
     const errBefore = errs.length;
     // next card (untapped bar -> leaveCard -> reps++ + ungraded log, no grade/due change)
     const nx = w.document.querySelector('#nx');
