@@ -193,7 +193,8 @@ async function runtimeTest() {
 
   /* ---- errReport: version stamp from sw.js VER dynamically ---- */
   const rep = await w.eval('errReport().then(()=>document.querySelector("#ertx").value)');
-  ok(/version: 1\.42\.3 \(fc-v63\)/.test(rep), 'error report stamp reads sw.js VER (fc-v63)');
+  const verNow = (fs.readFileSync(path.join(ROOT, 'app', 'sw.js'), 'utf8').match(/VER='([^']+)'/) || [])[1] || '';
+  ok(new RegExp('version: 1\\.42\\.3 \\(' + verNow + '\\)').test(rep), 'error report stamp reads sw.js VER (' + verNow + ')');
 
   /* ---- walk 4 more cards: zero uncaught errors ---- */
   for (let i = 0; i < 4; i++) {

@@ -1440,7 +1440,7 @@ function studyHome(v){
   '<div class="tabs">'+modes.map(m=>'<button class="'+(smode===m[0]?'on':'')+'" data-sm="'+m[0]+'">'+m[1]+'</button>').join('')+fdChip+'</div>'+
   groups.map(g=>{const o=g.open||openD.has(g.k);return '<div class="box day"><div class="dh" data-tg="'+g.k+'"><b>'+esc(g.title)+'</b><span class="mut">'+g.cs.length+' words '+(g.open?'':(o?'▴':'▾'))+'</span></div>'+(o?'<div class="dw"><button class="btn p" data-s="'+g.k+':0" style="width:100%">▶ Start from beginning</button>'+wordRows(g.k,g.cs)+'</div>':'')+'</div>'}).join('');
 
- v.insertAdjacentHTML('beforeend','<div class="mut" style="text-align:center;font-size:.68rem;opacity:.75;margin:12px 0 4px" dir="ltr">version v1.28</div>');
+ v.insertAdjacentHTML('beforeend','<div class="mut" id="footver" style="text-align:center;font-size:.68rem;opacity:.75;margin:12px 0 4px" dir="ltr">version '+APPVER+(SWVER?' ('+SWVER+')':'')+'</div>');
  v.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{packFilter=b.dataset.pf;day=null;openD=new Set();sessKey=null;study();scrollTo(0,0)});
  if($('#stoday'))$('#stoday').onclick=()=>go('today');
  v.querySelectorAll('[data-sm]').forEach(b=>b.onclick=()=>{smode=b.dataset.sm;study()});
@@ -2155,11 +2155,16 @@ async function genMoreEx(c){
 }
 /* --- end more examples --- */
 
+const APPVER='1.42.3'; /* app version shown in the study footer and the error report */
+let SWVER=''; /* service worker VER: single source of truth for the cache stamp */
+function swVerFetch(){try{fetch('sw.js').then(r=>r.text()).then(t=>{SWVER=(t.match(/VER='([^']+)'/)||[])[1]||'';const f=document.getElementById('footver');if(f)f.textContent='version '+APPVER+(SWVER?' ('+SWVER+')':'')}).catch(()=>{})}catch(e){}}
+swVerFetch();
+
 async function errReport(){
  let log='';try{log=localStorage.getItem('fc_errlog')||''}catch(e){}
  let errs=window.__ERRS&&window.__ERRS.length?window.__ERRS.slice():[];
  if(!errs.length&&log){try{errs=JSON.parse(log)}catch(e){}}
- let swVer='';try{const t=await (await fetch('sw.js')).text();swVer=(t.match(/VER='([^']+)'/)||[])[1]||''}catch(e){} /* single source of truth: the service worker VER */
+ let swVer=SWVER;if(!swVer)try{const t=await (await fetch('sw.js')).text();swVer=(t.match(/VER='([^']+)'/)||[])[1]||''}catch(e){} /* single source of truth: the service worker VER */
  let store='?';try{store=(localStorage.getItem(KEY)||'').length+' bytes'}catch(e){}
  sheet('<h3>Report a problem</h3>'+
   '<div class="hint">Copy this text and send it for debugging.</div>'+
@@ -2173,7 +2178,7 @@ async function errReport(){
   const lmap={};cards.forEach(c=>{const k=loose(c.w);(lmap[k]=lmap[k]||[]).push(c)});
   const dups=Object.keys(lmap).filter(k=>lmap[k].length>1).map(k=>k+' \u00d7'+lmap[k].length).join(', ')||'(none)';
   let audit='';try{audit=(JSON.parse(localStorage.getItem('fc_audit')||'[]')||[]).map(a=>typeof a==='string'?a:JSON.stringify(a)).join('\n')||'(empty)'}catch(e){audit='(unreadable)'}
-  const rep='version: 1.42.3'+(swVer?' ('+swVer+')':' (sw VER unavailable)')+'\nUA: '+navigator.userAgent+'\ncards: '+cards.length+'\npackFilter: '+packFilter+'\nfilter pool: '+pool.length+'\nreps histogram: '+byRep+'\nsenses total: '+cards.reduce((a,c)=>a+(c.senses||[]).length,0)+'\nduplicate words: '+dups+'\ncard samples (first 4 of filter):\n'+sample+'\naudit (last ratings):\n'+audit+'\nerrors:\n'+(errs.length?errs.map((x,i)=>(i+1)+'. '+x).join('\n'):'(no errors captured)');
+  const rep='version: '+APPVER+(swVer?' ('+swVer+')':' (sw VER unavailable)')+'\nUA: '+navigator.userAgent+'\ncards: '+cards.length+'\npackFilter: '+packFilter+'\nfilter pool: '+pool.length+'\nreps histogram: '+byRep+'\nsenses total: '+cards.reduce((a,c)=>a+(c.senses||[]).length,0)+'\nduplicate words: '+dups+'\ncard samples (first 4 of filter):\n'+sample+'\naudit (last ratings):\n'+audit+'\nerrors:\n'+(errs.length?errs.map((x,i)=>(i+1)+'. '+x).join('\n'):'(no errors captured)');
  $('#ertx').value=rep;
  $('#ercp').onclick=()=>{ $('#ertx').select();try{document.execCommand('copy');toast('Copied \u2713')}catch(e){} };
   $('#erclr').onclick=()=>{window.__ERRS=[];try{localStorage.removeItem('fc_errlog')}catch(e){};$('#ertx').value=rep.split('\nerrors:')[0]+'\nerrors:\n(none)';toast('Cleared \u2713')};
@@ -2181,7 +2186,7 @@ async function errReport(){
 }
 
 function menu(){
- sheet('<h3>Menu <span class="mut" style="font-size:.72rem;font-weight:400;direction:ltr">v1.44</span></h3>'+
+ sheet('<h3>Menu <span class="mut" style="font-size:.72rem;font-weight:400;direction:ltr">v1.45</span></h3>'+
   '<button class="btn" id="m1" style="width:100%">AI keys</button>'+
   '<button class="btn" id="m2" style="width:100%;margin-top:8px">Share app</button>'+
   '<button class="btn" id="m3" style="width:100%;margin-top:8px">Backup cards</button>'+
