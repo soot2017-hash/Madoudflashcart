@@ -1,0 +1,101 @@
+{
+ "word": "difficult",
+ "source": "dictionary.com (thesaurus.com)",
+ "definitions_source": "Longman (LDOCE) verbatim",
+ "zipf_floor": 3.0,
+ "synant_by_sense": [
+  {
+   "sense_id": 1,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "arduous",
+     "nuance": ""
+    },
+    {
+     "word": "challenging",
+     "nuance": ""
+    },
+    {
+     "word": "demanding",
+     "nuance": ""
+    }
+   ],
+   "antonyms": [
+    {
+     "word": "easy"
+    },
+    {
+     "word": "effortless"
+    },
+    {
+     "word": "trivial"
+    }
+   ],
+   "note": "",
+   "_block_def": "hard",
+   "_score": 1.0
+  },
+  {
+   "sense_id": 2,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "complex",
+     "nuance": ""
+    },
+    {
+     "word": "complicated",
+     "nuance": ""
+    },
+    {
+     "word": "confusing",
+     "nuance": ""
+    }
+   ],
+   "antonyms": [
+    {
+     "word": "clear"
+    },
+    {
+     "word": "straightforward"
+    }
+   ],
+   "note": "",
+   "_block_def": "complicated",
+   "_score": 0.0
+  },
+  {
+   "sense_id": 3,
+   "pos": "adjective",
+   "synonyms": [
+    {
+     "word": "tough",
+     "nuance": ""
+    },
+    {
+     "word": "troublesome",
+     "nuance": ""
+    },
+    {
+     "word": "rude",
+     "nuance": ""
+    }
+   ],
+   "antonyms": [
+    {
+     "word": "nice"
+    },
+    {
+     "word": "pleasant"
+    },
+    {
+     "word": "sweet"
+    }
+   ],
+   "note": "",
+   "_block_def": "unmanageable socially",
+   "_score": 0.0
+  }
+ ]
+}

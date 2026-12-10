@@ -1,0 +1,25 @@
+{
+ "word": "encounter",
+ "senses": [
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "definition_en": "to experience something, especially problems or opposition"
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "definition_en": "to meet someone without planning to"
+  },
+  {
+   "sense_id": 3,
+   "pos": "noun",
+   "definition_en": "an occasion when you meet someone, or do something with someone you do not know"
+  },
+  {
+   "sense_id": 4,
+   "pos": "noun",
+   "definition_en": "an occasion when you meet or experience something"
+  }
+ ]
+}

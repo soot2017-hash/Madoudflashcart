@@ -1,0 +1,30 @@
+{
+ "word": "suggest",
+ "senses": [
+  {
+   "sense_id": 1,
+   "pos": "verb",
+   "definition_en": "to tell someone your ideas about what they should do, where they should go, etc."
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
+   "definition_en": "to make someone think that a particular thing is true"
+  },
+  {
+   "sense_id": 3,
+   "pos": "verb",
+   "definition_en": "to tell someone about someone or something that is suitable for a particular job or activity"
+  },
+  {
+   "sense_id": 4,
+   "pos": "verb",
+   "definition_en": "to state something in an indirect way"
+  },
+  {
+   "sense_id": 5,
+   "pos": "verb",
+   "definition_en": "to remind someone of something or help them to imagine it"
+  }
+ ]
+}
