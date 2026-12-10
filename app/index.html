@@ -451,12 +451,15 @@ function gramFa(g){
  if(it)return 'intransitive';
  return '';
 }
-function gh(ss,chk){
+function gh(ss,chk,w){
  return group(ss).map(([p,a])=>'<div class="pg" style="--c:'+pcol(p)+'"><div class="ph"><b>'+fa(p)+'</b><span class="cnt">'+p+' · '+a.length+' meanings</span></div>'+
   a.map(({s,i},k)=>{
    const gr=gramFa(s.gram)||gramFa(s.g);
    const gRaw=(s.g&&GRAMOK.test(String(s.g))&&!gramFa(s.g))?'<span class="gchip" dir="ltr">'+esc(s.g)+'</span> ':'';
-   const body='<div class="sb">'+(s.sp?'<div class="spx" dir="ltr">'+boldPrep(s.sp,true)+'</div>':'')+'<div class="df">'+(gr?'<span class="gchip gchip-fa">'+gr+'</span> ':'')+gRaw+boldSensePrep(s,s.d)+'</div>'+(s.e?'<div class="ex">'+boldSensePrep(s,s.e)+'</div>':'')+prepRow(s.prep)+sepRow(s.sep)+tagRow('s1','Synonyms',s.syn)+tagRow('s2','Antonyms',s.ant)+'</div>';
+   const vsyn=synProv(w,s.pos,i+1,'syn',s.syn),vant=synProv(w,s.pos,i+1,'ant',s.ant);
+   const rSyn=(vsyn==='approved'||showUnsyn())?tagRow('s1','Synonyms'+(vsyn==='approved'?'':' (unverified)'),s.syn):'';
+   const rAnt=(vant==='approved'||showUnsyn())?tagRow('s2','Antonyms'+(vant==='approved'?'':' (unverified)'),s.ant):'';
+   const body='<div class="sb">'+(s.sp?'<div class="spx" dir="ltr">'+boldPrep(s.sp,true)+'</div>':'')+'<div class="df">'+(gr?'<span class="gchip gchip-fa">'+gr+'</span> ':'')+gRaw+boldSensePrep(s,s.d)+'</div>'+(s.e?'<div class="ex">'+boldSensePrep(s,s.e)+'</div>':'')+prepRow(s.prep)+sepRow(s.sep)+rSyn+rAnt+senseTools(w,s.d)+'</div>';
    return chk?'<label class="sn"><input type="checkbox" data-i="'+i+'"'+(s.on?' checked':'')+'><span class="nm">'+(k+1)+'</span>'+body+'</label>':'<div class="sn"><span class="nm">'+(k+1)+'</span>'+body+'</div>';
   }).join('')+'</div>').join('');
 }
@@ -697,6 +700,37 @@ function freeLLM(prompt,mt){
 const isFa=t=>/[؀-ۿ]/.test(t);
 /* --- Persian: on-demand Google Translate link (no API, no key, zero quota) v1.27 --- */
 const gTrUrl=t=>'https://translate.google.com/?sl=en&tl=fa&text='+encodeURIComponent(t)+'&op=translate';
+/* --- syn/ant provenance (v1.43): only lists with a known source are shown.
+   'approved' = hand-reviewed (tools/judge_approved.json snapshot);
+   'longman_opp'/'longman_thesaurus' reserved for future per-sense markers;
+   'none' = unverified -> hidden unless the setting below is turned on.
+   Data files are NOT edited: this is a view-time gate only. --- */
+const APPROVED_SYNANT={
+ "gradually|adverb|1|syn":["slowly","little by little"],
+ "reduce|verb|2|syn":["boil down"],
+ "reduce|verb|3|syn":["slim down"],
+ "reduce|verb|3|ant":["gain"],
+ "challenge|verb|3|syn":["push","encourage","stimulate"],
+ "challenge|noun|5|syn":["objection"],
+ "challenge|noun|2|syn":["opposition"],
+ "essential|adjective|2|ant":["superficial","minor"],
+ "benefit|verb|1|ant":["lose out"]
+};
+const synProv=(w,pos,sid,kind,arr)=>{
+ try{
+  const ap=APPROVED_SYNANT[String(norm(w)).toLowerCase()+'|'+String(pos||'').toLowerCase()+'|'+sid+'|'+kind];
+  if(!ap)return 'none';
+  const items=(arr||[]).map(String);
+  return (items.length&&items.every(x=>ap.includes(x)))?'approved':'none';
+ }catch(e){return 'none'}
+};
+const showUnsyn=()=>{try{return localStorage.getItem('fc_showunsyn')==='1'}catch(e){return false}};
+const setUnsyn=v=>{try{localStorage.setItem('fc_showunsyn',v?'1':'0')}catch(e){}};
+/* External thesaurus link (no API, no key): Cambridge thesaurus verified
+   HTTP 200; ldoceonline.com/thesaurus/* returns 404 (format unusable);
+   Wiktionary always resolves. Opens via the same mechanism as other links. */
+const thesUrl=w=>'https://dictionary.cambridge.org/thesaurus/'+encodeURIComponent(String(norm(w)||'').toLowerCase());
+const senseTools=(w,d)=>'<div class="stools"><a class="stool" href="'+gTrUrl(d||'')+'" target="_blank" rel="noopener" style="min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center">Translate</a><a class="stool" href="'+thesUrl(w)+'" target="_blank" rel="noopener" style="min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center">Thesaurus</a></div>';
 
 async function freeDict(w){
  const j=await fetchJSON('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));
@@ -1452,7 +1486,7 @@ function studyInner(){
  barPick=(barPick&&barPickOwner===c.id)?barPick:null;
  v.innerHTML='<div class="row" style="margin:0 0 8px;align-items:center"><button class="ib" id="bk" aria-label="Back">←</button><div style="flex:1;text-align:center"><b>'+esc(g2.title)+'</b><div class="mut" style="font-size:.75rem">'+(idx+1)+' of '+cs.length+' · '+(c.reps||0)+' reviews</div></div><button class="btn" id="jp" style="min-height:40px;padding:2px 12px;flex:none">List ▾</button></div>'+
  '<div class="box fc '+(flip?'top':'')+' '+(showBar?'hasbar':'')+'" id="fc">'+(showBar?rbarHTML(c):'')+'<div class="wrow"><span class="w">'+esc(c.w)+'</span><button class="spk" id="sp1" aria-label="Pronounce">'+SPKICON+'</button><span class="ipa">'+esc(c.ipa||'')+'</span></div>'+(isDue(c)&&!rated?'<span class="badge" style="background:color-mix(in srgb,var(--bad) 15%,var(--card));color:var(--bad)">Due</span>':'')+
- (flip?gh(c.senses)+'<div id="mxex">'+xexHTML(c)+'</div><div class="tools"><button class="btn" id="mex">More examples</button><button class="btn" id="famT">Word family</button><button class="btn" id="noteB">Note</button><button class="btn" id="rwc">Rewrite</button></div><div id="famSec" hidden>'+famHTML(c)+'</div>'+noteHTML(c) :'<div class="chips">'+group(c.senses).map(chipHTML).join('')+'</div><div class="mut" style="margin-top:16px">Tap to see meanings</div>')+'</div>';
+ (flip?gh(c.senses,false,c.w)+'<div id="mxex">'+xexHTML(c)+'</div><div class="tools"><button class="btn" id="mex">More examples</button><button class="btn" id="famT">Word family</button><button class="btn" id="noteB">Note</button><button class="btn" id="rwc">Rewrite</button></div><div id="famSec" hidden>'+famHTML(c)+'</div>'+noteHTML(c) :'<div class="chips">'+group(c.senses).map(chipHTML).join('')+'</div><div class="mut" style="margin-top:16px">Tap to see meanings</div>')+'</div>';
 
  if(!flip){
   $('#act').innerHTML=
@@ -1623,7 +1657,7 @@ function res(){
  const ex=findCard(sw);
  r.innerHTML='<div class="box"><div class="w" style="font-size:1.6rem">'+esc(sw)+'</div>'+(sipa?'<div class="ipa" style="text-align:center">'+esc(sipa)+'</div>':'')+
   (ex?'<div class="warn">⚠ Already saved; only new meanings will be added.</div>':'')+
-  '<div class="mut" style="text-align:center">'+esc(summ({senses:sugg}))+'</div>'+gh(sugg,true)+
+  '<div class="mut" style="text-align:center">'+esc(summ({senses:sugg}))+'</div>'+gh(sugg,true,sw)+
   '<div class="row"><button class="btn p" id="addsel">Add to one card</button></div></div>';
  r.querySelectorAll('input').forEach(c=>c.onchange=()=>sugg[c.dataset.i].on=c.checked);
  $('#addsel').onclick=()=>{
@@ -2100,7 +2134,7 @@ function errReport(){
 }
 
 function menu(){
- sheet('<h3>Menu <span class="mut" style="font-size:.72rem;font-weight:400;direction:ltr">v1.42</span></h3>'+
+ sheet('<h3>Menu <span class="mut" style="font-size:.72rem;font-weight:400;direction:ltr">v1.43</span></h3>'+
   '<button class="btn" id="m1" style="width:100%">AI keys</button>'+
   '<button class="btn" id="m2" style="width:100%;margin-top:8px">Share app</button>'+
   '<button class="btn" id="m3" style="width:100%;margin-top:8px">Backup cards</button>'+
@@ -2111,6 +2145,7 @@ function menu(){
   '<button class="btn" id="m8" style="width:100%;margin-top:8px">Web version (for iOS/iPhone)</button>'+
   '<button class="btn" id="m9" style="width:100%;margin-top:8px">Report a problem</button>'+
   '<button class="btn" id="mp" style="width:100%;margin-top:8px">Priority view: '+(prioHide()?'off':'on')+'</button>'+
+  '<button class="btn" id="mu" style="width:100%;margin-top:8px">Show unverified syn/ant lists: '+(showUnsyn()?'on':'off')+'</button>'+
   '<button class="btn" id="mf" style="width:100%;margin-top:8px">Smart scheduling (FSRS): '+(fHide()?'off':'on')+'</button>'+
   '<button class="btn" id="ms" style="width:100%;margin-top:8px">Review stats (graded/ungraded)</button>'+
   '<button class="btn" id="m10" style="width:100%;margin-top:8px">Sync between devices</button>'+
@@ -2127,6 +2162,7 @@ function menu(){
  $('#m9').onclick=errReport;
  $('#mf').onclick=()=>{fSetHide(!fHide());close();toast(fHide()?'Smart scheduling off':'Smart scheduling on');menu()};
  $('#mp').onclick=()=>{prioSetHide(!prioHide());if(prioHide()&&listTab==='prio')listTab='all';close();toast(prioHide()?'Priority view hidden':'Priority view shown');menu()};
+ $('#mu').onclick=()=>{setUnsyn(!showUnsyn());close();toast(showUnsyn()?'Unverified lists shown':'Unverified lists hidden');menu()};
  $('#ms').onclick=()=>{const L=flogAll(),g=L.filter(x=>x.graded).length,u=L.length-g;sheet('<h3>Review stats</h3><div class="box" style="text-align:center"><div style="font-size:1.6rem;font-weight:800">'+g+'</div><div class="mut">Graded reviews (FSRS)</div><div style="font-size:1.6rem;font-weight:800;margin-top:10px">'+u+'</div><div class="mut">Ungraded reviews</div></div><div class="row"><button class="btn" id="cl">Close</button></div>');$('#cl').onclick=close};
  $('#m10').onclick=syncSheet;
  $('#cl').onclick=close;
