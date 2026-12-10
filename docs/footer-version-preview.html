@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footer version fix — preview (not deployed)</title>
+<style>
+  :root{
+    --bg:#faf7f0; --card:#ffffff; --ink:#28324e; --mut:#7a8199; --indigo:#3f51b5;
+  }
+  .dark{
+    --bg:#15172b; --card:#1e2140; --ink:#e8eaf6; --mut:#9aa1c0; --indigo:#7986cb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);transition:background .2s}
+  .wrap{max-width:390px;margin:0 auto;padding:16px 12px 40px}
+  h1{font-size:1.05rem;margin:8px 0 4px}
+  p.note{font-size:.8rem;color:var(--mut);margin:0 0 14px}
+  .toggle{position:fixed;top:10px;right:10px;z-index:9}
+  .toggle button{border:0;background:var(--indigo);color:#fff;padding:8px 12px;border-radius:8px;font-size:.85rem}
+  .box{background:var(--card);border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .box h2{font-size:.85rem;margin:0 0 8px;color:var(--mut);font-weight:600}
+  .row{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid rgba(122,129,153,.18)}
+  .row:first-of-type{border-top:0}
+  .w{font-weight:600}
+  .cnt{font-size:.75rem;color:var(--mut)}
+  .foot{font-size:.68rem;color:var(--mut);text-align:center;opacity:.75;margin:12px 0 4px;direction:ltr}
+  .old{color:#b00020;text-decoration:line-through}
+</style>
+</head>
+<body>
+<div class="toggle"><button onclick="document.documentElement.classList.toggle('dark')">Dark / Light</button></div>
+<div class="wrap">
+  <h1>Study footer version stamp — fix preview</h1>
+  <p class="note">Static preview only (docs/, outside app/, not deployed). Width 390px. The footer previously showed a stale hardcoded stamp; it now shows APPVER + the service worker VER — the same stamp the error report uses.</p>
+
+  <div class="box">
+    <h2>BEFORE (stale, misleading)</h2>
+    <div class="row"><span class="w">believe</span><span class="cnt">verb · 2 meanings</span></div>
+    <div class="row"><span class="w">point out</span><span class="cnt">phrasal verb · 1 meaning</span></div>
+    <div class="foot"><span class="old">version v1.28</span></div>
+  </div>
+
+  <div class="box">
+    <h2>AFTER (dynamic, matches error report)</h2>
+    <div class="row"><span class="w">believe</span><span class="cnt">verb · 2 meanings</span></div>
+    <div class="row"><span class="w">point out</span><span class="cnt">phrasal verb · 1 meaning</span></div>
+    <div class="foot">version 1.42.3 (fc-v64)</div>
+    <p class="note" style="margin-top:8px">Fallback when sw.js is unreachable: <b>version 1.42.3</b> (no cache stamp).</p>
+  </div>
+
+  <div class="box">
+    <h2>Error report (same sources)</h2>
+    <p class="note" style="font-family:monospace;direction:ltr;text-align:left">version: 1.42.3 (fc-v64)<br>UA: …<br>cards: …</p>
+  </div>
+</div>
+</body>
+</html>
