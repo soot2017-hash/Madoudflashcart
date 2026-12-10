@@ -193,6 +193,11 @@ def check(word, pos, sid, syn, antonym=False, anchor=None):
     """Return (verdict, reason). verdict in {'pass','fail','unverified'}.
     anchor=None (production) -> ONLY the sense's own examples[0] is used."""
     key = (word, pos, sid, syn)
+    # MUST-REJECT short-circuits BEFORE the card is loaded: a hand-rejected
+    # item must fail even when the card itself is not in cards/ (e.g. the
+    # live-app card 'sweet' lives only in the user's local storage).
+    if key in MUST_REJECT_KEYS:
+        return 'fail', next(r for k, r, _ in MUST_REJECT if k == key)
     card = load_card(word)
     anchor = anchor if anchor is not None else anchor_of(card, pos, sid)
     if antonym:
@@ -207,8 +212,6 @@ def check(word, pos, sid, syn, antonym=False, anchor=None):
     stem = HEADWORD_STEM.get(word, word)
     if stem in syn.lower():
         return 'fail', 'synonym contains the headword'
-    if key in MUST_REJECT_KEYS:
-        return 'fail', next(r for k, r, _ in MUST_REJECT if k == key)
     sub = REVIEWED.get(key)
     if sub is None:
         return 'unverified', 'no reviewed substitution pair for this synonym'
