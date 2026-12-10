@@ -342,6 +342,15 @@
     "nonsweet"
    ],
    "reason": "antonym list of the slang sense copied across senses - same list in 2+ senses of one card is rejected in ALL of them (user verdict)"
+  },
+  {
+   "key": [
+    "sweet",
+    "adjective",
+    1,
+    "unsavory"
+   ],
+   "reason": "Dictionary.com thesaurus offers 'unsavory' as an antonym of the taste sense of sweet, but 'unsavory' primarily means disreputable/unpalatable - not the opposite of 'sweet' (user verdict). Taste-sense opposites that must survive: sour, bitter."
   }
  ]
 }
