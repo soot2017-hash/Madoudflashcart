@@ -4,12 +4,26 @@
   {
    "sense_id": 1,
    "pos": "adjective",
-   "definition_en": "having a big effect or influence on people’s lives or on events in the future"
+   "definition_en": "having a big effect or influence on people’s lives or on events in the future",
+   "examples": [
+    {
+     "en": "It’s important to explain the procedure to the patient.",
+     "source": "Longman (LDOCE)"
+    }
+   ],
+   "dc_block": "crucial"
   },
   {
    "sense_id": 2,
    "pos": "adjective",
-   "definition_en": "having a lot of power or influence"
+   "definition_en": "having a lot of power or influence",
+   "examples": [
+    {
+     "en": "a very important customer",
+     "source": "Longman (LDOCE)"
+    }
+   ],
+   "dc_block": "eminent, influential, outstanding"
   }
  ]
 }

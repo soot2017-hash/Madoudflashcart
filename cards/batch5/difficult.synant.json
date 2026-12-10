@@ -61,7 +61,7 @@
      "word": "straightforward"
     }
    ],
-   "note": "",
+   "note": "manual anchor",
    "_block_def": "complicated",
    "_score": 0.0
   },
@@ -76,26 +76,13 @@
     {
      "word": "troublesome",
      "nuance": ""
-    },
-    {
-     "word": "rude",
-     "nuance": ""
     }
    ],
-   "antonyms": [
-    {
-     "word": "nice"
-    },
-    {
-     "word": "pleasant"
-    },
-    {
-     "word": "sweet"
-    }
-   ],
-   "note": "",
+   "antonyms": [],
+   "note": "manual anchor",
    "_block_def": "unmanageable socially",
-   "_score": 0.0
+   "_score": 0.0,
+   "reviewed": true
   }
  ]
 }

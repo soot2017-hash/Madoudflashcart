@@ -9,31 +9,25 @@
    "pos": "adjective",
    "synonyms": [
     {
-     "word": "big",
+     "word": "critical",
      "nuance": ""
     },
     {
-     "word": "major",
+     "word": "crucial",
      "nuance": ""
     },
     {
-     "word": "serious",
+     "word": "essential",
      "nuance": ""
     }
    ],
    "antonyms": [
     {
-     "word": "insignificant"
-    },
-    {
-     "word": "little"
-    },
-    {
-     "word": "negligible"
+     "word": "unnecessary"
     }
    ],
-   "note": "",
-   "_block_def": "significant",
+   "note": "manual anchor",
+   "_block_def": "crucial",
    "_score": 0.0
   },
   {
@@ -47,23 +41,13 @@
     {
      "word": "esteemed",
      "nuance": ""
-    },
-    {
-     "word": "great",
-     "nuance": ""
     }
    ],
-   "antonyms": [
-    {
-     "word": "common"
-    },
-    {
-     "word": "ordinary"
-    }
-   ],
-   "note": "",
+   "antonyms": [],
+   "note": "manual anchor",
    "_block_def": "eminent, influential, outstanding",
-   "_score": 0.0
+   "_score": 0.0,
+   "reviewed": true
   }
  ]
 }

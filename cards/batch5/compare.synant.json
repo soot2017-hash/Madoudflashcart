@@ -21,52 +21,21 @@
      "nuance": ""
     }
    ],
-   "antonyms": [
-    {
-     "word": "imbalance"
-    },
-    {
-     "word": "aid"
-    },
-    {
-     "word": "assist"
-    }
-   ],
+   "antonyms": [],
    "note": "",
    "_block_def": "examine in contrast",
-   "_score": 0.0
+   "_score": 2.0,
+   "reviewed": true
   },
   {
    "sense_id": 2,
    "pos": "verb",
-   "synonyms": [
-    {
-     "word": "connect",
-     "nuance": ""
-    },
-    {
-     "word": "equal",
-     "nuance": ""
-    },
-    {
-     "word": "link",
-     "nuance": ""
-    }
-   ],
-   "antonyms": [
-    {
-     "word": "disconnect"
-    },
-    {
-     "word": "differ"
-    },
-    {
-     "word": "disagree"
-    }
-   ],
-   "note": "",
+   "synonyms": [],
+   "antonyms": [],
+   "note": "manual anchor",
    "_block_def": "liken, equate",
-   "_score": 0.0
+   "_score": 0.0,
+   "reviewed": true
   }
  ]
 }

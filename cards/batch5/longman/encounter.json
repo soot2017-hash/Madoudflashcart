@@ -4,22 +4,64 @@
   {
    "sense_id": 1,
    "pos": "verb",
-   "definition_en": "to experience something, especially problems or opposition"
+   "definition_en": "to experience something, especially problems or opposition",
+   "examples": [
+    {
+     "en": "They encountered serious problems when two members of the expedition were injured.",
+     "source": "Longman (LDOCE)"
+    },
+    {
+     "en": "The government has encountered strong opposition to its plans to raise income tax.",
+     "source": "Longman (LDOCE)"
+    },
+    {
+     "en": "The doctor had encountered several similar cases in the past.",
+     "source": "Longman (LDOCE)"
+    }
+   ]
   },
   {
    "sense_id": 2,
    "pos": "verb",
-   "definition_en": "to meet someone without planning to"
+   "definition_en": "to meet someone without planning to",
+   "examples": [
+    {
+     "en": "I first encountered him when studying at Cambridge.",
+     "source": "Longman (LDOCE)"
+    }
+   ],
+   "dc_block": "happen upon"
   },
   {
    "sense_id": 3,
    "pos": "noun",
-   "definition_en": "an occasion when you meet someone, or do something with someone you do not know"
+   "definition_en": "an occasion when you meet someone, or do something with someone you do not know",
+   "examples": [
+    {
+     "en": "His first encounter with Wilson was back in 1989.",
+     "source": "Longman (LDOCE)"
+    },
+    {
+     "en": "Bernstein began training the young musician after a chance encounter at a concert.",
+     "source": "Longman (LDOCE)"
+    }
+   ],
+   "dc_block": "brief or unexpected meeting"
   },
   {
    "sense_id": 4,
    "pos": "noun",
-   "definition_en": "an occasion when you meet or experience something"
+   "definition_en": "an occasion when you meet or experience something",
+   "examples": [
+    {
+     "en": "a child’s first encounter with books",
+     "source": "Longman (LDOCE)"
+    },
+    {
+     "en": "a close encounter with a snake",
+     "source": "Longman (LDOCE)"
+    }
+   ]
   }
  ]
 }

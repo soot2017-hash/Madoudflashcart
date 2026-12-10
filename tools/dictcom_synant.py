@@ -36,7 +36,8 @@ MIN_ZIPF = 3.0
 POS_MAP = {'VERB': 'verb', 'NOUN': 'noun', 'ADJECTIVE': 'adjective',
            'ADVERB': 'adverb', 'PHRASAL VERB': 'phrasal verb',
            'AUXILIARY VERB': 'verb'}
-PARTICLES = {'up', 'down', 'out', 'off', 'in', 'on', 'away', 'around', 'over', 'back'}
+PARTICLES = {'up', 'down', 'out', 'off', 'in', 'on', 'away', 'around', 'over', 'back',
+             'into', 'across', 'upon', 'through', 'with', 'by', 'about', 'against', 'for'}
 
 
 def fetch(word):
@@ -118,27 +119,95 @@ def pick(levels, hw_tokens, headword, cap, used):
     return out
 
 
-def map_senses(senses, blocks):
-    """Pair Longman senses with thesaurus.com blocks positionally within the
-    same POS (both sides list senses core-first). Definition overlap is kept
-    as an audit score only — DC block definitions are 2-4 words, so token
-    overlap alone is too weak to gate on. No same-POS block -> no match."""
+STOPWORDS = frozenset(
+    'the a an of or and to in for with on at by from as is are be been being '
+    'was were have has had having do does did that this these those it its his '
+    'her their your our my not no but if then than so such very much more most '
+    'other another some any all each per up out off into over under when where '
+    'which who whom what how why someone something somebody sth sb smb etc '
+    'one two or'.split())
+
+
+def block_vocab(b, hw_tokens=frozenset()):
+    """Vocabulary used for sense mapping: the block's short definition label
+    plus its synonym chips (DC definitions are 1-3 words, e.g. "happen upon",
+    so the chips carry the real signal). Two exclusions:
+    - antonym chips: an antonym of one block is often a synonym/label of its
+      sibling block (e.g. contrast), which causes false matches;
+    - the headword's own tokens: DC lists the headword itself as a chip of
+      some blocks (e.g. "important" inside the significant block), which
+      would create a fake self-match."""
+    v = toks(b['def'])
+    for panel in b['syn']:
+        for ws in panel.values():
+            for w in ws:
+                v |= toks(w)
+    return v - set(hw_tokens)
+
+
+def map_senses(senses, blocks, hw_tokens=()):
+    """Pair Longman senses with thesaurus.com blocks within the same POS.
+
+    Score of (sense, block) = number of shared tokens between the sense's
+    definition+example tokens and the block's vocabulary. Greedy best-first:
+    highest count wins, each block serves at most one sense automatically
+    (word-level dedupe across senses keeps lists distinct). A sense with no
+    token evidence is left UNMATCHED -- no positional guessing: unmatched
+    means empty syn/ant, per the "empty by default" rule.
+
+    A sense may carry a manual anchor "dc_block": "<block definition label>"
+    in the Longman input file (added during batch review); it overrides the
+    automatic match and is recorded in the note field."""
+    hw_tokens = set(hw_tokens or ())
     by_pos = {}
-    for b in blocks:
-        by_pos.setdefault(b['pos'], []).append(b)
-    used = {}
-    mapped = []
-    for s in senses:
-        lst = by_pos.get(s['pos'], [])
-        i = used.get(s['pos'], 0)
-        used[s['pos']] = i + 1
-        b = lst[i] if i < len(lst) else None
+    for bi, b in enumerate(blocks):
+        by_pos.setdefault(b['pos'], []).append((bi, b, block_vocab(b, hw_tokens)))
+
+    pair = {}          # sense order -> (block, score, note)
+    used = set()
+
+    # 1) manual anchors win outright
+    for si, s in enumerate(senses):
+        anchor = s.get('dc_block')
+        if not anchor:
+            continue
+        for bi, b, bv in by_pos.get(s['pos'], []):
+            if b['def'].strip().lower() == str(anchor).strip().lower():
+                pair[si] = (b, 0.0, 'manual anchor')
+                used.add(bi)
+                break
+
+    # 2) token-evidence matching (content words only -- stopwords like
+    # "of"/"or"/"having" must never create a match)
+    cands = []   # (-count, sense_order, bi)
+    for si, s in enumerate(senses):
+        if si in pair:
+            continue
         st = toks(s.get('definition_en', ''))
-        sc = 0.0
-        if b:
-            bt = toks(b['def'])
-            sc = len(st & bt) / max(1, min(len(bt), len(st)))
-        mapped.append((s, b, sc))
+        for ex in s.get('examples', []):
+            st |= toks(ex.get('en', '') if isinstance(ex, dict) else str(ex))
+        st -= STOPWORDS
+        for bi, b, bv in by_pos.get(s['pos'], []):
+            if bi in used:
+                continue
+            n = len(st & (bv - STOPWORDS))
+            if n >= 1:
+                cands.append((-n, si, bi))
+    cands.sort()
+    for negn, si, bi in cands:
+        if si in pair or bi in used:
+            continue
+        pair[si] = (blocks[bi], float(-negn), '')
+        used.add(bi)
+
+    # 3) no positional fallback: unmatched senses stay unmatched
+    mapped = []
+    for si, s in enumerate(senses):
+        if si in pair:
+            b, sc, note = pair[si]
+        else:
+            b, sc, note = None, 0.0, 'no confident match'
+        mapped.append((s, b, sc, note))
     return mapped
 
 
@@ -149,11 +218,11 @@ def build(word, senses, delay=1.1):
     used_syn = set()
     used_ant = set()
     out = []
-    # pass 1: map every sense (positional within POS, see map_senses)
-    mapped = map_senses(senses, blocks)
+    # pass 1: map every sense (token evidence / manual anchor, see map_senses)
+    mapped = map_senses(senses, blocks, hw_tokens)
     # pass 2: synonyms — strongest sense-mapping wins a contested word;
     # antonyms also deduped across senses (first/best sense keeps the word)
-    for s, b, sc in sorted(mapped, key=lambda x: -x[2]):
+    for s, b, sc, note in sorted(mapped, key=lambda x: -x[2]):
         syns, ants, dropped = [], [], []
         if b:
             syns = pick(b['syn'], hw_tokens, word, 3, used_syn)
@@ -165,7 +234,7 @@ def build(word, senses, delay=1.1):
         out.append({'sense_id': s['sense_id'], 'pos': s['pos'],
                     'synonyms': [{'word': w, 'nuance': ''} for w in syns],
                     'antonyms': [{'word': w} for w in ants],
-                    'note': '' if b else 'no confident sense match',
+                    'note': note,
                     '_block_def': b['def'] if b else '', '_score': round(sc, 2)})
     out.sort(key=lambda x: x['sense_id'])
     return {'word': word, 'source': 'dictionary.com (thesaurus.com)',

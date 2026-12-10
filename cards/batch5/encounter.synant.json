@@ -7,17 +7,26 @@
   {
    "sense_id": 1,
    "pos": "verb",
+   "synonyms": [],
+   "antonyms": [],
+   "note": "no confident match",
+   "_block_def": "",
+   "_score": 0.0
+  },
+  {
+   "sense_id": 2,
+   "pos": "verb",
    "synonyms": [
     {
-     "word": "bear",
+     "word": "bump into",
      "nuance": ""
     },
     {
-     "word": "confront",
+     "word": "come across",
      "nuance": ""
     },
     {
-     "word": "detect",
+     "word": "come upon",
      "nuance": ""
     }
    ],
@@ -27,52 +36,17 @@
     },
     {
      "word": "dodge"
-    },
-    {
-     "word": "lose"
     }
    ],
-   "note": "",
+   "note": "manual anchor",
    "_block_def": "happen upon",
-   "_score": 0.0
-  },
-  {
-   "sense_id": 2,
-   "pos": "verb",
-   "synonyms": [
-    {
-     "word": "collide",
-     "nuance": ""
-    },
-    {
-     "word": "engage",
-     "nuance": ""
-    },
-    {
-     "word": "face",
-     "nuance": ""
-    }
-   ],
-   "antonyms": [
-    {
-     "word": "retreat"
-    },
-    {
-     "word": "surrender"
-    }
-   ],
-   "note": "",
-   "_block_def": "fight, attack",
-   "_score": 0.0
+   "_score": 0.0,
+   "reviewed": true
   },
   {
    "sense_id": 3,
    "pos": "noun",
    "synonyms": [
-    {
-     "word": "interview",
-     "nuance": ""
-    },
     {
      "word": "meeting",
      "nuance": ""
@@ -82,45 +56,19 @@
      "nuance": ""
     }
    ],
-   "antonyms": [
-    {
-     "word": "date"
-    }
-   ],
-   "note": "",
+   "antonyms": [],
+   "note": "manual anchor",
    "_block_def": "brief or unexpected meeting",
-   "_score": 0.25
+   "_score": 0.0,
+   "reviewed": true
   },
   {
    "sense_id": 4,
    "pos": "noun",
-   "synonyms": [
-    {
-     "word": "action",
-     "nuance": ""
-    },
-    {
-     "word": "battle",
-     "nuance": ""
-    },
-    {
-     "word": "bout",
-     "nuance": ""
-    }
-   ],
-   "antonyms": [
-    {
-     "word": "accord"
-    },
-    {
-     "word": "agreement"
-    },
-    {
-     "word": "truce"
-    }
-   ],
-   "note": "",
-   "_block_def": "fight, argument",
+   "synonyms": [],
+   "antonyms": [],
+   "note": "no confident match",
+   "_block_def": "",
    "_score": 0.0
   }
  ]

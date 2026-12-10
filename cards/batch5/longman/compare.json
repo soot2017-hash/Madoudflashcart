@@ -4,12 +4,37 @@
   {
    "sense_id": 1,
    "pos": "verb",
-   "definition_en": "to consider two or more things or people to show how they are similar or different"
+   "definition_en": "to consider two or more things or people to show how they are similar or different",
+   "examples": [
+    {
+     "en": "The police compared the suspect’s fingerprints with those found at the crime scene.",
+     "source": "Longman (LDOCE)"
+    },
+    {
+     "en": "Davies’ style of writing has been compared to Dickens’.",
+     "source": "Longman (LDOCE)"
+    },
+    {
+     "en": "Compare and contrast the main characters of these two novels.",
+     "source": "Longman (LDOCE)"
+    }
+   ]
   },
   {
    "sense_id": 2,
    "pos": "verb",
-   "definition_en": "to be better or worse than something else"
+   "definition_en": "to be better or worse than something else",
+   "examples": [
+    {
+     "en": "The quality of English wines can now compare with wines from Germany.",
+     "source": "Longman (LDOCE)"
+    },
+    {
+     "en": "How does life in Britain compare with life in the States?",
+     "source": "Longman (LDOCE)"
+    }
+   ],
+   "dc_block": "liken, equate"
   }
  ]
 }

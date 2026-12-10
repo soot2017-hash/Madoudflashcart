@@ -4,27 +4,63 @@
   {
    "sense_id": 1,
    "pos": "verb",
-   "definition_en": "to tell someone your ideas about what they should do, where they should go, etc."
+   "definition_en": "to tell someone your ideas about what they should do, where they should go, etc.",
+   "examples": [
+    {
+     "en": "Her mother suggested that she should go and see the doctor.",
+     "source": "Longman (LDOCE)"
+    }
+   ],
+   "dc_block": "propose, recommend"
   },
   {
    "sense_id": 2,
    "pos": "verb",
-   "definition_en": "to make someone think that a particular thing is true"
+   "definition_en": "to make someone think that a particular thing is true",
+   "examples": [
+    {
+     "en": "Opinion polls suggest that only 10% of the population trust the government.",
+     "source": "Longman (LDOCE)"
+    }
+   ],
+   "dc_block": "imply, bring to mind"
   },
   {
    "sense_id": 3,
    "pos": "verb",
-   "definition_en": "to tell someone about someone or something that is suitable for a particular job or activity"
+   "definition_en": "to tell someone about someone or something that is suitable for a particular job or activity",
+   "examples": [
+    {
+     "en": "The estimate of 35 million suggested by the United Nations is probably too high.",
+     "source": "Longman (LDOCE)"
+    }
+   ]
   },
   {
    "sense_id": 4,
    "pos": "verb",
-   "definition_en": "to state something in an indirect way"
+   "definition_en": "to state something in an indirect way",
+   "examples": [
+    {
+     "en": "The report suggested that the road be closed.",
+     "source": "Longman (LDOCE)"
+    },
+    {
+     "en": "Are you suggesting that I'm lying?",
+     "source": "Longman (LDOCE)"
+    }
+   ]
   },
   {
    "sense_id": 5,
    "pos": "verb",
-   "definition_en": "to remind someone of something or help them to imagine it"
+   "definition_en": "to remind someone of something or help them to imagine it",
+   "examples": [
+    {
+     "en": "The smell of pine suggests Christmas.",
+     "source": "Longman (LDOCE)"
+    }
+   ]
   }
  ]
 }

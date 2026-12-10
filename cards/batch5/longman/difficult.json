@@ -4,17 +4,41 @@
   {
    "sense_id": 1,
    "pos": "adjective",
-   "definition_en": "Hard to do, understand, or deal with."
+   "definition_en": "Hard to do, understand, or deal with.",
+   "examples": [
+    {
+     "en": "a difficult question",
+     "source": "Longman (LDOCE)"
+    },
+    {
+     "en": "a difficult situation",
+     "source": "Longman (LDOCE)"
+    }
+   ]
   },
   {
    "sense_id": 2,
    "pos": "adjective",
-   "definition_en": "Involving many problems and causing a lot of trouble or worry."
+   "definition_en": "Involving many problems and causing a lot of trouble or worry.",
+   "examples": [
+    {
+     "en": "Don’t be so difficult!",
+     "source": "Longman (LDOCE)"
+    }
+   ],
+   "dc_block": "complicated"
   },
   {
    "sense_id": 3,
    "pos": "adjective",
-   "definition_en": "Describes someone who never seems pleased or satisfied."
+   "definition_en": "Describes someone who never seems pleased or satisfied.",
+   "examples": [
+    {
+     "en": "Don’t be so difficult!",
+     "source": "Longman (LDOCE)"
+    }
+   ],
+   "dc_block": "unmanageable socially"
   }
  ]
 }
