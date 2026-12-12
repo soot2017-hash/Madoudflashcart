@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: dictionary speed fix (fc-v67)</title>
+<style>
+ :root{--bg:#faf3e7;--card:#ffffff;--btn:#f1ecdd;--tx:#23222c;--mut:#6b6a58;--ac:#3f51b5;--acx:#fff;--bd:#e6dfc9;--sf:#e6effb}
+ .dark{--bg:#161a2e;--card:#1f2540;--btn:#2c3457;--tx:#eeeff7;--mut:#9aa0c0;--ac:#7986cb;--acx:#10142a;--bd:#3a4370;--sf:#24335e}
+ body{font-family:system-ui,sans-serif;background:#e8e2d5;margin:0;padding:16px;color:#23222c}
+ h1{font-size:1.05rem;margin:8px 0} h2{font-size:.92rem;margin:20px 0 6px}
+ .phone{background:var(--bg);max-width:390px;border:1px solid #ccc;border-radius:14px;padding:12px;color:var(--tx);margin-bottom:8px}
+ .btn{display:block;width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--btn);color:var(--tx);font:inherit;text-align:left}
+ .note{font-size:.78rem;color:#555;max-width:390px}
+ code{background:#eef;padding:1px 4px;border-radius:4px}
+ .darkp .note{color:#bbb}
+ .fast{color:#2e7d32;font-weight:700}
+ .slow{color:#c62828;font-weight:700}
+ .steps{font-size:.82rem;line-height:1.7;margin:6px 0}
+ .steps b{color:var(--ac)}
+ .badge{display:inline-block;border:1px solid var(--bd);border-radius:8px;padding:1px 8px;font-size:.72rem;margin-right:6px;background:var(--sf)}
+</style>
+</head>
+<body>
+<h1>Preview — dictionary speed fix (fc-v67)</h1>
+<p class="note">Static mockup only (lives outside <code>app/</code>, not deployed). Shows the lookup flow BEFORE vs AFTER the cache-first change. Tap the top-right button to switch light/dark.</p>
+<button class="btn" onclick="document.querySelectorAll('.phone').forEach(p=>p.classList.toggle('dark'))">Toggle light/dark (all mockups)</button>
+
+<h2>Word lookup — BEFORE (network-first, fc-v66)</h2>
+<div class="phone">
+ <div class="steps">
+  <span class="badge">cached</span> <b>commuter</b> tapped…<br>
+  1. direct fetch ldoceonline → <span class="slow">blocked / CORS error</span><br>
+  2. mirror allorigins/get → <span class="slow">hangs … 15 s timeout</span><br>
+  3. mirror codetabs → <span class="slow">HTTP 521</span><br>
+  4. mirror allorigins/raw → <span class="slow">HTTP 502</span><br>
+  5. only NOW: cached copy returned<br>
+  Result: <span class="slow">up to ~60 s per lookup</span> — even for words already cached.
+ </div>
+</div>
+
+<h2>Word lookup — AFTER (cache-first + background refresh, fc-v67)</h2>
+<div class="phone">
+ <div class="steps">
+  <span class="badge">cached</span> <b>commuter</b> tapped…<br>
+  1. cached copy in app storage (IndexedDB) → <span class="fast">answer immediately</span><br>
+  2. silent background refresh keeps the cache current (network hang/failure is harmless)<br>
+  Result: <span class="fast">instant for cached words</span>.<br><br>
+  <span class="badge">not cached</span> <b>new word</b> tapped…<br>
+  1. direct fetch → 2. mirrors, each with a 10 s cap; a mirror that failed once this session (timeout / network error / 5xx) is <b>skipped</b><br>
+  Result: worst case drops from ~60 s to ~12–20 s; the working mirror is remembered.
+ </div>
+</div>
+
+<h2>More examples panel — exAll bug fixed</h2>
+<div class="phone">
+ <div class="steps">
+  Before: the Longman parser built the per-sense example list but <b>never attached it</b> to the sense object, so the panel almost always said <span class="slow">“needs internet”</span> even online.<br>
+  After: verbatim same-sense sentences show from both fresh and cached results; a stale cache is refreshed instead of rejected. Entry-level corpus sentences stay labeled <span class="badge">general</span>.
+ </div>
+</div>
+
+<h2>Cache safety (IndexedDB migration)</h2>
+<div class="phone">
+ <div class="steps">
+  Legacy <code>fc_dc_*</code> localStorage entries are now deleted only AFTER the IndexedDB write succeeds — a failed write can no longer lose the cached copy.
+ </div>
+</div>
+</body>
+</html>
