@@ -33,7 +33,7 @@ ok(/const APPVER='1\.42\.3'/.test(src), 'APPVER constant defined (1.42.3)');
 ok(/id="footver"/.test(src), 'study footer rendered with id="footver"');
 const swSrc = fs.readFileSync(path.join(ROOT, 'app', 'sw.js'), 'utf8');
 const ver = (swSrc.match(/VER='([^']+)'/) || [])[1];
-ok(ver === 'fc-v64', 'sw.js cache version bumped (VER=' + ver + ')');
+ok(/^fc-v\d+$/.test(ver || '') && ver !== 'fc-v64' && ver !== 'fc-v61', 'sw.js cache version bumped (VER=' + ver + ')');
 ok((src.match(/'version: '\+APPVER/) || src.match(/rep='version: '\+APPVER/)) !== null,
   'error report uses the same APPVER constant');
 
@@ -78,7 +78,7 @@ async function runtimeTest() {
   const foot = doc.querySelector('#footver');
   ok(!!foot, 'study footer element rendered');
   const txt = foot ? foot.textContent : '';
-  ok(txt === 'version 1.42.3 (fc-v64)', 'footer shows "version 1.42.3 (fc-v64)" from sw VER (got: "' + txt + '")');
+  ok(txt === 'version 1.42.3 (' + ver + ')', 'footer shows "version 1.42.3 (' + ver + ')" from sw VER (got: "' + txt + '")');
   ok(!doc.querySelector('#view').textContent.includes('v1.28'), 'stale v1.28 text appears nowhere in the study view (visible DOM, scripts excluded)');
 
   /* error report stamp matches the same sources (APPVER + sw VER) */
@@ -86,7 +86,7 @@ async function runtimeTest() {
     await w.errReport();
     await new Promise(r => setTimeout(r, 300));
     const ta = doc.querySelector('#ertx');
-    ok(!!ta && ta.value.startsWith('version: 1.42.3 (fc-v64)'), 'error report stamp = 1.42.3 (fc-v64), same sources');
+    ok(!!ta && ta.value.startsWith('version: 1.42.3 (' + ver + ')'), 'error report stamp = 1.42.3 (' + ver + '), same sources');
   } else {
     ok(false, 'errReport() callable (real app code)');
   }
