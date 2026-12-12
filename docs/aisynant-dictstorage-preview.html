@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: AI syn/ant opt-in + dictionary storage (fc-v66)</title>
+<style>
+ :root{--bg:#faf3e7;--card:#ffffff;--btn:#f1ecdd;--tx:#23222c;--mut:#6b6a58;--ac:#3f51b5;--acx:#fff;--bd:#e6dfc9;--sf:#e6effb}
+ .dark{--bg:#161a2e;--card:#1f2540;--btn:#2c3457;--tx:#eeeff7;--mut:#9aa0c0;--ac:#7986cb;--acx:#10142a;--bd:#3a4370;--sf:#24335e}
+ body{font-family:system-ui,sans-serif;background:#e8e2d5;margin:0;padding:16px;color:#23222c}
+ h1{font-size:1.05rem;margin:8px 0} h2{font-size:.92rem;margin:20px 0 6px}
+ .phone{background:var(--bg);max-width:390px;border:1px solid #ccc;border-radius:14px;padding:12px;color:var(--tx);margin-bottom:8px}
+ .btn{display:block;width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--btn);color:var(--tx);font:inherit;text-align:left}
+ .on{color:var(--ac);font-weight:700}
+ .pg{border-left:4px solid var(--ac);padding-left:8px;margin:8px 0}
+ .ph{font-weight:700} .ps{line-height:1.7}
+ .row{display:flex;gap:8px;margin-top:10px}
+ .row .btn{text-align:center}
+ .sh{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+ .note{font-size:.78rem;color:#555;max-width:390px}
+ code{background:#eef;padding:1px 4px;border-radius:4px}
+</style>
+</head>
+<body>
+<h1>Preview — AI syn/ant opt-in + dictionary storage (fc-v66)</h1>
+<p class="note">Static mockup only (lives outside <code>app/</code>, not deployed). Shows: the new menu toggle (default off), the third-party consent sheet, and where the dictionary cache now lives (IndexedDB = durable app storage).</p>
+
+<h2>Menu — light (new toggle, default off)</h2>
+<div class="phone">
+ <button class="btn">Show unverified syn/ant lists: off</button>
+ <button class="btn">AI syn/ant suggestions: <span class="on">off</span></button>
+ <button class="btn">Smart scheduling (FSRS): on</button>
+ <button class="btn">Sync between devices</button>
+</div>
+
+<h2>Turning it ON — consent sheet (third-party notice)</h2>
+<div class="phone">
+ <div class="pg sh">
+  <div class="pg"><div class="ph">AI extra features</div>
+   <div class="ps">This feature sends your card text to a free third-party AI service (apisfreellm.com). No key or account is used, but the text is not private: the service logs the time, IP address and request. Nothing is sent unless you enable this.</div>
+  </div>
+  <div class="row"><button class="btn">Enable and continue</button><button class="btn">Not now</button></div>
+ </div>
+</div>
+
+<h2>Menu — after enabling</h2>
+<div class="phone">
+ <button class="btn">Show unverified syn/ant lists: off</button>
+ <button class="btn">AI syn/ant suggestions: on</button>
+</div>
+
+<h2>Dark</h2>
+<div class="phone dark">
+ <button class="btn">AI syn/ant suggestions: off</button>
+ <div class="pg sh">
+  <div class="pg"><div class="ph">AI extra features</div>
+   <div class="ps">This feature sends your card text to a free third-party AI service (apisfreellm.com). Nothing is sent unless you enable this.</div>
+  </div>
+  <div class="row"><button class="btn">Enable and continue</button><button class="btn">Not now</button></div>
+ </div>
+</div>
+
+<h2>Dictionary cache — before / after</h2>
+<div class="phone">
+ <div class="pg"><div class="ph">Before (fc-v65)</div>
+  <div class="ps">Longman / Cambridge / WordWeb results → <b>localStorage</b> (<code>fc_dc_*</code> keys, max 250) — can be evicted when the browser clears site data.</div>
+ </div>
+ <div class="pg"><div class="ph">After (fc-v66)</div>
+  <div class="ps">Same cache → <b>IndexedDB</b> (<code>fc_dict</code> store, max 250 + LRU index), with <code>navigator.storage.persist()</code> requested. Existing localStorage entries migrate automatically; if IndexedDB is unavailable the app falls back to localStorage. Nothing is written to packs or the repo.</div>
+ </div>
+</div>
+</body>
+</html>
