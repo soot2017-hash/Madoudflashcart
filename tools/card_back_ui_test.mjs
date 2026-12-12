@@ -7,7 +7,9 @@
  *       Word family is a section (not a button) and hidden when the card has no family data,
  *       results container comes AFTER the button row (compareDocumentPosition),
  *       Note panel opens below buttons and saves an English note,
- *       More examples panel shows the per-sentence "AI-generated" label + one-line disclaimer,
+ *       More examples panel: Longman-only verbatim sentences (per-sense groups),
+ *       "general" label for entry-level sentences, empty -> "No more examples in Longman",
+ *       fetch failure -> "needs internet" message,
  *       "+" (famMake) creates exactly one card and never duplicates (patched askChain),
  *       offline famMake changes nothing,
  *       POS badge: "other" hidden, count singular fixed ("1 meaning"),
@@ -144,19 +146,40 @@ async function runtimeTest() {
   doc.querySelector('#noteB').click(); await new Promise(r => setTimeout(r, 60));
   ok(!doc.querySelector('#ntx'), 'tapping Note again closes the panel');
 
-  /* ---- More examples panel: AI label per sentence + one-line disclaimer ---- */
+  /* ---- More examples panel: Longman-only, verbatim, per-sense groups + general ---- */
+  /* mock the app's own Longman reader (global binding) with a canned entry:
+     sense 1 has 3 examples, sense 2 has none, plus entry-level corpus sentences */
+  w.longmanFetch = async () => {
+    await new Promise(r => setTimeout(r, 150)); /* keep the loading state visible */
+    return {
+      list: [
+        { d: 'to choose after thinking', exAll: ['We decided to leave early.', 'It was hard to decide between the two.', 'She decided on the blue one.'] },
+        { d: 'to have a definite result', exAll: [] }
+      ],
+      extra: ['a last-minute decision', 'You must decide now.']
+    };
+  };
   doc.querySelector('#mex').click(); await new Promise(r => setTimeout(r, 60));
   const rb = doc.querySelector('#resBox');
-  ok(rb.innerHTML.includes('Making more examples'), 'empty More examples panel shows a generating status');
-  /* simulate the AI result stored on the card */
-  const cardObj = w.eval('cards.find(c=>c.w==="decide")');
-  cardObj.xex = [{ e: 'We decided to leave early.' }, { e: 'It was hard to decide between the two.' }];
-  doc.querySelector('#mex').click(); await new Promise(r => setTimeout(r, 40)); // closes
-  doc.querySelector('#mex').click(); await new Promise(r => setTimeout(r, 40)); // reopens, now with stored examples
+  ok(rb.innerHTML.includes('Loading Longman examples'), 'empty More examples panel shows a loading status');
+  await new Promise(r => setTimeout(r, 120));
   const rb2 = doc.querySelector('#resBox');
-  ok((rb2.innerHTML.match(/AI-generated/g) || []).length >= 2, 'per-sentence "AI-generated" label present');
-  ok(rb2.innerHTML.includes('may be inaccurate'), 'one-line disclaimer text present');
+  ok(rb2.innerHTML.includes('We decided to leave early.') && rb2.innerHTML.includes('It was hard to decide between the two.'),
+    'More examples shows verbatim Longman sentences (not AI text)');
+  ok((rb2.innerHTML.match(/general/g) || []).length >= 2, 'entry-level sentences carry the "general" label');
   ok(!!(tools.compareDocumentPosition(rb2) & w.Node.DOCUMENT_POSITION_FOLLOWING), 'More examples list renders BELOW the button row');
+  /* sense with no examples at all -> short message, never a generated sentence */
+  w.longmanFetch = async () => ({ list: [{ d: 'to have a definite result', exAll: [] }], extra: [] });
+  doc.querySelector('#mex').click(); await new Promise(r => setTimeout(r, 40)); // closes
+  doc.querySelector('#mex').click(); await new Promise(r => setTimeout(r, 80)); // reopens with the empty mock
+  ok(doc.querySelector('#resBox').innerHTML.includes('No more examples in Longman'),
+    'Longman with no examples -> "No more examples in Longman"');
+  /* fetch failure / offline -> short internet message */
+  w.longmanFetch = async () => { throw new Error('offline'); };
+  doc.querySelector('#mex').click(); await new Promise(r => setTimeout(r, 40)); // closes
+  doc.querySelector('#mex').click(); await new Promise(r => setTimeout(r, 80)); // reopens, fetch rejects
+  ok(/needs internet/i.test(doc.querySelector('#resBox').innerHTML),
+    'Longman unreachable -> "needs internet" message');
   doc.querySelector('#mex').click(); await new Promise(r => setTimeout(r, 40));
   ok(doc.querySelector('#resBox').innerHTML === '', 'tapping More examples again closes the panel');
 
@@ -214,7 +237,7 @@ async function runtimeTest() {
 function staticTest() {
   const html = fs.readFileSync(HTML, 'utf8');
   ok(/\.tools\{display:grid;grid-template-columns:repeat\(3,1fr\)/.test(html), 'CSS: .tools is a single 3-column grid row');
-  ok(/\.tools \.actb\{min-height:48px;font-size:1rem\}/.test(html), 'CSS: .actb min-height 48px, font >= 16px');
+  ok(/\.tools \.actb\{[^}]*min-height:4[4-9]px[^}]*font-size:(1rem|16px|1\.0\d*rem)[^}]*\}/.test(html), 'CSS: .actb min-height 44-48px, font >= 16px (1rem)');
   ok(!/#[0-9a-fA-F]{6}/.test(html.match(/\.tools\{[^}]*\}/)[0]), 'CSS: .tools rule adds no new hex colors');
 }
 

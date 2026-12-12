@@ -148,6 +148,9 @@ function staticNoUndef() {
   // defined names from RAW text (function decls, const/let/var, classes, object methods)
   const defined = new Set();
   for (const m of main.matchAll(/\bfunction\s*\*?\s*([A-Za-z_$][\w$]*)/g)) defined.add(m[1]);
+  // named function parameters are defined inside their function (e.g. onStatus, gotFam)
+  for (const m of main.matchAll(/\bfunction\s*\*?\s*[A-Za-z_$][\w$]*\s*\(([^)]*)\)/g))
+    m[1].split(',').forEach(p => { const n = p.trim().replace(/=.*/, '').trim(); if (/^[A-Za-z_$][\w$]*$/.test(n)) defined.add(n); });
   for (const m of main.matchAll(/\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=/g)) defined.add(m[1]);
   for (const m of main.matchAll(/\bclass\s+([A-Za-z_$][\w$]*)/g)) defined.add(m[1]);
   for (const m of main.matchAll(/\b([A-Za-z_$][\w$]*)\s*:\s*(?:function|\()/g)) defined.add(m[1]);
@@ -166,7 +169,7 @@ function staticNoUndef() {
     'debugger case default break continue finally throw static get set async').split(' '));
   const builtin = new Set(('window document localStorage sessionStorage console setTimeout setInterval ' +
     'clearTimeout clearInterval requestAnimationFrame cancelAnimationFrame fetch alert confirm prompt ' +
-    'open close getComputedStyle navigator location history Date JSON Math Object Array String Number ' +
+    'open close scrollTo getComputedStyle navigator location history Date JSON Math Object Array String Number ' +
     'Boolean RegExp Error TypeError RangeError InternalError Promise Set Map WeakMap WeakSet Symbol ' +
     'Proxy Reflect Intl parseInt parseFloat isNaN isFinite encodeURIComponent decodeURIComponent ' +
     'structuredClone crypto performance Audio Image Blob URL URLSearchParams FormData CustomEvent Event ' +

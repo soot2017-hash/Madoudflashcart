@@ -40,7 +40,7 @@ label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 4px}
 .btn:disabled{opacity:.5}
 .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .row>*{flex:1}
-.ib{width:46px;height:46px;border:0;background:var(--sf);border-radius:12px;font-size:1.1rem;cursor:pointer;color:var(--tx);flex:none}
+.ib{width:44px;height:44px;border:0;background:var(--sf);border-radius:12px;font-size:1.1rem;cursor:pointer;color:var(--tx);flex:none}
 .hint{font-size:.82rem;color:var(--mut);margin-top:8px}
 .gform{background:linear-gradient(135deg,#eef0fa,#e3e7f9);border:1.5px dashed #3f51b5;color:#2c3a8c;border-radius:12px;padding:10px 14px;margin-top:10px;font-family:ui-monospace,Consolas,monospace;font-weight:700;letter-spacing:.02em;font-size:.95rem;overflow-wrap:anywhere}
 .gtable{width:100%;border-collapse:separate;border-spacing:0;margin-top:10px;font-size:.9rem;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(63,81,181,.14)}
@@ -92,7 +92,7 @@ label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 4px}
 .wi b{direction:ltr}
 .it{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--bd)}
 .it:last-child{border:0}
-.it .t{flex:1;min-height:52px;cursor:pointer;padding:4px 0}
+.it .t{flex:1;min-width:0;min-height:52px;cursor:pointer;padding:4px 0}
 .it b{direction:ltr;display:block}
 .it small{color:var(--mut);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #dock{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));z-index:5}
@@ -142,7 +142,9 @@ label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 4px}
 .tr{direction:rtl;text-align:right;color:var(--ok);font-size:.9rem;margin-top:2px}
 /* FSRS: vertical rating bar on the left of the card */
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.tools .actb{min-height:48px;font-size:1rem}
+.tools .actb{min-height:48px;font-size:1rem;white-space:nowrap}
+.stools{display:flex;gap:8px;margin-top:8px}
+.stool{min-height:44px;min-width:64px;padding:6px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--ac);font:inherit;font-size:.85rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .ailbl{display:inline-block;font-size:.62rem;border:1px solid var(--bd);border-radius:8px;padding:1px 6px;color:var(--mut);margin-top:4px}
 #fc.hasbar{display:grid;grid-template-columns:48px 1fr;gap:2px;align-items:start}
 #fc.hasbar>*:not(.rbar){grid-column:2}
@@ -342,7 +344,7 @@ function commitBar(c){
  if(sessRated[c.id]!==undefined||barPick==null)return;
  const q=QMAP[barPick]||3;barPick=null;
  applySM2(c,q);sessRated[c.id]=q;fsrsReview(c,q);
- toast('Saved ✓ · '+(c.reps||0)+(q<2?' (again)':' reviews'),2200);
+ toast('Saved ✓ · '+(c.reps||0)+(q<2?' (again)':(c.reps===1?' review':' reviews')),2200);
 }
 function leaveCard(c){ /* رفتن به کارت بعدی: نمره‌ی انتخاب‌شده ثبت می‌شود؛ بدون انتخاب = مرور بی‌نمره */
  if(!flip||sessRated[c.id]!==undefined)return;
@@ -432,7 +434,7 @@ function load(){
 
 const group=ss=>{const m={};ss.forEach((s,i)=>{const p=npos(s.pos);(m[p]=m[p]||[]).push({s,i})});return POS.map(x=>x[0]).filter(p=>m[p]).map(p=>[p,m[p]])};
 
-const summ=c=>c.senses.length+' sense'+(c.senses.length===1?'':'s')+' · '+group(c.senses).map(g=>fa(g[0])).join(', ');
+const summ=c=>{const labs=group(c.senses).map(g=>fa(g[0])).filter(l=>l&&l!=='other');return c.senses.length+' sense'+(c.senses.length===1?'':'s')+(labs.length?' · '+labs.join(', '):'')};
 const hasFa=c=>(c.senses||[]).some(s=>s.p&&s.p.trim());
 const JUNKW=new Set('onfang orped doughty peery bield betell bespeak balbucinate balbutiate beclothe becourage beghast belimp belock bergh beshield betide betime betoken betone bewield busk cack coact consentaneous consentient conduce contraindicate controvert cooccur descry doff dob duppy eclecticist educe enounce environs toom ween whelm withcall wont yark upgrow unstay unuseful unexplicit unheed unfaked worthly subsequentness subsequence umbworld underprop derestrict disconfirm disprefer weighbridge bone-idle blood-minded stut'.split(' '));
 const cleanTags=a=>{const out=[],seen=new Set();(a||[]).forEach(x=>{String(x==null?'':x).split(/[,،]/).forEach(y=>{y=y.trim();if(!y)return;const lo=y.toLowerCase();if(seen.has(lo)||JUNKW.has(lo))return;seen.add(lo);out.push(y)})});return out};
@@ -738,7 +740,7 @@ const setUnsyn=v=>{try{localStorage.setItem('fc_showunsyn',v?'1':'0')}catch(e){}
    HTTP 200; ldoceonline.com/thesaurus/* returns 404 (format unusable);
    Wiktionary always resolves. Opens via the same mechanism as other links. */
 const thesUrl=w=>'https://dictionary.cambridge.org/thesaurus/'+encodeURIComponent(String(norm(w)||'').toLowerCase());
-const senseTools=(w,d)=>'<div class="stools"><a class="stool" href="'+gTrUrl(d||'')+'" target="_blank" rel="noopener" style="min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center">Translate</a><a class="stool" href="'+thesUrl(w)+'" target="_blank" rel="noopener" style="min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center">Thesaurus</a></div>';
+const senseTools=(w,d)=>'<div class="stools"><a class="stool" href="'+gTrUrl(d||'')+'" target="_blank" rel="noopener noreferrer" aria-label="Translate this meaning in Google Translate">Translate</a><a class="stool" href="'+thesUrl(w)+'" target="_blank" rel="noopener noreferrer" aria-label="Open the Cambridge Thesaurus for this word">Thesaurus</a></div>';
 
 async function freeDict(w){
  const j=await fetchJSON('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w));
@@ -1135,8 +1137,9 @@ function longmanDom(doc,hwd){
     if(dd){const d=norm(dd.textContent);if(d)defs.push({d,el:sb})}
    });
    defs.forEach(({d,el})=>{
-    let e='';
-    el.querySelectorAll('.EXAMPLE').forEach(x=>{if(!e)e=norm(x.textContent)});
+    const exAll=[];
+    el.querySelectorAll('.EXAMPLE').forEach(x=>{const t=norm(x.textContent);if(t&&!exAll.includes(t))exAll.push(t)});
+    let e=exAll[0]||'';
     const prep=[];
     sg.querySelectorAll('.PROPFORMPREP').forEach(x=>pushL(prep,x.textContent));
     el.querySelectorAll('.PROPFORM').forEach(x=>pushL(prep,x.textContent));
@@ -1176,6 +1179,11 @@ function longmanDom(doc,hwd){
    });
   }
  });
+ const extras=[];
+ doc.querySelectorAll('.ldoceEntry .EXAMPLE').forEach(x=>{
+  if(!x.closest('.Sense')&&!x.closest('.Subsense')){const t=norm(x.textContent);if(t&&!extras.includes(t))extras.push(t)}
+ });
+ res.extra=extras;
  const seen=new Set();
  res.list=res.list.filter(s=>!seen.has(s.d)&&seen.add(s.d));
  return res;
@@ -1211,6 +1219,17 @@ async function longmanFetch(w){
  }
  if(c)return c;
  throw 0;
+}
+/* More examples for the card back: ONLY verbatim Longman sentences of this entry,
+   fetched at runtime through the same Longman path the app already uses
+   (direct fetch + CORS mirrors, cached in localStorage). Never stored in packs,
+   never model-generated. group: per-sense other examples; general: entry-level
+   corpus/collocation sentences (labeled "general"). */
+async function longmanMoreEx(w){
+ const r=await longmanFetch(w);
+ const fresh=r&&Array.isArray(r.list)&&r.list.length&&r.list.some(s=>Array.isArray(s.exAll));
+ if(!fresh){const e=new Error('stale-cache');throw e}
+ return r;
 }
 async function cambridgeFetch(w){
  const url='https://dictionary.cambridge.org/dictionary/english/'+encodeURIComponent(norm(w).toLowerCase().replace(/\s+/g,'-'));
@@ -1407,14 +1426,14 @@ async function reworkCard(id){
  save();toast('Meanings rewritten from '+r.used+' ✓',3200);
  if(tb==='study')study();
 }
-const revName=r=>r===0?'Not reviewed':r+' reviews';
+const revName=r=>r===0?'Not reviewed':r+(r===1?' review':' reviews');
 const grp=k=>{
  if(k===0)return {title:'All words',cs:pcards().slice().sort((a,b)=>a.t-b.t)};
  if(k>=1000){const r=k-1000;return {title:revName(r),cs:pcards().filter(c=>(c.reps||0)===r)}}
  const d=days().find(x=>x.n===k);return d?{title:dayName(k),cs:d.cs}:null;
 };
 const chipHTML=g=>'<span class="chip" style="color:'+pcol(g[0])+';border-color:'+pcol(g[0])+'">'+fa(g[0])+' · '+g[1].length+'</span>';
-function wordRows(k,cs){return cs.map((c,i)=>'<button class="wi" data-s="'+k+':'+i+'"><span><b>'+esc(c.w)+'</b> <span class="mut">'+esc(summ(c))+'</span></span><span class="mut">'+(c.reps||0)+' reviews</span></button>').join('')}
+function wordRows(k,cs){return cs.map((c,i)=>'<button class="wi" data-s="'+k+':'+i+'"><span><b>'+esc(c.w)+'</b> <span class="mut">'+esc(summ(c))+'</span></span><span class="mut">'+(c.reps||0)+(c.reps===1?' review':' reviews')+'</span></button>').join('')}
 
 function studyHome(v){
  let dueCards=pcards().filter(isDue);
@@ -1497,11 +1516,11 @@ function studyInner(){
 
  const showBar=flip&&!rated&&!fHide()&&!!fsrsLib()&&!!c.rv&&(isDue(c)||fsrsDue(c));
  barPick=(barPick&&barPickOwner===c.id)?barPick:null;
- v.innerHTML='<div class="row" style="margin:0 0 8px;align-items:center"><button class="ib" id="bk" aria-label="Back">←</button><div style="flex:1;text-align:center"><b>'+esc(g2.title)+'</b><div class="mut" style="font-size:.75rem">'+(idx+1)+' of '+cs.length+' · '+(c.reps||0)+' reviews</div></div><button class="btn" id="jp" style="min-height:40px;padding:2px 12px;flex:none">List ▾</button></div>'+
+ v.innerHTML='<div class="row" style="margin:0 0 8px;align-items:center"><button class="ib" id="bk" aria-label="Back">←</button><div style="flex:1;text-align:center"><b>'+esc(g2.title)+'</b><div class="mut" style="font-size:.75rem">'+(idx+1)+' of '+cs.length+' · '+(c.reps||0)+(c.reps===1?' review':' reviews')+'</div></div><button class="btn" id="jp" style="min-height:40px;padding:2px 12px;flex:none">List ▾</button></div>'+
  '<div class="box fc '+(flip?'top':'')+' '+(showBar?'hasbar':'')+'" id="fc">'+(showBar?rbarHTML(c):'')+'<div class="wrow"><span class="w">'+esc(c.w)+'</span><button class="spk" id="sp1" aria-label="Pronounce">'+SPKICON+'</button><span class="ipa">'+esc(c.ipa||'')+'</span></div>'+(isDue(c)&&!rated?'<span class="badge" style="background:color-mix(in srgb,var(--bad) 15%,var(--card));color:var(--bad)">Due</span>':'')+
  (flip?gh(c.senses,false,c.w)
   +((c.fam&&c.fam.length)?'<div id="famSec">'+famHTML(c)+'</div>':'') /* Word family: permanent section, hidden entirely when the card has no family data */
-  +'<div class="tools"><button class="btn actb" id="mex">More examples</button><button class="btn actb" id="noteB">Note</button><button class="btn actb" id="rwc">Rewrite</button></div>'
+  +'<div class="tools"><button class="btn actb" id="mex">Examples</button><button class="btn actb" id="noteB">Note</button><button class="btn actb" id="rwc">Rewrite</button></div>'
   +'<div id="resBox"></div>'
   :'<div class="chips">'+group(c.senses).map(chipHTML).join('')+'</div><div class="mut" style="margin-top:16px">Tap to see meanings</div>')+'</div>';
 
@@ -1535,11 +1554,22 @@ function studyInner(){
   const box=$('#resBox');if(!box)return;
   if(!resTab){box.innerHTML='';return}
   if(resTab==='xex'){
-   const x=c.xex||[];
-   box.innerHTML='<div class="pg" style="--c:#6d8bc4;margin-top:10px"><div class="ph"><b>More examples</b><span class="cnt">'+x.length+'</span></div>'
-    +(x.length?'<div class="hint" style="margin:2px 10px 6px">These examples are model-generated (AI) and may be inaccurate.</div>':'')
-    +x.map(x=>'<div class="sb"><div class="ex">'+esc(x.e)+'</div><span class="ailbl">AI-generated</span></div>').join('')
-    +(x.length?'':'<div class="sb"><span class="mut">Making more examples…</span></div>')+'</div>';
+   /* Longman-only, verbatim, grouped per sense; general = entry-level corpus/collocation sentences */
+   const md=(mexData&&mexData.id===c.id)?mexData:null;
+   const me=(mexErr&&mexErr.id===c.id)?mexErr:null;
+   let inner='';
+   if(md){
+    const gs=md.groups.filter(g=>g.ex.length);
+    if(gs.length||md.general.length){
+     inner=gs.map(g=>'<div class="ph" style="text-align:left"><b>'+(g.n+1)+'.</b> <span class="mut">'+esc(String(g.d||'').slice(0,80))+'</span></div>'
+      +g.ex.map(x=>'<div class="sb"><div class="ex">'+esc(x)+'</div></div>').join('')).join('')
+     +(md.general.length?'<div class="ph" style="text-align:left"><b>General</b> <span class="mut">(entry-level Longman sentences)</span></div>'
+       +md.general.map(x=>'<div class="sb"><div class="ex">'+esc(x)+'</div><span class="mut">general</span></div>').join(''):'');
+    }else inner='<div class="sb"><span class="mut">No more examples in Longman</span></div>';
+   }else if(me){
+    inner='<div class="sb"><span class="mut">'+esc(me.msg)+'</span></div>';
+   }else inner='<div class="sb"><span class="mut">Loading Longman examples…</span></div>';
+   box.innerHTML='<div class="pg" style="--c:#6d8bc4;margin-top:10px"><div class="ph"><b>More examples</b><span class="cnt">Longman</span></div>'+inner+'</div>';
   }else if(resTab==='note'){
    box.innerHTML='<div class="pg" style="--c:#7986cb;margin-top:10px"><div class="ph"><b>Note</b></div>'
     +(c.note?'<div class="sb"><div class="df">'+esc(c.note)+'</div></div>':'')
@@ -1555,17 +1585,24 @@ function studyInner(){
  if($('#rwc'))$('#rwc').onclick=e=>{e.stopPropagation();if(resTab==='rw'){resTab=null;renderRes();return}resTab='rw';renderRes();reworkCard(c.id)};
  if($('#mex'))$('#mex').onclick=async e=>{e.stopPropagation();
   if(resTab==='xex'){resTab=null;renderRes();return} /* same button closes */
-  resTab='xex';renderRes();
-  if(!(c.xex||[]).length){
-   try{const n=await genMoreEx(c);save();if(resTabOwner===c.id&&resTab==='xex')renderRes();toast(n+' new examples added ✓',3000)}
-   catch(err){const m=String((err&&err.message)||'');const dup=m==='dup';const off=m==='ai-off';const down=m==='empty'||/^HTTP/.test(m);if(resTabOwner===c.id){resTab=null;renderRes()}toast(off?'AI extras are turned off — enable them when asked':dup?'A duplicate example was generated — try again':down?'More examples are unavailable right now — try again later':'Internet needed for more examples',3000)}
+  resTab='xex';mexData=null;mexErr=null;renderRes();
+  try{
+   const r=await longmanMoreEx(c.w);
+   const stored=c.senses.map(sg=>norm(sg.e||''));
+   const groups=r.list.map((s,i)=>({n:i,d:s.d,ex:(s.exAll||[]).filter(x=>!stored.includes(x))}));
+   const general=(r.extra||[]).filter(x=>!stored.includes(x));
+   mexData={id:c.id,groups,general};
+   if(resTabOwner===c.id&&resTab==='xex')renderRes();
+  }catch(err){
+   mexErr={id:c.id,msg:(navigator.onLine===false)?'Needs internet — examples come from Longman':'Could not reach Longman — needs internet'};
+   if(resTabOwner===c.id&&resTab==='xex')renderRes();
   }
  };
  if($('#noteB'))$('#noteB').onclick=e=>{e.stopPropagation();resTab=(resTab==='note'?null:'note');renderRes()};
  document.querySelectorAll('[data-fm]').forEach(b=>b.onclick=e=>{e.stopPropagation();famMake(c,+b.dataset.fm)});
  if($('#ffind'))$('#ffind').onclick=()=>famFind(c);
  $('#jp').onclick=()=>{
-  sheet('<h3 style="margin-top:0">'+esc(g2.title)+'</h3>'+cs.map((x,i)=>'<button class="wi" data-j="'+i+'"><b>'+esc(x.w)+'</b><span class="mut">'+(i===idx?'● ':'')+(x.reps||0)+' reviews</span></button>').join('')+'<div class="row"><button class="btn" id="cl">Close</button></div>');
+  sheet('<h3 style="margin-top:0">'+esc(g2.title)+'</h3>'+cs.map((x,i)=>'<button class="wi" data-j="'+i+'"><b>'+esc(x.w)+'</b><span class="mut">'+(i===idx?'● ':'')+(x.reps||0)+(x.reps===1?' review':' reviews')+'</span></button>').join('')+'<div class="row"><button class="btn" id="cl">Close</button></div>');
   $('#cl').onclick=close;
   document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{leaveCard(c);barPickOwner=null;idx=+b.dataset.j;flip=false;close();study();scrollTo(0,0)});
  };
@@ -1919,7 +1956,7 @@ function list(){
  else if(listTab==='due')pool=pool.filter(isDue);
  const ratedN=cards.filter(rated5).length;
  const tabCount=id=>id==='all'?cards.length:id==='r1'?cards.filter(c=>(c.reps||0)===1).length:id==='r2'?cards.filter(c=>(c.reps||0)===2).length:id==='r3p'?cards.filter(c=>(c.reps||0)>=3).length:id==='prio'?ratedN:cards.filter(isDue).length;
- const rowHtml=(c,withGoto)=>'<div class="it" data-q="'+esc((c.w+' '+c.ipa+' '+c.senses.map(s=>[s.d,s.e,s.p,(s.syn||[]).join(' '),(s.ant||[]).join(' ')].join(' ')).join(' ')).toLowerCase())+'"><div class="t" data-e="'+c.id+'"><b>'+esc(c.w)+'</b><small dir="ltr">'+esc(summ(c)+' \u00b7 '+(c.reps||0)+' reviews')+(isDue(c)?' \u00b7 Due':'')+((!fHide()&&fsrsLib()&&c.rv)?(dl=>dl!=null?(' \u00b7 '+(dl<=0?'Due today':'due in '+dl+' days')):'')(fsrsDaysLeft(c)):'')+((listTab==='prio'&&rated5(c))?' \u00b7 <b dir="ltr">'+esc(gotoLabel(c.d0))+'</b>':'')+'</small></div>'+(withGoto?'<button class="ib" data-gto="'+c.id+'" aria-label="Go to" title="Go to" style="min-width:46px;min-height:46px;font-size:1rem">\u25b8</button>':'')+'<button class="ib" data-e="'+c.id+'" aria-label="Edit">\u270e</button><button class="ib" data-s="'+c.id+'" aria-label="Share">\u2197</button><button class="ib" data-del="'+c.id+'" aria-label="Delete">\u2715</button></div>';
+ const rowHtml=(c,withGoto)=>'<div class="it" data-q="'+esc((c.w+' '+c.ipa+' '+c.senses.map(s=>[s.d,s.e,s.p,(s.syn||[]).join(' '),(s.ant||[]).join(' ')].join(' ')).join(' ')).toLowerCase())+'"><div class="t" data-e="'+c.id+'"><b>'+esc(c.w)+'</b><small dir="ltr">'+esc(summ(c)+' \u00b7 '+(c.reps||0)+(c.reps===1?' review':' reviews'))+(isDue(c)?' \u00b7 Due':'')+((!fHide()&&fsrsLib()&&c.rv)?(dl=>dl!=null?(' \u00b7 '+(dl<=0?'Due today':'due in '+dl+' days')):'')(fsrsDaysLeft(c)):'')+((listTab==='prio'&&rated5(c))?' \u00b7 <b dir="ltr">'+esc(gotoLabel(c.d0))+'</b>':'')+'</small></div>'+(withGoto?'<button class="ib" data-gto="'+c.id+'" aria-label="Go to" title="Go to" style="min-width:46px;min-height:46px;font-size:1rem">\u25b8</button>':'')+'<button class="ib" data-e="'+c.id+'" aria-label="Edit">\u270e</button><button class="ib" data-s="'+c.id+'" aria-label="Share">\u2197</button><button class="ib" data-del="'+c.id+'" aria-label="Delete">\u2715</button></div>';
  const emptyHtml='<div style="padding:12px 0;text-align:center;color:var(--mut)">Empty</div>';
  let body='';
  if(listTab==='prio'){
@@ -2122,38 +2159,6 @@ function syncSheet(){
 }
 /* --- end cloud sync --- */
 
-/* --- more examples via free LLM (v1.26) --- */
-const xexHTML=c=>{
- const x=c.xex||[];
- if(!x.length)return '';
- return '<div class="pg" style="--c:#6d8bc4;margin-top:14px"><div class="ph"><b>More examples</b><span class="cnt">'+x.length+'</span></div>'+x.map(x=>'<div class="sb"><div class="ex">'+esc(x.e)+'</div></div>').join('')+'</div>';
-};
-async function genMoreEx(c){
- const defs=c.senses.slice(0,3).map((sg,k)=>(k+1)+'. '+(sg.d||'')).join('\n');
- const n=Math.min(3,c.senses.length);
- const exOld=[];c.senses.forEach(sg=>{if(sg.e)exOld.push(sg.e)});(c.xex||[]).forEach(x=>{if(x&&x.e)exOld.push(x.e)});
- const have=exOld.length?'\nExamples that ALREADY exist for this word (do NOT repeat or slightly rephrase any of them):\n'+exOld.map((x,k)=>(k+1)+'. '+x).join('\n'):'';
- const prompt='Word: "'+c.w+'"'+(c.ipa?' '+c.ipa:'')+'\nMeanings:\n'+defs+have+'\nWrite 2 NEW short natural English example sentences for EACH meaning number above ('+(2*n)+' sentences total). Every sentence must be different from all existing examples.\nReturn ONLY a JSON array (no markdown fences, no other text) of objects: {"e":"English sentence","p":"Persian translation of that sentence"}';
- const txt=await freeLLM(prompt,1600);
- const added=[];
- try{const arr=JSON.parse(String(txt).replace(/^```(json)?/,'').replace(/```$/,'').trim());
-  (Array.isArray(arr)?arr:[]).forEach(x=>{if(x&&norm(x.e)&&!isFa(x.e)&&String(x.e).length>8)added.push({e:norm(x.e),p:norm(x.p||'')})});
- }catch(e){
-  txt.split('\n').map(x=>x.trim()).filter(Boolean).forEach(ln=>{
-   const pp=ln.split('|').map(x=>x.trim());
-   if(pp.length&&/^\d+\s*[).\-]?$/.test(pp[0]))pp.shift();
-   if(pp.length>=2&&pp[0]&&!isFa(pp[0])&&pp[0].length>8)added.push({e:pp[0],p:pp.slice(1).join(' ').trim()});
-  });
- }
- const exSig=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
- const haveS=exOld.map(exSig);
- const seenNew=new Set();
- const uniq=added.filter(x=>{const s0=exSig(x.e);if(!s0||seenNew.has(s0))return false;seenNew.add(s0);return !haveS.some(h=>h===s0||(h.length>12&&s0.length>12&&(s0.indexOf(h)===0||h.indexOf(s0)===0)))});
- if(!uniq.length)throw new Error('dup');
- c.xex=(c.xex||[]).concat(uniq);
- return uniq.length;
-}
-/* --- end more examples --- */
 
 const APPVER='1.42.3'; /* app version shown in the study footer and the error report */
 let SWVER=''; /* service worker VER: single source of truth for the cache stamp */
