@@ -94,7 +94,7 @@ check(!defaultHTML.includes('Synonyms:'), 'default: no Synonyms rows rendered (a
 check(!defaultHTML.includes('Antonyms:'), 'default: no Antonyms rows rendered');
 check(!defaultHTML.includes('(unverified)'), 'default: no (unverified) label');
 check((defaultHTML.match(/class="stool"/g) || []).length >= 10, 'Translate+Thesaurus buttons on all 5 cards (>=10 senses)');
-check(defaultHTML.includes('min-height:44px'), '44px tap target on tool buttons');
+check(/\.stool\{[^}]*min-height:4[4-9]px/.test(html) && (defaultHTML.match(/class="stool"/g) || []).length >= 10, '44px tap target on tool buttons (.stool CSS + rendered)');
 check(defaultHTML.includes('dictionary.cambridge.org/thesaurus/'), 'Cambridge thesaurus URL used');
 
 // 2. setting reveals unverified, still no data change

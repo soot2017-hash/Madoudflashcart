@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: card UI fixes (fc-v65)</title>
+<style>
+ :root{--bg:#faf3e7;--card:#ffffff;--btn:#f1ecdd;--tx:#23222c;--mut:#6b6a58;--ac:#3f51b5;--acx:#fff;--bd:#e6dfc9;--sf:#e6effb}
+ .dark{--bg:#161a2e;--card:#1f2540;--btn:#2c3457;--tx:#eeeff7;--mut:#9aa0c0;--ac:#7986cb;--acx:#10142a;--bd:#3a4370;--sf:#24335e}
+ body{font-family:system-ui,sans-serif;background:#e8e2d5;margin:0;padding:16px;color:#23222c}
+ h1{font-size:1.05rem;margin:8px 0} h2{font-size:.92rem;margin:20px 0 6px}
+ .phone{background:var(--bg);max-width:390px;border:1px solid #ccc;border-radius:14px;padding:12px;color:var(--tx);margin-bottom:8px}
+ .fc{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+ .w{font-size:1.4rem;font-weight:800} .ipa{color:var(--mut);font-size:.85rem}
+ .pg{border-left:4px solid var(--ac);padding-left:8px;margin:8px 0}
+ .ph{font-weight:700} .cnt{color:var(--mut);font-weight:400;font-size:.75rem;margin-left:6px}
+ .sb{background:var(--sf);border-radius:10px;padding:8px;margin:6px 0}
+ .ex{font-style:italic} .mut{color:var(--mut)}
+ .famw{display:flex;align-items:center;gap:8px;padding:4px 0}
+ .famw b{color:var(--ac)}
+ .fplus{width:44px;height:44px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--ac);font-size:1.1rem;flex:none}
+ /* the two tool buttons — separate, spaced, 44px */
+ .stools{display:flex;gap:8px;margin-top:8px}
+ .stool{min-height:44px;min-width:64px;padding:6px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--ac);
+        font:inherit;font-size:.85rem;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+ /* the three action buttons — identical, one row */
+ .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+ .tools .actb{min-height:48px;font-size:1rem;white-space:nowrap}
+ .actb{border:1px solid var(--bd);border-radius:12px;background:var(--btn);color:var(--tx);font:inherit;padding:8px 6px}
+ /* cards list rows */
+ .it{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--bd)}
+ .it .t{flex:1;min-width:0;min-height:52px;padding:4px 0}
+ .it b{display:block} .it small{color:var(--mut);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .ib{width:44px;height:44px;border:0;background:var(--sf);border-radius:12px;font-size:1.1rem;color:var(--tx);flex:none}
+ .note{font-size:.78rem;color:#555;max-width:390px}
+ code{background:#eef;padding:1px 4px;border-radius:4px}
+</style>
+</head>
+<body>
+<h1>Preview — card UI fixes (fc-v65)</h1>
+<p class="note">Static mockup only (lives outside <code>app/</code>, not deployed). Shows: separate Translate/Thesaurus buttons per sense, More examples from Longman (verbatim + "general"), three identical one-line action buttons, "1 review" pluralization, Cards rows fitting 360px.</p>
+
+<h2>Card back — light</h2>
+<div class="phone">
+ <div class="fc">
+  <div class="w">commuter</div> <span class="ipa">/k&#601;&#712;mju&#720;t&#601;/</span>
+  <div class="pg"><div class="ph">1. <span class="cnt">noun</span></div>
+   <div class="sb">someone who travels to work every day by train, car etc.
+    <div class="ex" style="margin-top:4px">The train was packed with commuters.</div>
+    <div class="stools">
+     <a class="stool" href="https://translate.google.com/?sl=en&amp;tl=fa&amp;text=someone%20who%20travels%20to%20work%20every%20day%20by%20train%2C%20car%20etc.&amp;op=translate" rel="noopener noreferrer" aria-label="Translate this meaning in Google Translate">Translate</a>
+     <a class="stool" href="https://dictionary.cambridge.org/thesaurus/commuter" rel="noopener noreferrer" aria-label="Open the Cambridge Thesaurus for this word">Thesaurus</a>
+    </div>
+   </div>
+  </div>
+  <div class="pg"><div class="ph">2. <span class="cnt">adjective</span></div>
+   <div class="sb">used about a train, road etc. used by people travelling to work
+    <div class="stools">
+     <a class="stool" href="https://translate.google.com/?sl=en&amp;tl=fa&amp;text=used%20about%20a%20train%2C%20road%20etc.%20used%20by%20people%20travelling%20to%20work&amp;op=translate" rel="noopener noreferrer" aria-label="Translate this meaning in Google Translate">Translate</a>
+     <a class="stool" href="https://dictionary.cambridge.org/thesaurus/commuter" rel="noopener noreferrer" aria-label="Open the Cambridge Thesaurus for this word">Thesaurus</a>
+    </div>
+   </div>
+  </div>
+  <div class="pg"><div class="ph">Word family</div>
+   <div class="famw"><b>commute</b><span class="mut">verb</span><button class="fplus">+</button></div>
+   <div class="famw"><b>commutation</b><span class="mut">noun</span><button class="fplus">&#10003;</button></div>
+  </div>
+  <div class="tools">
+   <button class="actb">Examples</button>
+   <button class="actb">Note</button>
+   <button class="actb">Rewrite</button>
+  </div>
+  <div class="pg" style="margin-top:10px"><div class="ph">More examples <span class="cnt">Longman</span></div>
+   <div class="sb"><b>1.</b> <span class="mut">someone who travels to work every day by train, car etc.</span></div>
+   <div class="sb"><div class="ex">Most commuters use the 7.30 train.</div></div>
+   <div class="sb"><div class="ex">Commuters faced long delays this morning.</div></div>
+   <div class="sb"><div class="ex">He commutes from Oxford to London every day.</div></div>
+   <div class="sb"><b>General</b> <span class="mut">(entry-level Longman sentences)</span></div>
+   <div class="sb"><div class="ex">a commuter bus</div><span class="mut">general</span></div>
+   <div class="sb"><div class="ex">No more examples in Longman</div></div>
+   <div class="sb"><span class="mut">Could not reach Longman — needs internet</span></div>
+  </div>
+ </div>
+</div>
+
+<h2>Card back — dark</h2>
+<div class="phone dark">
+ <div class="fc">
+  <div class="w">commuter</div> <span class="ipa">/k&#601;&#712;mju&#720;t&#601;/</span>
+  <div class="pg"><div class="ph">1. <span class="cnt">noun</span></div>
+   <div class="sb">someone who travels to work every day by train, car etc.
+    <div class="stools">
+     <a class="stool" href="#" rel="noopener noreferrer">Translate</a>
+     <a class="stool" href="#" rel="noopener noreferrer">Thesaurus</a>
+    </div>
+   </div>
+  </div>
+  <div class="tools">
+   <button class="actb">Examples</button>
+   <button class="actb">Note</button>
+   <button class="actb">Rewrite</button>
+  </div>
+ </div>
+</div>
+
+<h2>Cards list — light (rows fit 360px, "1 review")</h2>
+<div class="phone">
+ <div class="it">
+  <div class="t"><b>commuter</b><small>noun · 1 review · Due</small></div>
+  <button class="ib" aria-label="Edit">&#9998;</button><button class="ib" aria-label="Share">&#8599;</button><button class="ib" aria-label="Delete">&#10005;</button>
+ </div>
+ <div class="it">
+  <div class="t"><b>point out sth / point sth out</b><small>phrasal verb · 2 reviews</small></div>
+  <button class="ib" aria-label="Edit">&#9998;</button><button class="ib" aria-label="Share">&#8599;</button><button class="ib" aria-label="Delete">&#10005;</button>
+ </div>
+ <div class="it">
+  <div class="t"><b>reliability</b><small>noun · 3 reviews</small></div>
+  <button class="ib" aria-label="Edit">&#9998;</button><button class="ib" aria-label="Share">&#8599;</button><button class="ib" aria-label="Delete">&#10005;</button>
+ </div>
+</div>
+
+<h2>Cards list — dark</h2>
+<div class="phone dark">
+ <div class="it">
+  <div class="t"><b>commuter</b><small>noun · 1 review · Due</small></div>
+  <button class="ib" aria-label="Edit">&#9998;</button><button class="ib" aria-label="Share">&#8599;</button><button class="ib" aria-label="Delete">&#10005;</button>
+ </div>
+ <div class="it">
+  <div class="t"><b>point out sth / point sth out</b><small>phrasal verb · 2 reviews</small></div>
+  <button class="ib" aria-label="Edit">&#9998;</button><button class="ib" aria-label="Share">&#8599;</button><button class="ib" aria-label="Delete">&#10005;</button>
+ </div>
+</div>
+</body>
+</html>
