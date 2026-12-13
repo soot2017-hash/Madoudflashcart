@@ -8,8 +8,8 @@
  *       results container comes AFTER the button row (compareDocumentPosition),
  *       Note panel opens below buttons and saves an English note,
  *       More examples panel: Longman-only verbatim sentences (per-sense groups),
- *       "general" label for entry-level sentences, empty -> "No more examples in Longman",
- *       fetch failure -> "needs internet" message,
+ *       "general" label for entry-level sentences, empty -> "No more examples in the dictionary",
+ *       fetch failure -> honest "access may be blocked" message (fc-v68),
  *       "+" (famMake) creates exactly one card and never duplicates (patched askChain),
  *       offline famMake changes nothing,
  *       POS badge: "other" hidden, count singular fixed ("1 meaning"),
@@ -161,7 +161,7 @@ async function runtimeTest() {
   };
   doc.querySelector('#mex').click(); await new Promise(r => setTimeout(r, 60));
   const rb = doc.querySelector('#resBox');
-  ok(rb.innerHTML.includes('Loading Longman examples'), 'empty More examples panel shows a loading status');
+  ok(rb.innerHTML.includes('Loading examples'), 'empty More examples panel shows a loading status');
   await new Promise(r => setTimeout(r, 120));
   const rb2 = doc.querySelector('#resBox');
   ok(rb2.innerHTML.includes('We decided to leave early.') && rb2.innerHTML.includes('It was hard to decide between the two.'),
@@ -172,14 +172,14 @@ async function runtimeTest() {
   w.longmanFetch = async () => ({ list: [{ d: 'to have a definite result', exAll: [] }], extra: [] });
   doc.querySelector('#mex').click(); await new Promise(r => setTimeout(r, 40)); // closes
   doc.querySelector('#mex').click(); await new Promise(r => setTimeout(r, 80)); // reopens with the empty mock
-  ok(doc.querySelector('#resBox').innerHTML.includes('No more examples in Longman'),
-    'Longman with no examples -> "No more examples in Longman"');
+  ok(doc.querySelector('#resBox').innerHTML.includes('No more examples in the dictionary'),
+    'Longman with no examples -> "No more examples in the dictionary"');
   /* fetch failure / offline -> short internet message */
   w.longmanFetch = async () => { throw new Error('offline'); };
   doc.querySelector('#mex').click(); await new Promise(r => setTimeout(r, 40)); // closes
   doc.querySelector('#mex').click(); await new Promise(r => setTimeout(r, 80)); // reopens, fetch rejects
-  ok(/needs internet/i.test(doc.querySelector('#resBox').innerHTML),
-    'Longman unreachable -> "needs internet" message');
+  ok(/access may be blocked/i.test(doc.querySelector('#resBox').innerHTML),
+    'dictionary unreachable while online -> honest "access may be blocked" message (not a fake offline claim)');
   doc.querySelector('#mex').click(); await new Promise(r => setTimeout(r, 40));
   ok(doc.querySelector('#resBox').innerHTML === '', 'tapping More examples again closes the panel');
 
