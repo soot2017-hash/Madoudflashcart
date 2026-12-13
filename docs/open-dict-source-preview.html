@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: open dictionary source (fc-v68)</title>
+<style>
+ :root{--bg:#faf3e7;--card:#ffffff;--btn:#f1ecdd;--tx:#23222c;--mut:#6b6a58;--ac:#3f51b5;--acx:#fff;--bd:#e6dfc9;--sf:#e6effb}
+ .dark{--bg:#161a2e;--card:#1f2540;--btn:#2c3457;--tx:#eeeff7;--mut:#9aa0c0;--ac:#7986cb;--acx:#10142a;--bd:#3a4370;--sf:#24335e}
+ body{font-family:system-ui,sans-serif;background:#e8e2d5;margin:0;padding:16px;color:#23222c}
+ h1{font-size:1.05rem;margin:8px 0} h2{font-size:.92rem;margin:20px 0 6px}
+ .phone{background:var(--bg);max-width:390px;border:1px solid #ccc;border-radius:14px;padding:12px;color:var(--tx);margin-bottom:8px}
+ .btn{display:block;width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--btn);color:var(--tx);font:inherit;text-align:left}
+ .note{font-size:.78rem;color:#555;max-width:390px}
+ code{background:#eef;padding:1px 4px;border-radius:4px}
+ .pg{border-left:4px solid #6d8bc4;padding:2px 0 2px 8px;margin-top:10px}
+ .ph{font-weight:700}
+ .cnt{font-weight:400;font-size:.75rem;color:var(--mut);margin-left:6px}
+ .mut{color:var(--mut)}
+ .sb{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px;margin:6px 0}
+ .ex{font-style:italic}
+ .old{color:#b3402f} .new{color:#2e7d32;font-weight:700}
+</style>
+</head>
+<body>
+<h1>Preview — open dictionary source (fc-v68)</h1>
+<p class="note">Static mockup only (lives outside <code>app/</code>, not deployed). Meanings/examples now come from the open-source project <code>free-dictionary-api</code> on GitHub (data: WordNet + Wiktionary) — no Longman scraping needed. Toggle light/dark with the button.</p>
+<button class="btn" onclick="document.querySelectorAll('.phone').forEach(p=>p.classList.toggle('dark'))">Toggle light/dark (all mockups)</button>
+
+<h2>Lookup chain (Get meanings)</h2>
+<div class="phone">
+ <div class="ph">Open dictionary (WordNet/Wiktionary) &rarr; Longman &rarr; Cambridge &rarr; WordWeb &rarr; Wiktionary &rarr; free dictionary</div>
+ <div class="note" style="margin-top:6px">The open dictionary answers in ~20-100 ms and works where ldoceonline is blocked. Everything is cached in the app's durable storage (IndexedDB).</div>
+</div>
+
+<h2>More examples panel</h2>
+<div class="phone">
+ <div class="pg"><div class="ph">More examples <span class="cnt">WordNet/Wiktionary (open)</span></div>
+  <div class="sb"><span class="mut">1.</span> accept that something is true or real</div>
+  <div class="sb"><span class="ex">I believe her story.</span></div>
+  <div class="sb"><span class="mut">2.</span> hold a religious faith</div>
+  <div class="sb"><span class="ex">She believes in God.</span></div>
+ </div>
+ <div class="note" style="margin-top:6px">If the open dictionary has no examples, verbatim Longman sentences are still tried as before (labeled "Longman").</div>
+</div>
+
+<h2>Honest error message (your report)</h2>
+<div class="phone">
+ <div class="sb"><span class="old">Before: "Could not reach Longman &mdash; needs internet"</span><br>
+ <span class="mut">(shown even when the phone was online &mdash; misleading)</span></div>
+ <div class="sb"><span class="new">After: "Could not reach the dictionary &mdash; access may be blocked"</span></div>
+</div>
+
+<h2>Synonyms/antonyms (Repair) &mdash; Longman first, open fallback</h2>
+<div class="phone">
+ <div class="note">Repair still prefers Longman's same-sense SYN/OPP box. When Longman is unreachable, same-sense candidates now come from the open dictionary &mdash; same POS, same replacement tests, recorded provenance. The academic-AI option stays opt-in and off by default.</div>
+</div>
+</body>
+</html>

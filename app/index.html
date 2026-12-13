@@ -898,7 +898,9 @@ async function enrichSynAnt(w,list){
  const posOk=async(wd,pos)=>{
   if(!wd||!DMPOS[pos])return false;
   const ps=await longmanPos(wd);
-  return ps.includes(pos);
+  if(ps.length)return ps.includes(pos);
+  /* Longman unreachable: accept the candidate if the open dictionary lists this POS */
+  try{const rd=await dictApiFetch(wd);return rd.list.some(s=>s.pos===pos)}catch(e){return false}
  };
  const toks=x=>String(x||'').toLowerCase().split(/[^a-z']+/).filter(Boolean);
  const keepTok=wd=>{
@@ -919,6 +921,16 @@ async function enrichSynAnt(w,list){
     if(boxOwns(fb,w))items=fb;
    }
    if(items)items.forEach(it=>{if(it&&it.w)rawBox.push(it)});
+   else{
+    /* Longman thesaurus unavailable: same-sense synonyms from the open dictionary
+       (WordNet/Wiktionary), same POS, still subject to all replacement tests */
+    try{const rd2=await dictApiFetch(w);
+     const cand=rd2.list.filter(s=>s.pos===sg.pos&&s.syn&&s.syn.length);
+     const dwords=new Set(lwords(norm(sg.d||'')+' '+norm(sg.e||'')));
+     cand.sort((a,b)=>lwords(b.d||'').filter(x=>dwords.has(x)).length-lwords(a.d||'').filter(x=>dwords.has(x)).length);
+     cand.slice(0,2).forEach(s=>s.syn.forEach(sw2=>rawBox.push({w:sw2,d:s.d,e:s.e})));
+    }catch(e){}
+   }
   }
   const syn=[];
   for(const r0 of (sg.syn||[]))for(const p0 of String(r0).replace(/^SYN\s*/i,'').split(/\s*\/\s*/)){
@@ -1062,6 +1074,8 @@ async function freeFin(w,res,onStatus){
 }
 function bgFin(w,list,gotFam){freeFin(w,{list:list,fam:[]}).then(fr=>{if(fr&&fr.fam&&fr.fam.length&&gotFam)gotFam(fr.fam);if(sw===w)res()}).catch(()=>{})}
 async function askChainFree(w,onStatus,lite){
+ if(onStatus)onStatus('Open dictionary (WordNet/Wiktionary)…');
+ try{const rd=await dictApiFetch(w);if(rd.list.length){if(!lite)await freeFin(w,rd,onStatus);return {res:rd,used:'Open dictionary',failed:[]}}}catch(e){}
  if(onStatus)onStatus(' Longman…');
  try{const r0=await longmanFetch(w);if(r0.list.length){if(!lite)await freeFin(w,r0,onStatus);return {res:r0,used:'Longman',failed:[]}}if(onStatus)onStatus('Longman gave no valid answer; next source…')}catch(e){if(onStatus)onStatus('Longman blocked access; next source…')}
  if(onStatus)onStatus(' Cambridge…');
@@ -1209,6 +1223,47 @@ function longmanDom(doc,hwd){
  res.extra=extras;
  const seen=new Set();
  res.list=res.list.filter(s=>!seen.has(s.d)&&seen.add(s.d));
+ return res;
+}
+/* Open dictionary source: api.dictionaryapi.dev — the free API of the open-source
+   project github.com/free-dictionary-api (data: WordNet + Wiktionary, openly
+   licensed). Used FIRST in the lookup chain because ldoceonline (Longman) blocks
+   programmatic access from many networks. Cached in app storage like the others. */
+async function dictApiFetch(w){
+ const url='https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(norm(w).toLowerCase().replace(/\s+/g,'%20'));
+ const ck='da:'+url;const c=await dcGet(ck);
+ if(c&&Array.isArray(c.list)&&c.list.length){
+  (async()=>{try{const r=await fetchTO(url,null,10000);if(!r.ok)return;const j=await r.json();const d=dictApiDom(j,w);if(d.list.length)dcSet(ck,d)}catch(e){}})();
+  return c;
+ }
+ try{
+  const r=await fetchTO(url,null,10000);
+  if(!r.ok)throw 0;
+  const j=await r.json();
+  const d=dictApiDom(j,w);
+  if(!d.list.length)throw 0;
+  dcSet(ck,d);
+  return d;
+ }catch(e){if(c)return c;throw e}
+}
+function dictApiDom(j,w){
+ const res={ipa:'',list:[],fam:[]};
+ if(!Array.isArray(j))return res;
+ j.forEach(en=>{
+  if(!res.ipa){const ip=norm(en.phonetic||((en.phonetics||[]).find(x=>x&&x.text)||{}).text||'');if(ip)res.ipa=/^\/.+\/$/.test(ip)?ip:ip}
+  (en.meanings||[]).forEach(m=>{
+   const pos=norm(m.partOfSpeech||'').toLowerCase();
+   (m.definitions||[]).slice(0,4).forEach(d0=>{
+    const d=norm(d0.definition||'');if(!d)return;
+    const e=norm(d0.example||'');
+    const syn=((d0.synonyms&&d0.synonyms.length)?d0.synonyms:(m.synonyms||[])).map(norm).filter(Boolean).slice(0,3);
+    const ant=((d0.antonyms&&d0.antonyms.length)?d0.antonyms:(m.antonyms||[])).map(norm).filter(Boolean).slice(0,3);
+    res.list.push({pos,d,e,syn,ant,prep:[],src:'WordNet/Wiktionary (open)'});
+   });
+  });
+ });
+ const seen=new Set();
+ res.list=res.list.filter(s=>{const k=s.pos+'|'+s.d;if(seen.has(k))return false;seen.add(k);return true}).slice(0,12);
  return res;
 }
 /* mirrors that failed (timeout / network error / 5xx) this session are skipped.
@@ -1612,7 +1667,8 @@ function studyInner(){
   const box=$('#resBox');if(!box)return;
   if(!resTab){box.innerHTML='';return}
   if(resTab==='xex'){
-   /* Longman-only, verbatim, grouped per sense; general = entry-level corpus/collocation sentences */
+   /* verbatim sentences from the open dictionary (WordNet/Wiktionary) or Longman,
+      grouped per sense; general = entry-level Longman corpus sentences */
    const md=(mexData&&mexData.id===c.id)?mexData:null;
    const me=(mexErr&&mexErr.id===c.id)?mexErr:null;
    let inner='';
@@ -1623,11 +1679,11 @@ function studyInner(){
       +g.ex.map(x=>'<div class="sb"><div class="ex">'+esc(x)+'</div></div>').join('')).join('')
      +(md.general.length?'<div class="ph" style="text-align:left"><b>General</b> <span class="mut">(entry-level Longman sentences)</span></div>'
        +md.general.map(x=>'<div class="sb"><div class="ex">'+esc(x)+'</div><span class="mut">general</span></div>').join(''):'');
-    }else inner='<div class="sb"><span class="mut">No more examples in Longman</span></div>';
+    }else inner='<div class="sb"><span class="mut">No more examples in the dictionary</span></div>';
    }else if(me){
     inner='<div class="sb"><span class="mut">'+esc(me.msg)+'</span></div>';
-   }else inner='<div class="sb"><span class="mut">Loading Longman examples…</span></div>';
-   box.innerHTML='<div class="pg" style="--c:#6d8bc4;margin-top:10px"><div class="ph"><b>More examples</b><span class="cnt">Longman</span></div>'+inner+'</div>';
+   }else inner='<div class="sb"><span class="mut">Loading examples…</span></div>';
+   box.innerHTML='<div class="pg" style="--c:#6d8bc4;margin-top:10px"><div class="ph"><b>More examples</b><span class="cnt">'+esc((md&&md.src)||'dictionary')+'</span></div>'+inner+'</div>';
   }else if(resTab==='note'){
    box.innerHTML='<div class="pg" style="--c:#7986cb;margin-top:10px"><div class="ph"><b>Note</b></div>'
     +(c.note?'<div class="sb"><div class="df">'+esc(c.note)+'</div></div>':'')
@@ -1645,14 +1701,23 @@ function studyInner(){
   if(resTab==='xex'){resTab=null;renderRes();return} /* same button closes */
   resTab='xex';mexData=null;mexErr=null;renderRes();
   try{
-   const r=await longmanMoreEx(c.w);
    const stored=c.senses.map(sg=>norm(sg.e||''));
-   const groups=r.list.map((s,i)=>({n:i,d:s.d,ex:(s.exAll||[]).filter(x=>!stored.includes(x))}));
-   const general=(r.extra||[]).filter(x=>!stored.includes(x));
-   mexData={id:c.id,groups,general};
+   /* first: the open dictionary (WordNet/Wiktionary) — reachable where Longman is blocked */
+   let rd=null;try{rd=await dictApiFetch(c.w)}catch(e){}
+   if(rd&&rd.list.length){
+    const groups=rd.list.filter(s=>s.e&&s.e.trim()).map((s,i)=>({n:i,d:s.d,ex:[s.e]})).filter(g=>!stored.includes(norm(g.ex[0])));
+    mexData={id:c.id,groups,general:[],src:'WordNet/Wiktionary (open)'};
+   }
+   /* fallback: verbatim Longman sentences (kept for networks where it is reachable) */
+   if(!mexData||!mexData.groups.length){
+    const r=await longmanMoreEx(c.w);
+    const groups=r.list.map((s,i)=>({n:i,d:s.d,ex:(s.exAll||[]).filter(x=>!stored.includes(x))}));
+    const general=(r.extra||[]).filter(x=>!stored.includes(x));
+    mexData={id:c.id,groups,general,src:'Longman'};
+   }
    if(resTabOwner===c.id&&resTab==='xex')renderRes();
   }catch(err){
-   mexErr={id:c.id,msg:(navigator.onLine===false)?'Needs internet — examples come from Longman':'Could not reach Longman — needs internet'};
+   mexErr={id:c.id,msg:(navigator.onLine===false)?'Needs internet — examples come from online dictionaries':'Could not reach the dictionary — access may be blocked'};
    if(resTabOwner===c.id&&resTab==='xex')renderRes();
   }
  };
@@ -1673,7 +1738,7 @@ function add(){
   '<label>Word or phrase</label>'+
   '<input id="w" class="en" placeholder="e.g. give up" autocomplete="off" autocapitalize="off" enterkeyhint="search" value="'+esc(wv)+'">'+
   '<button class="btn p" id="sg" style="width:100%;margin-top:8px"> Get meanings</button>'+
-  '<div class="hint">Longman → Cambridge → WordWeb → Wiktionary → free dictionary; the next source is tried until one answers. Works without any AI key.</div>'+
+  '<div class="hint">Open dictionary (WordNet/Wiktionary) → Longman → Cambridge → WordWeb → Wiktionary → free dictionary; the next source is tried until one answers. Works without any AI key.</div>'+
   '<div class="btnrow">'+
    '<a class="btn" id="lk" target="_blank" rel="noopener noreferrer">Longman ↗</a>'+
    '<a class="btn" id="ck" target="_blank" rel="noopener noreferrer">Cambridge ↗</a>'+
