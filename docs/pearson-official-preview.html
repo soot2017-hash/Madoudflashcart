@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: official Longman source — Pearson LDOCE5 API (fc-v69)</title>
+<style>
+ :root{--bg:#faf3e7;--card:#ffffff;--btn:#f1ecdd;--tx:#23222c;--mut:#6b6a58;--ac:#3f51b5;--acx:#fff;--bd:#e6dfc9;--sf:#e6effb}
+ .dark{--bg:#161a2e;--card:#1f2540;--btn:#2c3457;--tx:#eeeff7;--mut:#9aa0c0;--ac:#7986cb;--acx:#10142a;--bd:#3a4370;--sf:#24335e}
+ body{font-family:system-ui,sans-serif;background:#e8e2d5;margin:0;padding:16px;color:#23222c}
+ h1{font-size:1.05rem;margin:8px 0} h2{font-size:.92rem;margin:20px 0 6px}
+ .phone{background:var(--bg);max-width:390px;border:1px solid #ccc;border-radius:14px;padding:12px;color:var(--tx);margin-bottom:8px}
+ .btn{display:block;width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--btn);color:var(--tx);font:inherit;text-align:left}
+ .note{font-size:.78rem;color:#555;max-width:390px}
+ code{background:#eef;padding:1px 4px;border-radius:4px}
+ .pg{border-left:4px solid #6d8bc4;padding:2px 0 2px 8px;margin-top:10px}
+ .ph{font-weight:700}
+ .cnt{font-weight:400;font-size:.75rem;color:var(--mut);margin-left:6px}
+ .mut{color:var(--mut)}
+ .sb{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px;margin:6px 0}
+ .ex{font-style:italic}
+ .ipa{color:var(--ac);font-weight:600}
+ .tag{font-size:.72rem;border:1px solid var(--bd);border-radius:999px;padding:1px 8px;color:var(--mut)}
+ .old{color:#b3402f} .new{color:#2e7d32;font-weight:700}
+</style>
+</head>
+<body>
+<h1>Preview — official Longman source: Pearson LDOCE5 API (fc-v69)</h1>
+<p class="note">Static mockup only (lives outside <code>app/</code>, not deployed). Meanings/examples now come from the <strong>official Longman publisher API</strong> (Pearson LDOCE5, <code>api.pearson.com</code>): free, no key, works in the browser (CORS <code>*</code>). Longman site scraping stays only as a fallback. Toggle light/dark with the button.</p>
+<button class="btn" onclick="document.querySelectorAll('.phone').forEach(p=>p.classList.toggle('dark'))">Toggle light/dark (all mockups)</button>
+
+<h2>Lookup chain (Get meanings)</h2>
+<div class="phone">
+ <div class="ph">Longman (official API) &rarr; Open dictionary (WordNet/Wiktionary) &rarr; Longman site &rarr; Cambridge &rarr; WordWeb &rarr; Wiktionary &rarr; free dictionary</div>
+ <div class="note" style="margin-top:6px">The official API answers in ~400-500 ms, covers the whole alphabet, and every answer is cached in the app's durable storage (IndexedDB) first — repeat lookups are instant.</div>
+</div>
+
+<h2>Card back — sense from the official API</h2>
+<div class="phone">
+ <div class="pg"><span class="tag">verb</span> <span class="ipa">/bɪˈliːv/</span></div>
+ <div class="sb">to be sure that something is true or that someone is telling the truth</div>
+ <div class="sb"><span class="ex">I believe her story.</span></div>
+ <div class="sb"><span class="ex">Do you believe in God?</span></div>
+ <div class="note" style="margin-top:6px">Definitions and examples are verbatim from Longman (LDOCE5). Grammar patterns (e.g. <code>believe that</code>) are shown and their examples are included in &ldquo;More examples&rdquo;.</div>
+</div>
+
+<h2>More examples panel</h2>
+<div class="phone">
+ <div class="pg"><div class="ph">More examples <span class="cnt">Longman (official API)</span></div>
+  <div class="sb"><span class="mut">1.</span> accept that something is true or real</div>
+  <div class="sb"><span class="ex">I believe her story.</span></div>
+  <div class="sb"><span class="ex">Police believe the fire started at about 8.30pm.</span></div>
+ </div>
+ <div class="note" style="margin-top:6px">If the official API has none, the open dictionary is tried next (labeled &ldquo;WordNet/Wiktionary (open)&rdquo;), then verbatim Longman site sentences as before.</div>
+</div>
+
+<h2>Synonyms/antonyms — source unchanged in spirit</h2>
+<div class="phone">
+ <div class="note">The official API does not provide SYN/OPP boxes, so syn/ant still prefer Longman's same-sense boxes when the site is reachable, with the open-dictionary same-POS fallback from fc-v68. Same same-sense replacement tests, same provenance. The academic-AI option stays opt-in and off by default.</div>
+</div>
+
+<h2>POS check (Repair / editing)</h2>
+<div class="phone">
+ <div class="note">When a card's POS needs checking, the official API answers first (no ldoceonline request at all), then the Longman site, then word-splitting as before.</div>
+</div>
+</body>
+</html>
