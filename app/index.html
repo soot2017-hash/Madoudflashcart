@@ -867,7 +867,8 @@ async function longmanPos(wd){
  const c=await dcGet(k);
  if(c&&Array.isArray(c))return c;
  let pos=[];
- try{const r=await longmanFetch(wd);pos=[...new Set((r.list||[]).map(s=>s.pos).filter(Boolean))]}catch(e){}
+ try{const rp=await pearsonFetch(wd);pos=[...new Set((rp.list||[]).map(s=>s.pos).filter(Boolean))]}catch(e){}
+ if(!pos.length)try{const r=await longmanFetch(wd);pos=[...new Set((r.list||[]).map(s=>s.pos).filter(Boolean))]}catch(e){}
  if(!pos.length){const w2=String(wd||'').split(/\s+/)[0];if(w2&&norm(w2).toLowerCase()!==norm(wd).toLowerCase().replace(/\s+/g,''))try{const r=await longmanFetch(w2);pos=[...new Set((r.list||[]).map(s=>s.pos).filter(Boolean))]}catch(e){}}
  dcSet(k,pos);
  return pos;
@@ -899,7 +900,8 @@ async function enrichSynAnt(w,list){
   if(!wd||!DMPOS[pos])return false;
   const ps=await longmanPos(wd);
   if(ps.length)return ps.includes(pos);
-  /* Longman unreachable: accept the candidate if the open dictionary lists this POS */
+  /* Longman unreachable: accept the candidate if a dictionary source lists this POS */
+  try{const rp=await pearsonFetch(wd);if(rp.list.some(s=>s.pos===pos))return true}catch(e){}
   try{const rd=await dictApiFetch(wd);return rd.list.some(s=>s.pos===pos)}catch(e){return false}
  };
  const toks=x=>String(x||'').toLowerCase().split(/[^a-z']+/).filter(Boolean);
@@ -1073,7 +1075,58 @@ async function freeFin(w,res,onStatus){
  return res;
 }
 function bgFin(w,list,gotFam){freeFin(w,{list:list,fam:[]}).then(fr=>{if(fr&&fr.fam&&fr.fam.length&&gotFam)gotFam(fr.fam);if(sw===w)res()}).catch(()=>{})}
+/* Official Longman source: Pearson's own LDOCE5 dictionary API (api.pearson.com).
+   Free, no key, CORS-enabled (Access-Control-Allow-Origin: *) — no scraping of
+   ldoceonline.com and no third-party mirrors. The BASE source of the app.
+   Provides verbatim per-sense definitions, example sentences, grammar patterns,
+   IPA and official BrE/AmE pronunciation audio. No synonyms/antonyms in this API. */
+async function pearsonFetch(w){
+ const wl=norm(w).toLowerCase();
+ const url='https://api.pearson.com/v2/dictionaries/ldoce5/entries?headword='+encodeURIComponent(wl)+'&limit=5';
+ const ck='pr:'+url;const c=await dcGet(ck);
+ if(c&&Array.isArray(c.list)&&c.list.length){
+  (async()=>{try{const r=await fetchTO(url,null,10000);if(!r.ok)return;const j=await r.json();const d=pearsonDom(j,w);if(d.list.length)dcSet(ck,d)}catch(e){}})();
+  return c;
+ }
+ try{
+  const r=await fetchTO(url,null,10000);
+  if(!r.ok)throw 0;
+  const j=await r.json();
+  const d=pearsonDom(j,w);
+  if(!d.list.length)throw 0;
+  dcSet(ck,d);
+  return d;
+ }catch(e){if(c)return c;throw e}
+}
+function pearsonDom(j,w){
+ const res={ipa:'',list:[],fam:[]};
+ const wl=norm(w).toLowerCase();
+ if(!j||!Array.isArray(j.results))return res;
+ j.results.forEach(en=>{
+  if(!en||norm(en.headword||'').toLowerCase()!==wl)return; /* exact headword only */
+  if(!res.ipa){
+   const pn=(en.pronunciations||[]).find(p=>p&&p.ipa);
+   if(pn){const ip=norm(String(pn.ipa).split(/[,;]/)[0]);if(ip)res.ipa=/^\/.+\/$/.test(ip)?ip:('/'+ip+'/')}
+  }
+  const pos=norm(en.part_of_speech||'').toLowerCase();
+  (en.senses||[]).forEach(sg=>{
+   const d=norm((Array.isArray(sg.definition)?sg.definition:[sg.definition]).filter(Boolean).join(' '));
+   if(!d)return;
+   const exAll=[];
+   (sg.examples||[]).forEach(x=>{const t=norm((x||{}).text||'');if(t&&!exAll.includes(t))exAll.push(t)});
+   (sg.gramatical_examples||[]).forEach(gx=>((gx||{}).examples||[]).forEach(x=>{const t=norm((x||{}).text||'');if(t&&!exAll.includes(t))exAll.push(t)}));
+   const prep=[];
+   (sg.gramatical_examples||[]).forEach(gx=>{const p=norm((gx||{}).pattern||'');if(p&&!prep.includes(p))prep.push(p)});
+   res.list.push({pos,d,e:exAll[0]||'',exAll,prep:prep.slice(0,3),syn:[],ant:[],src:'Longman (official API)'});
+  });
+ });
+ const seen=new Set();
+ res.list=res.list.filter(s=>{const k=s.pos+'|'+s.d;if(seen.has(k))return false;seen.add(k);return true}).slice(0,12);
+ return res;
+}
 async function askChainFree(w,onStatus,lite){
+ if(onStatus)onStatus(' Longman (official)…');
+ try{const rp=await pearsonFetch(w);if(rp.list.length){if(!lite)await freeFin(w,rp,onStatus);return {res:rp,used:'Longman (official)',failed:[]}}}catch(e){}
  if(onStatus)onStatus('Open dictionary (WordNet/Wiktionary)…');
  try{const rd=await dictApiFetch(w);if(rd.list.length){if(!lite)await freeFin(w,rd,onStatus);return {res:rd,used:'Open dictionary',failed:[]}}}catch(e){}
  if(onStatus)onStatus(' Longman…');
@@ -1702,14 +1755,22 @@ function studyInner(){
   resTab='xex';mexData=null;mexErr=null;renderRes();
   try{
    const stored=c.senses.map(sg=>norm(sg.e||''));
-   /* first: the open dictionary (WordNet/Wiktionary) — reachable where Longman is blocked */
-   let rd=null;try{rd=await dictApiFetch(c.w)}catch(e){}
-   if(rd&&rd.list.length){
-    const groups=rd.list.filter(s=>s.e&&s.e.trim()).map((s,i)=>({n:i,d:s.d,ex:[s.e]})).filter(g=>!stored.includes(norm(g.ex[0])));
-    mexData={id:c.id,groups,general:[],src:'WordNet/Wiktionary (open)'};
+   /* first: the OFFICIAL Longman API (Pearson) — verbatim per-sense sentences, no scraping */
+   let rp=null;try{rp=await pearsonFetch(c.w)}catch(e){}
+   if(rp&&rp.list.length){
+    const groups=rp.list.map((s,i)=>({n:i,d:s.d,ex:(s.exAll||[]).filter(x=>!stored.includes(x))}));
+    if(groups.some(g=>g.ex.length))mexData={id:c.id,groups,general:[],src:'Longman (official API)'};
    }
-   /* fallback: verbatim Longman sentences (kept for networks where it is reachable) */
-   if(!mexData||!mexData.groups.length){
+   /* next: the open dictionary (WordNet/Wiktionary) */
+   if(!mexData){
+    let rd=null;try{rd=await dictApiFetch(c.w)}catch(e){}
+    if(rd&&rd.list.length){
+     const groups=rd.list.filter(s=>s.e&&s.e.trim()).map((s,i)=>({n:i,d:s.d,ex:[s.e]})).filter(g=>!stored.includes(norm(g.ex[0])));
+     if(groups.length)mexData={id:c.id,groups,general:[],src:'WordNet/Wiktionary (open)'};
+    }
+   }
+   /* last: verbatim Longman website scraping (kept for networks where it is reachable) */
+   if(!mexData){
     const r=await longmanMoreEx(c.w);
     const groups=r.list.map((s,i)=>({n:i,d:s.d,ex:(s.exAll||[]).filter(x=>!stored.includes(x))}));
     const general=(r.extra||[]).filter(x=>!stored.includes(x));
@@ -1738,7 +1799,7 @@ function add(){
   '<label>Word or phrase</label>'+
   '<input id="w" class="en" placeholder="e.g. give up" autocomplete="off" autocapitalize="off" enterkeyhint="search" value="'+esc(wv)+'">'+
   '<button class="btn p" id="sg" style="width:100%;margin-top:8px"> Get meanings</button>'+
-  '<div class="hint">Open dictionary (WordNet/Wiktionary) → Longman → Cambridge → WordWeb → Wiktionary → free dictionary; the next source is tried until one answers. Works without any AI key.</div>'+
+  '<div class="hint">Longman (official API) → Open dictionary (WordNet/Wiktionary) → Longman site → Cambridge → WordWeb → Wiktionary → free dictionary; the next source is tried until one answers. Works without any AI key.</div>'+
   '<div class="btnrow">'+
    '<a class="btn" id="lk" target="_blank" rel="noopener noreferrer">Longman ↗</a>'+
    '<a class="btn" id="ck" target="_blank" rel="noopener noreferrer">Cambridge ↗</a>'+
